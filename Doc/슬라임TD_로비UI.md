@@ -11,6 +11,8 @@ LobbyScene
      └─ 헌터 탭 (HunterCardView)
 LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
+ ├─ LobbyProfileView            프로필 닉네임
+ ├─ ToastService                공용 토스트 (_overlayRoot)
  ├─ BattleView + BattlePresenter (EntryPoint)            전투 시작 버튼 → 게임 씬 전환
  ├─ WaveScrollView + WaveScrollPresenter (EntryPoint)    최고 웨이브 → 웨이브 맵
  ├─ PopupService (EntryPoint)   로비 팝업
@@ -20,7 +22,8 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 | 클래스 | 위치 | 역할 |
 |---|---|---|
 | `LobbyTabs` | `Scripts/Lobby` | 탭 버튼 ↔ 패널 전환. 잠긴 탭은 선택 불가 |
-| `LobbyHeader` | 〃 | 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 330) |
+| `LobbyHeader` | 〃 | 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
+| `LobbyProfileView` | `Scripts/Lobby` | `LobbyProfile` 루트에 붙어 계정 닉네임(`IAccountService.Nickname`)을 표시한다. 닉네임 변경 화면은 예정 (`// TODO`) |
 | `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 전투 탭. `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`) |
 | `HunterCardGachaPopup` / `HunterCardGachaPresenter` | `Scripts/Lobby/HunterCardGachaPopup` | 헌터 카드팩 구매. 가격은 팩 티켓이고, 팝업 오른쪽 위 `CurrencyPackTicket` 칩에 보유 팩 티켓을 보여 준다 |
 | `WaveScrollView` / `WaveScrollPresenter` | `Scripts/Lobby/WaveScroll` | 웨이브 진행도 맵 (아래) |
@@ -36,7 +39,18 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 전투 시작: `BattleView`의 시작 버튼 → `BattlePresenter`가 버튼을 잠그고 `SceneNames.Game`으로 전환한다. 게임 → 로비 복귀는 `TopHudPresenter`와 `GameResultPresenter`가 한다. 게임1/테스트 씬으로 가는 DEV 버튼은 지금 연결되어 있지 않다
 - 헌터 카드와 상세 팝업은 `ThumbnailAtlas`의 `Thumb_{codeName}` 스프라이트를 쓴다 (`TowerData.ThumbnailName`). 카드와 팝업이 같은 스프라이트를 쓴다. 잠긴 헌터는 어두운 실루엣으로 칠한다 (`_lockedThumbnailColor`)
 - 썸네일은 `Assets/Art/UI/Thumbnail/Thumb_{코드명}.png` 한 장(128x128, 투명 PNG)이다. 캐릭터는 92%로 줄여 가운데 두고 진갈색(`#2A1D17`) 3px 아웃라인을 두른다. `ThumbnailAtlas`가 폴더 전체를 묶으므로 이름 규칙만 맞추면 따로 연결할 것이 없다
-- `LobbyProfile`, `LobbyTab`, `Currency*`, `GradeBadge` 프리팹은 `PrefabKeys`에 등록돼 있다. `LobbyProfile`의 구성과 쓰임은 이 문서에 반영하지 못했다. 프리팹 경로를 옮기면 메뉴 `Tools > SlimeTD > Resource Keys > Create Prefab Keys`로 키를 다시 만든다
+- `LobbyProfile`: 프로필 사진(임시 `Art/UI/Common/Character/Sample_Cha01_1.png`), 레벨 뱃지와 경험치 바(연결할 값 없음), 닉네임 `TxtNickname`(UGUI `Text` + `Pretendard-SemiBold.otf`, 흰색 26 고정). 폭 420은 최대 10자 닉네임이 여백을 두고 들어가는 크기다
+- 프로필 이미지는 헌터 썸네일과 따로 `Assets/Art/UI/ProfileImage/ProfileImage_{ID}.png`(ID 2001~, 기본 2001, 256x256 정사각형 투명 PNG)로 둔다. 시트·서버 저장·선택 화면은 예정
+- `LobbyProfile`, `LobbyTab`, `Currency*`, `GradeBadge` 프리팹은 `PrefabKeys`에 등록돼 있다. 프리팹 경로를 옮기면 메뉴 `Tools > SlimeTD > Resource Keys > Create Prefab Keys`로 키를 다시 만든다
+
+## 닉네임
+
+- 서버가 준다: `LoginRes.nickname`, `PlayerInfo.nickname`. 새 계정은 모두 기본 닉네임 "익명의헌터"(중복 허용)이고 첫 실행에 입력 화면은 없다. 협동 상대는 `CoopBattleStartNtf.players[].nickname`(봇은 "테스트 봇")
+- `IAccountService.Nickname`, `NicknameChangeCost`(다음 변경 비용 다이아, 0 = 첫 변경 무료), `ChangeNicknameAsync`(성공하면 닉네임·다이아·다음 비용 갱신)
+- 변경 규칙: 2~10자, 한글(완성형)·영문·숫자만, 다른 계정과 같으면 안 됨(대소문자 구분), "익명의헌터" 불가. `NicknameRule.IsValid`로 입력을 먼저 거르고 최종 판정은 서버다 (`NICKNAME_INVALID`, `NICKNAME_TAKEN`, `NOT_ENOUGH_ITEMS`)
+- **닉네임 글자는 TMP가 아니라 UGUI `Text`에 폰트 파일(`Assets/Fonts/Pretendard/Pretendard-SemiBold.otf`)을 직접 연결한다.** TMP 폰트는 게임에 쓰인 글자만 남겨 두어 유저가 지은 닉네임이 □로 깨진다. 폰트 파일을 연결한 `Text`는 글자를 실행 중에 그린다
+- 닉네임 칸은 최대 10자가 잘리지 않는 크기로 잡는다. 기준 글자는 가장 넓은 영문 `W` 10개
+- [ ] 닉네임 변경 화면 (로비 프로필, 시안 예정)
 
 ## 스킬 슬롯 (공통)
 

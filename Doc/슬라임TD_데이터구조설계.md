@@ -70,6 +70,7 @@ TowerData (SO, 종류당 1개)
 ├─ attackHitDelay / attackDuration : float      // 타격 시점 / 모션 길이(초). 0이면 GameConfig 기본값. 시트
 ├─ critChance        : float = 10               // %. 시트
 ├─ critBonus         : float = 100              // %. 시트
+├─ sellItemId / sellAmount : int                // 협동 판매 보상 (등급 시트 Grades.sellItemId·sellAmount). 0이면 판매 불가. 판정은 서버
 ├─ unlockDiamondPrice: int                      // 잠긴 헌터의 다이아 구매 가격 (표시용, 판정은 서버). 0이면 구매 불가
 ├─ levelUpCost       : LevelUpCostRule          // LevelUpCosts 시트의 레벨별 카드/코인 (표시용, 판정은 서버)
 └─ thumbnailSmall/Large : Sprite                // 카드(54px) / 상세 팝업(128px). 인스펙터에서 연결
