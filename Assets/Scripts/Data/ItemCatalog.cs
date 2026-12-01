@@ -7,9 +7,11 @@ public class ItemEntry
 {
     [SerializeField] private int _itemId;
     [SerializeField] private string _codeName;
+    [SerializeField] private string _displayName;
 
     public int ItemId => _itemId;
     public string CodeName => _codeName;
+    public string DisplayName => _displayName;
 }
 
 // TODO: 서버 연결 전까지 쓰는 임시 데이터. 원본은 SlimeTD-Data의 Items.csv다
@@ -42,10 +44,20 @@ public class ItemCatalog : ScriptableObject
 
     public string GetCodeName(int itemId)
     {
+        return Find(itemId)?.CodeName;
+    }
+
+    public string GetDisplayName(int itemId)
+    {
+        return Find(itemId)?.DisplayName;
+    }
+
+    private ItemEntry Find(int itemId)
+    {
         foreach (var item in _items)
         {
             if (item.ItemId == itemId)
-                return item.CodeName;
+                return item;
         }
 
         return null;

@@ -60,6 +60,7 @@ description: SlimeTD-Data 저장소의 기획 시트(CSV)를 클라이언트 Scr
 | `_attackType` | attackType → `TowerAttackType` 값 (Melee 0, Projectile 1, Beam 2) |
 | `_attackRange`, `_attackInterval`, `_critChance`, `_critBonus` | 같은 이름의 열 |
 | `_baseAttack`, `_attackGrowthRate` | 그 등급의 Grades.csv `baseAttack`, `attackGrowthRate` |
+| `_sellItemId`, `_sellAmount` | 그 등급의 Grades.csv `sellItemId`, `sellAmount` (비우면 0 = 판매 불가) |
 | `_projectileSpeed`, `_projectileHitRadius`, `_projectileLifetime` | TowerProjectiles.csv의 `speed`, `hitRadius`, `lifetime`. 행이 없으면 0 |
 | `_attackHitDelay`, `_attackDuration` | 같은 이름의 열 (비우면 0 = `GameConfig` 기본값) |
 | `_unlockDiamondPrice` | unlockDiamondPrice (비우면 0). 화면 표시용 |
@@ -144,4 +145,4 @@ kind가 `Normal`이면 `SlimeData`, `Boss`면 `BossSlimeData`.
 
 ### Items.csv → `Assets/Datas/ItemCatalog.asset` `_items`
 
-행마다 `_itemId` = itemId, `_codeName` = codeName (itemId 순서). 클라이언트는 서버가 보내는 아이템 ID를 codeName(`Coin`, `Diamond`)으로 찾는다.
+행마다 `_itemId` = itemId, `_codeName` = codeName, `_displayName` = name (한글 이스케이프) (itemId 순서). 클라이언트는 서버가 보내는 아이템 ID를 codeName(`Coin`, `Diamond`)으로 찾는다.

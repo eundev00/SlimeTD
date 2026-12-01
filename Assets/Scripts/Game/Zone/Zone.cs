@@ -171,6 +171,21 @@ public class Zone : MonoBehaviour
         return _mergeFinder.TryFindMergePartner(source, out _, out _, out _);
     }
 
+    // 판매는 협동만 있다. 보상과 헌터 제거는 서버 이벤트로 받는다
+    public bool CanSell(ITowerInteractionHandler source)
+    {
+        return _serverClock != null && source is BaseTower tower && tower != null && tower.Data != null && tower.Data.SellItemId != 0;
+    }
+
+    public bool TrySell(ITowerInteractionHandler source)
+    {
+        if (!CanSell(source) || !_towerCells.TryFindCell(source, out var cell))
+            return false;
+
+        _coopBattleService.SellAsync(cell.x, cell.y).Forget();
+        return true;
+    }
+
     public bool TryMerge(ITowerInteractionHandler source)
     {
         if (_mergeFinder == null || _towerSpawner == null)

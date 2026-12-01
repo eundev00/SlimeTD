@@ -6,7 +6,7 @@ using Services.UpdateService;
 using SlimeTD.Protocol;
 using UnityEngine;
 
-// 협동 화면: 서버 이벤트를 그 틱이 되면 적용한다 (웨이브 표시, 슬라임 등장·도착, 라이프, 헌터 소환·합성·공격·스킬, 투사체·관통, 피해·처치, 감속·기절 이동, 골드, 끝)
+// 협동 화면: 서버 이벤트를 그 틱이 되면 적용한다 (웨이브 표시, 슬라임 등장·도착, 라이프, 헌터 소환·합성·판매·공격·스킬, 투사체·관통, 피해·처치, 감속·기절 이동, 골드, 끝)
 public class CoopBattlePresenter : IUpdatable, IDisposable
 {
     private readonly ICoopBattleService _coopBattleService;
@@ -142,7 +142,14 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             case CoopBattleEvent.KindOneofCase.GoldChange:
                 var gold = battleEvent.GoldChange;
                 if (gold.Slot == _coopBattleService.MySlot)
+                {
                     _gameplayService.SetGold(gold.Gold, gold.SummonCost);
+                    _gameplayService.SetJelly(gold.Jelly);
+                }
+                break;
+
+            case CoopBattleEvent.KindOneofCase.HunterSell:
+                RemoveHunter(battleEvent.HunterSell.HunterId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.HunterAttack:

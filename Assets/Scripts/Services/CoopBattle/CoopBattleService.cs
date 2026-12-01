@@ -131,6 +131,25 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         }
     }
 
+    public async UniTask<ResultCode> SellAsync(int x, int y)
+    {
+        if (!HasBattle)
+            return ResultCode.NotFound;
+
+        try
+        {
+            var res = await _connection.RequestAsync(MsgId.CoopBattleSellReq, new CoopBattleSellReq { X = x, Y = y }, MsgId.CoopBattleSellRes, CoopBattleSellRes.Parser);
+            if (res.Result != ResultCode.Ok)
+                Debug.Log($"[CoopBattleService] 판매 실패 ({x}, {y}): {res.Result}");
+            return res.Result;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[CoopBattleService] 판매 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
+    }
+
     public async UniTask LeaveAsync()
     {
         if (!HasBattle || End != null)

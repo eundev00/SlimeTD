@@ -25,18 +25,20 @@ namespace SlimeTD.Protocol {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtjaGVhdC5wcm90bxIHc2xpbWV0ZBoMY29tbW9uLnByb3RvGgxwbGF5ZXIu",
-            "cHJvdG8iTQoIQ2hlYXRSZXESIAoEdHlwZRgBIAEoDjISLnNsaW1ldGQuQ2hl",
-            "YXRUeXBlEhAKCHRvd2VyX2lkGAIgASgFEg0KBWxldmVsGAMgASgFIpIBCghD",
-            "aGVhdFJlcxIjCgZyZXN1bHQYASABKA4yEy5zbGltZXRkLlJlc3VsdENvZGUS",
-            "IQoFaXRlbXMYAiADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxIcChRlbmVyZ3lf",
-            "cmVjb3Zlcl9hdF9tcxgDIAEoAxIgCgdodW50ZXJzGAQgAygLMg8uc2xpbWV0",
-            "ZC5IdW50ZXIqXQoJQ2hlYXRUeXBlEhMKD0NIRUFUX1RZUEVfTk9ORRAAEhoK",
-            "FkNIRUFUX1RZUEVfRklMTF9FTkVSR1kQARIfChtDSEVBVF9UWVBFX1NFVF9I",
-            "VU5URVJfTEVWRUwQAkITqgIQU2xpbWVURC5Qcm90b2NvbGIGcHJvdG8z"));
+            "cHJvdG8iYwoIQ2hlYXRSZXESIAoEdHlwZRgBIAEoDjISLnNsaW1ldGQuQ2hl",
+            "YXRUeXBlEhAKCHRvd2VyX2lkGAIgASgFEg0KBWxldmVsGAMgASgFEgkKAXgY",
+            "BCABKAUSCQoBeRgFIAEoBSKSAQoIQ2hlYXRSZXMSIwoGcmVzdWx0GAEgASgO",
+            "MhMuc2xpbWV0ZC5SZXN1bHRDb2RlEiEKBWl0ZW1zGAIgAygLMhIuc2xpbWV0",
+            "ZC5JdGVtU3RhY2sSHAoUZW5lcmd5X3JlY292ZXJfYXRfbXMYAyABKAMSIAoH",
+            "aHVudGVycxgEIAMoCzIPLnNsaW1ldGQuSHVudGVyKnsKCUNoZWF0VHlwZRIT",
+            "Cg9DSEVBVF9UWVBFX05PTkUQABIaChZDSEVBVF9UWVBFX0ZJTExfRU5FUkdZ",
+            "EAESHwobQ0hFQVRfVFlQRV9TRVRfSFVOVEVSX0xFVkVMEAISHAoYQ0hFQVRf",
+            "VFlQRV9TVU1NT05fSFVOVEVSEANCE6oCEFNsaW1lVEQuUHJvdG9jb2xiBnBy",
+            "b3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::SlimeTD.Protocol.CheatType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatReq), global::SlimeTD.Protocol.CheatReq.Parser, new[]{ "Type", "TowerId", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatReq), global::SlimeTD.Protocol.CheatReq.Parser, new[]{ "Type", "TowerId", "Level", "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatRes), global::SlimeTD.Protocol.CheatRes.Parser, new[]{ "Result", "Items", "EnergyRecoverAtMs", "Hunters" }, null, null, null, null)
           }));
     }
@@ -58,6 +60,14 @@ namespace SlimeTD.Protocol {
     /// 헌터 레벨을 level로 정한다 (tower_id가 0이면 해금한 헌터 전부). 1~등급 최대 레벨로 자른다. 잠긴 헌터는 바꾸지 않는다
     /// </summary>
     [pbr::OriginalName("CHEAT_TYPE_SET_HUNTER_LEVEL")] SetHunterLevel = 2,
+    /// <summary>
+    /// 협동 전투 중 tower_id 헌터를 내 구역 (x, y)에 소환한다. x가 0보다 작으면 서버가 첫 빈 칸(아래 줄 왼쪽부터)을 고른다.
+    /// 골드를 쓰지 않고 소환 횟수(다음 소환 비용)도 늘지 않는다. 등급·해금과 상관없이 켜진 헌터면 된다.
+    /// 레벨은 level (1~등급 최대 레벨로 자른다). 0이면 내 계정 레벨, 해금 안 된 헌터는 1.
+    /// 다음 틱에 처리하고 그 결과를 응답한다. 성공하면 일반 소환과 같은 CoopHunterSummon 이벤트가 간다.
+    /// 실패: 없거나 꺼진 헌터·전투 중이 아님 RESULT_CODE_NOT_FOUND, 빈 칸 없음·놓을 수 없는 칸 RESULT_CODE_CELL_NOT_AVAILABLE
+    /// </summary>
+    [pbr::OriginalName("CHEAT_TYPE_SUMMON_HUNTER")] SummonHunter = 3,
   }
 
   #endregion
@@ -101,6 +111,8 @@ namespace SlimeTD.Protocol {
       type_ = other.type_;
       towerId_ = other.towerId_;
       level_ = other.level_;
+      x_ = other.x_;
+      y_ = other.y_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -126,7 +138,7 @@ namespace SlimeTD.Protocol {
     public const int TowerIdFieldNumber = 2;
     private int towerId_;
     /// <summary>
-    /// SET_HUNTER_LEVEL: 대상 헌터 (0 = 해금한 헌터 전부)
+    /// SET_HUNTER_LEVEL: 대상 헌터 (0 = 해금한 헌터 전부) / SUMMON_HUNTER: 소환할 헌터
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -141,7 +153,7 @@ namespace SlimeTD.Protocol {
     public const int LevelFieldNumber = 3;
     private int level_;
     /// <summary>
-    /// SET_HUNTER_LEVEL: 정할 레벨
+    /// SET_HUNTER_LEVEL: 정할 레벨 / SUMMON_HUNTER: 소환할 헌터 레벨 (0 = 계정 레벨)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -149,6 +161,33 @@ namespace SlimeTD.Protocol {
       get { return level_; }
       set {
         level_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "x" field.</summary>
+    public const int XFieldNumber = 4;
+    private int x_;
+    /// <summary>
+    /// SUMMON_HUNTER: 내 구역 칸. 서버가 고르게 하려면 x = -1 (0은 실제 칸이다)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int X {
+      get { return x_; }
+      set {
+        x_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "y" field.</summary>
+    public const int YFieldNumber = 5;
+    private int y_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Y {
+      get { return y_; }
+      set {
+        y_ = value;
       }
     }
 
@@ -170,6 +209,8 @@ namespace SlimeTD.Protocol {
       if (Type != other.Type) return false;
       if (TowerId != other.TowerId) return false;
       if (Level != other.Level) return false;
+      if (X != other.X) return false;
+      if (Y != other.Y) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -180,6 +221,8 @@ namespace SlimeTD.Protocol {
       if (Type != global::SlimeTD.Protocol.CheatType.None) hash ^= Type.GetHashCode();
       if (TowerId != 0) hash ^= TowerId.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
+      if (X != 0) hash ^= X.GetHashCode();
+      if (Y != 0) hash ^= Y.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -210,6 +253,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteInt32(Level);
       }
+      if (X != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(Y);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -232,6 +283,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteInt32(Level);
       }
+      if (X != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(Y);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -250,6 +309,12 @@ namespace SlimeTD.Protocol {
       }
       if (Level != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
+      }
+      if (X != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(X);
+      }
+      if (Y != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Y);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -271,6 +336,12 @@ namespace SlimeTD.Protocol {
       }
       if (other.Level != 0) {
         Level = other.Level;
+      }
+      if (other.X != 0) {
+        X = other.X;
+      }
+      if (other.Y != 0) {
+        Y = other.Y;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -303,6 +374,14 @@ namespace SlimeTD.Protocol {
             Level = input.ReadInt32();
             break;
           }
+          case 32: {
+            X = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            Y = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -332,6 +411,14 @@ namespace SlimeTD.Protocol {
           }
           case 24: {
             Level = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            X = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            Y = input.ReadInt32();
             break;
           }
         }

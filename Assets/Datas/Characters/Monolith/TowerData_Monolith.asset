@@ -24,6 +24,8 @@ MonoBehaviour:
   _attackInterval: 2
   _critChance: 10
   _critBonus: 100
+  _sellItemId: 1000003
+  _sellAmount: 3
   _projectileSpeed: 5
   _projectileHitRadius: 0.1
   _projectileLifetime: 3

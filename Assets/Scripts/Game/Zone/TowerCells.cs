@@ -27,6 +27,21 @@ public class TowerCells
         return _towers.TryGetValue(cell, out tower);
     }
 
+    public bool TryFindCell(ITowerInteractionHandler tower, out Vector2Int cell)
+    {
+        foreach (var entry in _towers)
+        {
+            if (ReferenceEquals(entry.Value, tower))
+            {
+                cell = entry.Key;
+                return true;
+            }
+        }
+
+        cell = default;
+        return false;
+    }
+
     public bool IsFree(Vector2Int cell)
     {
         if (_gridMapData == null || !_gridMapData.IsValidCoordinate(cell.x, cell.y))

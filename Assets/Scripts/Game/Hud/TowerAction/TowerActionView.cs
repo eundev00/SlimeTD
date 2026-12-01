@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,8 +7,12 @@ public class TowerActionView : MonoBehaviour
 {
     [NotNull][SerializeField] private RectTransform _root;
     [NotNull][SerializeField] private Button _mergeButton;
+    // 협동 씬에만 있다
+    [SerializeField] private Button _sellButton;
+    [SerializeField] private TMP_Text _sellLabel;
 
     public event Action MergeButtonClicked;
+    public event Action SellButtonClicked;
 
     private void Awake()
     {
@@ -29,19 +34,27 @@ public class TowerActionView : MonoBehaviour
         }
 
         _mergeButton.onClick.AddListener(OnMergeButtonClicked);
+        if (_sellButton != null)
+            _sellButton.onClick.AddListener(OnSellButtonClicked);
     }
 
     private void OnDestroy()
     {
         if (_mergeButton != null)
-        {
             _mergeButton.onClick.RemoveListener(OnMergeButtonClicked);
-        }
+
+        if (_sellButton != null)
+            _sellButton.onClick.RemoveListener(OnSellButtonClicked);
     }
 
     private void OnMergeButtonClicked()
     {
         MergeButtonClicked?.Invoke();
+    }
+
+    private void OnSellButtonClicked()
+    {
+        SellButtonClicked?.Invoke();
     }
 
     public void Show()
@@ -60,6 +73,23 @@ public class TowerActionView : MonoBehaviour
     {
         if (_mergeButton != null)
             _mergeButton.interactable = interactable;
+    }
+
+    public void SetSellButton(bool visible, string label)
+    {
+        if (_sellButton == null)
+            return;
+
+        _sellButton.gameObject.SetActive(visible);
+        _sellButton.interactable = visible;
+        if (_sellLabel != null)
+            _sellLabel.text = label;
+    }
+
+    public void SetSellButtonInteractable(bool interactable)
+    {
+        if (_sellButton != null)
+            _sellButton.interactable = interactable;
     }
 
     public void SetScreenPosition(Vector2 screenPosition)

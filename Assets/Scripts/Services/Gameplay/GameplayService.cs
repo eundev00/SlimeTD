@@ -115,6 +115,11 @@ public class GameplayService : IGameplayService
         _info.SummonCost.Value = summonCost;
     }
 
+    public void SetJelly(int jelly)
+    {
+        _info.Jelly.Value = Mathf.Max(0, jelly);
+    }
+
     public void ReportReachedWave(int wave)
     {
         ReportWaveReached(wave);

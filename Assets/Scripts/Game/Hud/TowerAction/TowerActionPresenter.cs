@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using MessagePipe;
 using Services.UpdateService;
 using UniRx;
@@ -11,8 +12,10 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
     private readonly Zone _zone;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
+    private readonly IResourceLoadService _resourceLoadService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
+    private ItemCatalog _itemCatalog;
     private TowerInputHandler _inputHandler;
     private ITowerInteractionHandler _selected;
     private Camera _camera;
@@ -22,12 +25,14 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         TowerActionView view,
         Zone zone,
         IUpdateSubscriptionService updateService,
-        ISubscriber<GameProgressEvent> gameProgressSubscriber)
+        ISubscriber<GameProgressEvent> gameProgressSubscriber,
+        IResourceLoadService resourceLoadService)
     {
         _view = view;
         _zone = zone;
         _updateService = updateService;
         _gameProgressSubscriber = gameProgressSubscriber;
+        _resourceLoadService = resourceLoadService;
     }
 
     public void Start()
@@ -35,7 +40,9 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         _camera = Camera.main;
 
         _view.MergeButtonClicked += HandleMergeButtonClicked;
+        _view.SellButtonClicked += HandleSellButtonClicked;
         _view.Hide();
+        LoadItemCatalogAsync().Forget();
 
         _inputHandler = _zone != null ? _zone.InputHandler : null;
         if (_inputHandler == null)
@@ -77,6 +84,8 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         }
 
         _view.SetMergeButtonInteractable(_zone.CanMerge(tower));
+        bool canSell = _zone.CanSell(tower);
+        _view.SetSellButton(canSell, canSell ? DescribeSellReward(selectedTower.Data) : string.Empty);
         _view.Show();
 
         UpdateScreenPosition(selectedTower.transform.position);
@@ -118,6 +127,28 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         _view.SetMergeButtonInteractable(false);
     }
 
+    private void HandleSellButtonClicked()
+    {
+        if (_selected == null)
+            return;
+
+        // 헌터는 서버 판매 이벤트가 오면 사라진다. 그 사이 다시 누르지 못하게 막는다
+        _view.SetSellButtonInteractable(false);
+        if (_zone.TrySell(_selected))
+            _inputHandler.ClearSelectedTower();
+    }
+
+    private async UniTaskVoid LoadItemCatalogAsync()
+    {
+        _itemCatalog = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
+    }
+
+    private string DescribeSellReward(TowerData data)
+    {
+        string itemName = _itemCatalog != null ? _itemCatalog.GetDisplayName(data.SellItemId) : null;
+        return $"판매 {itemName} +{data.SellAmount}";
+    }
+
     private void HandleGameProgress(GameProgressEvent e)
     {
         if (e.EventType != GameProgressType.GameOver && e.EventType != GameProgressType.StageCleared)
@@ -139,6 +170,7 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         if (_view != null)
         {
             _view.MergeButtonClicked -= HandleMergeButtonClicked;
+            _view.SellButtonClicked -= HandleSellButtonClicked;
         }
 
         _disposables.Dispose();

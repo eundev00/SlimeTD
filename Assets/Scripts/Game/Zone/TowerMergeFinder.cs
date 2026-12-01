@@ -46,7 +46,7 @@ public class TowerMergeFinder
         if (_catalog == null || !_catalog.HasNextGrade(sourceTower.Data, _resultFilter))
             return false;
 
-        if (!TryFindCell(source, out sourceCell))
+        if (!_towerCells.TryFindCell(source, out sourceCell))
             return false;
 
         var grid = _towerCells.GridMapData;
@@ -97,22 +97,6 @@ public class TowerMergeFinder
 
         index -= 2 * r;
         return new Vector2Int(-r + index, r);
-    }
-
-    private bool TryFindCell(ITowerInteractionHandler tower, out Vector2Int cell)
-    {
-        cell = default;
-
-        foreach (var entry in _towerCells.Towers)
-        {
-            if (!ReferenceEquals(entry.Value, tower))
-                continue;
-
-            cell = entry.Key;
-            return true;
-        }
-
-        return false;
     }
 
     public bool TryResolveMergeResult(TowerData sourceData, out TowerData resultData, SlimeTD.Battle.BattleRandom random = null)

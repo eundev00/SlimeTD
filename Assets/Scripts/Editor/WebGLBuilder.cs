@@ -13,12 +13,13 @@ using UnityEngine;
 public static class WebGLBuilder
 {
     public const string TemplateName = "PROJECT:SlimeTDPortrait";
-    public const string DebugDefine = "SLIMETD_WEB_DEBUG";
+    // 확인용 빌드에 치트 화면을 켠다 (CheatView)
+    public const string CheatDefine = "SLIMETD_CHEAT";
 
     public static void Build()
     {
         string outDir = GetArg("-webglOut") ?? Path.Combine("Builds", "WebGL");
-        // 개발 빌드는 압축이 빠져 wasm이 100MB를 넘는다 (GitHub 업로드 불가). 기본은 일반 빌드 + 로그 창 심볼로 확인한다.
+        // 개발 빌드는 압축이 빠져 wasm이 100MB를 넘는다 (GitHub 업로드 불가). 기본은 일반 빌드다.
         bool development = HasArg("-webglDev");
         var started = DateTime.Now;
 
@@ -78,8 +79,8 @@ public static class WebGLBuilder
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.FullWithStacktrace;
 
         PlayerSettings.GetScriptingDefineSymbols(target, out var defines);
-        if (!defines.Contains(DebugDefine))
-            PlayerSettings.SetScriptingDefineSymbols(target, defines.Append(DebugDefine).ToArray());
+        if (!defines.Contains(CheatDefine))
+            PlayerSettings.SetScriptingDefineSymbols(target, defines.Append(CheatDefine).ToArray());
 
         // VContainer는 리플렉션으로 생성자와 [Inject] 메서드를 찾으므로 스트리핑을 최소로 둔다.
         PlayerSettings.SetManagedStrippingLevel(target, ManagedStrippingLevel.Minimal);

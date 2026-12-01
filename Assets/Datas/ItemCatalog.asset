@@ -15,13 +15,19 @@ MonoBehaviour:
   _items:
   - _itemId: 1000001
     _codeName: Coin
+    _displayName: "\uCF54\uC778"
   - _itemId: 1000002
     _codeName: Diamond
+    _displayName: "\uB2E4\uC774\uC544"
   - _itemId: 1000003
     _codeName: Jelly
+    _displayName: "\uC824\uB9AC"
   - _itemId: 1000004
     _codeName: Gold
+    _displayName: "\uACE8\uB4DC"
   - _itemId: 1000006
     _codeName: PackTicket
+    _displayName: "\uD329 \uD2F0\uCF13"
   - _itemId: 1000007
     _codeName: Energy
+    _displayName: "\uC5D0\uB108\uC9C0"

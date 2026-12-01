@@ -39,60 +39,65 @@ namespace SlimeTD.Protocol {
             "E0Nvb3BCYXR0bGVTdW1tb25SZXMSIwoGcmVzdWx0GAEgASgOMhMuc2xpbWV0",
             "ZC5SZXN1bHRDb2RlIioKEkNvb3BCYXR0bGVNZXJnZVJlcRIJCgF4GAEgASgF",
             "EgkKAXkYAiABKAUiOQoSQ29vcEJhdHRsZU1lcmdlUmVzEiMKBnJlc3VsdBgB",
-            "IAEoDjITLnNsaW1ldGQuUmVzdWx0Q29kZSJEChBDb29wQmF0dGxlUGxheWVy",
-            "EgwKBHNsb3QYASABKAUSEgoKYWNjb3VudF9pZBgCIAEoAxIOCgZpc19ib3QY",
-            "AyABKAgi0QEKEkNvb3BCYXR0bGVTdGFydE50ZhIRCgliYXR0bGVfaWQYASAB",
-            "KAMSIwoFc3RhZ2UYAiABKAsyFC5zbGltZXRkLkJhdHRsZVN0YWdlEg8KB215",
-            "X3Nsb3QYAyABKAUSKgoHcGxheWVycxgEIAMoCzIZLnNsaW1ldGQuQ29vcEJh",
-            "dHRsZVBsYXllchIYChB0aWNrc19wZXJfc2Vjb25kGAUgASgFEhcKD3RpY2tz",
-            "X3Blcl9ldmVudBgGIAEoBRITCgtzdW1tb25fY29zdBgHIAEoBSJMChJDb29w",
-            "QmF0dGxlRXZlbnROdGYSDAoEdGljaxgBIAEoBRIoCgZldmVudHMYAiADKAsy",
-            "GC5zbGltZXRkLkNvb3BCYXR0bGVFdmVudCLRBAoPQ29vcEJhdHRsZUV2ZW50",
-            "EgwKBHRpY2sYASABKAUSLAoKd2F2ZV9zdGFydBgCIAEoCzIWLnNsaW1ldGQu",
-            "Q29vcFdhdmVTdGFydEgAEi4KC3NsaW1lX3NwYXduGAMgASgLMhcuc2xpbWV0",
-            "ZC5Db29wU2xpbWVTcGF3bkgAEjIKDXNsaW1lX2Fycml2YWwYBCABKAsyGS5z",
-            "bGltZXRkLkNvb3BTbGltZUFycml2YWxIABIyCg1odW50ZXJfc3VtbW9uGAUg",
-            "ASgLMhkuc2xpbWV0ZC5Db29wSHVudGVyU3VtbW9uSAASMAoMaHVudGVyX21l",
-            "cmdlGAYgASgLMhguc2xpbWV0ZC5Db29wSHVudGVyTWVyZ2VIABIuCgtnb2xk",
-            "X2NoYW5nZRgHIAEoCzIXLnNsaW1ldGQuQ29vcEdvbGRDaGFuZ2VIABIyCg1o",
-            "dW50ZXJfYXR0YWNrGAggASgLMhkuc2xpbWV0ZC5Db29wSHVudGVyQXR0YWNr",
-            "SAASNgoPcHJvamVjdGlsZV9maXJlGAkgASgLMhsuc2xpbWV0ZC5Db29wUHJv",
-            "amVjdGlsZUZpcmVIABIwCgxzbGltZV9kYW1hZ2UYCiABKAsyGC5zbGltZXRk",
-            "LkNvb3BTbGltZURhbWFnZUgAEiwKCnNsaW1lX21vdmUYCyABKAsyFi5zbGlt",
-            "ZXRkLkNvb3BTbGltZU1vdmVIABI0Cg5wcm9qZWN0aWxlX2VuZBgMIAEoCzIa",
-            "LnNsaW1ldGQuQ29vcFByb2plY3RpbGVFbmRIAEIGCgRraW5kIl8KDUNvb3BT",
-            "bGltZU1vdmUSEAoIc2xpbWVfaWQYASABKAUSEAoIZGlzdGFuY2UYAiABKAIS",
-            "EwoLc3BlZWRfcmF0aW8YAyABKAISFQoNc3R1bl9lbmRfdGljaxgEIAEoBSJA",
-            "ChFDb29wUHJvamVjdGlsZUVuZBIVCg1wcm9qZWN0aWxlX2lkGAEgASgFEgkK",
-            "AXgYAiABKAISCQoBehgDIAEoAiJtChBDb29wSHVudGVyQXR0YWNrEhEKCWh1",
-            "bnRlcl9pZBgBIAEoBRIQCghzbGltZV9pZBgCIAEoBRIQCghoaXRfdGljaxgD",
-            "IAEoBRIQCghjcml0aWNhbBgEIAEoCBIQCghza2lsbF9pZBgFIAEoBSKrAQoS",
-            "Q29vcFByb2plY3RpbGVGaXJlEhUKDXByb2plY3RpbGVfaWQYASABKAUSEQoJ",
-            "aHVudGVyX2lkGAIgASgFEhAKCHNsaW1lX2lkGAMgASgFEhAKCHRhcmdldF94",
-            "GAQgASgCEhAKCHRhcmdldF96GAUgASgCEhMKC2Fycml2ZV90aWNrGAYgASgF",
-            "Eg4KBnBpZXJjZRgHIAEoBRIQCghza2lsbF9pZBgIIAEoBSKfAQoPQ29vcFNs",
-            "aW1lRGFtYWdlEhAKCHNsaW1lX2lkGAEgASgFEhEKCWh1bnRlcl9pZBgCIAEo",
-            "BRIMCgRzbG90GAMgASgFEg4KBmRhbWFnZRgEIAEoBRIQCghjcml0aWNhbBgF",
-            "IAEoCBIOCgZoZWFsdGgYBiABKAUSFQoNcHJvamVjdGlsZV9pZBgHIAEoBRIQ",
-            "Cghza2lsbF9pZBgIIAEoBSJqChBDb29wSHVudGVyU3VtbW9uEgwKBHNsb3QY",
-            "ASABKAUSEQoJaHVudGVyX2lkGAIgASgFEhAKCHRvd2VyX2lkGAMgASgFEg0K",
-            "BWxldmVsGAQgASgFEgkKAXgYBSABKAUSCQoBeRgGIAEoBSKFAQoPQ29vcEh1",
-            "bnRlck1lcmdlEgwKBHNsb3QYASABKAUSEQoJaHVudGVyX2lkGAIgASgFEhAK",
-            "CHRvd2VyX2lkGAMgASgFEg0KBWxldmVsGAQgASgFEgkKAXgYBSABKAUSCQoB",
-            "eRgGIAEoBRIaChJyZW1vdmVkX2h1bnRlcl9pZHMYByADKAUiQQoOQ29vcEdv",
-            "bGRDaGFuZ2USDAoEc2xvdBgBIAEoBRIMCgRnb2xkGAIgASgFEhMKC3N1bW1v",
-            "bl9jb3N0GAMgASgFIjIKDUNvb3BXYXZlU3RhcnQSDAoEd2F2ZRgBIAEoBRIT",
-            "CgtzbGltZV9jb3VudBgCIAEoBSJrCg5Db29wU2xpbWVTcGF3bhIQCghzbGlt",
-            "ZV9pZBgBIAEoBRIVCg1zbGltZV9kYXRhX2lkGAIgASgFEhIKCnBhdGhfaW5k",
-            "ZXgYAyABKAUSDgoGaGVhbHRoGAQgASgFEgwKBHdhdmUYBSABKAUiMgoQQ29v",
-            "cFNsaW1lQXJyaXZhbBIQCghzbGltZV9pZBgBIAEoBRIMCgRsaWZlGAIgASgF",
-            "IvoBChBDb29wQmF0dGxlRW5kTnRmEhEKCWJhdHRsZV9pZBgBIAEoAxInCgdv",
-            "dXRjb21lGAIgASgOMhYuc2xpbWV0ZC5CYXR0bGVPdXRjb21lEhQKDHJlYWNo",
-            "ZWRfd2F2ZRgDIAEoBRIQCghlbmRfdGljaxgEIAEoBRIRCgliZXN0X3dhdmUY",
-            "BSABKAUSEgoKbmV3X3JlY29yZBgGIAEoCBIjCgdyZXdhcmRzGAcgAygLMhIu",
-            "c2xpbWV0ZC5JdGVtU3RhY2sSIQoFaXRlbXMYCCADKAsyEi5zbGltZXRkLkl0",
-            "ZW1TdGFjaxITCgtmaXJzdF9jbGVhchgJIAEoCEITqgIQU2xpbWVURC5Qcm90",
-            "b2NvbGIGcHJvdG8z"));
+            "IAEoDjITLnNsaW1ldGQuUmVzdWx0Q29kZSIpChFDb29wQmF0dGxlU2VsbFJl",
+            "cRIJCgF4GAEgASgFEgkKAXkYAiABKAUiOAoRQ29vcEJhdHRsZVNlbGxSZXMS",
+            "IwoGcmVzdWx0GAEgASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlIkQKEENvb3BC",
+            "YXR0bGVQbGF5ZXISDAoEc2xvdBgBIAEoBRISCgphY2NvdW50X2lkGAIgASgD",
+            "Eg4KBmlzX2JvdBgDIAEoCCLRAQoSQ29vcEJhdHRsZVN0YXJ0TnRmEhEKCWJh",
+            "dHRsZV9pZBgBIAEoAxIjCgVzdGFnZRgCIAEoCzIULnNsaW1ldGQuQmF0dGxl",
+            "U3RhZ2USDwoHbXlfc2xvdBgDIAEoBRIqCgdwbGF5ZXJzGAQgAygLMhkuc2xp",
+            "bWV0ZC5Db29wQmF0dGxlUGxheWVyEhgKEHRpY2tzX3Blcl9zZWNvbmQYBSAB",
+            "KAUSFwoPdGlja3NfcGVyX2V2ZW50GAYgASgFEhMKC3N1bW1vbl9jb3N0GAcg",
+            "ASgFIkwKEkNvb3BCYXR0bGVFdmVudE50ZhIMCgR0aWNrGAEgASgFEigKBmV2",
+            "ZW50cxgCIAMoCzIYLnNsaW1ldGQuQ29vcEJhdHRsZUV2ZW50IoEFCg9Db29w",
+            "QmF0dGxlRXZlbnQSDAoEdGljaxgBIAEoBRIsCgp3YXZlX3N0YXJ0GAIgASgL",
+            "MhYuc2xpbWV0ZC5Db29wV2F2ZVN0YXJ0SAASLgoLc2xpbWVfc3Bhd24YAyAB",
+            "KAsyFy5zbGltZXRkLkNvb3BTbGltZVNwYXduSAASMgoNc2xpbWVfYXJyaXZh",
+            "bBgEIAEoCzIZLnNsaW1ldGQuQ29vcFNsaW1lQXJyaXZhbEgAEjIKDWh1bnRl",
+            "cl9zdW1tb24YBSABKAsyGS5zbGltZXRkLkNvb3BIdW50ZXJTdW1tb25IABIw",
+            "CgxodW50ZXJfbWVyZ2UYBiABKAsyGC5zbGltZXRkLkNvb3BIdW50ZXJNZXJn",
+            "ZUgAEi4KC2dvbGRfY2hhbmdlGAcgASgLMhcuc2xpbWV0ZC5Db29wR29sZENo",
+            "YW5nZUgAEjIKDWh1bnRlcl9hdHRhY2sYCCABKAsyGS5zbGltZXRkLkNvb3BI",
+            "dW50ZXJBdHRhY2tIABI2Cg9wcm9qZWN0aWxlX2ZpcmUYCSABKAsyGy5zbGlt",
+            "ZXRkLkNvb3BQcm9qZWN0aWxlRmlyZUgAEjAKDHNsaW1lX2RhbWFnZRgKIAEo",
+            "CzIYLnNsaW1ldGQuQ29vcFNsaW1lRGFtYWdlSAASLAoKc2xpbWVfbW92ZRgL",
+            "IAEoCzIWLnNsaW1ldGQuQ29vcFNsaW1lTW92ZUgAEjQKDnByb2plY3RpbGVf",
+            "ZW5kGAwgASgLMhouc2xpbWV0ZC5Db29wUHJvamVjdGlsZUVuZEgAEi4KC2h1",
+            "bnRlcl9zZWxsGA0gASgLMhcuc2xpbWV0ZC5Db29wSHVudGVyU2VsbEgAQgYK",
+            "BGtpbmQiUgoOQ29vcEh1bnRlclNlbGwSDAoEc2xvdBgBIAEoBRIRCglodW50",
+            "ZXJfaWQYAiABKAUSDwoHaXRlbV9pZBgDIAEoBRIOCgZhbW91bnQYBCABKAUi",
+            "XwoNQ29vcFNsaW1lTW92ZRIQCghzbGltZV9pZBgBIAEoBRIQCghkaXN0YW5j",
+            "ZRgCIAEoAhITCgtzcGVlZF9yYXRpbxgDIAEoAhIVCg1zdHVuX2VuZF90aWNr",
+            "GAQgASgFIkAKEUNvb3BQcm9qZWN0aWxlRW5kEhUKDXByb2plY3RpbGVfaWQY",
+            "ASABKAUSCQoBeBgCIAEoAhIJCgF6GAMgASgCIm0KEENvb3BIdW50ZXJBdHRh",
+            "Y2sSEQoJaHVudGVyX2lkGAEgASgFEhAKCHNsaW1lX2lkGAIgASgFEhAKCGhp",
+            "dF90aWNrGAMgASgFEhAKCGNyaXRpY2FsGAQgASgIEhAKCHNraWxsX2lkGAUg",
+            "ASgFIqsBChJDb29wUHJvamVjdGlsZUZpcmUSFQoNcHJvamVjdGlsZV9pZBgB",
+            "IAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIc2xpbWVfaWQYAyABKAUSEAoI",
+            "dGFyZ2V0X3gYBCABKAISEAoIdGFyZ2V0X3oYBSABKAISEwoLYXJyaXZlX3Rp",
+            "Y2sYBiABKAUSDgoGcGllcmNlGAcgASgFEhAKCHNraWxsX2lkGAggASgFIp8B",
+            "Cg9Db29wU2xpbWVEYW1hZ2USEAoIc2xpbWVfaWQYASABKAUSEQoJaHVudGVy",
+            "X2lkGAIgASgFEgwKBHNsb3QYAyABKAUSDgoGZGFtYWdlGAQgASgFEhAKCGNy",
+            "aXRpY2FsGAUgASgIEg4KBmhlYWx0aBgGIAEoBRIVCg1wcm9qZWN0aWxlX2lk",
+            "GAcgASgFEhAKCHNraWxsX2lkGAggASgFImoKEENvb3BIdW50ZXJTdW1tb24S",
+            "DAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIdG93ZXJfaWQY",
+            "AyABKAUSDQoFbGV2ZWwYBCABKAUSCQoBeBgFIAEoBRIJCgF5GAYgASgFIoUB",
+            "Cg9Db29wSHVudGVyTWVyZ2USDAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQY",
+            "AiABKAUSEAoIdG93ZXJfaWQYAyABKAUSDQoFbGV2ZWwYBCABKAUSCQoBeBgF",
+            "IAEoBRIJCgF5GAYgASgFEhoKEnJlbW92ZWRfaHVudGVyX2lkcxgHIAMoBSJQ",
+            "Cg5Db29wR29sZENoYW5nZRIMCgRzbG90GAEgASgFEgwKBGdvbGQYAiABKAUS",
+            "EwoLc3VtbW9uX2Nvc3QYAyABKAUSDQoFamVsbHkYBCABKAUiMgoNQ29vcFdh",
+            "dmVTdGFydBIMCgR3YXZlGAEgASgFEhMKC3NsaW1lX2NvdW50GAIgASgFImsK",
+            "DkNvb3BTbGltZVNwYXduEhAKCHNsaW1lX2lkGAEgASgFEhUKDXNsaW1lX2Rh",
+            "dGFfaWQYAiABKAUSEgoKcGF0aF9pbmRleBgDIAEoBRIOCgZoZWFsdGgYBCAB",
+            "KAUSDAoEd2F2ZRgFIAEoBSIyChBDb29wU2xpbWVBcnJpdmFsEhAKCHNsaW1l",
+            "X2lkGAEgASgFEgwKBGxpZmUYAiABKAUi+gEKEENvb3BCYXR0bGVFbmROdGYS",
+            "EQoJYmF0dGxlX2lkGAEgASgDEicKB291dGNvbWUYAiABKA4yFi5zbGltZXRk",
+            "LkJhdHRsZU91dGNvbWUSFAoMcmVhY2hlZF93YXZlGAMgASgFEhAKCGVuZF90",
+            "aWNrGAQgASgFEhEKCWJlc3Rfd2F2ZRgFIAEoBRISCgpuZXdfcmVjb3JkGAYg",
+            "ASgIEiMKB3Jld2FyZHMYByADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxIhCgVp",
+            "dGVtcxgIIAMoCzISLnNsaW1ldGQuSXRlbVN0YWNrEhMKC2ZpcnN0X2NsZWFy",
+            "GAkgASgIQhOqAhBTbGltZVRELlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.BattleReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -106,10 +111,13 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleSummonRes), global::SlimeTD.Protocol.CoopBattleSummonRes.Parser, new[]{ "Result" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleMergeReq), global::SlimeTD.Protocol.CoopBattleMergeReq.Parser, new[]{ "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleMergeRes), global::SlimeTD.Protocol.CoopBattleMergeRes.Parser, new[]{ "Result" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleSellReq), global::SlimeTD.Protocol.CoopBattleSellReq.Parser, new[]{ "X", "Y" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleSellRes), global::SlimeTD.Protocol.CoopBattleSellRes.Parser, new[]{ "Result" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattlePlayer), global::SlimeTD.Protocol.CoopBattlePlayer.Parser, new[]{ "Slot", "AccountId", "IsBot" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleStartNtf), global::SlimeTD.Protocol.CoopBattleStartNtf.Parser, new[]{ "BattleId", "Stage", "MySlot", "Players", "TicksPerSecond", "TicksPerEvent", "SummonCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEventNtf), global::SlimeTD.Protocol.CoopBattleEventNtf.Parser, new[]{ "Tick", "Events" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEvent), global::SlimeTD.Protocol.CoopBattleEvent.Parser, new[]{ "Tick", "WaveStart", "SlimeSpawn", "SlimeArrival", "HunterSummon", "HunterMerge", "GoldChange", "HunterAttack", "ProjectileFire", "SlimeDamage", "SlimeMove", "ProjectileEnd" }, new[]{ "Kind" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEvent), global::SlimeTD.Protocol.CoopBattleEvent.Parser, new[]{ "Tick", "WaveStart", "SlimeSpawn", "SlimeArrival", "HunterSummon", "HunterMerge", "GoldChange", "HunterAttack", "ProjectileFire", "SlimeDamage", "SlimeMove", "ProjectileEnd", "HunterSell" }, new[]{ "Kind" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterSell), global::SlimeTD.Protocol.CoopHunterSell.Parser, new[]{ "Slot", "HunterId", "ItemId", "Amount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeMove), global::SlimeTD.Protocol.CoopSlimeMove.Parser, new[]{ "SlimeId", "Distance", "SpeedRatio", "StunEndTick" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopProjectileEnd), global::SlimeTD.Protocol.CoopProjectileEnd.Parser, new[]{ "ProjectileId", "X", "Z" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterAttack), global::SlimeTD.Protocol.CoopHunterAttack.Parser, new[]{ "HunterId", "SlimeId", "HitTick", "Critical", "SkillId" }, null, null, null, null),
@@ -117,7 +125,7 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeDamage), global::SlimeTD.Protocol.CoopSlimeDamage.Parser, new[]{ "SlimeId", "HunterId", "Slot", "Damage", "Critical", "Health", "ProjectileId", "SkillId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterSummon), global::SlimeTD.Protocol.CoopHunterSummon.Parser, new[]{ "Slot", "HunterId", "TowerId", "Level", "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterMerge), global::SlimeTD.Protocol.CoopHunterMerge.Parser, new[]{ "Slot", "HunterId", "TowerId", "Level", "X", "Y", "RemovedHunterIds" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopGoldChange), global::SlimeTD.Protocol.CoopGoldChange.Parser, new[]{ "Slot", "Gold", "SummonCost" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopGoldChange), global::SlimeTD.Protocol.CoopGoldChange.Parser, new[]{ "Slot", "Gold", "SummonCost", "Jelly" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopWaveStart), global::SlimeTD.Protocol.CoopWaveStart.Parser, new[]{ "Wave", "SlimeCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeSpawn), global::SlimeTD.Protocol.CoopSlimeSpawn.Parser, new[]{ "SlimeId", "SlimeDataId", "PathIndex", "Health", "Wave" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeArrival), global::SlimeTD.Protocol.CoopSlimeArrival.Parser, new[]{ "SlimeId", "Life" }, null, null, null, null),
@@ -2313,6 +2321,445 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
+  /// 내 구역 (x, y) 헌터를 판매한다 (다음 틱에 처리하고 그 결과를 응답한다). 보상은 등급별 (Grades.csv sellItemId·sellAmount):
+  /// 일반 = 골드, 희귀·영웅·전설 = 젤리. sellItemId가 빈 등급(신화 등)은 판매할 수 없다. 소환 횟수(다음 소환 비용)는 그대로다.
+  /// 성공하면 CoopHunterSell·CoopGoldChange 이벤트. 실패: (x, y)에 내 헌터 없음 RESULT_CODE_INVALID_REQUEST,
+  /// 판매할 수 없는 등급 RESULT_CODE_NOT_AVAILABLE, 전투 중이 아님 RESULT_CODE_NOT_FOUND
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CoopBattleSellReq : pb::IMessage<CoopBattleSellReq>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CoopBattleSellReq> _parser = new pb::MessageParser<CoopBattleSellReq>(() => new CoopBattleSellReq());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CoopBattleSellReq> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[10]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellReq() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellReq(CoopBattleSellReq other) : this() {
+      x_ = other.x_;
+      y_ = other.y_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellReq Clone() {
+      return new CoopBattleSellReq(this);
+    }
+
+    /// <summary>Field number for the "x" field.</summary>
+    public const int XFieldNumber = 1;
+    private int x_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int X {
+      get { return x_; }
+      set {
+        x_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "y" field.</summary>
+    public const int YFieldNumber = 2;
+    private int y_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Y {
+      get { return y_; }
+      set {
+        y_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CoopBattleSellReq);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CoopBattleSellReq other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (X != other.X) return false;
+      if (Y != other.Y) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (X != 0) hash ^= X.GetHashCode();
+      if (Y != 0) hash ^= Y.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (X != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Y);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (X != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Y);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (X != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(X);
+      }
+      if (Y != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Y);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CoopBattleSellReq other) {
+      if (other == null) {
+        return;
+      }
+      if (other.X != 0) {
+        X = other.X;
+      }
+      if (other.Y != 0) {
+        Y = other.Y;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            X = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            Y = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            X = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            Y = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CoopBattleSellRes : pb::IMessage<CoopBattleSellRes>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CoopBattleSellRes> _parser = new pb::MessageParser<CoopBattleSellRes>(() => new CoopBattleSellRes());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CoopBattleSellRes> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[11]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellRes() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellRes(CoopBattleSellRes other) : this() {
+      result_ = other.result_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopBattleSellRes Clone() {
+      return new CoopBattleSellRes(this);
+    }
+
+    /// <summary>Field number for the "result" field.</summary>
+    public const int ResultFieldNumber = 1;
+    private global::SlimeTD.Protocol.ResultCode result_ = global::SlimeTD.Protocol.ResultCode.Ok;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::SlimeTD.Protocol.ResultCode Result {
+      get { return result_; }
+      set {
+        result_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CoopBattleSellRes);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CoopBattleSellRes other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Result != other.Result) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CoopBattleSellRes other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        Result = other.Result;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
   /// 전투에 참여한 사람 하나.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
@@ -2330,7 +2777,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[10]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2611,7 +3058,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[11]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3044,7 +3491,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[12]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3277,7 +3724,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[13]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3331,6 +3778,9 @@ namespace SlimeTD.Protocol {
           break;
         case KindOneofCase.ProjectileEnd:
           ProjectileEnd = other.ProjectileEnd.Clone();
+          break;
+        case KindOneofCase.HunterSell:
+          HunterSell = other.HunterSell.Clone();
           break;
       }
 
@@ -3490,6 +3940,18 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "hunter_sell" field.</summary>
+    public const int HunterSellFieldNumber = 13;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::SlimeTD.Protocol.CoopHunterSell HunterSell {
+      get { return kindCase_ == KindOneofCase.HunterSell ? (global::SlimeTD.Protocol.CoopHunterSell) kind_ : null; }
+      set {
+        kind_ = value;
+        kindCase_ = value == null ? KindOneofCase.None : KindOneofCase.HunterSell;
+      }
+    }
+
     private object kind_;
     /// <summary>Enum of possible cases for the "kind" oneof.</summary>
     public enum KindOneofCase {
@@ -3505,6 +3967,7 @@ namespace SlimeTD.Protocol {
       SlimeDamage = 10,
       SlimeMove = 11,
       ProjectileEnd = 12,
+      HunterSell = 13,
     }
     private KindOneofCase kindCase_ = KindOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3547,6 +4010,7 @@ namespace SlimeTD.Protocol {
       if (!object.Equals(SlimeDamage, other.SlimeDamage)) return false;
       if (!object.Equals(SlimeMove, other.SlimeMove)) return false;
       if (!object.Equals(ProjectileEnd, other.ProjectileEnd)) return false;
+      if (!object.Equals(HunterSell, other.HunterSell)) return false;
       if (KindCase != other.KindCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -3567,6 +4031,7 @@ namespace SlimeTD.Protocol {
       if (kindCase_ == KindOneofCase.SlimeDamage) hash ^= SlimeDamage.GetHashCode();
       if (kindCase_ == KindOneofCase.SlimeMove) hash ^= SlimeMove.GetHashCode();
       if (kindCase_ == KindOneofCase.ProjectileEnd) hash ^= ProjectileEnd.GetHashCode();
+      if (kindCase_ == KindOneofCase.HunterSell) hash ^= HunterSell.GetHashCode();
       hash ^= (int) kindCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -3634,6 +4099,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(98);
         output.WriteMessage(ProjectileEnd);
       }
+      if (kindCase_ == KindOneofCase.HunterSell) {
+        output.WriteRawTag(106);
+        output.WriteMessage(HunterSell);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3692,6 +4161,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(98);
         output.WriteMessage(ProjectileEnd);
       }
+      if (kindCase_ == KindOneofCase.HunterSell) {
+        output.WriteRawTag(106);
+        output.WriteMessage(HunterSell);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3737,6 +4210,9 @@ namespace SlimeTD.Protocol {
       }
       if (kindCase_ == KindOneofCase.ProjectileEnd) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(ProjectileEnd);
+      }
+      if (kindCase_ == KindOneofCase.HunterSell) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(HunterSell);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -3819,6 +4295,12 @@ namespace SlimeTD.Protocol {
             ProjectileEnd = new global::SlimeTD.Protocol.CoopProjectileEnd();
           }
           ProjectileEnd.MergeFrom(other.ProjectileEnd);
+          break;
+        case KindOneofCase.HunterSell:
+          if (HunterSell == null) {
+            HunterSell = new global::SlimeTD.Protocol.CoopHunterSell();
+          }
+          HunterSell.MergeFrom(other.HunterSell);
           break;
       }
 
@@ -3944,6 +4426,15 @@ namespace SlimeTD.Protocol {
             ProjectileEnd = subBuilder;
             break;
           }
+          case 106: {
+            global::SlimeTD.Protocol.CoopHunterSell subBuilder = new global::SlimeTD.Protocol.CoopHunterSell();
+            if (kindCase_ == KindOneofCase.HunterSell) {
+              subBuilder.MergeFrom(HunterSell);
+            }
+            input.ReadMessage(subBuilder);
+            HunterSell = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -4066,6 +4557,330 @@ namespace SlimeTD.Protocol {
             ProjectileEnd = subBuilder;
             break;
           }
+          case 106: {
+            global::SlimeTD.Protocol.CoopHunterSell subBuilder = new global::SlimeTD.Protocol.CoopHunterSell();
+            if (kindCase_ == KindOneofCase.HunterSell) {
+              subBuilder.MergeFrom(HunterSell);
+            }
+            input.ReadMessage(subBuilder);
+            HunterSell = subBuilder;
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 헌터를 판매했다. 그 헌터를 칸에서 없앤다 (이미 쏜 투사체는 그대로 날아가 맞는다). 받은 재화는 같은 틱의 CoopGoldChange로도 온다.
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CoopHunterSell : pb::IMessage<CoopHunterSell>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CoopHunterSell> _parser = new pb::MessageParser<CoopHunterSell>(() => new CoopHunterSell());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CoopHunterSell> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[16]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopHunterSell() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopHunterSell(CoopHunterSell other) : this() {
+      slot_ = other.slot_;
+      hunterId_ = other.hunterId_;
+      itemId_ = other.itemId_;
+      amount_ = other.amount_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoopHunterSell Clone() {
+      return new CoopHunterSell(this);
+    }
+
+    /// <summary>Field number for the "slot" field.</summary>
+    public const int SlotFieldNumber = 1;
+    private int slot_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Slot {
+      get { return slot_; }
+      set {
+        slot_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "hunter_id" field.</summary>
+    public const int HunterIdFieldNumber = 2;
+    private int hunterId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int HunterId {
+      get { return hunterId_; }
+      set {
+        hunterId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "item_id" field.</summary>
+    public const int ItemIdFieldNumber = 3;
+    private int itemId_;
+    /// <summary>
+    /// 받은 재화 (Items.csv: 1000004 골드, 1000003 젤리)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int ItemId {
+      get { return itemId_; }
+      set {
+        itemId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "amount" field.</summary>
+    public const int AmountFieldNumber = 4;
+    private int amount_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Amount {
+      get { return amount_; }
+      set {
+        amount_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CoopHunterSell);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CoopHunterSell other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Slot != other.Slot) return false;
+      if (HunterId != other.HunterId) return false;
+      if (ItemId != other.ItemId) return false;
+      if (Amount != other.Amount) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Slot != 0) hash ^= Slot.GetHashCode();
+      if (HunterId != 0) hash ^= HunterId.GetHashCode();
+      if (ItemId != 0) hash ^= ItemId.GetHashCode();
+      if (Amount != 0) hash ^= Amount.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Slot != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Slot);
+      }
+      if (HunterId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(HunterId);
+      }
+      if (ItemId != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(ItemId);
+      }
+      if (Amount != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Amount);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Slot != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Slot);
+      }
+      if (HunterId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(HunterId);
+      }
+      if (ItemId != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(ItemId);
+      }
+      if (Amount != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Amount);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Slot != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Slot);
+      }
+      if (HunterId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(HunterId);
+      }
+      if (ItemId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ItemId);
+      }
+      if (Amount != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Amount);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CoopHunterSell other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Slot != 0) {
+        Slot = other.Slot;
+      }
+      if (other.HunterId != 0) {
+        HunterId = other.HunterId;
+      }
+      if (other.ItemId != 0) {
+        ItemId = other.ItemId;
+      }
+      if (other.Amount != 0) {
+        Amount = other.Amount;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Slot = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            HunterId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            ItemId = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            Amount = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Slot = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            HunterId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            ItemId = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            Amount = input.ReadInt32();
+            break;
+          }
         }
       }
     }
@@ -4094,7 +4909,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[14]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[17]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4415,7 +5230,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[15]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[18]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4695,7 +5510,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[16]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[19]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5057,7 +5872,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[17]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[20]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5532,7 +6347,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[18]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[21]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6007,7 +6822,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[19]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[22]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6405,7 +7220,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[20]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[23]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6811,7 +7626,7 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 그 자리 플레이어의 인게임 골드가 바뀌었다 (소환 비용, 처치 골드, 골드 스킬).
+  /// 그 자리 플레이어의 인게임 재화가 바뀌었다 (소환 비용, 처치 골드, 골드 스킬, 판매).
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CoopGoldChange : pb::IMessage<CoopGoldChange>
@@ -6828,7 +7643,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[21]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[24]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6851,6 +7666,7 @@ namespace SlimeTD.Protocol {
       slot_ = other.slot_;
       gold_ = other.gold_;
       summonCost_ = other.summonCost_;
+      jelly_ = other.jelly_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6902,6 +7718,21 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "jelly" field.</summary>
+    public const int JellyFieldNumber = 4;
+    private int jelly_;
+    /// <summary>
+    /// 바뀐 뒤 젤리 (전투 시작 때 0, 희귀 이상 판매로 얻는다)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Jelly {
+      get { return jelly_; }
+      set {
+        jelly_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6920,6 +7751,7 @@ namespace SlimeTD.Protocol {
       if (Slot != other.Slot) return false;
       if (Gold != other.Gold) return false;
       if (SummonCost != other.SummonCost) return false;
+      if (Jelly != other.Jelly) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6930,6 +7762,7 @@ namespace SlimeTD.Protocol {
       if (Slot != 0) hash ^= Slot.GetHashCode();
       if (Gold != 0) hash ^= Gold.GetHashCode();
       if (SummonCost != 0) hash ^= SummonCost.GetHashCode();
+      if (Jelly != 0) hash ^= Jelly.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6960,6 +7793,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteInt32(SummonCost);
       }
+      if (Jelly != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Jelly);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6982,6 +7819,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteInt32(SummonCost);
       }
+      if (Jelly != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Jelly);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -7000,6 +7841,9 @@ namespace SlimeTD.Protocol {
       }
       if (SummonCost != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(SummonCost);
+      }
+      if (Jelly != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Jelly);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7021,6 +7865,9 @@ namespace SlimeTD.Protocol {
       }
       if (other.SummonCost != 0) {
         SummonCost = other.SummonCost;
+      }
+      if (other.Jelly != 0) {
+        Jelly = other.Jelly;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7051,6 +7898,10 @@ namespace SlimeTD.Protocol {
           }
           case 24: {
             SummonCost = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            Jelly = input.ReadInt32();
             break;
           }
         }
@@ -7084,6 +7935,10 @@ namespace SlimeTD.Protocol {
             SummonCost = input.ReadInt32();
             break;
           }
+          case 32: {
+            Jelly = input.ReadInt32();
+            break;
+          }
         }
       }
     }
@@ -7109,7 +7964,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[22]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[25]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7351,7 +8206,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[23]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[26]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7709,7 +8564,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[24]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[27]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7951,7 +8806,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[25]; }
+      get { return global::SlimeTD.Protocol.CoopBattleReflection.Descriptor.MessageTypes[28]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

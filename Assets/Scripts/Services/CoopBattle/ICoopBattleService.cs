@@ -31,6 +31,7 @@ public interface ICoopBattleService
     // 내 구역 칸. 화면은 응답이 아니라 이벤트로 바꾼다
     UniTask<ResultCode> SummonAsync(int x, int y);
     UniTask<ResultCode> MergeAsync(int x, int y);
+    UniTask<ResultCode> SellAsync(int x, int y);
 
     UniTask LeaveAsync();
 }

@@ -24,6 +24,10 @@ public class TowerData : ScriptableObject
     [SerializeField] private float _critChance = 10f;
     [SerializeField] private float _critBonus = 100f;
 
+    [Header("판매 보상 (등급 값, 아이템 0이면 판매 불가)")]
+    [SerializeField] private int _sellItemId;
+    [SerializeField] private int _sellAmount;
+
     [Header("투사체 (attackType = Projectile)")]
     [SerializeField] private float _projectileSpeed;
     [SerializeField] private float _projectileHitRadius;
@@ -49,6 +53,8 @@ public class TowerData : ScriptableObject
     public float AttackInterval => _attackInterval;
     public float CritChance => _critChance;
     public float CritBonus => _critBonus;
+    public int SellItemId => _sellItemId;
+    public int SellAmount => _sellAmount;
     public float AttackSpeedPercent => BaseAttackSpeedPercent;
     public ProjectileStats Projectile => new ProjectileStats(_projectileSpeed, _projectileHitRadius, _projectileLifetime);
     public float AttackHitDelay => _attackHitDelay;

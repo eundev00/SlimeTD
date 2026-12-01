@@ -40,5 +40,13 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<TowerActionPresenter>();
 
         builder.RegisterComponentInHierarchy<DamageTextSpawner>();
+
+        // 치트 화면은 협동 씬에만 있다
+        var cheatView = FindFirstObjectByType<CheatView>(FindObjectsInactive.Include);
+        if (cheatView != null)
+        {
+            builder.RegisterComponent(cheatView);
+            builder.RegisterEntryPoint<CheatPresenter>();
+        }
     }
 }
