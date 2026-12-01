@@ -27,24 +27,25 @@ namespace SlimeTD.Protocol {
             "CgxwbGF5ZXIucHJvdG8SB3NsaW1ldGQaDGNvbW1vbi5wcm90byISChBHZXRQ",
             "bGF5ZXJJbmZvUmVxIlwKEEdldFBsYXllckluZm9SZXMSIwoGcmVzdWx0GAEg",
             "ASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlEiMKBnBsYXllchgCIAEoCzITLnNs",
-            "aW1ldGQuUGxheWVySW5mbyKWAgoKUGxheWVySW5mbxISCgphY2NvdW50X2lk",
+            "aW1ldGQuUGxheWVySW5mbyLGAgoKUGxheWVySW5mbxISCgphY2NvdW50X2lk",
             "GAEgASgDEiEKBWl0ZW1zGAIgAygLMhIuc2xpbWV0ZC5JdGVtU3RhY2sSJAoG",
             "c3RhZ2VzGAMgAygLMhQuc2xpbWV0ZC5TdGFnZVJlY29yZBIgCgdodW50ZXJz",
             "GAUgAygLMg8uc2xpbWV0ZC5IdW50ZXISHAoUZW5lcmd5X3JlY292ZXJfYXRf",
-            "bXMYCCABKAMSEgoKZW5lcmd5X21heBgJIAEoBUoECAQQBUoECAYQB0oECAcQ",
-            "CEoECAoQC1IWaHVudGVyX2NhcmRfZ2FjaGFfcGl0eVIKdXNlcl9sZXZlbFIR",
-            "dXNlcl9sZXZlbF91cF9leHBSCHVzZXJfZXhwIiwKCUl0ZW1TdGFjaxIPCgdp",
-            "dGVtX2lkGAEgASgFEg4KBmFtb3VudBgCIAEoAyJDCgtTdGFnZVJlY29yZBIQ",
-            "CghzdGFnZV9pZBgBIAEoBRIRCgliZXN0X3dhdmUYAiABKAUSDwoHY2xlYXJl",
-            "ZBgDIAEoCCJKCgZIdW50ZXISEAoIdG93ZXJfaWQYASABKAUSDQoFbGV2ZWwY",
-            "AiABKAUSEAoIdW5sb2NrZWQYAyABKAgSDQoFY2FyZHMYBCABKAVCE6oCEFNs",
-            "aW1lVEQuUHJvdG9jb2xiBnByb3RvMw=="));
+            "bXMYCCABKAMSEgoKZW5lcmd5X21heBgJIAEoBRIQCghuaWNrbmFtZRgLIAEo",
+            "CRIcChRuaWNrbmFtZV9jaGFuZ2VfY29zdBgMIAEoA0oECAQQBUoECAYQB0oE",
+            "CAcQCEoECAoQC1IWaHVudGVyX2NhcmRfZ2FjaGFfcGl0eVIKdXNlcl9sZXZl",
+            "bFIRdXNlcl9sZXZlbF91cF9leHBSCHVzZXJfZXhwIiwKCUl0ZW1TdGFjaxIP",
+            "CgdpdGVtX2lkGAEgASgFEg4KBmFtb3VudBgCIAEoAyJDCgtTdGFnZVJlY29y",
+            "ZBIQCghzdGFnZV9pZBgBIAEoBRIRCgliZXN0X3dhdmUYAiABKAUSDwoHY2xl",
+            "YXJlZBgDIAEoCCJKCgZIdW50ZXISEAoIdG93ZXJfaWQYASABKAUSDQoFbGV2",
+            "ZWwYAiABKAUSEAoIdW5sb2NrZWQYAyABKAgSDQoFY2FyZHMYBCABKAVCE6oC",
+            "EFNsaW1lVEQuUHJvdG9jb2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GetPlayerInfoReq), global::SlimeTD.Protocol.GetPlayerInfoReq.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GetPlayerInfoRes), global::SlimeTD.Protocol.GetPlayerInfoRes.Parser, new[]{ "Result", "Player" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.PlayerInfo), global::SlimeTD.Protocol.PlayerInfo.Parser, new[]{ "AccountId", "Items", "Stages", "Hunters", "EnergyRecoverAtMs", "EnergyMax" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.PlayerInfo), global::SlimeTD.Protocol.PlayerInfo.Parser, new[]{ "AccountId", "Items", "Stages", "Hunters", "EnergyRecoverAtMs", "EnergyMax", "Nickname", "NicknameChangeCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.ItemStack), global::SlimeTD.Protocol.ItemStack.Parser, new[]{ "ItemId", "Amount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.StageRecord), global::SlimeTD.Protocol.StageRecord.Parser, new[]{ "StageId", "BestWave", "Cleared" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.Hunter), global::SlimeTD.Protocol.Hunter.Parser, new[]{ "TowerId", "Level", "Unlocked", "Cards" }, null, null, null, null)
@@ -503,6 +504,8 @@ namespace SlimeTD.Protocol {
       hunters_ = other.hunters_.Clone();
       energyRecoverAtMs_ = other.energyRecoverAtMs_;
       energyMax_ = other.energyMax_;
+      nickname_ = other.nickname_;
+      nicknameChangeCost_ = other.nicknameChangeCost_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -593,6 +596,36 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "nickname" field.</summary>
+    public const int NicknameFieldNumber = 11;
+    private string nickname_ = "";
+    /// <summary>
+    /// 기본 "익명의헌터" (중복 허용)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Nickname {
+      get { return nickname_; }
+      set {
+        nickname_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "nickname_change_cost" field.</summary>
+    public const int NicknameChangeCostFieldNumber = 12;
+    private long nicknameChangeCost_;
+    /// <summary>
+    /// 다음 닉네임 변경 비용 (다이아, 0 = 첫 변경 무료)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long NicknameChangeCost {
+      get { return nicknameChangeCost_; }
+      set {
+        nicknameChangeCost_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -614,6 +647,8 @@ namespace SlimeTD.Protocol {
       if(!hunters_.Equals(other.hunters_)) return false;
       if (EnergyRecoverAtMs != other.EnergyRecoverAtMs) return false;
       if (EnergyMax != other.EnergyMax) return false;
+      if (Nickname != other.Nickname) return false;
+      if (NicknameChangeCost != other.NicknameChangeCost) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -627,6 +662,8 @@ namespace SlimeTD.Protocol {
       hash ^= hunters_.GetHashCode();
       if (EnergyRecoverAtMs != 0L) hash ^= EnergyRecoverAtMs.GetHashCode();
       if (EnergyMax != 0) hash ^= EnergyMax.GetHashCode();
+      if (Nickname.Length != 0) hash ^= Nickname.GetHashCode();
+      if (NicknameChangeCost != 0L) hash ^= NicknameChangeCost.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -660,6 +697,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(72);
         output.WriteInt32(EnergyMax);
       }
+      if (Nickname.Length != 0) {
+        output.WriteRawTag(90);
+        output.WriteString(Nickname);
+      }
+      if (NicknameChangeCost != 0L) {
+        output.WriteRawTag(96);
+        output.WriteInt64(NicknameChangeCost);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -685,6 +730,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(72);
         output.WriteInt32(EnergyMax);
       }
+      if (Nickname.Length != 0) {
+        output.WriteRawTag(90);
+        output.WriteString(Nickname);
+      }
+      if (NicknameChangeCost != 0L) {
+        output.WriteRawTag(96);
+        output.WriteInt64(NicknameChangeCost);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -706,6 +759,12 @@ namespace SlimeTD.Protocol {
       }
       if (EnergyMax != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(EnergyMax);
+      }
+      if (Nickname.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Nickname);
+      }
+      if (NicknameChangeCost != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(NicknameChangeCost);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -730,6 +789,12 @@ namespace SlimeTD.Protocol {
       }
       if (other.EnergyMax != 0) {
         EnergyMax = other.EnergyMax;
+      }
+      if (other.Nickname.Length != 0) {
+        Nickname = other.Nickname;
+      }
+      if (other.NicknameChangeCost != 0L) {
+        NicknameChangeCost = other.NicknameChangeCost;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -774,6 +839,14 @@ namespace SlimeTD.Protocol {
             EnergyMax = input.ReadInt32();
             break;
           }
+          case 90: {
+            Nickname = input.ReadString();
+            break;
+          }
+          case 96: {
+            NicknameChangeCost = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -815,6 +888,14 @@ namespace SlimeTD.Protocol {
           }
           case 72: {
             EnergyMax = input.ReadInt32();
+            break;
+          }
+          case 90: {
+            Nickname = input.ReadString();
+            break;
+          }
+          case 96: {
+            NicknameChangeCost = input.ReadInt64();
             break;
           }
         }

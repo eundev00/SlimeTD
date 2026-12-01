@@ -9,7 +9,10 @@ public class TowerActionView : MonoBehaviour
     [NotNull][SerializeField] private Button _mergeButton;
     // 협동 씬에만 있다
     [SerializeField] private Button _sellButton;
-    [SerializeField] private TMP_Text _sellLabel;
+    [SerializeField] private Image _sellIcon;
+    [SerializeField] private TMP_Text _sellAmount;
+    [SerializeField] private Sprite _goldIcon;
+    [SerializeField] private Sprite _jellyIcon;
 
     public event Action MergeButtonClicked;
     public event Action SellButtonClicked;
@@ -75,15 +78,23 @@ public class TowerActionView : MonoBehaviour
             _mergeButton.interactable = interactable;
     }
 
-    public void SetSellButton(bool visible, string label)
+    public void HideSellButton()
+    {
+        if (_sellButton != null)
+            _sellButton.gameObject.SetActive(false);
+    }
+
+    public void ShowSellButton(string itemCodeName, int amount)
     {
         if (_sellButton == null)
             return;
 
-        _sellButton.gameObject.SetActive(visible);
-        _sellButton.interactable = visible;
-        if (_sellLabel != null)
-            _sellLabel.text = label;
+        _sellButton.gameObject.SetActive(true);
+        _sellButton.interactable = true;
+        if (_sellIcon != null)
+            _sellIcon.sprite = itemCodeName == ItemCatalog.Jelly ? _jellyIcon : _goldIcon;
+        if (_sellAmount != null)
+            _sellAmount.text = amount.ToString();
     }
 
     public void SetSellButtonInteractable(bool interactable)

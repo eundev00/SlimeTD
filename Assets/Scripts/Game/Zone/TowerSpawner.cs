@@ -93,7 +93,7 @@ public class TowerSpawner : MonoBehaviour
         return true;
     }
 
-    private bool CanAffordSummon()
+    public bool CanAffordSummon()
     {
         var config = _gameplayService.Config;
         if (config == null)

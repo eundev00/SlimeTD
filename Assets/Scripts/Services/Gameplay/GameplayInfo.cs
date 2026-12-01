@@ -5,6 +5,7 @@ using UniRx;
 public class GameplayInfo
 {
     public ReactiveProperty<int> Life { get; }
+    public ReactiveProperty<int> MaxLife { get; }
     public ReactiveProperty<int> Gold { get; }
     public ReactiveProperty<int> Jelly { get; }
     public ReactiveProperty<int> CurrentWave { get; }
@@ -17,6 +18,7 @@ public class GameplayInfo
     public GameplayInfo(int startingLife, int startingGold)
     {
         Life = new ReactiveProperty<int>(startingLife);
+        MaxLife = new ReactiveProperty<int>(startingLife);
         Gold = new ReactiveProperty<int>(startingGold);
         Jelly = new ReactiveProperty<int>(0);
         CurrentWave = new ReactiveProperty<int>(0);
@@ -30,6 +32,7 @@ public class GameplayInfo
     public void Dispose()
     {
         Life.Dispose();
+        MaxLife.Dispose();
         Gold.Dispose();
         Jelly.Dispose();
         CurrentWave.Dispose();

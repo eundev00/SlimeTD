@@ -17,6 +17,7 @@ public class Zone : MonoBehaviour
     private ISingleBattleService _singleBattleService;
     private ICoopBattleService _coopBattleService;
     private ITowerPrefabProvider _prefabProvider;
+    private IToastService _toastService;
     private ISubscriber<TowerSpawnRequestedEvent> _spawnRequestedSubscriber;
 
     private TowerCells _towerCells;
@@ -36,8 +37,10 @@ public class Zone : MonoBehaviour
         ISubscriber<TowerSpawnRequestedEvent> spawnRequestedSubscriber,
         ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService,
-        ITowerPrefabProvider prefabProvider)
+        ITowerPrefabProvider prefabProvider,
+        IToastService toastService)
     {
+        _toastService = toastService;
         _singleBattleService = singleBattleService;
         _coopBattleService = coopBattleService;
         _prefabProvider = prefabProvider;
@@ -133,14 +136,27 @@ public class Zone : MonoBehaviour
     {
         if (_serverClock != null)
         {
-            _coopBattleService.SummonAsync(cell.x, cell.y).Forget();
+            RequestSummonAsync(cell).Forget();
             return;
         }
 
         if (_towerSpawner == null)
             return;
 
+        if (!_towerSpawner.CanAffordSummon())
+        {
+            _toastService.Show(GameToastMessages.NotEnoughGold);
+            return;
+        }
+
         _towerSpawner.TrySpawn(null, cell);
+    }
+
+    private async UniTaskVoid RequestSummonAsync(Vector2Int cell)
+    {
+        var result = await _coopBattleService.SummonAsync(cell.x, cell.y);
+        if (result == SlimeTD.Protocol.ResultCode.NotEnoughGold)
+            _toastService.Show(GameToastMessages.NotEnoughGold);
     }
 
     public bool TryGetCellCenter(Vector3 worldPosition, out Vector3 cellCenter)

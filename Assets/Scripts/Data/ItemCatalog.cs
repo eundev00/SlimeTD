@@ -22,6 +22,8 @@ public class ItemCatalog : ScriptableObject
     public const string Diamond = "Diamond";
     public const string PackTicket = "PackTicket";
     public const string Energy = "Energy";
+    public const string Gold = "Gold";
+    public const string Jelly = "Jelly";
 
     [SerializeField] private List<ItemEntry> _items = new List<ItemEntry>();
 

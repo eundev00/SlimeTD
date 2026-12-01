@@ -1,4 +1,4 @@
-﻿using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UniRx;
 using UnityEngine;
@@ -79,6 +79,7 @@ public class GameplayService : IGameplayService
         if (Stage == null)
             Debug.Log($"[GameplayService] {stageKey} 로드에 실패했습니다.");
 
+        _info.MaxLife.Value = Stage != null ? Stage.StartingLife : 0;
         _info.Life.SetValueAndForceNotify(Stage != null ? Stage.StartingLife : 0);
         _info.Gold.SetValueAndForceNotify(Stage != null ? Stage.StartingGold : 0);
         _summonCount = 0;

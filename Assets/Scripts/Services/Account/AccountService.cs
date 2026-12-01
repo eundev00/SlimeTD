@@ -19,6 +19,8 @@ public class AccountService : IAccountService, IDisposable
     private readonly ReactiveProperty<int> _energyMax = new ReactiveProperty<int>();
     private readonly ReactiveProperty<long> _energyRecoverAtMs = new ReactiveProperty<long>();
     private readonly ReactiveProperty<int> _bestWave = new ReactiveProperty<int>();
+    private readonly ReactiveProperty<string> _nickname = new ReactiveProperty<string>(string.Empty);
+    private readonly ReactiveProperty<long> _nicknameChangeCost = new ReactiveProperty<long>();
     private readonly List<HunterState> _hunters = new List<HunterState>();
     private readonly Dictionary<int, HunterState> _huntersById = new Dictionary<int, HunterState>();
 
@@ -36,6 +38,8 @@ public class AccountService : IAccountService, IDisposable
     public IReadOnlyReactiveProperty<long> EnergyRecoverAtMs => _energyRecoverAtMs;
     public long ServerNowMs => _connection.ServerNowMs;
     public IReadOnlyReactiveProperty<int> BestWave => _bestWave;
+    public IReadOnlyReactiveProperty<string> Nickname => _nickname;
+    public IReadOnlyReactiveProperty<long> NicknameChangeCost => _nicknameChangeCost;
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
     public AccountService(
@@ -127,6 +131,8 @@ public class AccountService : IAccountService, IDisposable
         }
 
         ApplyItems(player.Items);
+        _nickname.Value = player.Nickname;
+        _nicknameChangeCost.Value = player.NicknameChangeCost;
         _energyMax.Value = player.EnergyMax;
         SetEnergyRecoverAt(player.EnergyRecoverAtMs);
 
@@ -267,6 +273,34 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
+    public async UniTask<ResultCode> ChangeNicknameAsync(string nickname)
+    {
+        if (!IsInitialized)
+            return ResultCode.NotLoggedIn;
+
+        try
+        {
+            var res = await _connection.RequestAsync(MsgId.NicknameChangeReq, new NicknameChangeReq { Nickname = nickname }, MsgId.NicknameChangeRes, NicknameChangeRes.Parser);
+            if (res.Result == ResultCode.Ok)
+            {
+                ApplyItems(res.Items);
+                _nickname.Value = res.Nickname;
+                _nicknameChangeCost.Value = res.NextChangeCost;
+            }
+            else
+            {
+                Debug.Log($"[AccountService] 닉네임 변경 실패: {res.Result}");
+            }
+
+            return res.Result;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[AccountService] 닉네임 변경 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
+    }
+
     public bool TryGetLevelUpCost(int towerId, out int cards, out int coin)
     {
         cards = 0;
@@ -394,5 +428,7 @@ public class AccountService : IAccountService, IDisposable
         _energyMax.Dispose();
         _energyRecoverAtMs.Dispose();
         _bestWave.Dispose();
+        _nickname.Dispose();
+        _nicknameChangeCost.Dispose();
     }
 }

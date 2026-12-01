@@ -41,63 +41,64 @@ namespace SlimeTD.Protocol {
             "EgkKAXkYAiABKAUiOQoSQ29vcEJhdHRsZU1lcmdlUmVzEiMKBnJlc3VsdBgB",
             "IAEoDjITLnNsaW1ldGQuUmVzdWx0Q29kZSIpChFDb29wQmF0dGxlU2VsbFJl",
             "cRIJCgF4GAEgASgFEgkKAXkYAiABKAUiOAoRQ29vcEJhdHRsZVNlbGxSZXMS",
-            "IwoGcmVzdWx0GAEgASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlIkQKEENvb3BC",
+            "IwoGcmVzdWx0GAEgASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlIlYKEENvb3BC",
             "YXR0bGVQbGF5ZXISDAoEc2xvdBgBIAEoBRISCgphY2NvdW50X2lkGAIgASgD",
-            "Eg4KBmlzX2JvdBgDIAEoCCLRAQoSQ29vcEJhdHRsZVN0YXJ0TnRmEhEKCWJh",
-            "dHRsZV9pZBgBIAEoAxIjCgVzdGFnZRgCIAEoCzIULnNsaW1ldGQuQmF0dGxl",
-            "U3RhZ2USDwoHbXlfc2xvdBgDIAEoBRIqCgdwbGF5ZXJzGAQgAygLMhkuc2xp",
-            "bWV0ZC5Db29wQmF0dGxlUGxheWVyEhgKEHRpY2tzX3Blcl9zZWNvbmQYBSAB",
-            "KAUSFwoPdGlja3NfcGVyX2V2ZW50GAYgASgFEhMKC3N1bW1vbl9jb3N0GAcg",
-            "ASgFIkwKEkNvb3BCYXR0bGVFdmVudE50ZhIMCgR0aWNrGAEgASgFEigKBmV2",
-            "ZW50cxgCIAMoCzIYLnNsaW1ldGQuQ29vcEJhdHRsZUV2ZW50IoEFCg9Db29w",
-            "QmF0dGxlRXZlbnQSDAoEdGljaxgBIAEoBRIsCgp3YXZlX3N0YXJ0GAIgASgL",
-            "MhYuc2xpbWV0ZC5Db29wV2F2ZVN0YXJ0SAASLgoLc2xpbWVfc3Bhd24YAyAB",
-            "KAsyFy5zbGltZXRkLkNvb3BTbGltZVNwYXduSAASMgoNc2xpbWVfYXJyaXZh",
-            "bBgEIAEoCzIZLnNsaW1ldGQuQ29vcFNsaW1lQXJyaXZhbEgAEjIKDWh1bnRl",
-            "cl9zdW1tb24YBSABKAsyGS5zbGltZXRkLkNvb3BIdW50ZXJTdW1tb25IABIw",
-            "CgxodW50ZXJfbWVyZ2UYBiABKAsyGC5zbGltZXRkLkNvb3BIdW50ZXJNZXJn",
-            "ZUgAEi4KC2dvbGRfY2hhbmdlGAcgASgLMhcuc2xpbWV0ZC5Db29wR29sZENo",
-            "YW5nZUgAEjIKDWh1bnRlcl9hdHRhY2sYCCABKAsyGS5zbGltZXRkLkNvb3BI",
-            "dW50ZXJBdHRhY2tIABI2Cg9wcm9qZWN0aWxlX2ZpcmUYCSABKAsyGy5zbGlt",
-            "ZXRkLkNvb3BQcm9qZWN0aWxlRmlyZUgAEjAKDHNsaW1lX2RhbWFnZRgKIAEo",
-            "CzIYLnNsaW1ldGQuQ29vcFNsaW1lRGFtYWdlSAASLAoKc2xpbWVfbW92ZRgL",
-            "IAEoCzIWLnNsaW1ldGQuQ29vcFNsaW1lTW92ZUgAEjQKDnByb2plY3RpbGVf",
-            "ZW5kGAwgASgLMhouc2xpbWV0ZC5Db29wUHJvamVjdGlsZUVuZEgAEi4KC2h1",
-            "bnRlcl9zZWxsGA0gASgLMhcuc2xpbWV0ZC5Db29wSHVudGVyU2VsbEgAQgYK",
-            "BGtpbmQiUgoOQ29vcEh1bnRlclNlbGwSDAoEc2xvdBgBIAEoBRIRCglodW50",
-            "ZXJfaWQYAiABKAUSDwoHaXRlbV9pZBgDIAEoBRIOCgZhbW91bnQYBCABKAUi",
-            "XwoNQ29vcFNsaW1lTW92ZRIQCghzbGltZV9pZBgBIAEoBRIQCghkaXN0YW5j",
-            "ZRgCIAEoAhITCgtzcGVlZF9yYXRpbxgDIAEoAhIVCg1zdHVuX2VuZF90aWNr",
-            "GAQgASgFIkAKEUNvb3BQcm9qZWN0aWxlRW5kEhUKDXByb2plY3RpbGVfaWQY",
-            "ASABKAUSCQoBeBgCIAEoAhIJCgF6GAMgASgCIm0KEENvb3BIdW50ZXJBdHRh",
-            "Y2sSEQoJaHVudGVyX2lkGAEgASgFEhAKCHNsaW1lX2lkGAIgASgFEhAKCGhp",
-            "dF90aWNrGAMgASgFEhAKCGNyaXRpY2FsGAQgASgIEhAKCHNraWxsX2lkGAUg",
-            "ASgFIqsBChJDb29wUHJvamVjdGlsZUZpcmUSFQoNcHJvamVjdGlsZV9pZBgB",
-            "IAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIc2xpbWVfaWQYAyABKAUSEAoI",
-            "dGFyZ2V0X3gYBCABKAISEAoIdGFyZ2V0X3oYBSABKAISEwoLYXJyaXZlX3Rp",
-            "Y2sYBiABKAUSDgoGcGllcmNlGAcgASgFEhAKCHNraWxsX2lkGAggASgFIp8B",
-            "Cg9Db29wU2xpbWVEYW1hZ2USEAoIc2xpbWVfaWQYASABKAUSEQoJaHVudGVy",
-            "X2lkGAIgASgFEgwKBHNsb3QYAyABKAUSDgoGZGFtYWdlGAQgASgFEhAKCGNy",
-            "aXRpY2FsGAUgASgIEg4KBmhlYWx0aBgGIAEoBRIVCg1wcm9qZWN0aWxlX2lk",
-            "GAcgASgFEhAKCHNraWxsX2lkGAggASgFImoKEENvb3BIdW50ZXJTdW1tb24S",
-            "DAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIdG93ZXJfaWQY",
-            "AyABKAUSDQoFbGV2ZWwYBCABKAUSCQoBeBgFIAEoBRIJCgF5GAYgASgFIoUB",
-            "Cg9Db29wSHVudGVyTWVyZ2USDAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQY",
+            "Eg4KBmlzX2JvdBgDIAEoCBIQCghuaWNrbmFtZRgEIAEoCSLRAQoSQ29vcEJh",
+            "dHRsZVN0YXJ0TnRmEhEKCWJhdHRsZV9pZBgBIAEoAxIjCgVzdGFnZRgCIAEo",
+            "CzIULnNsaW1ldGQuQmF0dGxlU3RhZ2USDwoHbXlfc2xvdBgDIAEoBRIqCgdw",
+            "bGF5ZXJzGAQgAygLMhkuc2xpbWV0ZC5Db29wQmF0dGxlUGxheWVyEhgKEHRp",
+            "Y2tzX3Blcl9zZWNvbmQYBSABKAUSFwoPdGlja3NfcGVyX2V2ZW50GAYgASgF",
+            "EhMKC3N1bW1vbl9jb3N0GAcgASgFIkwKEkNvb3BCYXR0bGVFdmVudE50ZhIM",
+            "CgR0aWNrGAEgASgFEigKBmV2ZW50cxgCIAMoCzIYLnNsaW1ldGQuQ29vcEJh",
+            "dHRsZUV2ZW50IoEFCg9Db29wQmF0dGxlRXZlbnQSDAoEdGljaxgBIAEoBRIs",
+            "Cgp3YXZlX3N0YXJ0GAIgASgLMhYuc2xpbWV0ZC5Db29wV2F2ZVN0YXJ0SAAS",
+            "LgoLc2xpbWVfc3Bhd24YAyABKAsyFy5zbGltZXRkLkNvb3BTbGltZVNwYXdu",
+            "SAASMgoNc2xpbWVfYXJyaXZhbBgEIAEoCzIZLnNsaW1ldGQuQ29vcFNsaW1l",
+            "QXJyaXZhbEgAEjIKDWh1bnRlcl9zdW1tb24YBSABKAsyGS5zbGltZXRkLkNv",
+            "b3BIdW50ZXJTdW1tb25IABIwCgxodW50ZXJfbWVyZ2UYBiABKAsyGC5zbGlt",
+            "ZXRkLkNvb3BIdW50ZXJNZXJnZUgAEi4KC2dvbGRfY2hhbmdlGAcgASgLMhcu",
+            "c2xpbWV0ZC5Db29wR29sZENoYW5nZUgAEjIKDWh1bnRlcl9hdHRhY2sYCCAB",
+            "KAsyGS5zbGltZXRkLkNvb3BIdW50ZXJBdHRhY2tIABI2Cg9wcm9qZWN0aWxl",
+            "X2ZpcmUYCSABKAsyGy5zbGltZXRkLkNvb3BQcm9qZWN0aWxlRmlyZUgAEjAK",
+            "DHNsaW1lX2RhbWFnZRgKIAEoCzIYLnNsaW1ldGQuQ29vcFNsaW1lRGFtYWdl",
+            "SAASLAoKc2xpbWVfbW92ZRgLIAEoCzIWLnNsaW1ldGQuQ29vcFNsaW1lTW92",
+            "ZUgAEjQKDnByb2plY3RpbGVfZW5kGAwgASgLMhouc2xpbWV0ZC5Db29wUHJv",
+            "amVjdGlsZUVuZEgAEi4KC2h1bnRlcl9zZWxsGA0gASgLMhcuc2xpbWV0ZC5D",
+            "b29wSHVudGVyU2VsbEgAQgYKBGtpbmQiUgoOQ29vcEh1bnRlclNlbGwSDAoE",
+            "c2xvdBgBIAEoBRIRCglodW50ZXJfaWQYAiABKAUSDwoHaXRlbV9pZBgDIAEo",
+            "BRIOCgZhbW91bnQYBCABKAUiXwoNQ29vcFNsaW1lTW92ZRIQCghzbGltZV9p",
+            "ZBgBIAEoBRIQCghkaXN0YW5jZRgCIAEoAhITCgtzcGVlZF9yYXRpbxgDIAEo",
+            "AhIVCg1zdHVuX2VuZF90aWNrGAQgASgFIkAKEUNvb3BQcm9qZWN0aWxlRW5k",
+            "EhUKDXByb2plY3RpbGVfaWQYASABKAUSCQoBeBgCIAEoAhIJCgF6GAMgASgC",
+            "Im0KEENvb3BIdW50ZXJBdHRhY2sSEQoJaHVudGVyX2lkGAEgASgFEhAKCHNs",
+            "aW1lX2lkGAIgASgFEhAKCGhpdF90aWNrGAMgASgFEhAKCGNyaXRpY2FsGAQg",
+            "ASgIEhAKCHNraWxsX2lkGAUgASgFIqsBChJDb29wUHJvamVjdGlsZUZpcmUS",
+            "FQoNcHJvamVjdGlsZV9pZBgBIAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoI",
+            "c2xpbWVfaWQYAyABKAUSEAoIdGFyZ2V0X3gYBCABKAISEAoIdGFyZ2V0X3oY",
+            "BSABKAISEwoLYXJyaXZlX3RpY2sYBiABKAUSDgoGcGllcmNlGAcgASgFEhAK",
+            "CHNraWxsX2lkGAggASgFIp8BCg9Db29wU2xpbWVEYW1hZ2USEAoIc2xpbWVf",
+            "aWQYASABKAUSEQoJaHVudGVyX2lkGAIgASgFEgwKBHNsb3QYAyABKAUSDgoG",
+            "ZGFtYWdlGAQgASgFEhAKCGNyaXRpY2FsGAUgASgIEg4KBmhlYWx0aBgGIAEo",
+            "BRIVCg1wcm9qZWN0aWxlX2lkGAcgASgFEhAKCHNraWxsX2lkGAggASgFImoK",
+            "EENvb3BIdW50ZXJTdW1tb24SDAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQY",
             "AiABKAUSEAoIdG93ZXJfaWQYAyABKAUSDQoFbGV2ZWwYBCABKAUSCQoBeBgF",
-            "IAEoBRIJCgF5GAYgASgFEhoKEnJlbW92ZWRfaHVudGVyX2lkcxgHIAMoBSJQ",
-            "Cg5Db29wR29sZENoYW5nZRIMCgRzbG90GAEgASgFEgwKBGdvbGQYAiABKAUS",
-            "EwoLc3VtbW9uX2Nvc3QYAyABKAUSDQoFamVsbHkYBCABKAUiMgoNQ29vcFdh",
-            "dmVTdGFydBIMCgR3YXZlGAEgASgFEhMKC3NsaW1lX2NvdW50GAIgASgFImsK",
-            "DkNvb3BTbGltZVNwYXduEhAKCHNsaW1lX2lkGAEgASgFEhUKDXNsaW1lX2Rh",
-            "dGFfaWQYAiABKAUSEgoKcGF0aF9pbmRleBgDIAEoBRIOCgZoZWFsdGgYBCAB",
-            "KAUSDAoEd2F2ZRgFIAEoBSIyChBDb29wU2xpbWVBcnJpdmFsEhAKCHNsaW1l",
-            "X2lkGAEgASgFEgwKBGxpZmUYAiABKAUi+gEKEENvb3BCYXR0bGVFbmROdGYS",
-            "EQoJYmF0dGxlX2lkGAEgASgDEicKB291dGNvbWUYAiABKA4yFi5zbGltZXRk",
-            "LkJhdHRsZU91dGNvbWUSFAoMcmVhY2hlZF93YXZlGAMgASgFEhAKCGVuZF90",
-            "aWNrGAQgASgFEhEKCWJlc3Rfd2F2ZRgFIAEoBRISCgpuZXdfcmVjb3JkGAYg",
-            "ASgIEiMKB3Jld2FyZHMYByADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxIhCgVp",
-            "dGVtcxgIIAMoCzISLnNsaW1ldGQuSXRlbVN0YWNrEhMKC2ZpcnN0X2NsZWFy",
-            "GAkgASgIQhOqAhBTbGltZVRELlByb3RvY29sYgZwcm90bzM="));
+            "IAEoBRIJCgF5GAYgASgFIoUBCg9Db29wSHVudGVyTWVyZ2USDAoEc2xvdBgB",
+            "IAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIdG93ZXJfaWQYAyABKAUSDQoF",
+            "bGV2ZWwYBCABKAUSCQoBeBgFIAEoBRIJCgF5GAYgASgFEhoKEnJlbW92ZWRf",
+            "aHVudGVyX2lkcxgHIAMoBSJQCg5Db29wR29sZENoYW5nZRIMCgRzbG90GAEg",
+            "ASgFEgwKBGdvbGQYAiABKAUSEwoLc3VtbW9uX2Nvc3QYAyABKAUSDQoFamVs",
+            "bHkYBCABKAUiMgoNQ29vcFdhdmVTdGFydBIMCgR3YXZlGAEgASgFEhMKC3Ns",
+            "aW1lX2NvdW50GAIgASgFImsKDkNvb3BTbGltZVNwYXduEhAKCHNsaW1lX2lk",
+            "GAEgASgFEhUKDXNsaW1lX2RhdGFfaWQYAiABKAUSEgoKcGF0aF9pbmRleBgD",
+            "IAEoBRIOCgZoZWFsdGgYBCABKAUSDAoEd2F2ZRgFIAEoBSIyChBDb29wU2xp",
+            "bWVBcnJpdmFsEhAKCHNsaW1lX2lkGAEgASgFEgwKBGxpZmUYAiABKAUi+gEK",
+            "EENvb3BCYXR0bGVFbmROdGYSEQoJYmF0dGxlX2lkGAEgASgDEicKB291dGNv",
+            "bWUYAiABKA4yFi5zbGltZXRkLkJhdHRsZU91dGNvbWUSFAoMcmVhY2hlZF93",
+            "YXZlGAMgASgFEhAKCGVuZF90aWNrGAQgASgFEhEKCWJlc3Rfd2F2ZRgFIAEo",
+            "BRISCgpuZXdfcmVjb3JkGAYgASgIEiMKB3Jld2FyZHMYByADKAsyEi5zbGlt",
+            "ZXRkLkl0ZW1TdGFjaxIhCgVpdGVtcxgIIAMoCzISLnNsaW1ldGQuSXRlbVN0",
+            "YWNrEhMKC2ZpcnN0X2NsZWFyGAkgASgIQhOqAhBTbGltZVRELlByb3RvY29s",
+            "YgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.BattleReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -113,7 +114,7 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleMergeRes), global::SlimeTD.Protocol.CoopBattleMergeRes.Parser, new[]{ "Result" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleSellReq), global::SlimeTD.Protocol.CoopBattleSellReq.Parser, new[]{ "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleSellRes), global::SlimeTD.Protocol.CoopBattleSellRes.Parser, new[]{ "Result" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattlePlayer), global::SlimeTD.Protocol.CoopBattlePlayer.Parser, new[]{ "Slot", "AccountId", "IsBot" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattlePlayer), global::SlimeTD.Protocol.CoopBattlePlayer.Parser, new[]{ "Slot", "AccountId", "IsBot", "Nickname" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleStartNtf), global::SlimeTD.Protocol.CoopBattleStartNtf.Parser, new[]{ "BattleId", "Stage", "MySlot", "Players", "TicksPerSecond", "TicksPerEvent", "SummonCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEventNtf), global::SlimeTD.Protocol.CoopBattleEventNtf.Parser, new[]{ "Tick", "Events" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEvent), global::SlimeTD.Protocol.CoopBattleEvent.Parser, new[]{ "Tick", "WaveStart", "SlimeSpawn", "SlimeArrival", "HunterSummon", "HunterMerge", "GoldChange", "HunterAttack", "ProjectileFire", "SlimeDamage", "SlimeMove", "ProjectileEnd", "HunterSell" }, new[]{ "Kind" }, null, null, null),
@@ -2800,6 +2801,7 @@ namespace SlimeTD.Protocol {
       slot_ = other.slot_;
       accountId_ = other.accountId_;
       isBot_ = other.isBot_;
+      nickname_ = other.nickname_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2851,6 +2853,21 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "nickname" field.</summary>
+    public const int NicknameFieldNumber = 4;
+    private string nickname_ = "";
+    /// <summary>
+    /// 매칭 요청 때의 닉네임. 봇은 "테스트 봇"
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Nickname {
+      get { return nickname_; }
+      set {
+        nickname_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2869,6 +2886,7 @@ namespace SlimeTD.Protocol {
       if (Slot != other.Slot) return false;
       if (AccountId != other.AccountId) return false;
       if (IsBot != other.IsBot) return false;
+      if (Nickname != other.Nickname) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2879,6 +2897,7 @@ namespace SlimeTD.Protocol {
       if (Slot != 0) hash ^= Slot.GetHashCode();
       if (AccountId != 0L) hash ^= AccountId.GetHashCode();
       if (IsBot != false) hash ^= IsBot.GetHashCode();
+      if (Nickname.Length != 0) hash ^= Nickname.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2909,6 +2928,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteBool(IsBot);
       }
+      if (Nickname.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Nickname);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2931,6 +2954,10 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteBool(IsBot);
       }
+      if (Nickname.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Nickname);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2949,6 +2976,9 @@ namespace SlimeTD.Protocol {
       }
       if (IsBot != false) {
         size += 1 + 1;
+      }
+      if (Nickname.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Nickname);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2970,6 +3000,9 @@ namespace SlimeTD.Protocol {
       }
       if (other.IsBot != false) {
         IsBot = other.IsBot;
+      }
+      if (other.Nickname.Length != 0) {
+        Nickname = other.Nickname;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -3002,6 +3035,10 @@ namespace SlimeTD.Protocol {
             IsBot = input.ReadBool();
             break;
           }
+          case 34: {
+            Nickname = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -3031,6 +3068,10 @@ namespace SlimeTD.Protocol {
           }
           case 24: {
             IsBot = input.ReadBool();
+            break;
+          }
+          case 34: {
+            Nickname = input.ReadString();
             break;
           }
         }

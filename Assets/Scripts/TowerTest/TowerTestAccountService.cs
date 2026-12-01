@@ -20,6 +20,8 @@ public class TowerTestAccountService : IAccountService
     public IReadOnlyReactiveProperty<long> EnergyRecoverAtMs { get; } = new ReactiveProperty<long>();
     public long ServerNowMs => System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     public IReadOnlyReactiveProperty<int> BestWave => _bestWave;
+    public IReadOnlyReactiveProperty<string> Nickname { get; } = new ReactiveProperty<string>(string.Empty);
+    public IReadOnlyReactiveProperty<long> NicknameChangeCost { get; } = new ReactiveProperty<long>();
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
     public UniTask<bool> InitializeAsync() => UniTask.FromResult(true);
@@ -53,6 +55,7 @@ public class TowerTestAccountService : IAccountService
 
     public bool CanLevelUp(int towerId) => false;
     public UniTask<ResultCode> LevelUpAsync(int towerId) => UniTask.FromResult(ResultCode.InvalidRequest);
+    public UniTask<ResultCode> ChangeNicknameAsync(string nickname) => UniTask.FromResult(ResultCode.InvalidRequest);
     public UniTask<(ResultCode Result, IReadOnlyList<HunterCardGachaCard> Cards)> DrawHunterCardGachaAsync(int packId) =>
         UniTask.FromResult<(ResultCode, IReadOnlyList<HunterCardGachaCard>)>((ResultCode.InvalidRequest, null));
 }

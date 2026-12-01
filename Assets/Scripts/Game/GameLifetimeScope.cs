@@ -6,6 +6,7 @@ using VContainer.Unity;
 public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
+    [SerializeField] private RectTransform _overlayRoot;
     [SerializeField] private string _stageKey = DataKeys.Stage_SingleForest01;
 
     protected override void Configure(IContainerBuilder builder)
@@ -35,11 +36,14 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterInstance(_popupRoot);
         builder.RegisterEntryPoint<PopupService>();
+        builder.Register<ToastService>(Lifetime.Singleton).As<IToastService>().WithParameter(_overlayRoot);
 
         builder.RegisterComponentInHierarchy<TowerActionView>();
         builder.RegisterEntryPoint<TowerActionPresenter>();
 
         builder.RegisterComponentInHierarchy<DamageTextSpawner>();
+        builder.RegisterComponentInHierarchy<BossWarningView>();
+        builder.RegisterEntryPoint<GameToastPresenter>();
 
         // 치트 화면은 협동 씬에만 있다
         var cheatView = FindFirstObjectByType<CheatView>(FindObjectsInactive.Include);

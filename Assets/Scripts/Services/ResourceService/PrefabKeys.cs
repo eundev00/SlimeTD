@@ -74,6 +74,7 @@ public static class PrefabKeys
     public const string StoneWall03 = "StoneWall03";
     public const string Sword = "Sword";
     public const string Swordsman = "Swordsman";
+    public const string Toast = "Toast";
     public const string TreeGreen01 = "TreeGreen01";
     public const string TreeGreen02 = "TreeGreen02";
     public const string TreeOrange = "TreeOrange";
@@ -160,6 +161,7 @@ public static class PrefabKeys
         { StoneWall03, "Assets/Prefabs/Game/Env/StoneWall03.prefab" },
         { Sword, "Assets/Prefabs/Game/Characters/Sword.prefab" },
         { Swordsman, "Assets/Prefabs/Game/Characters/Swordsman.prefab" },
+        { Toast, "Assets/Prefabs/Common/Toast.prefab" },
         { TreeGreen01, "Assets/Prefabs/Game/Env/TreeGreen01.prefab" },
         { TreeGreen02, "Assets/Prefabs/Game/Env/TreeGreen02.prefab" },
         { TreeOrange, "Assets/Prefabs/Game/Env/TreeOrange.prefab" },

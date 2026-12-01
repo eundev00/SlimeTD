@@ -84,8 +84,10 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         }
 
         _view.SetMergeButtonInteractable(_zone.CanMerge(tower));
-        bool canSell = _zone.CanSell(tower);
-        _view.SetSellButton(canSell, canSell ? DescribeSellReward(selectedTower.Data) : string.Empty);
+        if (_zone.CanSell(tower))
+            _view.ShowSellButton(_itemCatalog != null ? _itemCatalog.GetCodeName(selectedTower.Data.SellItemId) : null, selectedTower.Data.SellAmount);
+        else
+            _view.HideSellButton();
         _view.Show();
 
         UpdateScreenPosition(selectedTower.transform.position);
@@ -141,12 +143,6 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
     private async UniTaskVoid LoadItemCatalogAsync()
     {
         _itemCatalog = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
-    }
-
-    private string DescribeSellReward(TowerData data)
-    {
-        string itemName = _itemCatalog != null ? _itemCatalog.GetDisplayName(data.SellItemId) : null;
-        return $"판매 {itemName} +{data.SellAmount}";
     }
 
     private void HandleGameProgress(GameProgressEvent e)
