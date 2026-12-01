@@ -78,10 +78,13 @@ namespace SlimeTD.Protocol {
             "BSJrCg5Db29wU2xpbWVTcGF3bhIQCghzbGltZV9pZBgBIAEoBRIVCg1zbGlt",
             "ZV9kYXRhX2lkGAIgASgFEhIKCnBhdGhfaW5kZXgYAyABKAUSDgoGaGVhbHRo",
             "GAQgASgFEgwKBHdhdmUYBSABKAUiMgoQQ29vcFNsaW1lQXJyaXZhbBIQCghz",
-            "bGltZV9pZBgBIAEoBRIMCgRsaWZlGAIgASgFInYKEENvb3BCYXR0bGVFbmRO",
-            "dGYSEQoJYmF0dGxlX2lkGAEgASgDEicKB291dGNvbWUYAiABKA4yFi5zbGlt",
-            "ZXRkLkJhdHRsZU91dGNvbWUSFAoMcmVhY2hlZF93YXZlGAMgASgFEhAKCGVu",
-            "ZF90aWNrGAQgASgFQhOqAhBTbGltZVRELlByb3RvY29sYgZwcm90bzM="));
+            "bGltZV9pZBgBIAEoBRIMCgRsaWZlGAIgASgFIvoBChBDb29wQmF0dGxlRW5k",
+            "TnRmEhEKCWJhdHRsZV9pZBgBIAEoAxInCgdvdXRjb21lGAIgASgOMhYuc2xp",
+            "bWV0ZC5CYXR0bGVPdXRjb21lEhQKDHJlYWNoZWRfd2F2ZRgDIAEoBRIQCghl",
+            "bmRfdGljaxgEIAEoBRIRCgliZXN0X3dhdmUYBSABKAUSEgoKbmV3X3JlY29y",
+            "ZBgGIAEoCBIjCgdyZXdhcmRzGAcgAygLMhIuc2xpbWV0ZC5JdGVtU3RhY2sS",
+            "IQoFaXRlbXMYCCADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxITCgtmaXJzdF9j",
+            "bGVhchgJIAEoCEITqgIQU2xpbWVURC5Qcm90b2NvbGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.BattleReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -108,7 +111,7 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopWaveStart), global::SlimeTD.Protocol.CoopWaveStart.Parser, new[]{ "Wave", "SlimeCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeSpawn), global::SlimeTD.Protocol.CoopSlimeSpawn.Parser, new[]{ "SlimeId", "SlimeDataId", "PathIndex", "Health", "Wave" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeArrival), global::SlimeTD.Protocol.CoopSlimeArrival.Parser, new[]{ "SlimeId", "Life" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEndNtf), global::SlimeTD.Protocol.CoopBattleEndNtf.Parser, new[]{ "BattleId", "Outcome", "ReachedWave", "EndTick" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopBattleEndNtf), global::SlimeTD.Protocol.CoopBattleEndNtf.Parser, new[]{ "BattleId", "Outcome", "ReachedWave", "EndTick", "BestWave", "NewRecord", "Rewards", "Items", "FirstClear" }, null, null, null, null)
           }));
     }
     #endregion
@@ -7052,7 +7055,8 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 전투 끝.
+  /// 전투 끝. 끝날 때 전투에 남아 있던 사람만 받는다 (나갔거나 끊긴 사람은 기록·보상 없음).
+  /// 기록·보상은 싱글과 같은 규칙이다 (StageRewards Clear, 실패면 도달 구간 비율 × reward.failRate, 최초 클리어면 FirstClear 추가).
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CoopBattleEndNtf : pb::IMessage<CoopBattleEndNtf>
@@ -7093,6 +7097,11 @@ namespace SlimeTD.Protocol {
       outcome_ = other.outcome_;
       reachedWave_ = other.reachedWave_;
       endTick_ = other.endTick_;
+      bestWave_ = other.bestWave_;
+      newRecord_ = other.newRecord_;
+      rewards_ = other.rewards_.Clone();
+      items_ = other.items_.Clone();
+      firstClear_ = other.firstClear_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -7150,6 +7159,76 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "best_wave" field.</summary>
+    public const int BestWaveFieldNumber = 5;
+    private int bestWave_;
+    /// <summary>
+    /// 이 스테이지의 내 최고 웨이브 (갱신 후)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int BestWave {
+      get { return bestWave_; }
+      set {
+        bestWave_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "new_record" field.</summary>
+    public const int NewRecordFieldNumber = 6;
+    private bool newRecord_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool NewRecord {
+      get { return newRecord_; }
+      set {
+        newRecord_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "rewards" field.</summary>
+    public const int RewardsFieldNumber = 7;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.ItemStack> _repeated_rewards_codec
+        = pb::FieldCodec.ForMessage(58, global::SlimeTD.Protocol.ItemStack.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> rewards_ = new pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack>();
+    /// <summary>
+    /// 이번에 받은 재화 보상 (클리어·실패 보상 + 최초 클리어 보상)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> Rewards {
+      get { return rewards_; }
+    }
+
+    /// <summary>Field number for the "items" field.</summary>
+    public const int ItemsFieldNumber = 8;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.ItemStack> _repeated_items_codec
+        = pb::FieldCodec.ForMessage(66, global::SlimeTD.Protocol.ItemStack.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> items_ = new pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack>();
+    /// <summary>
+    /// 보상을 받은 재화의 현재 수량
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> Items {
+      get { return items_; }
+    }
+
+    /// <summary>Field number for the "first_clear" field.</summary>
+    public const int FirstClearFieldNumber = 9;
+    private bool firstClear_;
+    /// <summary>
+    /// 이번이 이 스테이지 최초 클리어
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool FirstClear {
+      get { return firstClear_; }
+      set {
+        firstClear_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -7169,6 +7248,11 @@ namespace SlimeTD.Protocol {
       if (Outcome != other.Outcome) return false;
       if (ReachedWave != other.ReachedWave) return false;
       if (EndTick != other.EndTick) return false;
+      if (BestWave != other.BestWave) return false;
+      if (NewRecord != other.NewRecord) return false;
+      if(!rewards_.Equals(other.rewards_)) return false;
+      if(!items_.Equals(other.items_)) return false;
+      if (FirstClear != other.FirstClear) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -7180,6 +7264,11 @@ namespace SlimeTD.Protocol {
       if (Outcome != global::SlimeTD.Protocol.BattleOutcome.None) hash ^= Outcome.GetHashCode();
       if (ReachedWave != 0) hash ^= ReachedWave.GetHashCode();
       if (EndTick != 0) hash ^= EndTick.GetHashCode();
+      if (BestWave != 0) hash ^= BestWave.GetHashCode();
+      if (NewRecord != false) hash ^= NewRecord.GetHashCode();
+      hash ^= rewards_.GetHashCode();
+      hash ^= items_.GetHashCode();
+      if (FirstClear != false) hash ^= FirstClear.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -7214,6 +7303,20 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(32);
         output.WriteInt32(EndTick);
       }
+      if (BestWave != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(BestWave);
+      }
+      if (NewRecord != false) {
+        output.WriteRawTag(48);
+        output.WriteBool(NewRecord);
+      }
+      rewards_.WriteTo(output, _repeated_rewards_codec);
+      items_.WriteTo(output, _repeated_items_codec);
+      if (FirstClear != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(FirstClear);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -7240,6 +7343,20 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(32);
         output.WriteInt32(EndTick);
       }
+      if (BestWave != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(BestWave);
+      }
+      if (NewRecord != false) {
+        output.WriteRawTag(48);
+        output.WriteBool(NewRecord);
+      }
+      rewards_.WriteTo(ref output, _repeated_rewards_codec);
+      items_.WriteTo(ref output, _repeated_items_codec);
+      if (FirstClear != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(FirstClear);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -7261,6 +7378,17 @@ namespace SlimeTD.Protocol {
       }
       if (EndTick != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(EndTick);
+      }
+      if (BestWave != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(BestWave);
+      }
+      if (NewRecord != false) {
+        size += 1 + 1;
+      }
+      size += rewards_.CalculateSize(_repeated_rewards_codec);
+      size += items_.CalculateSize(_repeated_items_codec);
+      if (FirstClear != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7285,6 +7413,17 @@ namespace SlimeTD.Protocol {
       }
       if (other.EndTick != 0) {
         EndTick = other.EndTick;
+      }
+      if (other.BestWave != 0) {
+        BestWave = other.BestWave;
+      }
+      if (other.NewRecord != false) {
+        NewRecord = other.NewRecord;
+      }
+      rewards_.Add(other.rewards_);
+      items_.Add(other.items_);
+      if (other.FirstClear != false) {
+        FirstClear = other.FirstClear;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7321,6 +7460,26 @@ namespace SlimeTD.Protocol {
             EndTick = input.ReadInt32();
             break;
           }
+          case 40: {
+            BestWave = input.ReadInt32();
+            break;
+          }
+          case 48: {
+            NewRecord = input.ReadBool();
+            break;
+          }
+          case 58: {
+            rewards_.AddEntriesFrom(input, _repeated_rewards_codec);
+            break;
+          }
+          case 66: {
+            items_.AddEntriesFrom(input, _repeated_items_codec);
+            break;
+          }
+          case 72: {
+            FirstClear = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -7354,6 +7513,26 @@ namespace SlimeTD.Protocol {
           }
           case 32: {
             EndTick = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            BestWave = input.ReadInt32();
+            break;
+          }
+          case 48: {
+            NewRecord = input.ReadBool();
+            break;
+          }
+          case 58: {
+            rewards_.AddEntriesFrom(ref input, _repeated_rewards_codec);
+            break;
+          }
+          case 66: {
+            items_.AddEntriesFrom(ref input, _repeated_items_codec);
+            break;
+          }
+          case 72: {
+            FirstClear = input.ReadBool();
             break;
           }
         }

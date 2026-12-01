@@ -191,7 +191,8 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             return;
 
         End = ntf;
-        Debug.Log($"[CoopBattleService] 전투 끝: {ntf.Outcome}, 도달 웨이브 {ntf.ReachedWave}, 틱 {ntf.EndTick}");
+        _accountService.ApplyItems(ntf.Items);
+        Debug.Log($"[CoopBattleService] 전투 끝: {ntf.Outcome}, 도달 웨이브 {ntf.ReachedWave}, 최고 {ntf.BestWave}, 신기록 {ntf.NewRecord}, 최초 클리어 {ntf.FirstClear}, 틱 {ntf.EndTick}");
     }
 
     private void OnDisconnected()

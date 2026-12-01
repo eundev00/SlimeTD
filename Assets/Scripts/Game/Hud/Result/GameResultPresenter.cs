@@ -34,9 +34,11 @@ public class GameResultPresenter : IPopupPresenter
     {
         var info = _gameplayService.Info;
 
-        // 로비를 거치지 않은 에디터 테스트에서는 기록이 저장되지 않아 신기록을 표시하지 않는다. 최고 기록은 싱글 기록이다
-        bool isNewRecord = _accountService.IsInitialized && _popup.SceneName == SceneNames.SingleGame
-            && info.ReachedWave.Value > info.PreviousBestWave.Value;
+        // 로비를 거치지 않은 에디터 테스트에서는 기록이 저장되지 않아 신기록을 표시하지 않는다. 계정의 최고 기록은 싱글 기록이라 협동은 서버 판정을 쓴다
+        bool isNewRecord = IsCoopBattle
+            ? _coopBattleService.End != null && _coopBattleService.End.NewRecord
+            : _accountService.IsInitialized && _popup.SceneName == SceneNames.SingleGame
+                && info.ReachedWave.Value > info.PreviousBestWave.Value;
 
         _popup.Setup(info.IsCleared.Value, info.ReachedWave.Value, isNewRecord);
         _popup.SetEnergyCost(EnergyCost);
@@ -52,6 +54,13 @@ public class GameResultPresenter : IPopupPresenter
         _itemCatalog = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
         if (_disposables.IsDisposed)
             return;
+
+        // 협동은 끝 알림을 받아야 결과 팝업이 열리므로 보상이 이미 와 있다
+        if (IsCoopBattle)
+        {
+            ShowRewards(_coopBattleService.End?.Rewards);
+            return;
+        }
 
         // 서버 결과 응답은 팝업이 열린 뒤에 온다
         _singleBattleService.Rewards
