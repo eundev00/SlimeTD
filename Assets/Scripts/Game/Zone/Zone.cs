@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UniRx;
 using UnityEngine;
@@ -25,6 +26,7 @@ public class Zone : MonoBehaviour
     private TowerMergeFinder _mergeFinder;
     private CompositeDisposable _disposables;
     private ICoopBattleClock _serverClock;
+    private Action<Vector2Int> _emptyCellOverride;
 
     public TowerInputHandler InputHandler => _towerInputHandler;
 
@@ -132,8 +134,20 @@ public class Zone : MonoBehaviour
         _towerSpawner.TrySpawn(towerData, level: level);
     }
 
+    // 치트 화면처럼 빈 칸 탭을 잠시 가로챌 때 쓴다. null이면 일반 소환
+    public void SetEmptyCellOverride(Action<Vector2Int> handler)
+    {
+        _emptyCellOverride = handler;
+    }
+
     private void OnEmptyCellTapped(Vector2Int cell)
     {
+        if (_emptyCellOverride != null)
+        {
+            _emptyCellOverride(cell);
+            return;
+        }
+
         if (_serverClock != null)
         {
             RequestSummonAsync(cell).Forget();

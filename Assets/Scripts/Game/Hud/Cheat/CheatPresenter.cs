@@ -2,33 +2,37 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
+using UnityEngine;
 using VContainer.Unity;
 
-// 협동 치트 소환: 고른 헌터를 최대 레벨로 서버가 첫 빈 칸에 놓는다 (비용 없음). 화면은 일반 소환 이벤트로 그려진다
+// 협동 치트 소환: 패널이 열려 있는 동안 내 구역 빈 칸을 누르면 고른 헌터를 최대 레벨로 그 칸에 놓는다 (비용 없음).
+// 화면은 일반 소환 이벤트로 그려진다. 패널이 닫혀 있으면 빈 칸 탭은 일반 소환이다
 public class CheatPresenter : IStartable, IDisposable
 {
-    private const int AnyFreeCell = -1;
+    private const string Hint = "빈 칸을 누르면 소환";
 
     private readonly CheatView _view;
     private readonly ICheatService _cheatService;
     private readonly IGameplayService _gameplayService;
+    private readonly Zone _zone;
     private readonly List<TowerData> _towers = new List<TowerData>();
 
     private int _index;
-    private bool _requesting;
 
-    public CheatPresenter(CheatView view, ICheatService cheatService, IGameplayService gameplayService)
+    public CheatPresenter(CheatView view, ICheatService cheatService, IGameplayService gameplayService, Zone zone)
     {
         _view = view;
         _cheatService = cheatService;
         _gameplayService = gameplayService;
+        _zone = zone;
     }
 
     public void Start()
     {
         _view.PrevClicked += HandlePrev;
         _view.NextClicked += HandleNext;
-        _view.SummonClicked += HandleSummon;
+        _view.PanelVisibilityChanged += HandlePanelVisibilityChanged;
+        _view.SetHint(Hint);
         Refresh();
     }
 
@@ -36,10 +40,18 @@ public class CheatPresenter : IStartable, IDisposable
     {
         _view.PrevClicked -= HandlePrev;
         _view.NextClicked -= HandleNext;
-        _view.SummonClicked -= HandleSummon;
+        _view.PanelVisibilityChanged -= HandlePanelVisibilityChanged;
+        if (_zone != null)
+            _zone.SetEmptyCellOverride(null);
     }
 
-    // 카탈로그는 GameInitiator가 비동기로 읽으므로 누를 때마다 확인한다
+    private void HandlePanelVisibilityChanged(bool visible)
+    {
+        Refresh();
+        _zone.SetEmptyCellOverride(visible ? HandleEmptyCellTapped : null);
+    }
+
+    // 카탈로그는 GameInitiator가 비동기로 읽으므로 쓸 때마다 확인한다
     private bool EnsureTowers()
     {
         if (_towers.Count > 0)
@@ -82,28 +94,21 @@ public class CheatPresenter : IStartable, IDisposable
         _view.SetTowerLabel($"{tower.TowerName} ({tower.Id})");
     }
 
-    private void HandleSummon()
+    private void HandleEmptyCellTapped(Vector2Int cell)
     {
-        if (!EnsureTowers())
-            return;
-
-        Refresh();
-        SummonAsync(_towers[_index].Id).Forget();
+        if (EnsureTowers())
+            SummonAsync(_towers[_index].Id, cell).Forget();
     }
 
-    private async UniTaskVoid SummonAsync(int towerId)
+    private async UniTaskVoid SummonAsync(int towerId, Vector2Int cell)
     {
-        if (_requesting)
-            return;
-
-        _requesting = true;
-        try
+        await _cheatService.RequestAsync(new CheatReq
         {
-            await _cheatService.RequestAsync(new CheatReq { Type = CheatType.SummonHunter, TowerId = towerId, X = AnyFreeCell, Level = TowerLevelService.MaxLevel });
-        }
-        finally
-        {
-            _requesting = false;
-        }
+            Type = CheatType.SummonHunter,
+            TowerId = towerId,
+            X = cell.x,
+            Y = cell.y,
+            Level = TowerLevelService.MaxLevel,
+        });
     }
 }

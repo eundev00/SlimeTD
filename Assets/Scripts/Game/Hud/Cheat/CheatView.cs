@@ -12,11 +12,11 @@ public class CheatView : MonoBehaviour
     [NotNull][SerializeField] private Button _prevButton;
     [NotNull][SerializeField] private Button _nextButton;
     [NotNull][SerializeField] private TMP_Text _towerLabel;
-    [NotNull][SerializeField] private Button _summonButton;
+    [NotNull][SerializeField] private TMP_Text _hintLabel;
 
     public event Action PrevClicked;
     public event Action NextClicked;
-    public event Action SummonClicked;
+    public event Action<bool> PanelVisibilityChanged;
 
     private void Awake()
     {
@@ -29,7 +29,7 @@ public class CheatView : MonoBehaviour
 
     private void Start()
     {
-        if (_openButton == null || _panel == null || _closeButton == null || _prevButton == null || _nextButton == null || _towerLabel == null || _summonButton == null)
+        if (_openButton == null || _panel == null || _closeButton == null || _prevButton == null || _nextButton == null || _towerLabel == null || _hintLabel == null)
         {
             Debug.Log("[CheatView] 연결되지 않은 참조가 있습니다.", this);
             return;
@@ -39,7 +39,6 @@ public class CheatView : MonoBehaviour
         _closeButton.onClick.AddListener(ClosePanel);
         _prevButton.onClick.AddListener(OnPrevClicked);
         _nextButton.onClick.AddListener(OnNextClicked);
-        _summonButton.onClick.AddListener(OnSummonClicked);
     }
 
     private void OnDestroy()
@@ -52,8 +51,6 @@ public class CheatView : MonoBehaviour
             _prevButton.onClick.RemoveListener(OnPrevClicked);
         if (_nextButton != null)
             _nextButton.onClick.RemoveListener(OnNextClicked);
-        if (_summonButton != null)
-            _summonButton.onClick.RemoveListener(OnSummonClicked);
     }
 
     public void SetTowerLabel(string text)
@@ -62,17 +59,28 @@ public class CheatView : MonoBehaviour
             _towerLabel.text = text;
     }
 
+    public void SetHint(string text)
+    {
+        if (_hintLabel != null)
+            _hintLabel.text = text;
+    }
+
     private void TogglePanel()
     {
-        _panel.SetActive(!_panel.activeSelf);
+        SetPanelVisible(!_panel.activeSelf);
     }
 
     private void ClosePanel()
     {
-        _panel.SetActive(false);
+        SetPanelVisible(false);
+    }
+
+    private void SetPanelVisible(bool visible)
+    {
+        _panel.SetActive(visible);
+        PanelVisibilityChanged?.Invoke(visible);
     }
 
     private void OnPrevClicked() => PrevClicked?.Invoke();
     private void OnNextClicked() => NextClicked?.Invoke();
-    private void OnSummonClicked() => SummonClicked?.Invoke();
 }
