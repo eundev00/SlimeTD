@@ -1055,7 +1055,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -34, y: -20}
+  m_AnchoredPosition: {x: -63, y: -20}
   m_SizeDelta: {x: 92, y: 92}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &7683231960819968902
@@ -1070,8 +1070,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79eb97d85e05e84e8cb9f056498146b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudProfileView
-  _namePill: {fileID: 59640654367027005}
+  _namePill: {fileID: 4346987257927625004}
   _name: {fileID: 5884185578793040194}
+  _minPillWidth: 132
+  _pillPadding: 8
 --- !u!1 &1673026252383146295
 GameObject:
   m_ObjectHideFlags: 0
@@ -2146,7 +2148,7 @@ MonoBehaviour:
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 14
+    m_MinSize: 18
     m_MaxSize: 22
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2452,7 +2454,7 @@ MonoBehaviour:
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 14
+    m_MinSize: 18
     m_MaxSize: 22
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -4172,7 +4174,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 34, y: -20}
+  m_AnchoredPosition: {x: 63, y: -20}
   m_SizeDelta: {x: 92, y: 92}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6237691851838562297
@@ -4187,8 +4189,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79eb97d85e05e84e8cb9f056498146b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudProfileView
-  _namePill: {fileID: 6142442836987530183}
+  _namePill: {fileID: 1798681648309645867}
   _name: {fileID: 8034793106680750677}
+  _minPillWidth: 132
+  _pillPadding: 8
 --- !u!1 &7950521180793982871
 GameObject:
   m_ObjectHideFlags: 0
