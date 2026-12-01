@@ -4,7 +4,12 @@ using UnityEngine.UI;
 
 public class SkillSlotItem : MonoBehaviour
 {
+    [NotNull][SerializeField] private Image _background;
+    [NotNull][SerializeField] private Sprite _openSprite;
+    [NotNull][SerializeField] private Sprite _lockedSprite;
     [NotNull][SerializeField] private Image _icon;
+    [NotNull][SerializeField] private Material _lockedIconMaterial;
+    [SerializeField] private Color _lockedIconColor = new Color(1f, 1f, 1f, 0.5f);
     [NotNull][SerializeField] private GameObject _lock;
     [NotNull][SerializeField] private GameObject _upgradeArrow;
     [NotNull][SerializeField] private Button _button;
@@ -35,7 +40,10 @@ public class SkillSlotItem : MonoBehaviour
 
         _icon.sprite = icon;
         _icon.enabled = icon != null;
+        _icon.material = locked ? _lockedIconMaterial : null;
+        _icon.color = locked ? _lockedIconColor : Color.white;
 
+        _background.sprite = locked ? _lockedSprite : _openSprite;
         _lock.SetActive(locked);
         _upgradeArrow.SetActive(hasNextUpgrade);
         _tooltip.SetContent(tooltip);
