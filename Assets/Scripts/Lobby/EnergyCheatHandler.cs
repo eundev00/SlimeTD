@@ -42,7 +42,7 @@ public class EnergyCheatHandler : IStartable, IDisposable
         _requesting = true;
         try
         {
-            await _cheatService.RequestAsync(CheatType.FillEnergy);
+            await _cheatService.RequestAsync(new CheatReq { Type = CheatType.FillEnergy });
         }
         finally
         {

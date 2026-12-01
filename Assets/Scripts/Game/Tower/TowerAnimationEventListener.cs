@@ -10,16 +10,15 @@ public class TowerAnimationEventListener : MonoBehaviour
         _attack = attack;
     }
 
+    // 협동은 판정 없이 시전·타격 프레임만 받는다
+    public event Action CastFrame;
+    public event Action HitFrame;
+
     public void OnAttackCast()
     {
-        if (_attack == null)
-            return;
-
-        _attack.OnAnimationCast();
+        _attack?.OnAnimationCast();
+        CastFrame?.Invoke();
     }
-
-    // 협동은 판정 없이 타격 프레임만 받는다
-    public event Action HitFrame;
 
     public void OnAttackHit()
     {

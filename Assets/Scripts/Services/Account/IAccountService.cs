@@ -31,6 +31,7 @@ public interface IAccountService
     void AddHunterCards(int towerId, int amount);
     void SetBestWave(int wave);
     void ApplyItems(IEnumerable<ItemStack> items);
+    void ApplyHunters(IEnumerable<Hunter> hunters);
     void SetEnergyRecoverAt(long serverMs);
     UniTask RefreshItemsAsync();
     bool TryGetLevelUpCost(int towerId, out int cards, out int coin);

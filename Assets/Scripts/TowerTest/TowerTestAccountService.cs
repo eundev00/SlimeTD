@@ -39,6 +39,8 @@ public class TowerTestAccountService : IAccountService
     public void AddHunterCards(int towerId, int amount) { }
     public void SetBestWave(int wave) { }
     public void ApplyItems(IEnumerable<ItemStack> items) { }
+
+    public void ApplyHunters(IEnumerable<Hunter> hunters) { }
     public void SetEnergyRecoverAt(long serverMs) { }
     public UniTask RefreshItemsAsync() => UniTask.CompletedTask;
 

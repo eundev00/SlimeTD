@@ -31,6 +31,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
     private Vector3 _to;
     private float _fireTick;
     private float _arriveTick;
+    private bool _keepFlying;
 
     private IUpdateSubscriptionService _updateService;
     private IGameObjectPoolService _poolService;
@@ -72,8 +73,9 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
         _updateService.RegisterUpdatable(this);
     }
 
-    // 협동: 판정 없이 서버 틱에 맞춰 도착 지점까지 직선으로 날고, arriveTick에 사라진다 (피해는 서버 이벤트)
-    public void FlyByServerClock(int serverId, Vector3 from, Vector3 to, ICoopBattleClock clock, float fireTick, int arriveTick)
+    // 협동: 판정 없이 서버 틱에 맞춰 도착 지점까지 직선으로 날고, arriveTick에 사라진다 (피해는 서버 이벤트).
+    // keepFlying(관통)이면 도착 지점을 지나 같은 방향·속도로 계속 날다가 서버 projectile_end에서 사라진다
+    public void FlyByServerClock(int serverId, Vector3 from, Vector3 to, ICoopBattleClock clock, float fireTick, int arriveTick, bool keepFlying)
     {
         ServerId = serverId;
         _serverClock = clock;
@@ -81,6 +83,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
         _to = to;
         _fireTick = fireTick;
         _arriveTick = Mathf.Max(arriveTick, fireTick + 1f);
+        _keepFlying = keepFlying;
         _isActive = true;
 
         transform.position = from;
@@ -114,10 +117,18 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
 
         if (_serverClock != null)
         {
-            float t = Mathf.InverseLerp(_fireTick, _arriveTick, _serverClock.Tick);
-            transform.position = Vector3.Lerp(_from, _to, t);
-            if (t >= 1f)
+            float t = Mathf.Max(0f, (_serverClock.Tick - _fireTick) / (_arriveTick - _fireTick));
+            if (!_keepFlying && t >= 1f)
+            {
                 ReturnToPool();
+                return;
+            }
+
+            // 도착 뒤에는 높이를 그대로 두고 바닥 평면 방향으로만 계속 난다 (서버 관통 판정이 바닥 평면이다)
+            var position = Vector3.LerpUnclamped(_from, _to, t);
+            if (t > 1f)
+                position.y = _to.y;
+            transform.position = position;
             return;
         }
 
@@ -190,6 +201,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
         _splashRadius = 0f;
         _hitSlimes.Clear();
         _serverClock = null;
+        _keepFlying = false;
         ServerId = 0;
     }
 

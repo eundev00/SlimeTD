@@ -49,6 +49,10 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     private ProjectileLauncher _launcher;
     private Transform _serverTarget;
     private bool _serverAiming;
+    private string _serverTrigger = ServerAttackTrigger;
+    private bool _serverVfxPending;
+    private readonly List<TowerSkillData> _serverProcs = new List<TowerSkillData>(1);
+    private readonly List<TowerSkillData> _serverTargetProcs = new List<TowerSkillData>(1);
 
     private readonly ReactiveProperty<bool> _isSelected = new ReactiveProperty<bool>(false);
 
@@ -194,6 +198,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
         if (_animationEventListener != null)
         {
             _animationEventListener.SetAttack(null);
+            _animationEventListener.CastFrame -= OnServerCastFrame;
             _animationEventListener.HitFrame -= OnServerHitFrame;
         }
 
@@ -223,16 +228,21 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
         _updateService.RegisterUpdatable(this);
 
         if (_animationEventListener != null)
+        {
+            _animationEventListener.CastFrame += OnServerCastFrame;
             _animationEventListener.HitFrame += OnServerHitFrame;
+        }
     }
 
-    // 타격 프레임이 hit_tick에 오게 남은 시간에 맞춰 모션 속도를 정한다
-    public void PlayServerAttack(Transform target, int hitTick)
+    // 타격 프레임이 hit_tick에 오게 남은 시간에 맞춰 모션 속도를 정한다. 스킬이 발동했으면 그 스킬의 모션과 타점을 쓴다
+    public void PlayServerAttack(Transform target, int hitTick, int skillId)
     {
         if (_serverClock == null || _data == null || _gameOver)
             return;
 
-        float hitDelay = _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _gameplayService.Config.HunterAttackHitDelay;
+        var skill = FindActiveSkill(skillId);
+        float hitDelay = skill != null && skill.AttackHitDelay > 0f ? skill.AttackHitDelay
+            : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _gameplayService.Config.HunterAttackHitDelay;
         float tickSeconds = 1f / _serverClock.TicksPerSecond;
         float remaining = Mathf.Max((hitTick - _serverClock.Tick) * tickSeconds, tickSeconds);
 
@@ -241,11 +251,65 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
+        _serverProcs.Clear();
+        if (skill != null)
+            _serverProcs.Add(skill);
+        _serverVfxPending = _serverProcs.Count > 0 || (_skills != null && _skills.AttackVfxSkills.Count > 0);
+
+        _animator.ResetTrigger(_serverTrigger);
+        _serverTrigger = skill != null && !string.IsNullOrEmpty(skill.AnimTrigger) && _animator.HasParameter(skill.AnimTrigger)
+            ? skill.AnimTrigger
+            : ServerAttackTrigger;
+
         _animator.SetAttackSpeed(hitDelay / remaining);
-        _animator.SetTrigger(ServerAttackTrigger);
+        _animator.SetTrigger(_serverTrigger);
     }
 
-    public Projectile FireServerProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick)
+    // 광역·십자처럼 맞은 슬라임 위치에 띄우는 연출
+    public void PlayServerTargetVfx(int skillId, Vector3 position)
+    {
+        var skill = FindActiveSkill(skillId);
+        if (skill == null || skill.VfxAnchor != VfxAnchor.Target)
+            return;
+
+        _serverTargetProcs.Clear();
+        _serverTargetProcs.Add(skill);
+        _skillVfx.PlayAt(_serverTargetProcs, position, _vfxPlayer);
+    }
+
+    private TowerSkillData FindActiveSkill(int skillId)
+    {
+        if (skillId == 0)
+            return null;
+
+        for (int i = 0; i < _activeSkills.Count; i++)
+        {
+            if (_activeSkills[i].Id == skillId)
+                return _activeSkills[i];
+        }
+
+        Debug.Log($"[BaseTower] 이 헌터의 활성 스킬이 아닙니다: {skillId}", this);
+        return null;
+    }
+
+    // Cast 이벤트가 없는 클립은 타격 때 연출을 띄운다 (싱글과 같은 규칙)
+    private void OnServerCastFrame()
+    {
+        PlayServerSkillVfx();
+    }
+
+    private void PlayServerSkillVfx()
+    {
+        if (!_serverVfxPending)
+            return;
+
+        _serverVfxPending = false;
+        if (_skills != null)
+            _skillVfx.Play(_skills.AttackVfxSkills);
+        _skillVfx.Play(_serverProcs);
+    }
+
+    public Projectile FireServerProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
     {
         OnServerHitFrame();
 
@@ -259,14 +323,15 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
 
         Vector3 from = _launcher.FirePoint.position;
         var target = new Vector3(targetX, targetHeight ?? from.y, targetZ);
-        projectile.FlyByServerClock(projectileId, from, target, _serverClock, fireTick, arriveTick);
+        projectile.FlyByServerClock(projectileId, from, target, _serverClock, fireTick, arriveTick, keepFlying);
         return projectile;
     }
 
     private void OnServerHitFrame()
     {
+        PlayServerSkillVfx();
         _serverAiming = false;
-        _animator.ResetTrigger(ServerAttackTrigger);
+        _animator.ResetTrigger(_serverTrigger);
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(false);
     }

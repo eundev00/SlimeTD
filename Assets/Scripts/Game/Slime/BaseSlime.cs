@@ -51,7 +51,10 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
     private float _stunRemaining;
     private bool _updateRegistered;
     private ICoopBattleClock _serverClock;
-    private int _spawnTick;
+    private int _serverMoveTick;
+    private float _serverMoveDistance;
+    private float _serverSpeedRatio = 1f;
+    private int _serverStunEndTick;
 
     public SlimeStats Stats => _stats;
     public Vector3 Position => transform.position;
@@ -176,11 +179,20 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         RegisterUpdate();
     }
 
-    // 협동: 서버가 이동을 정한다. 위치는 나온 틱부터 지난 틱 × 속도이고, 도착은 서버 이벤트(RemoveByServer)로 끝난다
+    // 협동: 서버가 이동을 정한다. 위치는 마지막 이동 기준(나온 틱 또는 slime_move)부터 지난 틱 × 속도이고, 도착은 서버 이벤트(RemoveByServer)로 끝난다
     public void FollowServerClock(ICoopBattleClock clock, int spawnTick)
     {
         _serverClock = clock;
-        _spawnTick = spawnTick;
+        ApplyServerMove(spawnTick, 0f, 1f, spawnTick);
+    }
+
+    // 감속·기절로 속도가 바뀔 때 서버가 보낸다. 틱 t의 거리 = distance + 틱당 속도 × speedRatio × max(0, t - max(tick, stunEndTick))
+    public void ApplyServerMove(int tick, float distance, float speedRatio, int stunEndTick)
+    {
+        _serverMoveTick = tick;
+        _serverMoveDistance = distance;
+        _serverSpeedRatio = speedRatio;
+        _serverStunEndTick = stunEndTick;
     }
 
     public void RemoveByServer()
@@ -226,8 +238,10 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
 
         if (_serverClock != null)
         {
-            float elapsedTicks = Mathf.Max(0f, _serverClock.Tick - _spawnTick);
-            ApplyPose(elapsedTicks * _data.BaseSpeed / TicksPerSecond);
+            float tick = _serverClock.Tick;
+            float elapsedTicks = Mathf.Max(0f, tick - Mathf.Max(_serverMoveTick, _serverStunEndTick));
+            ApplyPose(_serverMoveDistance + elapsedTicks * _data.BaseSpeed / TicksPerSecond * _serverSpeedRatio);
+            SetStunVfx(tick < _serverStunEndTick);
             return;
         }
 

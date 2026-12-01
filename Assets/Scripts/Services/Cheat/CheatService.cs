@@ -14,22 +14,24 @@ public class CheatService : ICheatService
         _accountService = accountService;
     }
 
-    public async UniTask<ResultCode> RequestAsync(CheatType type)
+    public async UniTask<ResultCode> RequestAsync(CheatReq request)
     {
         if (!_accountService.IsInitialized)
             return ResultCode.NotLoggedIn;
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CheatReq, new CheatReq { Type = type }, MsgId.CheatRes, CheatRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.CheatReq, request, MsgId.CheatRes, CheatRes.Parser);
             if (res.Result == ResultCode.Ok)
             {
                 _accountService.ApplyItems(res.Items);
-                _accountService.SetEnergyRecoverAt(res.EnergyRecoverAtMs);
+                _accountService.ApplyHunters(res.Hunters);
+                if (request.Type == CheatType.FillEnergy)
+                    _accountService.SetEnergyRecoverAt(res.EnergyRecoverAtMs);
             }
             else
             {
-                Debug.Log($"[CheatService] 치트 실패: {type}, {res.Result}");
+                Debug.Log($"[CheatService] 치트 실패: {request.Type}, {res.Result}");
             }
 
             return res.Result;

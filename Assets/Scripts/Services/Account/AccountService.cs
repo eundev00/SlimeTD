@@ -188,6 +188,12 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
+    public void ApplyHunters(IEnumerable<Hunter> hunters)
+    {
+        foreach (var hunter in hunters)
+            ApplyHunter(hunter);
+    }
+
     private void ApplyHunter(Hunter record)
     {
         if (record == null || !_huntersById.TryGetValue(record.TowerId, out var hunter))

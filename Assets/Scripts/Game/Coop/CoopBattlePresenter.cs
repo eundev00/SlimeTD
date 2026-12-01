@@ -6,7 +6,7 @@ using Services.UpdateService;
 using SlimeTD.Protocol;
 using UnityEngine;
 
-// 협동 화면: 서버 이벤트를 그 틱이 되면 적용한다 (웨이브 표시, 슬라임 등장·도착, 라이프, 헌터 소환·합성·공격, 투사체, 피해·처치, 골드, 끝)
+// 협동 화면: 서버 이벤트를 그 틱이 되면 적용한다 (웨이브 표시, 슬라임 등장·도착, 라이프, 헌터 소환·합성·공격·스킬, 투사체·관통, 피해·처치, 감속·기절 이동, 골드, 끝)
 public class CoopBattlePresenter : IUpdatable, IDisposable
 {
     private readonly ICoopBattleService _coopBattleService;
@@ -19,6 +19,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
 
     private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
+    private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
     private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
 
     private WaveSpawner _spawner;
@@ -147,7 +148,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             case CoopBattleEvent.KindOneofCase.HunterAttack:
                 var attack = battleEvent.HunterAttack;
                 if (_hunters.TryGetValue(attack.HunterId, out var attacker))
-                    attacker.Tower.PlayServerAttack(_slimes.TryGetValue(attack.SlimeId, out var attackTarget) ? attackTarget.transform : null, attack.HitTick);
+                    attacker.Tower.PlayServerAttack(_slimes.TryGetValue(attack.SlimeId, out var attackTarget) ? attackTarget.transform : null, attack.HitTick, attack.SkillId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileFire:
@@ -157,7 +158,28 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             case CoopBattleEvent.KindOneofCase.SlimeDamage:
                 ApplyDamage(battleEvent.SlimeDamage);
                 break;
+
+            case CoopBattleEvent.KindOneofCase.SlimeMove:
+                var move = battleEvent.SlimeMove;
+                if (_slimes.TryGetValue(move.SlimeId, out var moved))
+                    moved.ApplyServerMove(battleEvent.Tick, move.Distance, move.SpeedRatio, move.StunEndTick);
+                break;
+
+            case CoopBattleEvent.KindOneofCase.ProjectileEnd:
+                ReleaseProjectile(battleEvent.ProjectileEnd.ProjectileId);
+                break;
         }
+    }
+
+    private void ReleaseProjectile(int projectileId)
+    {
+        _piercingProjectiles.Remove(projectileId);
+        if (!_projectiles.TryGetValue(projectileId, out var projectile))
+            return;
+
+        _projectiles.Remove(projectileId);
+        if (projectile != null && projectile.ServerId == projectileId)
+            projectile.Release();
     }
 
     private void Fire(CoopProjectileFire fire, int tick)
@@ -167,22 +189,27 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
 
         // 서버 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
         float? height = _slimes.TryGetValue(fire.SlimeId, out var target) ? target.BodyCenter.y : null;
-        var projectile = hunter.Tower.FireServerProjectile(fire.ProjectileId, fire.TargetX, fire.TargetZ, height, tick, fire.ArriveTick);
-        if (projectile != null)
-            _projectiles[fire.ProjectileId] = projectile;
+        bool piercing = fire.Pierce > 0;
+        var projectile = hunter.Tower.FireServerProjectile(fire.ProjectileId, fire.TargetX, fire.TargetZ, height, tick, fire.ArriveTick, piercing);
+        if (projectile == null)
+            return;
+
+        _projectiles[fire.ProjectileId] = projectile;
+        if (piercing)
+            _piercingProjectiles.Add(fire.ProjectileId);
     }
 
     private void ApplyDamage(CoopSlimeDamage damage)
     {
-        if (damage.ProjectileId != 0 && _projectiles.TryGetValue(damage.ProjectileId, out var projectile))
-        {
-            _projectiles.Remove(damage.ProjectileId);
-            if (projectile != null && projectile.ServerId == damage.ProjectileId)
-                projectile.Release();
-        }
+        // 관통 투사체는 맞혀도 계속 날고 projectile_end에서 사라진다
+        if (damage.ProjectileId != 0 && !_piercingProjectiles.Contains(damage.ProjectileId))
+            ReleaseProjectile(damage.ProjectileId);
 
         if (!_slimes.TryGetValue(damage.SlimeId, out var slime))
             return;
+
+        if (damage.SkillId != 0 && _hunters.TryGetValue(damage.HunterId, out var hunter) && hunter.Tower != null)
+            hunter.Tower.PlayServerTargetVfx(damage.SkillId, slime.BodyCenter);
 
         if (damage.Health <= 0)
             _slimes.Remove(damage.SlimeId);
@@ -259,6 +286,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
         _slimes.Clear();
         _hunters.Clear();
         _projectiles.Clear();
+        _piercingProjectiles.Clear();
 
         foreach (var board in _teammateBoards.Values)
             board.Dispose();
