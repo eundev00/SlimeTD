@@ -29,10 +29,14 @@ public abstract class AttackBehaviourBase : IAttackBehaviour
         Context = context;
     }
 
+    // 확인 주기보다 짧게 넘친 시간은 다음 간격으로 이어 간다 (버리면 간격이 주기 단위로 올림돼 작은 공속 보너스가 사라진다).
+    // 준비된 뒤 공격하지 못하고 한 주기가 지나면 넘친 시간을 버린다 (공격 시작부터 다음 공격 시작까지가 간격)
     public void Tick(float deltaTime)
     {
         if (_remainingCooldown > 0f)
             _remainingCooldown -= deltaTime;
+        else
+            _remainingCooldown = 0f;
     }
 
     public void DelayNextAttack(float seconds)
@@ -46,7 +50,7 @@ public abstract class AttackBehaviourBase : IAttackBehaviour
         var stats = Context.Stats;
 
         // 간격은 공격 시작부터 다음 공격 시작까지다 (서버와 같은 규칙)
-        _remainingCooldown = stats.AttackInterval / stats.AttackSpeed.Value;
+        _remainingCooldown += stats.AttackInterval / stats.AttackSpeed.Value;
 
         _pendingTarget = target;
         _hasPendingTarget = true;
