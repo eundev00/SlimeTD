@@ -19,8 +19,7 @@ CheatView                       협동 씬만. 치트 버튼과 패널
 
 | 프리팹 | 위치 |
 |---|---|
-| `GameHud`, `TowerAction`, `BossWarning` | `Assets/Prefabs/Game/UI/Hud/` |
-| `Toast` | `Assets/Prefabs/Common/` ([팝업 시스템](슬라임TD_팝업시스템.md)의 토스트) |
+| `GameHud`, `TowerAction`, `BossWarning`, `GameToast` | `Assets/Prefabs/Game/UI/Hud/` (토스트 규칙은 [팝업 시스템](슬라임TD_팝업시스템.md)의 인게임 토스트) |
 
 두 씬이 프리팹 인스턴스를 쓰므로 HUD 수정은 프리팹 하나만 고친다. 협동에만 있는 것(판매 버튼 동작, 치트 화면)은 코드에서 협동일 때만 켠다.
 
@@ -45,7 +44,7 @@ CheatView                       협동 씬만. 치트 버튼과 패널
 
 - 웨이브 시작: "**웨이브 N** 시작!". 그 웨이브에 보스 슬라임(`BossSlimeData`)이 있으면 대신 보스 출현 경고를 띄운다 (10의 배수로 판단하지 않는다)
 - 골드 부족: "**골드**가 부족합니다". 싱글은 소환 전 `TowerSpawner.CanAffordSummon`, 협동은 서버가 `NOT_ENOUGH_GOLD`로 거절했을 때
-- 보스 출현 경고 (`BossWarningView`, 두 씬의 `Overlay`에 배치): LayerLab 데모 `Play_Warning_Boss`의 띠를 `Art/UI/Game/BossWarning/`에 복사해 쓴다. 화면 폭 꽉(0.83배, 높이 약 220), 위에서 290, 해골 + "보스 출현!"(#FF8484, 외곽선 #4A0812). 화면 가장자리 검정 그림자 두 장, 띠 위아래 그림자. 띠가 위아래로 펼쳐지며 나타나 1.6초 유지
+- 보스 출현 경고 (`BossWarningView`, 두 씬의 `Overlay`에 배치): LayerLab 데모 `Play_Warning_Boss`의 띠를 `Art/UI/Game/BossWarning/`에 복사해 쓴다. 화면 폭 꽉(0.83배, 높이 약 220), 위에서 290, 해골 + "보스 출현!"(#FF8484, 외곽선 #4A0812). 화면 가장자리 검정 그림자 두 장, 띠 위아래 그림자. 띠가 위아래로 펼쳐지며 나타나 1.6초 유지 (`FadeInOut`, [팝업 시스템](슬라임TD_팝업시스템.md))
 
 ## 치트 화면 (`CheatView`, `CheatPresenter`, 협동 씬)
 

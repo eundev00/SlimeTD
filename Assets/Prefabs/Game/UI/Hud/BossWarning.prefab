@@ -598,6 +598,7 @@ GameObject:
   - component: {fileID: 8896821636946810142}
   - component: {fileID: 4593292526299665700}
   - component: {fileID: 2764985380539204605}
+  - component: {fileID: 1688319463077471267}
   m_Layer: 0
   m_Name: BossWarning
   m_TagString: Untagged
@@ -651,12 +652,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16ee4c74343e8f04ca7de27e32969390, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossWarningView
-  _group: {fileID: 4593292526299665700}
-  _band: {fileID: 1458518739749003707}
+  _fadeInOut: {fileID: 1688319463077471267}
   _message: {fileID: 3295825648283982798}
-  _fadeInSeconds: 0.2
   _holdSeconds: 1.6
-  _fadeOutSeconds: 0.4
+--- !u!114 &1688319463077471267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6758435016423072639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b2dc252c6642a743900a974627c74d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiShowHide
+  _group: {fileID: 4593292526299665700}
+  _scaleTarget: {fileID: 1458518739749003707}
+  _scaleMode: 2
+  _showSeconds: 0.3
+  _hideSeconds: 0.4
+  _scaleEase: 27
 --- !u!1 &7281676079967766531
 GameObject:
   m_ObjectHideFlags: 0

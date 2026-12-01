@@ -1,4 +1,4 @@
-﻿using Services.PoolService;
+using Services.PoolService;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -36,7 +36,7 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterInstance(_popupRoot);
         builder.RegisterEntryPoint<PopupService>();
-        builder.Register<ToastService>(Lifetime.Singleton).As<IToastService>().WithParameter(_overlayRoot);
+        builder.Register<GameToastService>(Lifetime.Singleton).As<IGameToastService>().WithParameter(_overlayRoot);
 
         builder.RegisterComponentInHierarchy<TowerActionView>();
         builder.RegisterEntryPoint<TowerActionPresenter>();

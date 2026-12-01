@@ -38,16 +38,23 @@ Addressables
 - 팝업이 열려도 게임은 멈추지 않는다. 딤의 레이캐스트가 팝업 아래 터치(타워 소환/선택)를 막는다
 - 백키(Escape / 안드로이드 Back): 맨 위 팝업의 `OnBackPressed` 호출. 기본은 닫기, 연출 중에는 무시
 
-## 토스트 (공용)
+## 인게임 토스트
 
-짧은 알림 문구. 로비·싱글·협동이 같은 코드와 프리팹을 쓴다.
+짧은 알림 문구. 싱글·협동 게임 씬 전용이다 (로비 토스트는 따로 만든다).
 
-- `IToastService.Show(message)` (`Scripts/Common/Toast`). 씬 스코프(`LobbyLifetimeScope`, `GameLifetimeScope`)에 `ToastService`를 `WithParameter(_overlayRoot)`로 등록한다
-- 프리팹 `Assets/Prefabs/Common/Toast.prefab`(`PrefabKeys.Toast`)을 처음 띄울 때 씬 캔버스의 **`Overlay`**에 만든다. `Overlay`는 `PopupRoot` 바로 다음 형제라서 **토스트가 팝업보다 위에** 뜬다. 팝업 루트에 만들지 않는다
-- 모양: LayerLab `ToastMessage_03`을 복사한 `Art/UI/Common/Toast_Bg.png`를 검정으로 칠함(1085×163), Pretendard ExtraBold 40 흰색, 화면 위에서 330. 레이캐스트를 막지 않는다
-- 0.15초 나타남 → 1.4초 유지 → 0.3초 사라짐 (`ToastView` 인스펙터). 떠 있을 때 새 토스트가 오면 글자만 바꾸고 시간을 다시 센다
-- 강조색은 `ToastText.Warning`(#FF6B5B), `ToastText.Highlight`(#FFD84D)로 리치 텍스트를 만든다
-- 인게임 문구는 `GameToastMessages`(`Scripts/Game/Hud/Toast`, TMP 글자 정리 대상 폴더). 사용처와 보스 출현 경고는 [인게임 UI](슬라임TD_인게임UI.md)
+- `IGameToastService.Show(message)` (`Scripts/Game/Hud/Toast`). `GameLifetimeScope`에 `GameToastService`를 `WithParameter(_overlayRoot)`로 등록한다
+- 프리팹 `Assets/Prefabs/Game/UI/Hud/GameToast.prefab`(`PrefabKeys.GameToast`)을 처음 띄울 때 씬 캔버스의 **`Overlay`**에 만든다. `Overlay`는 `PopupRoot` 바로 다음 형제라서 **토스트가 팝업보다 위에** 뜬다. 팝업 루트에 만들지 않는다
+- 배경은 LayerLab `ToastMessage_03`을 복사한 `Art/UI/Game/GameToast_Bg.png`. 레이캐스트를 막지 않는다
+- 0.15초 나타남 → 1.4초 유지 → 0.3초 사라짐. 나타남·사라짐은 공통 컴포넌트 `FadeInOut`(인스펙터), 유지 시간은 `GameToastView`. 떠 있을 때 새 토스트가 오면 글자만 바꾸고 시간을 다시 센다
+
+### `FadeInOut` (공통 나타남·사라짐)
+
+- `Scripts/Common/FadeInOut.cs`. 가벼운 UI 나타남·사라짐은 Animator 대신 이 컴포넌트(DOTween, 실제 시간 기준)로 한다. 팝업의 Open/Close는 Animator 그대로
+- 인스펙터: `CanvasGroup`, 크기 연출 대상과 방식(`None` 페이드만 / `Uniform` 0에서 커짐 / `Vertical` 위아래로 펼침), 나타남·사라짐 시간, 크기 연출 Ease
+- 코드: `Show()`, `ShowFor(유지 시간)`, `Hide()`, `HideImmediate()`. 진행 중에 다시 부르면 끊고 새로 시작한다
+- 쓰는 곳: `GameToast`(페이드), `BossWarning`(띠 `Vertical`, 0.3초 나타남 · 1.6초 유지 · 0.4초 사라짐)
+- 강조색은 `GameToastText.Warning`(#FF6B5B), `GameToastText.Highlight`(#FFD84D)로 리치 텍스트를 만든다
+- 문구는 `GameToastMessages`(TMP 글자 정리 대상 폴더). 사용처와 보스 출현 경고는 [인게임 UI](슬라임TD_인게임UI.md)
 
 ## 애니메이터
 

@@ -12,7 +12,6 @@ LobbyScene
 LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
  ├─ LobbyProfileView            프로필 닉네임
- ├─ ToastService                공용 토스트 (_overlayRoot)
  ├─ BattleView + BattlePresenter (EntryPoint)            전투 시작 버튼 → 게임 씬 전환
  ├─ WaveScrollView + WaveScrollPresenter (EntryPoint)    최고 웨이브 → 웨이브 맵
  ├─ PopupService (EntryPoint)   로비 팝업

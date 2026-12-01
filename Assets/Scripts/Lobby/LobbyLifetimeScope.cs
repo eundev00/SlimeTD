@@ -5,7 +5,6 @@ using VContainer.Unity;
 public class LobbyLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
-    [SerializeField] private RectTransform _overlayRoot;
     [SerializeField] private StageData _stage;
 
     protected override void Configure(IContainerBuilder builder)
@@ -24,7 +23,6 @@ public class LobbyLifetimeScope : LifetimeScope
 
         builder.RegisterInstance(_popupRoot);
         builder.RegisterEntryPoint<PopupService>();
-        builder.Register<ToastService>(Lifetime.Singleton).As<IToastService>().WithParameter(_overlayRoot);
 
         builder.RegisterComponentInHierarchy<HunterCardView>();
         builder.RegisterEntryPoint<HunterCardPresenter>();

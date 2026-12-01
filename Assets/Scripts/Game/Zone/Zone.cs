@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UniRx;
@@ -18,7 +18,7 @@ public class Zone : MonoBehaviour
     private ISingleBattleService _singleBattleService;
     private ICoopBattleService _coopBattleService;
     private ITowerPrefabProvider _prefabProvider;
-    private IToastService _toastService;
+    private IGameToastService _toastService;
     private ISubscriber<TowerSpawnRequestedEvent> _spawnRequestedSubscriber;
 
     private TowerCells _towerCells;
@@ -40,7 +40,7 @@ public class Zone : MonoBehaviour
         ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService,
         ITowerPrefabProvider prefabProvider,
-        IToastService toastService)
+        IGameToastService toastService)
     {
         _toastService = toastService;
         _singleBattleService = singleBattleService;
