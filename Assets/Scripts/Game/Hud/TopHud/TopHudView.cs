@@ -37,14 +37,17 @@ public class TopHudView : MonoBehaviour
             _lobbyButton.interactable = interactable;
     }
 
-    public void SetProfiles(string myName, bool hasTeammate, string teammateName)
+    public void SetProfiles(bool visible, string myName, string teammateName)
     {
         if (_myProfile != null)
+        {
+            _myProfile.SetVisible(visible);
             _myProfile.SetName(myName);
+        }
 
         if (_teammateProfile != null)
         {
-            _teammateProfile.SetVisible(hasTeammate);
+            _teammateProfile.SetVisible(visible);
             _teammateProfile.SetName(teammateName);
         }
     }

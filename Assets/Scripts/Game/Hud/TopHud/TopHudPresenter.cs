@@ -25,7 +25,7 @@ public class TopHudPresenter : IStartable, IDisposable
     public void Start()
     {
         _view.LobbyButtonClicked += HandleLobbyButtonClicked;
-        _view.SetProfiles(_accountService.Nickname.Value, _coopBattleService.HasBattle, FindTeammateNickname());
+        _view.SetProfiles(_coopBattleService.HasBattle, _accountService.Nickname.Value, FindTeammateNickname());
 
         var info = _gameplayService.Info;
 
