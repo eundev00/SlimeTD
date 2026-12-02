@@ -27,5 +27,6 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.RegisterMessageBroker<GameProgressEvent>(options);
         builder.RegisterMessageBroker<TowerSpawnRequestedEvent>(options);
         builder.RegisterMessageBroker<CurrencyViewClickedEvent>(options);
+        builder.RegisterMessageBroker<HunterGoldGainedEvent>(options);
     }
 }

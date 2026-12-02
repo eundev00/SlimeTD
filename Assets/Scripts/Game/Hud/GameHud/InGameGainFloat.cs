@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -12,7 +13,7 @@ public class InGameGainFloat : MonoBehaviour
 
     public bool IsPlaying => _sequence != null && _sequence.IsActive() && _sequence.IsPlaying();
 
-    public void Play(int amount, float riseDistance, float seconds, float fadeInSeconds, float fadeOutSeconds)
+    public void Play(int amount, Vector2 start, float riseDistance, float seconds, float fadeInSeconds, float fadeOutSeconds, Action<InGameGainFloat> finished = null)
     {
         if (_rect == null || _group == null || _amount == null)
         {
@@ -22,17 +23,21 @@ public class InGameGainFloat : MonoBehaviour
 
         _sequence?.Kill();
         _amount.text = $"+{amount}";
-        _rect.anchoredPosition = Vector2.zero;
+        _rect.anchoredPosition = start;
         _group.alpha = 0f;
         gameObject.SetActive(true);
         _rect.SetAsLastSibling();
 
         _sequence = DOTween.Sequence()
             .SetUpdate(true)
-            .Append(_rect.DOAnchorPosY(riseDistance, seconds).SetEase(Ease.OutCubic))
+            .Append(_rect.DOAnchorPosY(start.y + riseDistance, seconds).SetEase(Ease.OutCubic))
             .Insert(0f, _group.DOFade(1f, fadeInSeconds))
             .Insert(seconds - fadeOutSeconds, _group.DOFade(0f, fadeOutSeconds))
-            .OnComplete(() => gameObject.SetActive(false));
+            .OnComplete(() =>
+            {
+                gameObject.SetActive(false);
+                finished?.Invoke(this);
+            });
     }
 
     public void Stop()

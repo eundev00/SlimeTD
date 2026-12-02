@@ -38,7 +38,7 @@ public class InGameGainView : MonoBehaviour
         }
 
         Pulse();
-        NextFloat().Play(amount, _riseDistance, _floatSeconds, _fadeInSeconds, _fadeOutSeconds);
+        NextFloat().Play(amount, Vector2.zero, _riseDistance, _floatSeconds, _fadeInSeconds, _fadeOutSeconds);
     }
 
     private void Pulse()

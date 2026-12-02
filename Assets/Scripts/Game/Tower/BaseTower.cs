@@ -34,6 +34,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     private IGameplayService _gameplayService;
     private IResourceLoadService _resourceLoadService;
     private IVfxPlayer _vfxPlayer;
+    private IPublisher<HunterGoldGainedEvent> _goldGainedPublisher;
     private TowerSkillController _skills;
     private readonly TowerSkillVfx _skillVfx = new TowerSkillVfx();
     private readonly List<TowerSkillData> _activeSkills = new List<TowerSkillData>();
@@ -75,7 +76,11 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     IGameObjectPoolService ITowerContext.Pool => _poolService;
     TowerAnimator ITowerContext.Animator => _animator;
     TowerSkillController ITowerContext.Skills => _skills;
-    void ITowerContext.AddGold(int amount) => _gameplayService.AddSkillGold(amount, Cell);
+    void ITowerContext.AddGold(int amount)
+    {
+        _gameplayService.AddSkillGold(amount, Cell);
+        PublishGoldGained(amount);
+    }
     void ITowerContext.PlaySkillVfx(IReadOnlyList<TowerSkillData> skills) => _skillVfx.Play(skills);
     void ITowerContext.PlayTargetVfx(IReadOnlyList<TowerSkillData> skills, Vector3 position) => _skillVfx.PlayAt(skills, position, _vfxPlayer);
 
@@ -89,9 +94,11 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
         ITowerLevelService levelService,
         IGameplayService gameplayService,
         IResourceLoadService resourceLoadService,
-        IVfxPlayer vfxPlayer)
+        IVfxPlayer vfxPlayer,
+        IPublisher<HunterGoldGainedEvent> goldGainedPublisher)
     {
         _vfxPlayer = vfxPlayer;
+        _goldGainedPublisher = goldGainedPublisher;
         _updateService = updateService;
         _poolService = poolService;
         _gameProgressSubscriber = gameProgressSubscriber;
@@ -263,6 +270,44 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
 
         _animator.SetAttackSpeed(hitDelay / remaining);
         _animator.SetTrigger(_serverTrigger);
+
+        // 골드는 서버가 gold_change로 주고, 여기서는 누가 벌었는지만 보여 준다
+        if (skill != null)
+            PublishGoldGained(SumGoldGain(skill));
+    }
+
+    private static int SumGoldGain(TowerSkillData skill)
+    {
+        int gold = 0;
+        var effects = skill.Effects;
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i].Type == SkillEffectType.GoldGain)
+                gold += Mathf.RoundToInt(effects[i].Value);
+        }
+        return gold;
+    }
+
+    private void PublishGoldGained(int amount)
+    {
+        if (amount <= 0 || _goldGainedPublisher == null)
+            return;
+
+        _goldGainedPublisher.Publish(new HunterGoldGainedEvent(GetBodyBounds(), amount));
+    }
+
+    private Bounds GetBodyBounds()
+    {
+        var bounds = new Bounds(transform.position, Vector3.zero);
+        foreach (var r in GetComponentsInChildren<Renderer>())
+        {
+            // 범위 표시·스킬 연출은 파티클이라 모델만 남는다
+            if (!(r is SkinnedMeshRenderer) && !(r is MeshRenderer))
+                continue;
+
+            bounds.Encapsulate(r.bounds);
+        }
+        return bounds;
     }
 
     // 광역·십자처럼 맞은 슬라임 위치에 띄우는 연출

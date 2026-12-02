@@ -42,6 +42,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<TowerActionPresenter>();
 
         builder.RegisterComponentInHierarchy<DamageTextSpawner>();
+        builder.RegisterComponentInHierarchy<HunterGainFloatSpawner>();
         builder.RegisterComponentInHierarchy<BossWarningView>();
         builder.RegisterEntryPoint<GameToastPresenter>();
 

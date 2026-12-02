@@ -29,6 +29,7 @@ public class TowerTestLifetimeScope : LifetimeScope
         builder.RegisterMessageBroker<GameProgressEvent>(options);
         builder.RegisterMessageBroker<TowerSpawnRequestedEvent>(options);
         builder.RegisterMessageBroker<CurrencyViewClickedEvent>(options);
+        builder.RegisterMessageBroker<HunterGoldGainedEvent>(options);
 
         builder.Register<GameObjectPoolService>(Lifetime.Scoped).As<IGameObjectPoolService>();
         builder.Register<VfxPlayer>(Lifetime.Scoped).As<IVfxPlayer>();
@@ -39,6 +40,7 @@ public class TowerTestLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<PopupService>();
 
         builder.RegisterComponentInHierarchy<DamageTextSpawner>();
+        builder.RegisterComponentInHierarchy<HunterGainFloatSpawner>();
         builder.RegisterComponentInHierarchy<TowerTestSpawner>();
         builder.RegisterEntryPoint<TowerTestInitiator>();
 
