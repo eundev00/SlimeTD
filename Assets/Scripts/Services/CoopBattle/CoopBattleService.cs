@@ -119,9 +119,9 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
         try
         {
+            Debug.Log($"[CoopBattleService] 합성 요청 보냄 CoopBattleMergeReq ({x}, {y})");
             var res = await _connection.RequestAsync(MsgId.CoopBattleMergeReq, new CoopBattleMergeReq { X = x, Y = y }, MsgId.CoopBattleMergeRes, CoopBattleMergeRes.Parser);
-            if (res.Result != ResultCode.Ok)
-                Debug.Log($"[CoopBattleService] 합성 실패 ({x}, {y}): {res.Result}");
+            Debug.Log($"[CoopBattleService] 합성 응답 CoopBattleMergeRes ({x}, {y}): {res.Result}");
             return res.Result;
         }
         catch (Exception e)
@@ -134,13 +134,16 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     public async UniTask<ResultCode> SellAsync(int x, int y)
     {
         if (!HasBattle)
+        {
+            Debug.Log("[CoopBattleService] 판매 요청 안 보냄: 진행 중인 협동 전투가 없습니다.");
             return ResultCode.NotFound;
+        }
 
         try
         {
+            Debug.Log($"[CoopBattleService] 판매 요청 보냄 CoopBattleSellReq ({x}, {y})");
             var res = await _connection.RequestAsync(MsgId.CoopBattleSellReq, new CoopBattleSellReq { X = x, Y = y }, MsgId.CoopBattleSellRes, CoopBattleSellRes.Parser);
-            if (res.Result != ResultCode.Ok)
-                Debug.Log($"[CoopBattleService] 판매 실패 ({x}, {y}): {res.Result}");
+            Debug.Log($"[CoopBattleService] 판매 응답 CoopBattleSellRes ({x}, {y}): {res.Result}");
             return res.Result;
         }
         catch (Exception e)

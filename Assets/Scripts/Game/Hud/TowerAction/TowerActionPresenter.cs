@@ -117,6 +117,7 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
 
     private void HandleMergeButtonClicked()
     {
+        Debug.Log($"[TowerActionPresenter] 합성 버튼 클릭: {DescribeSelected()}");
         if (_selected == null)
             return;
 
@@ -131,6 +132,7 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
 
     private void HandleSellButtonClicked()
     {
+        Debug.Log($"[TowerActionPresenter] 판매 버튼 클릭: {DescribeSelected()}");
         if (_selected == null)
             return;
 
@@ -138,6 +140,13 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         _view.SetSellButtonInteractable(false);
         if (_zone.TrySell(_selected))
             _inputHandler.ClearSelectedTower();
+    }
+
+    private string DescribeSelected()
+    {
+        return _selected is BaseTower tower && tower != null && tower.Data != null
+            ? $"{tower.Data.CodeName} (SpawnId {tower.SpawnId})"
+            : "선택된 헌터 없음";
     }
 
     private async UniTaskVoid LoadItemCatalogAsync()

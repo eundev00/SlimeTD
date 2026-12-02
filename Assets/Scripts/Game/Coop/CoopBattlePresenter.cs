@@ -149,7 +149,9 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
                 break;
 
             case CoopBattleEvent.KindOneofCase.HunterSell:
-                RemoveHunter(battleEvent.HunterSell.HunterId);
+                var sell = battleEvent.HunterSell;
+                Debug.Log($"[CoopBattlePresenter] 판매 이벤트 hunter_sell: slot {sell.Slot}, hunterId {sell.HunterId}, 보상 {sell.ItemId}×{sell.Amount}, 화면에 있음 {_hunters.ContainsKey(sell.HunterId)}");
+                RemoveHunter(sell.HunterId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.HunterAttack:

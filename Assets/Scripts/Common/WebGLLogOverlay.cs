@@ -1,12 +1,12 @@
-#if UNITY_WEBGL && DEVELOPMENT_BUILD
+#if UNITY_WEBGL && !UNITY_EDITOR
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-// iOS Safari는 PC 없이 콘솔을 볼 수 없어서, WebGL 개발 빌드(-Dev)에서만 화면에 로그 창을 띄운다.
+// iOS Safari는 PC 없이 콘솔을 볼 수 없어서, WebGL 빌드에서 화면에 로그 창을 띄운다.
 public class WebGLLogOverlay : MonoBehaviour
 {
-    private const int MaxLines = 200;
+    private const int MaxLines = 500;
 
     private readonly Queue<string> _lines = new Queue<string>();
     private readonly StringBuilder _builder = new StringBuilder();
@@ -59,7 +59,8 @@ public class WebGLLogOverlay : MonoBehaviour
         float height = Screen.height / scale;
 
         string label = _errorCount > 0 ? $"LOG ({_errorCount})" : "LOG";
-        if (GUI.Button(new Rect(width - 110f, 8f, 100f, 36f), label))
+        var logButton = new Rect(width - 110f, height - 44f, 100f, 36f);
+        if (GUI.Button(logButton, label))
             _open = !_open;
 
         if (!_open)
@@ -68,7 +69,8 @@ public class WebGLLogOverlay : MonoBehaviour
         if (_textStyle == null)
             _textStyle = new GUIStyle(GUI.skin.label) { richText = true, wordWrap = true, fontSize = 12 };
 
-        var area = new Rect(8f, 52f, width - 16f, height * 0.55f);
+        float areaHeight = height * 0.55f;
+        var area = new Rect(8f, logButton.y - 8f - areaHeight, width - 16f, areaHeight);
         GUI.Box(area, GUIContent.none);
         GUILayout.BeginArea(area);
         _scroll = GUILayout.BeginScrollView(_scroll);
@@ -76,7 +78,7 @@ public class WebGLLogOverlay : MonoBehaviour
         GUILayout.EndScrollView();
         GUILayout.EndArea();
 
-        if (GUI.Button(new Rect(8f, area.yMax + 6f, 100f, 32f), "Clear"))
+        if (GUI.Button(new Rect(logButton.x - 110f, logButton.y, 100f, 36f), "Clear"))
         {
             _lines.Clear();
             _text = string.Empty;

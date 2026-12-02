@@ -11,6 +11,8 @@ public class GameplayHudView : MonoBehaviour
     [SerializeField] private Color _affordableCostColor = Color.white;
     [SerializeField] private Color _unaffordableCostColor = new Color(1f, 0.42f, 0.42f);
     [SerializeField] private Button _testSummonButton;
+    [SerializeField] private InGameGainView _goldGain;
+    [SerializeField] private InGameGainView _jellyGain;
 
     public event Action TestSummonButtonClicked;
 
@@ -49,6 +51,18 @@ public class GameplayHudView : MonoBehaviour
     {
         if (_jellyText != null)
             _jellyText.text = jelly.ToString();
+    }
+
+    public void ShowGoldGain(int amount)
+    {
+        if (_goldGain != null)
+            _goldGain.Show(amount);
+    }
+
+    public void ShowJellyGain(int amount)
+    {
+        if (_jellyGain != null)
+            _jellyGain.Show(amount);
     }
 
     public void SetSummonCost(int cost)

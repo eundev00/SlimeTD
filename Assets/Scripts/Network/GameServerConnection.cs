@@ -72,10 +72,13 @@ public class GameServerConnection : IGameServerConnection, IDisposable
 
         var source = new UniTaskCompletionSource<byte[]>();
         _pending.Enqueue((responseId, source));
+        Debug.Log($"[GameServerConnection] 보냄 {requestId} {request}");
         _transport.Send(ServerFrameCodec.Encode(requestId, request));
 
         byte[] body = await source.Task;
-        return parser.ParseFrom(body);
+        var response = parser.ParseFrom(body);
+        Debug.Log($"[GameServerConnection] 받음 {responseId} {response}");
+        return response;
     }
 
     private void OnReceived(byte[] data, int length)
@@ -111,7 +114,12 @@ public class GameServerConnection : IGameServerConnection, IDisposable
     public IObservable<TMessage> ObserveNotification<TMessage>(MsgId id, MessageParser<TMessage> parser)
         where TMessage : IMessage<TMessage>
     {
-        return _notifications.Where(n => n.Id == id).Select(n => parser.ParseFrom(n.Body));
+        return _notifications.Where(n => n.Id == id).Select(n =>
+        {
+            var message = parser.ParseFrom(n.Body);
+            Debug.Log($"[GameServerConnection] 받음 알림 {id} {message}");
+            return message;
+        });
     }
 
     private static HashSet<MsgId> CollectNotificationIds()

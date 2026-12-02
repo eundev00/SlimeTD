@@ -9,18 +9,24 @@ public class GameplayHudPresenter : IStartable, IDisposable
     private readonly IGameplayService _gameplayService;
     private readonly ICoopBattleService _coopBattleService;
     private readonly IPublisher<TowerSpawnRequestedEvent> _spawnRequestedPublisher;
+    private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
+
+    // 시작 재화를 채우는 것은 획득 연출을 띄우지 않는다
+    private bool _waveStarted;
 
     public GameplayHudPresenter(
         GameplayHudView view,
         IGameplayService gameplayService,
         ICoopBattleService coopBattleService,
-        IPublisher<TowerSpawnRequestedEvent> spawnRequestedPublisher)
+        IPublisher<TowerSpawnRequestedEvent> spawnRequestedPublisher,
+        ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _view = view;
         _gameplayService = gameplayService;
         _coopBattleService = coopBattleService;
         _spawnRequestedPublisher = spawnRequestedPublisher;
+        _gameProgressSubscriber = gameProgressSubscriber;
     }
 
     public void Start()
@@ -39,6 +45,22 @@ public class GameplayHudPresenter : IStartable, IDisposable
             .CombineLatest(info.SummonCost, IsAffordable)
             .DistinctUntilChanged()
             .Subscribe(_view.SetSummonAffordable)
+            .AddTo(_disposables);
+
+        _gameProgressSubscriber.Subscribe(e =>
+        {
+            if (e.EventType == GameProgressType.WaveStarted)
+                _waveStarted = true;
+        }).AddTo(_disposables);
+
+        info.Gold.Pairwise()
+            .Where(p => _waveStarted && p.Current > p.Previous)
+            .Subscribe(p => _view.ShowGoldGain(p.Current - p.Previous))
+            .AddTo(_disposables);
+
+        info.Jelly.Pairwise()
+            .Where(p => _waveStarted && p.Current > p.Previous)
+            .Subscribe(p => _view.ShowJellyGain(p.Current - p.Previous))
             .AddTo(_disposables);
     }
 

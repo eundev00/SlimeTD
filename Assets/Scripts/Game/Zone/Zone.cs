@@ -209,8 +209,17 @@ public class Zone : MonoBehaviour
 
     public bool TrySell(ITowerInteractionHandler source)
     {
-        if (!CanSell(source) || !_towerCells.TryFindCell(source, out var cell))
+        if (!CanSell(source))
+        {
+            Debug.Log("[Zone] 판매 불가: 협동이 아니거나 판매 보상이 없는 헌터입니다.");
             return false;
+        }
+
+        if (!_towerCells.TryFindCell(source, out var cell))
+        {
+            Debug.Log("[Zone] 판매 불가: 헌터가 있는 칸을 찾지 못했습니다.");
+            return false;
+        }
 
         _coopBattleService.SellAsync(cell.x, cell.y).Forget();
         return true;
