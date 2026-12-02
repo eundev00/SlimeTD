@@ -451,5 +451,4 @@ MonoBehaviour:
   _floatTemplate: {fileID: 371685086300006133}
   _riseDistance: 60
   _floatSeconds: 0.9
-  _fadeInSeconds: 0.08
   _fadeOutSeconds: 0.3

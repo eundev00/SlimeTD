@@ -10,7 +10,6 @@ public class HunterGainFloatSpawner : MonoBehaviour
     [NotNull][SerializeField] private InGameGainFloat _floatTemplate;
     [SerializeField] private float _riseDistance = 60f;
     [SerializeField] private float _floatSeconds = 0.9f;
-    [SerializeField] private float _fadeInSeconds = 0.08f;
     [SerializeField] private float _fadeOutSeconds = 0.3f;
 
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
@@ -69,7 +68,7 @@ public class HunterGainFloatSpawner : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screen, uiCamera, out var local))
             return;
 
-        _pool.Get().Play(amount, local, _riseDistance, _floatSeconds, _fadeInSeconds, _fadeOutSeconds, _pool.Release);
+        _pool.Get().Play(amount, local, _riseDistance, _floatSeconds, _fadeOutSeconds, _pool.Release);
     }
 
     private void OnDestroy()

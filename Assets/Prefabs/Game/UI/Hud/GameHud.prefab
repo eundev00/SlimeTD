@@ -1200,7 +1200,6 @@ MonoBehaviour:
   _pulseDownSeconds: 0.17
   _riseDistance: 70
   _floatSeconds: 0.9
-  _fadeInSeconds: 0.08
   _fadeOutSeconds: 0.3
   _maxFloats: 5
 --- !u!1 &2147030630778961915
@@ -1259,7 +1258,6 @@ MonoBehaviour:
   _pulseDownSeconds: 0.17
   _riseDistance: 70
   _floatSeconds: 0.9
-  _fadeInSeconds: 0.08
   _fadeOutSeconds: 0.3
   _maxFloats: 5
 --- !u!1 &2312726090739495539

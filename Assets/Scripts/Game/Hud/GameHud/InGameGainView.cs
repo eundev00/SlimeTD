@@ -12,7 +12,6 @@ public class InGameGainView : MonoBehaviour
     [SerializeField] private float _pulseDownSeconds = 0.17f;
     [SerializeField] private float _riseDistance = 70f;
     [SerializeField] private float _floatSeconds = 0.9f;
-    [SerializeField] private float _fadeInSeconds = 0.08f;
     [SerializeField] private float _fadeOutSeconds = 0.3f;
     [SerializeField] private int _maxFloats = 5;
 
@@ -38,7 +37,7 @@ public class InGameGainView : MonoBehaviour
         }
 
         Pulse();
-        NextFloat().Play(amount, Vector2.zero, _riseDistance, _floatSeconds, _fadeInSeconds, _fadeOutSeconds);
+        NextFloat().Play(amount, Vector2.zero, _riseDistance, _floatSeconds, _fadeOutSeconds);
     }
 
     private void Pulse()

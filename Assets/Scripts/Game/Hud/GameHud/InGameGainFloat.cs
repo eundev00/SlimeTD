@@ -13,7 +13,7 @@ public class InGameGainFloat : MonoBehaviour
 
     public bool IsPlaying => _sequence != null && _sequence.IsActive() && _sequence.IsPlaying();
 
-    public void Play(int amount, Vector2 start, float riseDistance, float seconds, float fadeInSeconds, float fadeOutSeconds, Action<InGameGainFloat> finished = null)
+    public void Play(int amount, Vector2 start, float riseDistance, float seconds, float fadeOutSeconds, Action<InGameGainFloat> finished = null)
     {
         if (_rect == null || _group == null || _amount == null)
         {
@@ -24,14 +24,13 @@ public class InGameGainFloat : MonoBehaviour
         _sequence?.Kill();
         _amount.text = $"+{amount}";
         _rect.anchoredPosition = start;
-        _group.alpha = 0f;
+        _group.alpha = 1f;
         gameObject.SetActive(true);
         _rect.SetAsLastSibling();
 
         _sequence = DOTween.Sequence()
             .SetUpdate(true)
             .Append(_rect.DOAnchorPosY(start.y + riseDistance, seconds).SetEase(Ease.OutCubic))
-            .Insert(0f, _group.DOFade(1f, fadeInSeconds))
             .Insert(seconds - fadeOutSeconds, _group.DOFade(0f, fadeOutSeconds))
             .OnComplete(() =>
             {
