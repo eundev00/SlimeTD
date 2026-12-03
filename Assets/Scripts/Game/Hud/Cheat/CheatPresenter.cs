@@ -102,13 +102,6 @@ public class CheatPresenter : IStartable, IDisposable
 
     private async UniTaskVoid SummonAsync(int towerId, Vector2Int cell)
     {
-        await _cheatService.RequestAsync(new CheatReq
-        {
-            Type = CheatType.SummonHunter,
-            TowerId = towerId,
-            X = cell.x,
-            Y = cell.y,
-            Level = TowerLevelService.MaxLevel,
-        });
+        await _cheatService.SummonHunterAsync(towerId, cell.x, cell.y, TowerLevelService.MaxLevel);
     }
 }

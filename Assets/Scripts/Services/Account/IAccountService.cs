@@ -34,6 +34,7 @@ public interface IAccountService
     void AddHunterCards(int towerId, int amount);
     void SetBestWave(int wave);
     void ApplyItems(IEnumerable<ItemStack> items);
+    bool TryGetItemId(CurrencyType type, out int itemId);
     void ApplyHunters(IEnumerable<Hunter> hunters);
     void SetEnergyRecoverAt(long serverMs);
     UniTask RefreshItemsAsync();

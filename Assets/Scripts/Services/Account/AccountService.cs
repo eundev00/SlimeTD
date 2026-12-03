@@ -163,6 +163,20 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
+    public bool TryGetItemId(CurrencyType type, out int itemId)
+    {
+        switch (type)
+        {
+            case CurrencyType.Coin: itemId = _coinItemId; break;
+            case CurrencyType.Diamond: itemId = _diamondItemId; break;
+            case CurrencyType.PackTicket: itemId = _packTicketItemId; break;
+            case CurrencyType.Energy: itemId = _energyItemId; break;
+            default: itemId = 0; break;
+        }
+
+        return itemId != 0;
+    }
+
     // 다음 에너지 1 회복 시각 (서버 시계 Unix ms). 0이면 최대치 이상이라 회복하지 않는다
     public void SetEnergyRecoverAt(long serverMs)
     {

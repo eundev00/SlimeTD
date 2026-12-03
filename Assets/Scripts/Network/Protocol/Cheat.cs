@@ -25,65 +25,49 @@ namespace SlimeTD.Protocol {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtjaGVhdC5wcm90bxIHc2xpbWV0ZBoMY29tbW9uLnByb3RvGgxwbGF5ZXIu",
-            "cHJvdG8iYwoIQ2hlYXRSZXESIAoEdHlwZRgBIAEoDjISLnNsaW1ldGQuQ2hl",
-            "YXRUeXBlEhAKCHRvd2VyX2lkGAIgASgFEg0KBWxldmVsGAMgASgFEgkKAXgY",
-            "BCABKAUSCQoBeRgFIAEoBSKSAQoIQ2hlYXRSZXMSIwoGcmVzdWx0GAEgASgO",
-            "MhMuc2xpbWV0ZC5SZXN1bHRDb2RlEiEKBWl0ZW1zGAIgAygLMhIuc2xpbWV0",
-            "ZC5JdGVtU3RhY2sSHAoUZW5lcmd5X3JlY292ZXJfYXRfbXMYAyABKAMSIAoH",
-            "aHVudGVycxgEIAMoCzIPLnNsaW1ldGQuSHVudGVyKnsKCUNoZWF0VHlwZRIT",
-            "Cg9DSEVBVF9UWVBFX05PTkUQABIaChZDSEVBVF9UWVBFX0ZJTExfRU5FUkdZ",
-            "EAESHwobQ0hFQVRfVFlQRV9TRVRfSFVOVEVSX0xFVkVMEAISHAoYQ0hFQVRf",
-            "VFlQRV9TVU1NT05fSFVOVEVSEANCE6oCEFNsaW1lVEQuUHJvdG9jb2xiBnBy",
-            "b3RvMw=="));
+            "cHJvdG8iMgoPQ2hlYXRBZGRJdGVtUmVxEg8KB2l0ZW1faWQYASABKAUSDgoG",
+            "YW1vdW50GAIgASgDInYKD0NoZWF0QWRkSXRlbVJlcxIjCgZyZXN1bHQYASAB",
+            "KA4yEy5zbGltZXRkLlJlc3VsdENvZGUSIAoEaXRlbRgCIAEoCzISLnNsaW1l",
+            "dGQuSXRlbVN0YWNrEhwKFGVuZXJneV9yZWNvdmVyX2F0X21zGAMgASgDIjkK",
+            "FkNoZWF0U2V0SHVudGVyTGV2ZWxSZXESEAoIdG93ZXJfaWQYASABKAUSDQoF",
+            "bGV2ZWwYAiABKAUiXwoWQ2hlYXRTZXRIdW50ZXJMZXZlbFJlcxIjCgZyZXN1",
+            "bHQYASABKA4yEy5zbGltZXRkLlJlc3VsdENvZGUSIAoHaHVudGVycxgCIAMo",
+            "CzIPLnNsaW1ldGQuSHVudGVyIk0KFENoZWF0U3VtbW9uSHVudGVyUmVxEhAK",
+            "CHRvd2VyX2lkGAEgASgFEgkKAXgYAiABKAUSCQoBeRgDIAEoBRINCgVsZXZl",
+            "bBgEIAEoBSI7ChRDaGVhdFN1bW1vbkh1bnRlclJlcxIjCgZyZXN1bHQYASAB",
+            "KA4yEy5zbGltZXRkLlJlc3VsdENvZGVCE6oCEFNsaW1lVEQuUHJvdG9jb2xi",
+            "BnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::SlimeTD.Protocol.CheatType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatReq), global::SlimeTD.Protocol.CheatReq.Parser, new[]{ "Type", "TowerId", "Level", "X", "Y" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatRes), global::SlimeTD.Protocol.CheatRes.Parser, new[]{ "Result", "Items", "EnergyRecoverAtMs", "Hunters" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatAddItemReq), global::SlimeTD.Protocol.CheatAddItemReq.Parser, new[]{ "ItemId", "Amount" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatAddItemRes), global::SlimeTD.Protocol.CheatAddItemRes.Parser, new[]{ "Result", "Item", "EnergyRecoverAtMs" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetHunterLevelReq), global::SlimeTD.Protocol.CheatSetHunterLevelReq.Parser, new[]{ "TowerId", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetHunterLevelRes), global::SlimeTD.Protocol.CheatSetHunterLevelRes.Parser, new[]{ "Result", "Hunters" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonHunterReq), global::SlimeTD.Protocol.CheatSummonHunterReq.Parser, new[]{ "TowerId", "X", "Y", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonHunterRes), global::SlimeTD.Protocol.CheatSummonHunterRes.Parser, new[]{ "Result" }, null, null, null, null)
           }));
     }
     #endregion
 
   }
-  #region Enums
-  /// <summary>
-  /// 개발·테스트용 치트. 서버 설정 SlimeTD:EnableCheats가 켜져 있을 때만 된다 (배포 설정에서는 꺼야 한다).
-  /// 꺼져 있으면 RESULT_CODE_NOT_AVAILABLE, 로그인 전이면 RESULT_CODE_NOT_LOGGED_IN.
-  /// </summary>
-  public enum CheatType {
-    [pbr::OriginalName("CHEAT_TYPE_NONE")] None = 0,
-    /// <summary>
-    /// 에너지를 최대치(GameConstants energy.max)까지 채운다. 이미 최대치 이상이면 그대로
-    /// </summary>
-    [pbr::OriginalName("CHEAT_TYPE_FILL_ENERGY")] FillEnergy = 1,
-    /// <summary>
-    /// 헌터 레벨을 level로 정한다 (tower_id가 0이면 해금한 헌터 전부). 1~등급 최대 레벨로 자른다. 잠긴 헌터는 바꾸지 않는다
-    /// </summary>
-    [pbr::OriginalName("CHEAT_TYPE_SET_HUNTER_LEVEL")] SetHunterLevel = 2,
-    /// <summary>
-    /// 협동 전투 중 tower_id 헌터를 내 구역 (x, y)에 소환한다. x가 0보다 작으면 서버가 첫 빈 칸(아래 줄 왼쪽부터)을 고른다.
-    /// 골드를 쓰지 않고 소환 횟수(다음 소환 비용)도 늘지 않는다. 등급·해금과 상관없이 켜진 헌터면 된다.
-    /// 레벨은 level (1~등급 최대 레벨로 자른다). 0이면 내 계정 레벨, 해금 안 된 헌터는 1.
-    /// 다음 틱에 처리하고 그 결과를 응답한다. 성공하면 일반 소환과 같은 CoopHunterSummon 이벤트가 간다.
-    /// 실패: 없거나 꺼진 헌터·전투 중이 아님 RESULT_CODE_NOT_FOUND, 빈 칸 없음·놓을 수 없는 칸 RESULT_CODE_CELL_NOT_AVAILABLE
-    /// </summary>
-    [pbr::OriginalName("CHEAT_TYPE_SUMMON_HUNTER")] SummonHunter = 3,
-  }
-
-  #endregion
-
   #region Messages
+  /// <summary>
+  /// 메타 재화·에너지(Items.csv에서 Currency이고 scope Account인 것: 코인, 다이아, 팩 티켓, 에너지)를 item_id에 amount만큼 더한다.
+  /// amount가 음수면 그만큼 빼고, 0 아래로는 내려가지 않는다. 에너지는 최대치를 넘겨도 된다 (넘으면 회복이 멈춘다).
+  /// 실패: 없거나 메타 재화가 아닌 아이템(인게임 골드·젤리 포함) RESULT_CODE_NOT_FOUND, amount 0 RESULT_CODE_INVALID_REQUEST
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatReq : pb::IMessage<CheatReq>
+  public sealed partial class CheatAddItemReq : pb::IMessage<CheatAddItemReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatReq> _parser = new pb::MessageParser<CheatReq>(() => new CheatReq());
+    private static readonly pb::MessageParser<CheatAddItemReq> _parser = new pb::MessageParser<CheatAddItemReq>(() => new CheatAddItemReq());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatReq> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatAddItemReq> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -99,7 +83,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatReq() {
+    public CheatAddItemReq() {
       OnConstruction();
     }
 
@@ -107,110 +91,62 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatReq(CheatReq other) : this() {
-      type_ = other.type_;
-      towerId_ = other.towerId_;
-      level_ = other.level_;
-      x_ = other.x_;
-      y_ = other.y_;
+    public CheatAddItemReq(CheatAddItemReq other) : this() {
+      itemId_ = other.itemId_;
+      amount_ = other.amount_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatReq Clone() {
-      return new CheatReq(this);
+    public CheatAddItemReq Clone() {
+      return new CheatAddItemReq(this);
     }
 
-    /// <summary>Field number for the "type" field.</summary>
-    public const int TypeFieldNumber = 1;
-    private global::SlimeTD.Protocol.CheatType type_ = global::SlimeTD.Protocol.CheatType.None;
+    /// <summary>Field number for the "item_id" field.</summary>
+    public const int ItemIdFieldNumber = 1;
+    private int itemId_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::SlimeTD.Protocol.CheatType Type {
-      get { return type_; }
+    public int ItemId {
+      get { return itemId_; }
       set {
-        type_ = value;
+        itemId_ = value;
       }
     }
 
-    /// <summary>Field number for the "tower_id" field.</summary>
-    public const int TowerIdFieldNumber = 2;
-    private int towerId_;
+    /// <summary>Field number for the "amount" field.</summary>
+    public const int AmountFieldNumber = 2;
+    private long amount_;
     /// <summary>
-    /// SET_HUNTER_LEVEL: 대상 헌터 (0 = 해금한 헌터 전부) / SUMMON_HUNTER: 소환할 헌터
+    /// 더할 양 (음수면 뺀다)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int TowerId {
-      get { return towerId_; }
+    public long Amount {
+      get { return amount_; }
       set {
-        towerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "level" field.</summary>
-    public const int LevelFieldNumber = 3;
-    private int level_;
-    /// <summary>
-    /// SET_HUNTER_LEVEL: 정할 레벨 / SUMMON_HUNTER: 소환할 헌터 레벨 (0 = 계정 레벨)
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Level {
-      get { return level_; }
-      set {
-        level_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "x" field.</summary>
-    public const int XFieldNumber = 4;
-    private int x_;
-    /// <summary>
-    /// SUMMON_HUNTER: 내 구역 칸. 서버가 고르게 하려면 x = -1 (0은 실제 칸이다)
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int X {
-      get { return x_; }
-      set {
-        x_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "y" field.</summary>
-    public const int YFieldNumber = 5;
-    private int y_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Y {
-      get { return y_; }
-      set {
-        y_ = value;
+        amount_ = value;
       }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatReq);
+      return Equals(other as CheatAddItemReq);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatReq other) {
+    public bool Equals(CheatAddItemReq other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (Type != other.Type) return false;
-      if (TowerId != other.TowerId) return false;
-      if (Level != other.Level) return false;
-      if (X != other.X) return false;
-      if (Y != other.Y) return false;
+      if (ItemId != other.ItemId) return false;
+      if (Amount != other.Amount) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -218,11 +154,8 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Type != global::SlimeTD.Protocol.CheatType.None) hash ^= Type.GetHashCode();
-      if (TowerId != 0) hash ^= TowerId.GetHashCode();
-      if (Level != 0) hash ^= Level.GetHashCode();
-      if (X != 0) hash ^= X.GetHashCode();
-      if (Y != 0) hash ^= Y.GetHashCode();
+      if (ItemId != 0) hash ^= ItemId.GetHashCode();
+      if (Amount != 0L) hash ^= Amount.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -241,25 +174,13 @@ namespace SlimeTD.Protocol {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Type != global::SlimeTD.Protocol.CheatType.None) {
+      if (ItemId != 0) {
         output.WriteRawTag(8);
-        output.WriteEnum((int) Type);
+        output.WriteInt32(ItemId);
       }
-      if (TowerId != 0) {
+      if (Amount != 0L) {
         output.WriteRawTag(16);
-        output.WriteInt32(TowerId);
-      }
-      if (Level != 0) {
-        output.WriteRawTag(24);
-        output.WriteInt32(Level);
-      }
-      if (X != 0) {
-        output.WriteRawTag(32);
-        output.WriteInt32(X);
-      }
-      if (Y != 0) {
-        output.WriteRawTag(40);
-        output.WriteInt32(Y);
+        output.WriteInt64(Amount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -271,25 +192,13 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Type != global::SlimeTD.Protocol.CheatType.None) {
+      if (ItemId != 0) {
         output.WriteRawTag(8);
-        output.WriteEnum((int) Type);
+        output.WriteInt32(ItemId);
       }
-      if (TowerId != 0) {
+      if (Amount != 0L) {
         output.WriteRawTag(16);
-        output.WriteInt32(TowerId);
-      }
-      if (Level != 0) {
-        output.WriteRawTag(24);
-        output.WriteInt32(Level);
-      }
-      if (X != 0) {
-        output.WriteRawTag(32);
-        output.WriteInt32(X);
-      }
-      if (Y != 0) {
-        output.WriteRawTag(40);
-        output.WriteInt32(Y);
+        output.WriteInt64(Amount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -301,20 +210,11 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Type != global::SlimeTD.Protocol.CheatType.None) {
-        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Type);
+      if (ItemId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ItemId);
       }
-      if (TowerId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerId);
-      }
-      if (Level != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
-      }
-      if (X != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(X);
-      }
-      if (Y != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Y);
+      if (Amount != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(Amount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -324,24 +224,15 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatReq other) {
+    public void MergeFrom(CheatAddItemReq other) {
       if (other == null) {
         return;
       }
-      if (other.Type != global::SlimeTD.Protocol.CheatType.None) {
-        Type = other.Type;
+      if (other.ItemId != 0) {
+        ItemId = other.ItemId;
       }
-      if (other.TowerId != 0) {
-        TowerId = other.TowerId;
-      }
-      if (other.Level != 0) {
-        Level = other.Level;
-      }
-      if (other.X != 0) {
-        X = other.X;
-      }
-      if (other.Y != 0) {
-        Y = other.Y;
+      if (other.Amount != 0L) {
+        Amount = other.Amount;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -363,23 +254,11 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Type = (global::SlimeTD.Protocol.CheatType) input.ReadEnum();
+            ItemId = input.ReadInt32();
             break;
           }
           case 16: {
-            TowerId = input.ReadInt32();
-            break;
-          }
-          case 24: {
-            Level = input.ReadInt32();
-            break;
-          }
-          case 32: {
-            X = input.ReadInt32();
-            break;
-          }
-          case 40: {
-            Y = input.ReadInt32();
+            Amount = input.ReadInt64();
             break;
           }
         }
@@ -402,23 +281,11 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Type = (global::SlimeTD.Protocol.CheatType) input.ReadEnum();
+            ItemId = input.ReadInt32();
             break;
           }
           case 16: {
-            TowerId = input.ReadInt32();
-            break;
-          }
-          case 24: {
-            Level = input.ReadInt32();
-            break;
-          }
-          case 32: {
-            X = input.ReadInt32();
-            break;
-          }
-          case 40: {
-            Y = input.ReadInt32();
+            Amount = input.ReadInt64();
             break;
           }
         }
@@ -429,16 +296,16 @@ namespace SlimeTD.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatRes : pb::IMessage<CheatRes>
+  public sealed partial class CheatAddItemRes : pb::IMessage<CheatAddItemRes>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatRes> _parser = new pb::MessageParser<CheatRes>(() => new CheatRes());
+    private static readonly pb::MessageParser<CheatAddItemRes> _parser = new pb::MessageParser<CheatAddItemRes>(() => new CheatAddItemRes());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatRes> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatAddItemRes> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -454,7 +321,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatRes() {
+    public CheatAddItemRes() {
       OnConstruction();
     }
 
@@ -462,18 +329,17 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatRes(CheatRes other) : this() {
+    public CheatAddItemRes(CheatAddItemRes other) : this() {
       result_ = other.result_;
-      items_ = other.items_.Clone();
+      item_ = other.item_ != null ? other.item_.Clone() : null;
       energyRecoverAtMs_ = other.energyRecoverAtMs_;
-      hunters_ = other.hunters_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatRes Clone() {
-      return new CheatRes(this);
+    public CheatAddItemRes Clone() {
+      return new CheatAddItemRes(this);
     }
 
     /// <summary>Field number for the "result" field.</summary>
@@ -488,25 +354,26 @@ namespace SlimeTD.Protocol {
       }
     }
 
-    /// <summary>Field number for the "items" field.</summary>
-    public const int ItemsFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.ItemStack> _repeated_items_codec
-        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.ItemStack.Parser);
-    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> items_ = new pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack>();
+    /// <summary>Field number for the "item" field.</summary>
+    public const int ItemFieldNumber = 2;
+    private global::SlimeTD.Protocol.ItemStack item_;
     /// <summary>
-    /// 치트로 바뀐 아이템의 현재 수량 (에너지 채우기면 에너지)
+    /// 바뀐 재화의 현재 수량
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> Items {
-      get { return items_; }
+    public global::SlimeTD.Protocol.ItemStack Item {
+      get { return item_; }
+      set {
+        item_ = value;
+      }
     }
 
     /// <summary>Field number for the "energy_recover_at_ms" field.</summary>
     public const int EnergyRecoverAtMsFieldNumber = 3;
     private long energyRecoverAtMs_;
     /// <summary>
-    /// 에너지가 다음에 1 회복되는 시각 (Unix 밀리초). 최대치 이상이면 0
+    /// 에너지일 때만: 다음에 1 회복되는 시각 (Unix 밀리초). 최대치 이상이면 0
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -517,13 +384,511 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CheatAddItemRes);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CheatAddItemRes other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Result != other.Result) return false;
+      if (!object.Equals(Item, other.Item)) return false;
+      if (EnergyRecoverAtMs != other.EnergyRecoverAtMs) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
+      if (item_ != null) hash ^= Item.GetHashCode();
+      if (EnergyRecoverAtMs != 0L) hash ^= EnergyRecoverAtMs.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (item_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Item);
+      }
+      if (EnergyRecoverAtMs != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(EnergyRecoverAtMs);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (item_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Item);
+      }
+      if (EnergyRecoverAtMs != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(EnergyRecoverAtMs);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
+      }
+      if (item_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Item);
+      }
+      if (EnergyRecoverAtMs != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(EnergyRecoverAtMs);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CheatAddItemRes other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        Result = other.Result;
+      }
+      if (other.item_ != null) {
+        if (item_ == null) {
+          Item = new global::SlimeTD.Protocol.ItemStack();
+        }
+        Item.MergeFrom(other.Item);
+      }
+      if (other.EnergyRecoverAtMs != 0L) {
+        EnergyRecoverAtMs = other.EnergyRecoverAtMs;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
+            break;
+          }
+          case 18: {
+            if (item_ == null) {
+              Item = new global::SlimeTD.Protocol.ItemStack();
+            }
+            input.ReadMessage(Item);
+            break;
+          }
+          case 24: {
+            EnergyRecoverAtMs = input.ReadInt64();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
+            break;
+          }
+          case 18: {
+            if (item_ == null) {
+              Item = new global::SlimeTD.Protocol.ItemStack();
+            }
+            input.ReadMessage(Item);
+            break;
+          }
+          case 24: {
+            EnergyRecoverAtMs = input.ReadInt64();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 헌터 레벨을 level로 정한다 (tower_id가 0이면 해금한 헌터 전부). 1~등급 최대 레벨로 자른다. 잠긴 헌터는 바꾸지 않는다.
+  /// 실패: 없는 헌터 RESULT_CODE_NOT_FOUND, 바꾼 헌터가 없음(잠김) RESULT_CODE_HUNTER_LOCKED
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CheatSetHunterLevelReq : pb::IMessage<CheatSetHunterLevelReq>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CheatSetHunterLevelReq> _parser = new pb::MessageParser<CheatSetHunterLevelReq>(() => new CheatSetHunterLevelReq());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CheatSetHunterLevelReq> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CheatReflection.Descriptor.MessageTypes[2]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelReq() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelReq(CheatSetHunterLevelReq other) : this() {
+      towerId_ = other.towerId_;
+      level_ = other.level_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelReq Clone() {
+      return new CheatSetHunterLevelReq(this);
+    }
+
+    /// <summary>Field number for the "tower_id" field.</summary>
+    public const int TowerIdFieldNumber = 1;
+    private int towerId_;
+    /// <summary>
+    /// 0 = 해금한 헌터 전부
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int TowerId {
+      get { return towerId_; }
+      set {
+        towerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "level" field.</summary>
+    public const int LevelFieldNumber = 2;
+    private int level_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Level {
+      get { return level_; }
+      set {
+        level_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CheatSetHunterLevelReq);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CheatSetHunterLevelReq other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (TowerId != other.TowerId) return false;
+      if (Level != other.Level) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (TowerId != 0) hash ^= TowerId.GetHashCode();
+      if (Level != 0) hash ^= Level.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (TowerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(TowerId);
+      }
+      if (Level != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Level);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (TowerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(TowerId);
+      }
+      if (Level != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Level);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (TowerId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerId);
+      }
+      if (Level != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CheatSetHunterLevelReq other) {
+      if (other == null) {
+        return;
+      }
+      if (other.TowerId != 0) {
+        TowerId = other.TowerId;
+      }
+      if (other.Level != 0) {
+        Level = other.Level;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            TowerId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            Level = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            TowerId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            Level = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CheatSetHunterLevelRes : pb::IMessage<CheatSetHunterLevelRes>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CheatSetHunterLevelRes> _parser = new pb::MessageParser<CheatSetHunterLevelRes>(() => new CheatSetHunterLevelRes());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CheatSetHunterLevelRes> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CheatReflection.Descriptor.MessageTypes[3]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelRes() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelRes(CheatSetHunterLevelRes other) : this() {
+      result_ = other.result_;
+      hunters_ = other.hunters_.Clone();
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSetHunterLevelRes Clone() {
+      return new CheatSetHunterLevelRes(this);
+    }
+
+    /// <summary>Field number for the "result" field.</summary>
+    public const int ResultFieldNumber = 1;
+    private global::SlimeTD.Protocol.ResultCode result_ = global::SlimeTD.Protocol.ResultCode.Ok;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::SlimeTD.Protocol.ResultCode Result {
+      get { return result_; }
+      set {
+        result_ = value;
+      }
+    }
+
     /// <summary>Field number for the "hunters" field.</summary>
-    public const int HuntersFieldNumber = 4;
+    public const int HuntersFieldNumber = 2;
     private static readonly pb::FieldCodec<global::SlimeTD.Protocol.Hunter> _repeated_hunters_codec
-        = pb::FieldCodec.ForMessage(34, global::SlimeTD.Protocol.Hunter.Parser);
+        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.Hunter.Parser);
     private readonly pbc::RepeatedField<global::SlimeTD.Protocol.Hunter> hunters_ = new pbc::RepeatedField<global::SlimeTD.Protocol.Hunter>();
     /// <summary>
-    /// 치트로 바뀐 헌터 (SET_HUNTER_LEVEL)
+    /// 바뀐 헌터
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -534,12 +899,12 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatRes);
+      return Equals(other as CheatSetHunterLevelRes);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatRes other) {
+    public bool Equals(CheatSetHunterLevelRes other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -547,8 +912,6 @@ namespace SlimeTD.Protocol {
         return true;
       }
       if (Result != other.Result) return false;
-      if(!items_.Equals(other.items_)) return false;
-      if (EnergyRecoverAtMs != other.EnergyRecoverAtMs) return false;
       if(!hunters_.Equals(other.hunters_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -558,8 +921,6 @@ namespace SlimeTD.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
-      hash ^= items_.GetHashCode();
-      if (EnergyRecoverAtMs != 0L) hash ^= EnergyRecoverAtMs.GetHashCode();
       hash ^= hunters_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -583,11 +944,6 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      items_.WriteTo(output, _repeated_items_codec);
-      if (EnergyRecoverAtMs != 0L) {
-        output.WriteRawTag(24);
-        output.WriteInt64(EnergyRecoverAtMs);
-      }
       hunters_.WriteTo(output, _repeated_hunters_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -603,11 +959,6 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      items_.WriteTo(ref output, _repeated_items_codec);
-      if (EnergyRecoverAtMs != 0L) {
-        output.WriteRawTag(24);
-        output.WriteInt64(EnergyRecoverAtMs);
-      }
       hunters_.WriteTo(ref output, _repeated_hunters_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -622,10 +973,6 @@ namespace SlimeTD.Protocol {
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
       }
-      size += items_.CalculateSize(_repeated_items_codec);
-      if (EnergyRecoverAtMs != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(EnergyRecoverAtMs);
-      }
       size += hunters_.CalculateSize(_repeated_hunters_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -635,16 +982,12 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatRes other) {
+    public void MergeFrom(CheatSetHunterLevelRes other) {
       if (other == null) {
         return;
       }
       if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         Result = other.Result;
-      }
-      items_.Add(other.items_);
-      if (other.EnergyRecoverAtMs != 0L) {
-        EnergyRecoverAtMs = other.EnergyRecoverAtMs;
       }
       hunters_.Add(other.hunters_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -671,14 +1014,6 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            items_.AddEntriesFrom(input, _repeated_items_codec);
-            break;
-          }
-          case 24: {
-            EnergyRecoverAtMs = input.ReadInt64();
-            break;
-          }
-          case 34: {
             hunters_.AddEntriesFrom(input, _repeated_hunters_codec);
             break;
           }
@@ -706,15 +1041,527 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            items_.AddEntriesFrom(ref input, _repeated_items_codec);
+            hunters_.AddEntriesFrom(ref input, _repeated_hunters_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 협동 전투 중 tower_id 헌터를 내 구역 (x, y)에 소환한다. x가 0보다 작으면 서버가 첫 빈 칸(아래 줄 왼쪽부터)을 고른다.
+  /// 골드를 쓰지 않고 소환 횟수(다음 소환 비용)도 늘지 않는다. 등급·해금과 상관없이 켜진 헌터면 된다.
+  /// 레벨은 level (1~등급 최대 레벨로 자른다). 0이면 내 계정 레벨, 해금 안 된 헌터는 1.
+  /// 다음 틱에 처리하고 그 결과를 응답한다. 성공하면 일반 소환과 같은 CoopHunterSummon 이벤트가 간다.
+  /// 실패: 없거나 꺼진 헌터·전투 중이 아님 RESULT_CODE_NOT_FOUND, 빈 칸 없음·놓을 수 없는 칸 RESULT_CODE_CELL_NOT_AVAILABLE
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CheatSummonHunterReq : pb::IMessage<CheatSummonHunterReq>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CheatSummonHunterReq> _parser = new pb::MessageParser<CheatSummonHunterReq>(() => new CheatSummonHunterReq());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CheatSummonHunterReq> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CheatReflection.Descriptor.MessageTypes[4]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterReq() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterReq(CheatSummonHunterReq other) : this() {
+      towerId_ = other.towerId_;
+      x_ = other.x_;
+      y_ = other.y_;
+      level_ = other.level_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterReq Clone() {
+      return new CheatSummonHunterReq(this);
+    }
+
+    /// <summary>Field number for the "tower_id" field.</summary>
+    public const int TowerIdFieldNumber = 1;
+    private int towerId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int TowerId {
+      get { return towerId_; }
+      set {
+        towerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "x" field.</summary>
+    public const int XFieldNumber = 2;
+    private int x_;
+    /// <summary>
+    /// 내 구역 칸. 서버가 고르게 하려면 x = -1 (0은 실제 칸이다)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int X {
+      get { return x_; }
+      set {
+        x_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "y" field.</summary>
+    public const int YFieldNumber = 3;
+    private int y_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Y {
+      get { return y_; }
+      set {
+        y_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "level" field.</summary>
+    public const int LevelFieldNumber = 4;
+    private int level_;
+    /// <summary>
+    /// 0 = 계정 레벨
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Level {
+      get { return level_; }
+      set {
+        level_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CheatSummonHunterReq);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CheatSummonHunterReq other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (TowerId != other.TowerId) return false;
+      if (X != other.X) return false;
+      if (Y != other.Y) return false;
+      if (Level != other.Level) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (TowerId != 0) hash ^= TowerId.GetHashCode();
+      if (X != 0) hash ^= X.GetHashCode();
+      if (Y != 0) hash ^= Y.GetHashCode();
+      if (Level != 0) hash ^= Level.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (TowerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(TowerId);
+      }
+      if (X != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Y);
+      }
+      if (Level != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Level);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (TowerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(TowerId);
+      }
+      if (X != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(X);
+      }
+      if (Y != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Y);
+      }
+      if (Level != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Level);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (TowerId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerId);
+      }
+      if (X != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(X);
+      }
+      if (Y != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Y);
+      }
+      if (Level != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CheatSummonHunterReq other) {
+      if (other == null) {
+        return;
+      }
+      if (other.TowerId != 0) {
+        TowerId = other.TowerId;
+      }
+      if (other.X != 0) {
+        X = other.X;
+      }
+      if (other.Y != 0) {
+        Y = other.Y;
+      }
+      if (other.Level != 0) {
+        Level = other.Level;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            TowerId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            X = input.ReadInt32();
             break;
           }
           case 24: {
-            EnergyRecoverAtMs = input.ReadInt64();
+            Y = input.ReadInt32();
             break;
           }
-          case 34: {
-            hunters_.AddEntriesFrom(ref input, _repeated_hunters_codec);
+          case 32: {
+            Level = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            TowerId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            X = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            Y = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            Level = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CheatSummonHunterRes : pb::IMessage<CheatSummonHunterRes>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CheatSummonHunterRes> _parser = new pb::MessageParser<CheatSummonHunterRes>(() => new CheatSummonHunterRes());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CheatSummonHunterRes> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::SlimeTD.Protocol.CheatReflection.Descriptor.MessageTypes[5]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterRes() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterRes(CheatSummonHunterRes other) : this() {
+      result_ = other.result_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CheatSummonHunterRes Clone() {
+      return new CheatSummonHunterRes(this);
+    }
+
+    /// <summary>Field number for the "result" field.</summary>
+    public const int ResultFieldNumber = 1;
+    private global::SlimeTD.Protocol.ResultCode result_ = global::SlimeTD.Protocol.ResultCode.Ok;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::SlimeTD.Protocol.ResultCode Result {
+      get { return result_; }
+      set {
+        result_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CheatSummonHunterRes);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CheatSummonHunterRes other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Result != other.Result) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) Result);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CheatSummonHunterRes other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
+        Result = other.Result;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Result = (global::SlimeTD.Protocol.ResultCode) input.ReadEnum();
             break;
           }
         }

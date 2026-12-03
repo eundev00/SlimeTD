@@ -42,6 +42,12 @@ public class TowerTestAccountService : IAccountService
     public void SetBestWave(int wave) { }
     public void ApplyItems(IEnumerable<ItemStack> items) { }
 
+    public bool TryGetItemId(CurrencyType type, out int itemId)
+    {
+        itemId = 0;
+        return false;
+    }
+
     public void ApplyHunters(IEnumerable<Hunter> hunters) { }
     public void SetEnergyRecoverAt(long serverMs) { }
     public UniTask RefreshItemsAsync() => UniTask.CompletedTask;
