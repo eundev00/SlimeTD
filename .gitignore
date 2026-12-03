@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# 다른 머신 WebGL 빌드 설정 (터널 주소, 경로)
+/Tools/WebGL/WebGLBuild.local.json

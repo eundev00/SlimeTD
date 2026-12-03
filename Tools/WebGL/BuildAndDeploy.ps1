@@ -1,7 +1,7 @@
 ﻿# SlimeTD 확인용 WebGL 빌드: git pull → WebGL 빌드 → SlimeTD-Web 푸시 → 테스트 링크 출력
 # 사용: powershell -ExecutionPolicy Bypass -File Tools\WebGL\BuildAndDeploy.ps1 [-Tunnel <터널주소>] [-Branch main] [-SkipDeploy] [-Dev]
-# 값은 인자 > 설정 파일(이 스크립트 옆 WebGLBuild.local.json) > 기본값 순서로 정한다. 받은 -Tunnel은 설정 파일에 저장해 다음에 생략할 수 있다.
-# 설정 파일 예: { "Tunnel": "xxx.trycloudflare.com", "BuildRepo": "D:\\SlimeTD_Build", "UnityExe": "D:\\Unity\\6000.3.6f1\\Editor\\Unity.exe" }
+# 값은 인자 > WebGLBuild.local.json(머신별, 커밋 안 함) > WebGLBuild.json(공용, 터널 주소) > 기본값 순서로 정한다. 받은 -Tunnel은 WebGLBuild.json에 저장한다.
+# 머신별 설정 예: { "BuildRepo": "D:\\SlimeTD_Build", "UnityExe": "D:\\Unity\\6000.3.6f1\\Editor\\Unity.exe", "Git": "...\\git.exe" }
 param(
     [string]$Tunnel,
     [string]$Branch,
@@ -10,7 +10,8 @@ param(
     [string]$UnityExe,
     [string]$Git,
     [string]$CredentialTarget,
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "WebGLBuild.local.json"),
+    [string]$SharedConfigPath = (Join-Path $PSScriptRoot "WebGLBuild.json"),
+    [string]$LocalConfigPath = (Join-Path $PSScriptRoot "WebGLBuild.local.json"),
     [switch]$SkipDeploy,
     [switch]$Dev
 )
@@ -20,11 +21,20 @@ $ErrorActionPreference = "Continue"
 
 function Step($message) { Write-Host "[WebGL] $message" }
 
-$config = @{}
-if (Test-Path $ConfigPath) {
-    $json = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $json.PSObject.Properties | ForEach-Object { $config[$_.Name] = $_.Value }
+function Read-Config([string]$path) {
+    $values = [ordered]@{}
+    if (Test-Path $path) {
+        $json = Get-Content $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        $json.PSObject.Properties | ForEach-Object { $values[$_.Name] = $_.Value }
+    }
+    return $values
 }
+
+$sharedConfig = Read-Config $SharedConfigPath
+$config = @{}
+$sharedConfig.Keys | ForEach-Object { $config[$_] = $sharedConfig[$_] }
+$localConfig = Read-Config $LocalConfigPath
+$localConfig.Keys | ForEach-Object { $config[$_] = $localConfig[$_] }
 
 function Resolve-Setting([string]$value, [string]$key, [string]$default) {
     if ($value) { return $value }
@@ -54,9 +64,9 @@ $serverUrl = $null
 if ($Tunnel) {
     $tunnelHost = ($Tunnel.Trim() -replace '^[a-zA-Z]+://', '' -replace '/.*$', '')
     $serverUrl = "wss://$tunnelHost/ws"
-    if ($config["Tunnel"] -ne $tunnelHost) {
-        $config["Tunnel"] = $tunnelHost
-        [IO.File]::WriteAllText($ConfigPath, ($config | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
+    if ($sharedConfig["Tunnel"] -ne $tunnelHost) {
+        $sharedConfig["Tunnel"] = $tunnelHost
+        [IO.File]::WriteAllText($SharedConfigPath, ($sharedConfig | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
     }
 }
 
