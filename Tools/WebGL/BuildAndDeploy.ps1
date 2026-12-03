@@ -188,8 +188,13 @@ New-Item -ItemType File -Force (Join-Path $DeployRepo ".nojekyll") | Out-Null
 Push-Location $DeployRepo
 try {
     & $Git add -A
-    & $Git commit -q -m "WebGL build $sha ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
-    if ($LASTEXITCODE -ne 0) { Step "바뀐 파일이 없어 커밋을 건너뜁니다." }
+    & $Git diff --cached --quiet
+    if ($LASTEXITCODE -eq 0) {
+        Step "바뀐 파일이 없어 커밋을 건너뜁니다."
+    } else {
+        & $Git commit -q -m "WebGL build $sha ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
+        if ($LASTEXITCODE -ne 0) { throw "배포 커밋 실패 (exit $LASTEXITCODE). git user.name·user.email 설정을 확인하세요: $DeployRepo" }
+    }
     Invoke-GitRemote @("push", "-q", "origin", "main")
 } finally { Pop-Location }
 
