@@ -43,7 +43,7 @@ function Resolve-Setting([string]$value, [string]$key, [string]$default) {
 }
 
 $Branch = Resolve-Setting $Branch "Branch" "main"
-$BuildRepo = Resolve-Setting $BuildRepo "BuildRepo" (Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent | Split-Path -Parent) "SlimeTD_Build")
+$BuildRepo = Resolve-Setting $BuildRepo "BuildRepo" (Split-Path $PSScriptRoot -Parent | Split-Path -Parent)
 $DeployRepo = Resolve-Setting $DeployRepo "DeployRepo" (Join-Path (Split-Path $BuildRepo -Parent) "SlimeTD_Web")
 $UnityExe = Resolve-Setting $UnityExe "UnityExe" "C:\Program Files\Unity\Hub\Editor\6000.3.6f1\Editor\Unity.exe"
 $CredentialTarget = Resolve-Setting $CredentialTarget "CredentialTarget" ""
@@ -105,20 +105,42 @@ function Invoke-GitRemote([string[]]$GitArgs) {
     if ($code -ne 0) { throw "git $($GitArgs -join ' ') 실패 (exit $code)" }
 }
 
-# 1. 빌드 폴더를 원격 브랜치 최신으로 맞춘다
+function Get-ChangedFiles {
+    Push-Location $BuildRepo
+    try {
+        $tracked = @(& $Git -c core.quotepath=false diff --name-only)
+        $untracked = @(& $Git -c core.quotepath=false ls-files --others --exclude-standard)
+        return @{ Tracked = $tracked; Untracked = $untracked }
+    } finally { Pop-Location }
+}
+
+# 빌드가 바꾼 파일(WebGL 설정, Unity가 다시 저장한 에셋 등)만 되돌린다. 빌드 전부터 바뀌어 있던 파일은 그대로 둔다
+function Restore-BuildChanges($before) {
+    $after = Get-ChangedFiles
+    $tracked = @($after.Tracked | Where-Object { $_ -and ($before.Tracked -notcontains $_) })
+    $untracked = @($after.Untracked | Where-Object { $_ -and ($before.Untracked -notcontains $_) })
+    Push-Location $BuildRepo
+    try {
+        if ($tracked.Count -gt 0) { & $Git checkout -q -- @tracked }
+        $untracked | ForEach-Object { Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $BuildRepo $_) }
+    } finally { Pop-Location }
+    if ($tracked.Count + $untracked.Count -gt 0) { Step "빌드가 바꾼 파일 $($tracked.Count + $untracked.Count)개를 되돌렸습니다." }
+}
+
+# 1. 빌드 폴더(기본은 이 스크립트가 든 프로젝트)를 pull 한다. 커밋 안 한 변경은 autostash로 지키고 다시 적용한다
 if (-not (Test-Path (Join-Path $BuildRepo ".git"))) {
     Step "빌드 폴더 클론: $BuildRepo"
     Invoke-GitRemote @("clone", $SourceRemote, $BuildRepo)
 }
 Push-Location $BuildRepo
 try {
-    Invoke-GitRemote @("fetch", "origin", $Branch)
-    # 이전 빌드가 바꾼 ProjectSettings 등은 버린다. Library/Logs/Builds는 무시 대상이라 유지된다.
-    & $Git reset -q --hard FETCH_HEAD
-    & $Git clean -fd -q
+    $current = (& $Git rev-parse --abbrev-ref HEAD).Trim()
+    if ($current -ne $Branch) { throw "빌드 폴더가 $current 브랜치입니다. $Branch 로 바꾼 뒤 실행하세요: $BuildRepo" }
+    Invoke-GitRemote @("pull", "--ff-only", "--autostash", "origin", $Branch)
     $sha = (& $Git rev-parse --short HEAD).Trim()
-    Step "빌드 대상 커밋: $Branch $sha"
+    Step "빌드 대상 커밋: $Branch $sha ($BuildRepo)"
 } finally { Pop-Location }
+$beforeBuild = Get-ChangedFiles
 
 # 2. Unity 배치 빌드
 $outDir = Join-Path $BuildRepo "Builds\WebGL"
@@ -135,6 +157,7 @@ $started = Get-Date
 $proc = Start-Process -FilePath $UnityExe -ArgumentList $unityArgs -PassThru
 $proc.WaitForExit()
 $minutes = [math]::Round(((Get-Date) - $started).TotalMinutes, 1)
+Restore-BuildChanges $beforeBuild
 if ($proc.ExitCode -ne 0) {
     Select-String -Path $log -Pattern "error CS|\[WebGLBuilder\]|Exception|Error building" | Select-Object -Last 20 | ForEach-Object { $_.Line } | Write-Host
     throw "Unity 빌드 실패 (exit $($proc.ExitCode), $minutes 분). 로그: $log"
