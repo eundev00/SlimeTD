@@ -35,14 +35,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10102
     _displayName: "\uC30D\uBC1C \uC0AC\uACA9 I"
-    _description: "\uACF5\uACA9\uD560 \uB54C 10% \uD655\uB960\uB85C \uD654\uC0B4\uC744
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uD654\uC0B4\uC744
       2\uBC1C \uC3DC\uB2E4"
     _towerId: 101
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 10
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 4
@@ -56,14 +56,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10103
     _displayName: "\uC30D\uBC1C \uC0AC\uACA9 II"
-    _description: "\uACF5\uACA9\uD560 \uB54C 20% \uD655\uB960\uB85C \uD654\uC0B4\uC744
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uD654\uC0B4\uC744
       2\uBC1C \uC3DC\uB2E4"
     _towerId: 101
     _unlockLevel: 15
     _upgradeOfId: 10102
     _trigger: 1
     _nth: 0
-    _chance: 20
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 4
@@ -117,14 +117,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10303
     _displayName: "\uBD84\uC1C4 \uC77C\uACA9"
-    _description: "\uACF5\uACA9\uD560 \uB54C 10% \uD655\uB960\uB85C \uACF5\uACA9\uB825\uC758
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uACF5\uACA9\uB825\uC758
       300% \uD53C\uD574\uB97C \uC900\uB2E4"
     _towerId: 103
     _unlockLevel: 15
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 10
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 8
@@ -158,14 +158,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10402
     _displayName: "\uBC8C\uBAA9 \uC218\uC775 I"
-    _description: "\uACF5\uACA9\uD560 \uB54C 10% \uD655\uB960\uB85C \uACE8\uB4DC\uB97C
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uACE8\uB4DC\uB97C
       10 \uC5BB\uB294\uB2E4"
     _towerId: 104
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 10
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 7
@@ -179,14 +179,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10403
     _displayName: "\uBC8C\uBAA9 \uC218\uC775 II"
-    _description: "\uACF5\uACA9\uD560 \uB54C 15% \uD655\uB960\uB85C \uACE8\uB4DC\uB97C
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uACE8\uB4DC\uB97C
       10 \uC5BB\uB294\uB2E4"
     _towerId: 104
     _unlockLevel: 15
     _upgradeOfId: 10402
     _trigger: 1
     _nth: 0
-    _chance: 15
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 7
@@ -220,13 +220,13 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10502
     _displayName: "\uB048\uC801 \uC2AC\uB77C\uC784 I"
-    _description: "\uACF5\uACA9\uD560 \uB54C 20% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 3% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 3% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
     _towerId: 105
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 20
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 6
@@ -240,13 +240,13 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10503
     _displayName: "\uB048\uC801 \uC2AC\uB77C\uC784 II"
-    _description: "\uACF5\uACA9\uD560 \uB54C 20% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 5% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 5% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
     _towerId: 105
     _unlockLevel: 15
     _upgradeOfId: 10502
     _trigger: 1
     _nth: 0
-    _chance: 20
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 6
@@ -300,14 +300,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 20203
     _displayName: "\uD3ED\uBC1C \uD654\uC0B4"
-    _description: "\uACF5\uACA9\uD560 \uB54C 10% \uD655\uB960\uB85C \uB9DE\uC740
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uB9DE\uC740
       \uC801 \uC8FC\uBCC0 \uBC18\uACBD 1.5\uC758 \uC801\uB3C4 \uD568\uAED8 \uACF5\uACA9\uD55C\uB2E4"
     _towerId: 202
     _unlockLevel: 15
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 10
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 9
@@ -462,14 +462,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 30102
     _displayName: "\uAE30\uC808 I"
-    _description: "\uACF5\uACA9\uD560 \uB54C 10% \uD655\uB960\uB85C \uC801\uC744
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC744
       1\uCD08 \uB3D9\uC548 \uAE30\uC808\uC2DC\uD0A8\uB2E4"
     _towerId: 301
     _unlockLevel: 6
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 10
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 10
@@ -483,13 +483,13 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 30103
     _displayName: "\uC5F0\uC1C4 \uD0C0\uACA9"
-    _description: "\uACF5\uACA9\uD560 \uB54C 15% \uD655\uB960\uB85C \uB9DE\uC740 \uC801\uACFC \uC55E\uB4A4\uC88C\uC6B0 1\uCE78\uC758 \uC801\uC744 \uC989\uC2DC \uD568\uAED8 \uACF5\uACA9\uD55C\uB2E4 (\uCFE8\uD0C0\uC784 5\uCD08)"
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uB9DE\uC740 \uC801\uACFC \uC55E\uB4A4\uC88C\uC6B0 1\uCE78\uC758 \uC801\uC744 \uC989\uC2DC \uD568\uAED8 \uACF5\uACA9\uD55C\uB2E4 (\uCFE8\uD0C0\uC784 5\uCD08)"
     _towerId: 301
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
     _nth: 0
-    _chance: 15
+    _chance: 50
     _cooldown: 5
     _effects:
     - _type: 11
@@ -503,14 +503,14 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 30104
     _displayName: "\uAE30\uC808 II"
-    _description: "\uACF5\uACA9\uD560 \uB54C 15% \uD655\uB960\uB85C \uC801\uC744
+    _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC744
       1\uCD08 \uB3D9\uC548 \uAE30\uC808\uC2DC\uD0A8\uB2E4"
     _towerId: 301
     _unlockLevel: 15
     _upgradeOfId: 30102
     _trigger: 1
     _nth: 0
-    _chance: 15
+    _chance: 50
     _cooldown: 0
     _effects:
     - _type: 10

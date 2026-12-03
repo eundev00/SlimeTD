@@ -19,7 +19,7 @@ MonoBehaviour:
   _towerName: "\uB098\uBB34\uAFBC"
   _attackType: 0
   _attackRange: 1
-  _baseAttack: 100
+  _baseAttack: 1
   _attackGrowthRate: 5
   _attackInterval: 2.5
   _critChance: 10
