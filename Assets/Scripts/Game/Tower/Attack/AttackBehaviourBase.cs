@@ -143,7 +143,11 @@ public abstract class AttackBehaviourBase : IAttackBehaviour
         PlayPendingVfx();
         OnHitFrame();
 
-        if (target.IsValid)
+        if (target.IsValid && _pendingRoll.IsStatus)
+        {
+            target.Slime.ApplyStatus(_pendingDamage);
+        }
+        else if (target.IsValid)
         {
             // 십자 범위 스킬은 공격 방식과 상관없이 투사체 없이 타격 순간 바로 들어간다
             if (_pendingRoll.CrossRange > 0)
@@ -193,18 +197,19 @@ public abstract class AttackBehaviourBase : IAttackBehaviour
     // 스킬이 발동한 공격은 치명타 없이 배율로만 계산하고, 아니면 치명타를 굴린다.
     private DamageInfo ResolveDamage(in AttackSkillRoll roll)
     {
-        var info = roll.HasProc
+        if (roll.IsStatus)
+        {
+            var status = new DamageInfo(0, false);
+            if (roll.SlowPercent > 0f)
+                status = status.WithSlow(Context.SpawnId, roll.SlowPercent, roll.SlowDuration);
+            if (roll.StunDuration > 0f)
+                status = status.WithStun(roll.StunDuration);
+            return status;
+        }
+
+        return roll.HasProc
             ? Context.Stats.RollSkillHit(roll.DamageMultiplier > 0f ? roll.DamageMultiplier : 1f)
             : Context.Stats.RollHit();
-
-        var skills = Context.Skills;
-        if (skills != null && skills.SlowPercent > 0f)
-            info = info.WithSlow(Context.SpawnId, skills.SlowPercent, skills.SlowDuration);
-
-        if (roll.StunDuration > 0f)
-            info = info.WithStun(roll.StunDuration);
-
-        return info;
     }
 
     protected virtual void OnAttackStarted() { }

@@ -38,6 +38,11 @@ public class DummySlime : MonoBehaviour, ISlime
             _damageTextSpawner.Show(info.Damage, _damageTextAnchor.position, info.IsCritical);
     }
 
+    // 더미는 움직이지 않아 감속·기절을 표시하지 않는다
+    public void ApplyStatus(DamageInfo info)
+    {
+    }
+
     private void OnDestroy()
     {
         _stats?.Dispose();

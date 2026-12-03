@@ -220,14 +220,13 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10502
     _displayName: "\uB048\uC801 \uC2AC\uB77C\uC784 I"
-    _description: "\uB9DE\uC740 \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uAC00 1\uCD08
-      \uB3D9\uC548 3% \uAC10\uC18C\uD55C\uB2E4"
+    _description: "\uACF5\uACA9\uD560 \uB54C 20% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 3% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
     _towerId: 105
     _unlockLevel: 10
     _upgradeOfId: 0
-    _trigger: 0
+    _trigger: 1
     _nth: 0
-    _chance: 0
+    _chance: 20
     _cooldown: 0
     _effects:
     - _type: 6
@@ -241,14 +240,13 @@ MonoBehaviour:
     _attackDuration: 0
   - _id: 10503
     _displayName: "\uB048\uC801 \uC2AC\uB77C\uC784 II"
-    _description: "\uB9DE\uC740 \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uAC00 1\uCD08
-      \uB3D9\uC548 5% \uAC10\uC18C\uD55C\uB2E4"
+    _description: "\uACF5\uACA9\uD560 \uB54C 20% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 5% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
     _towerId: 105
     _unlockLevel: 15
     _upgradeOfId: 10502
-    _trigger: 0
+    _trigger: 1
     _nth: 0
-    _chance: 0
+    _chance: 20
     _cooldown: 0
     _effects:
     - _type: 6

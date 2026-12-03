@@ -18,10 +18,6 @@ public class TowerSkillController
     // 처음 맞은 대상 말고 추가로 관통하는 대상 수다 (1이면 총 2마리).
     public int PierceCount { get; }
 
-    // 한 타워의 감속은 한 줄로만 걸리므로 가장 강한 것 하나를 쓴다.
-    public float SlowPercent { get; }
-    public float SlowDuration { get; }
-
     public TowerSkillController(IReadOnlyList<TowerSkillData> activeSkills)
     {
         for (int i = 0; i < activeSkills.Count; i++)
@@ -44,12 +40,6 @@ public class TowerSkillController
 
                 if (effect.Type == SkillEffectType.Pierce)
                     PierceCount += Mathf.RoundToInt(effect.Value);
-
-                if (effect.Type == SkillEffectType.Slow && effect.Value > SlowPercent)
-                {
-                    SlowPercent = effect.Value;
-                    SlowDuration = effect.Duration;
-                }
             }
         }
 
@@ -68,6 +58,8 @@ public class TowerSkillController
         float splashRadius = 0f;
         int gold = 0;
         float stun = 0f;
+        float slowPercent = 0f;
+        float slowDuration = 0f;
         int crossRange = 0;
         _lastProcs.Clear();
 
@@ -100,6 +92,13 @@ public class TowerSkillController
                     case SkillEffectType.Stun:
                         stun = Mathf.Max(stun, effect.Duration);
                         break;
+                    case SkillEffectType.Slow:
+                        if (effect.Value > slowPercent)
+                        {
+                            slowPercent = effect.Value;
+                            slowDuration = effect.Duration;
+                        }
+                        break;
                     case SkillEffectType.Cross:
                         crossRange = Mathf.Max(crossRange, Mathf.RoundToInt(effect.Value));
                         break;
@@ -109,7 +108,7 @@ public class TowerSkillController
             break;
         }
 
-        return new AttackSkillRoll(_lastProcs.Count > 0, extraShots, multiplier, splashRadius, gold, stun, crossRange);
+        return new AttackSkillRoll(_lastProcs.Count > 0, extraShots, multiplier, splashRadius, gold, stun, slowPercent, slowDuration, crossRange);
     }
 
     // 쿨타임은 공격속도와 독립이다. 발동했을 때만 시작한다.

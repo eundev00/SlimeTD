@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 // 실제 게임 화면을 찍는 공용 도구. 배치 모드에서는 Game 뷰가 없어 UI가 틀어지므로 에디터 창을 띄워 실행한다.
 // Unity.exe -projectPath <프로젝트> -executeMethod ScreenshotCapture.Run -shotSteps "wait:3;click:TabHunter;wait:1;shot:hunter"
 //   [-shotOut <폴더>] [-shotScene <씬 경로>] [-shotSize 1080x1920] [-shotTimeout 120]
-// 단계: wait:<초>, click:<오브젝트 이름>, shot:<파일 이름>. 끝나면 에디터를 닫는다.
+// 단계: wait:<초>, click:<오브젝트 이름>, spawn:<프리팹 경로>[@<오브젝트 이름>], shot:<파일 이름>. 끝나면 에디터를 닫는다.
 [InitializeOnLoad]
 public static class ScreenshotCapture
 {
@@ -124,6 +124,12 @@ public static class ScreenshotCapture
                 Next();
                 break;
 
+            case "spawn":
+                if (!Spawn(value))
+                    return;
+                Next();
+                break;
+
             case "shot":
                 string file = Path.Combine(_state.OutDir, (string.IsNullOrEmpty(value) ? "screen" : value) + ".png");
                 if (File.Exists(file))
@@ -158,6 +164,37 @@ public static class ScreenshotCapture
     private static void Save()
     {
         SessionState.SetString(StateKey, JsonUtility.ToJson(_state));
+    }
+
+    // spawn:<프리팹 경로>@<오브젝트 이름>. 오브젝트 충돌체의 위쪽 가운데(없으면 위치)에 놓는다. 오브젝트가 나타날 때까지 기다린다
+    private static bool Spawn(string value)
+    {
+        int at = value.IndexOf('@');
+        string path = at < 0 ? value : value.Substring(0, at);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (prefab == null)
+        {
+            Debug.LogError($"[ScreenshotCapture] 프리팹이 없습니다: {path}");
+            Finish(1);
+            return false;
+        }
+
+        Vector3 position = Vector3.zero;
+        if (at >= 0)
+        {
+            var anchor = FindActive(value.Substring(at + 1));
+            if (anchor == null)
+                return false;
+
+            var collider = anchor.GetComponentInChildren<Collider>();
+            position = collider != null
+                ? new Vector3(collider.bounds.center.x, collider.bounds.max.y, collider.bounds.center.z)
+                : anchor.transform.position;
+        }
+
+        UnityEngine.Object.Instantiate(prefab, position, prefab.transform.rotation);
+        Debug.Log($"[ScreenshotCapture] 생성: {path} {position}");
+        return true;
     }
 
     private static GameObject FindActive(string name)

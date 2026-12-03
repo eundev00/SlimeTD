@@ -11,13 +11,14 @@ using VContainer;
 
 public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpdatable
 {
-    // 사망·기절 연출은 일반 슬라임 몸(반지름 약 0.26) 크기에 맞춰 만들고, 큰 슬라임은 몸 크기 비율만큼 키운다
+    // ?щ쭩쨌湲곗젅 ?곗텧? ?쇰컲 ?щ씪??紐?諛섏?由???0.26) ?ш린??留욎떠 留뚮뱾怨? ???щ씪?꾩? 紐??ш린 鍮꾩쑉留뚰겮 ?ㅼ슫??
     private const float VfxBaseRadius = 0.2637f;
     private const float TicksPerSecond = 30f;
 
     [NotNull][SerializeField] private Transform _damageTextAnchor;
     [SerializeField] private GameObject _deathVfx;
-    [SerializeField] private GameObject _stunVfx;
+    [SerializeField] private GameObject _topVfx;
+    [SerializeField] private GameObject _bottomVfx;
     [NotNull][SerializeField] private Collider _bodyCollider;
 
     private SplineAnimate _splineAnimate;
@@ -38,7 +39,8 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
     private IPublisher<SlimeReachedEndEvent> _reachedEndPublisher;
     private IGameObjectPoolService _poolService;
     private IVfxPlayer _vfxPlayer;
-    private GameObject _stunVfxInstance;
+    private GameObject _topVfxInstance;
+    private GameObject _bottomVfxInstance;
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private DamageTextSpawner _damageTextSpawner;
     private CancellationTokenSource _cancellationTokenSource;
@@ -89,13 +91,13 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         _splineAnimate = GetComponent<SplineAnimate>();
         if (_splineAnimate == null)
         {
-            Debug.Log("[BaseSlime] SplineAnimate 컴포넌트가 없습니다.", this);
+            Debug.Log("[BaseSlime] SplineAnimate 而댄룷?뚰듃媛 ?놁뒿?덈떎.", this);
             return;
         }
 
         if (_damageTextAnchor == null)
         {
-            Debug.Log("[BaseSlime] _damageTextAnchor가 연결되지 않아 슬라임 위치에 데미지 텍스트를 띄웁니다.", this);
+            Debug.Log("[BaseSlime] _damageTextAnchor媛 ?곌껐?섏? ?딆븘 ?щ씪???꾩튂???곕?吏 ?띿뒪?몃? ?꾩썎?덈떎.", this);
             _damageTextAnchor = transform;
         }
 
@@ -103,7 +105,7 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
 
         _stats = new SlimeStats(0);
 
-        // 이동은 서버 검증과 같은 틱(고정 업데이트)으로 직접 계산한다. 컴포넌트는 경로 참조용으로만 남긴다
+        // ?대룞? ?쒕쾭 寃利앷낵 媛숈? ??怨좎젙 ?낅뜲?댄듃)?쇰줈 吏곸젒 怨꾩궛?쒕떎. 而댄룷?뚰듃??寃쎈줈 李몄“?⑹쑝濡쒕쭔 ?④릿??
         _splineAnimate.enabled = false;
     }
 
@@ -179,14 +181,14 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         RegisterUpdate();
     }
 
-    // 협동: 서버가 이동을 정한다. 위치는 마지막 이동 기준(나온 틱 또는 slime_move)부터 지난 틱 × 속도이고, 도착은 서버 이벤트(RemoveByServer)로 끝난다
+    // ?묐룞: ?쒕쾭媛 ?대룞???뺥븳?? ?꾩튂??留덉?留??대룞 湲곗?(?섏삩 ???먮뒗 slime_move)遺??吏????횞 ?띾룄?닿퀬, ?꾩갑? ?쒕쾭 ?대깽??RemoveByServer)濡??앸궃??
     public void FollowServerClock(ICoopBattleClock clock, int spawnTick)
     {
         _serverClock = clock;
         ApplyServerMove(spawnTick, 0f, 1f, spawnTick);
     }
 
-    // 감속·기절로 속도가 바뀔 때 서버가 보낸다. 틱 t의 거리 = distance + 틱당 속도 × speedRatio × max(0, t - max(tick, stunEndTick))
+    // 媛먯냽쨌湲곗젅濡??띾룄媛 諛붾????쒕쾭媛 蹂대궦?? ??t??嫄곕━ = distance + ?깅떦 ?띾룄 횞 speedRatio 횞 max(0, t - max(tick, stunEndTick))
     public void ApplyServerMove(int tick, float distance, float speedRatio, int stunEndTick)
     {
         _serverMoveTick = tick;
@@ -207,7 +209,8 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             return;
 
         float dt = 1f / TicksPerSecond;
-        _slow.Tick(dt, SlowMinSpeedRatio);
+        if (_slow.Tick(dt, SlowMinSpeedRatio))
+            SetSlowVfx(_slow.IsActive);
 
         _previousDistance = _distance;
 
@@ -230,7 +233,7 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         }
     }
 
-    // 틱 사이는 직전 틱 위치와 보간해서 그린다
+    // ???ъ씠??吏곸쟾 ???꾩튂? 蹂닿컙?댁꽌 洹몃┛??
     public void ManagedUpdate()
     {
         if (!_moving)
@@ -242,6 +245,7 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             float elapsedTicks = Mathf.Max(0f, tick - Mathf.Max(_serverMoveTick, _serverStunEndTick));
             ApplyPose(_serverMoveDistance + elapsedTicks * _data.BaseSpeed / TicksPerSecond * _serverSpeedRatio);
             SetStunVfx(tick < _serverStunEndTick);
+            SetSlowVfx(_serverSpeedRatio < 1f);
             return;
         }
 
@@ -258,10 +262,10 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         if (!_container.Evaluate(0, t, out var position, out var tangent, out var up))
             return;
 
-        // 높이는 스플라인이 아니라 경로의 땅 표면이다. 슬라임 메시 바닥이 피벗이라 크기·스케일과 상관없이 땅에 선다
+        // ?믪씠???ㅽ뵆?쇱씤???꾨땲??寃쎈줈?????쒕㈃?대떎. ?щ씪??硫붿떆 諛붾떏???쇰쿁?대씪 ?ш린쨌?ㅼ??쇨낵 ?곴??놁씠 ?낆뿉 ?좊떎
         transform.position = new Vector3(position.x, _groundHeight, position.z);
 
-        // 직선 경로는 탄젠트가 0이라 노트 위(시작점 포함)에서 방향이 0이 된다. 조금 옆 지점의 방향을 쓴다
+        // 吏곸꽑 寃쎈줈???꾩젨?멸? 0?대씪 ?명듃 ???쒖옉???ы븿)?먯꽌 諛⑺뼢??0???쒕떎. 議곌툑 ??吏?먯쓽 諛⑺뼢???대떎
         Vector3 forward = tangent;
         if (forward.sqrMagnitude <= 0.0001f)
             forward = _container.EvaluateTangent(0, t < 1f ? Mathf.Min(1f, t + 0.01f) : t - 0.01f);
@@ -283,8 +287,13 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         {
             _killedPublisher.Publish(new SlimeKilledEvent(_spawnNumber, _goldReward));
             Die();
-            return;
         }
+    }
+
+    public void ApplyStatus(DamageInfo info)
+    {
+        if (_stats.IsDead)
+            return;
 
         if (info.HasSlow)
             ApplySlow(info);
@@ -293,7 +302,7 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             ApplyStun(info.StunDuration);
     }
 
-    // 협동: 피해와 처치는 서버가 정한다. 처치 골드도 서버 이벤트로 오므로 처치 알림을 내지 않는다
+    // ?묐룞: ?쇳빐? 泥섏튂???쒕쾭媛 ?뺥븳?? 泥섏튂 怨⑤뱶???쒕쾭 ?대깽?몃줈 ?ㅻ?濡?泥섏튂 ?뚮┝???댁? ?딅뒗??
     public void ApplyServerDamage(int damage, bool critical, int health)
     {
         if (damage > 0)
@@ -309,13 +318,13 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         ClearSlow();
         ClearStun();
         _moving = false;
-        // 죽는 모션 없이 바로 풀로 돌려보내고, 연기는 바닥에 가리지 않게 몸 가운데에서 따로 재생한다
+        // 二쎈뒗 紐⑥뀡 ?놁씠 諛붾줈 ?濡??뚮젮蹂대궡怨? ?곌린??諛붾떏??媛由ъ? ?딄쾶 紐?媛?대뜲?먯꽌 ?곕줈 ?ъ깮?쒕떎
         var body = _bodyCollider.bounds;
         _vfxPlayer?.Play(_deathVfx, body.center, body.extents.y / VfxBaseRadius);
         _poolService.Release(gameObject);
     }
 
-    // 기절은 새로 걸리면 남은 시간과 비교해 긴 쪽으로 갱신한다.
+    // 湲곗젅? ?덈줈 嫄몃━硫??⑥? ?쒓컙怨?鍮꾧탳??湲?履쎌쑝濡?媛깆떊?쒕떎.
     private void ApplyStun(float duration)
     {
         _stunRemaining = Mathf.Max(_stunRemaining, duration);
@@ -328,24 +337,34 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         SetStunVfx(false);
     }
 
-    // 기절 표시는 슬라임을 따라다녀야 해서 자식으로 한 번만 만들어 두고 켜고 끈다. 머리 위 높이와 크기는 몸 충돌체로 정한다
     private void SetStunVfx(bool active)
     {
-        if (_stunVfx == null || (!active && _stunVfxInstance == null))
+        var body = _bodyCollider.bounds;
+        SetStatusVfx(_topVfx, ref _topVfxInstance, new Vector3(body.center.x, body.max.y, body.center.z), active);
+    }
+
+    private void SetSlowVfx(bool active)
+    {
+        SetStatusVfx(_bottomVfx, ref _bottomVfxInstance, transform.position, active);
+    }
+
+    // ?곹깭?댁긽 ?쒖떆???щ씪?꾩쓣 ?곕씪?ㅻ????댁꽌 ?먯떇?쇰줈 ??踰덈쭔 留뚮뱾???먭퀬 耳쒓퀬 ?덈떎. ?ш린??紐?異⑸룎泥대줈 ?뺥븳??
+    private void SetStatusVfx(GameObject prefab, ref GameObject instance, Vector3 position, bool active)
+    {
+        if (prefab == null || (!active && instance == null))
             return;
 
-        if (_stunVfxInstance == null)
+        if (instance == null)
         {
-            var body = _bodyCollider.bounds;
-            _stunVfxInstance = Instantiate(_stunVfx, transform);
-            _stunVfxInstance.transform.position = new Vector3(body.center.x, body.max.y, body.center.z);
-            _stunVfxInstance.transform.localScale = _stunVfx.transform.localScale * (body.extents.y / VfxBaseRadius);
+            instance = Instantiate(prefab, transform);
+            instance.transform.position = position;
+            instance.transform.localScale = prefab.transform.localScale * (_bodyCollider.bounds.extents.y / VfxBaseRadius);
         }
 
-        if (_stunVfxInstance.activeSelf == active)
+        if (instance.activeSelf == active)
             return;
 
-        _stunVfxInstance.SetActive(active);
+        instance.SetActive(active);
     }
 
     private float SlowMinSpeedRatio => _gameplayService?.Config != null ? _gameplayService.Config.SlowMinSpeedRatio : 0.25f;
@@ -360,11 +379,13 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             percent *= _gameplayService?.Config != null ? _gameplayService.Config.BossSlowScale : 0.5f;
 
         _slow.Apply(info.SourceSpawnId, percent, info.SlowDuration, SlowMinSpeedRatio);
+        SetSlowVfx(true);
     }
 
     private void ClearSlow()
     {
         _slow.Clear();
+        SetSlowVfx(false);
     }
 
     private void RegisterUpdate()
