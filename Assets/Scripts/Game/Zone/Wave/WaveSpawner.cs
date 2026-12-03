@@ -48,7 +48,9 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
     private ISingleBattleService _singleBattleService;
     private IUpdateSubscriptionService _updateService;
     private IGroundHeightSampler _groundHeightSampler;
-    private float[] _pathGroundHeights;
+    private SingleSlimeBehaviourFactory _singleSlimeBehaviourFactory;
+    private SlimePath[] _slimePaths;
+    private readonly Dictionary<GameObject, BaseSlime> _slimes = new Dictionary<GameObject, BaseSlime>();
 
     private readonly List<ScheduleEntry> _schedule = new List<ScheduleEntry>();
     private int _scheduleIndex;
@@ -68,8 +70,10 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         ISlimePrefabProvider slimePrefabProvider,
         ISingleBattleService singleBattleService,
         IUpdateSubscriptionService updateService,
-        IGroundHeightSampler groundHeightSampler)
+        IGroundHeightSampler groundHeightSampler,
+        SingleSlimeBehaviourFactory singleSlimeBehaviourFactory)
     {
+        _singleSlimeBehaviourFactory = singleSlimeBehaviourFactory;
         _updateService = updateService;
         _groundHeightSampler = groundHeightSampler;
         _singleBattleService = singleBattleService;
@@ -121,7 +125,7 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         }
 
         _gameplayService.SetMaxWave(_stage.FinalWave);
-        FindPathGroundHeights();
+        BuildSlimePaths();
         PreparePools(Mathf.Max(1, spawnsPerPlan));
         return true;
     }
@@ -136,10 +140,10 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
 
     // 슬라임 길은 평탄해서 경로마다 땅 높이를 한 번만 찾는다. 타워와 같이 Ground 충돌체에 레이캐스트하고,
     // 입구(문)처럼 땅 밖인 지점은 건너뛰어 경로에서 처음 땅에 맞는 곳을 쓴다
-    private void FindPathGroundHeights()
+    private void BuildSlimePaths()
     {
         const int Samples = 20;
-        _pathGroundHeights = new float[_paths.Count];
+        _slimePaths = new SlimePath[_paths.Count];
 
         // 맵을 방금 만들었으므로 충돌체 위치를 물리에 반영한 뒤 쏜다
         Physics.SyncTransforms();
@@ -147,7 +151,7 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         for (int i = 0; i < _paths.Count; i++)
         {
             var spline = _paths[i].Spline;
-            _pathGroundHeights[i] = ((Vector3)spline.EvaluatePosition(0f)).y;
+            float groundHeight = ((Vector3)spline.EvaluatePosition(0f)).y;
 
             bool found = false;
             for (int s = 0; s <= Samples && !found; s++)
@@ -155,13 +159,15 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
                 Vector3 point = spline.EvaluatePosition((float)s / Samples);
                 if (_groundHeightSampler.TryGetGroundHeight(point, out float height))
                 {
-                    _pathGroundHeights[i] = height;
+                    groundHeight = height;
                     found = true;
                 }
             }
 
             if (!found)
                 Debug.Log($"[WaveSpawner] 경로 {_paths[i].Entrance} 아래에서 땅(Ground 레이어)을 찾지 못해 스플라인 높이를 씁니다.", _paths[i]);
+
+            _slimePaths[i] = new SlimePath(spline, groundHeight);
         }
     }
 
@@ -341,10 +347,13 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         // 입구가 여럿이면 무리 안에서 번갈아 내보내 입구마다 같은 수가 나온다
         int pathIndex = _spawnCount % _paths.Count;
         _spawnCount++;
-        SpawnSlime(plan.SlimeData, plan.Health, plan.GoldReward, pathIndex, _spawnCount);
+        var slime = SpawnSlime(plan.SlimeData, plan.Health, pathIndex);
+        if (slime != null)
+            slime.Begin(_singleSlimeBehaviourFactory.Get(slime, plan.GoldReward, _spawnCount));
     }
 
-    public BaseSlime SpawnSlime(SlimeDataBase slimeData, int health, int goldReward, int pathIndex, int spawnNumber)
+    // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 싱글·협동 동작을 붙여야 움직인다
+    public BaseSlime SpawnSlime(SlimeDataBase slimeData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {
@@ -358,23 +367,26 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
             return null;
         }
 
-        var path = _paths[pathIndex].Spline;
-
         var obj = _poolService.Get(prefab);
         if (obj == null)
             return null;
 
-        obj.transform.SetParent(_spawnRoot, false);
-        obj.transform.position = path.EvaluatePosition(0f);
-
-        var slime = obj.GetComponent<BaseSlime>();
-        if (slime == null)
+        // 풀 인스턴스는 재사용되므로 컴포넌트는 처음 나올 때 한 번만 찾는다
+        if (!_slimes.TryGetValue(obj, out var slime))
         {
-            Debug.Log("[WaveSpawner] 슬라임 프리팹에 BaseSlime 컴포넌트가 없습니다.", obj);
-            return null;
+            slime = obj.GetComponent<BaseSlime>();
+            if (slime == null)
+            {
+                Debug.Log("[WaveSpawner] 슬라임 프리팹에 BaseSlime 컴포넌트가 없습니다.", obj);
+                _poolService.Release(obj);
+                return null;
+            }
+
+            _slimes.Add(obj, slime);
         }
 
-        slime.Initialize(path, _pathGroundHeights[pathIndex], slimeData, health, goldReward, spawnNumber);
+        obj.transform.SetParent(_spawnRoot, false);
+        slime.Initialize(_slimePaths[pathIndex], slimeData, health);
         return slime;
     }
 

@@ -15,7 +15,9 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
     private readonly CoopBattleClock _clock;
     private readonly Dictionary<int, SlimeDataBase> _slimeData = new Dictionary<int, SlimeDataBase>();
-    private readonly Dictionary<int, BaseSlime> _slimes = new Dictionary<int, BaseSlime>();
+    private readonly Dictionary<int, CoopSlimeBehaviour> _slimes = new Dictionary<int, CoopSlimeBehaviour>();
+    // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
+    private readonly Dictionary<BaseSlime, CoopSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, CoopSlimeBehaviour>();
 
     private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
@@ -122,7 +124,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
                 if (_slimes.TryGetValue(arrival.SlimeId, out var slime))
                 {
                     _slimes.Remove(arrival.SlimeId);
-                    slime.RemoveByServer();
+                    slime.Remove();
                 }
                 _gameplayService.SetLife(arrival.Life);
                 break;
@@ -157,7 +159,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             case CoopBattleEvent.KindOneofCase.HunterAttack:
                 var attack = battleEvent.HunterAttack;
                 if (_hunters.TryGetValue(attack.HunterId, out var attacker))
-                    attacker.Tower.PlayServerAttack(_slimes.TryGetValue(attack.SlimeId, out var attackTarget) ? attackTarget.transform : null, attack.HitTick, attack.SkillId);
+                    attacker.Tower.PlayServerAttack(_slimes.TryGetValue(attack.SlimeId, out var attackTarget) ? attackTarget.Slime.transform : null, attack.HitTick, attack.SkillId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileFire:
@@ -197,7 +199,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             return;
 
         // 서버 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
-        float? height = _slimes.TryGetValue(fire.SlimeId, out var target) ? target.BodyCenter.y : null;
+        float? height = _slimes.TryGetValue(fire.SlimeId, out var target) ? target.Slime.BodyCenter.y : null;
         bool piercing = fire.Pierce > 0;
         var projectile = hunter.Tower.FireServerProjectile(fire.ProjectileId, fire.TargetX, fire.TargetZ, height, tick, fire.ArriveTick, piercing);
         if (projectile == null)
@@ -218,7 +220,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             return;
 
         if (damage.SkillId != 0 && _hunters.TryGetValue(damage.HunterId, out var hunter) && hunter.Tower != null)
-            hunter.Tower.PlayServerTargetVfx(damage.SkillId, slime.BodyCenter);
+            hunter.Tower.PlayServerTargetVfx(damage.SkillId, slime.Slime.BodyCenter);
 
         if (damage.Health <= 0)
             _slimes.Remove(damage.SlimeId);
@@ -262,13 +264,19 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             return;
         }
 
-        // 처치 골드는 서버가 gold_change로 준다
-        var slime = _spawner.SpawnSlime(data, spawn.Health, 0, spawn.PathIndex, spawn.SlimeId);
+        var slime = _spawner.SpawnSlime(data, spawn.Health, spawn.PathIndex);
         if (slime == null)
             return;
 
-        slime.FollowServerClock(_clock, tick);
-        _slimes[spawn.SlimeId] = slime;
+        if (!_behaviours.TryGetValue(slime, out var behaviour))
+        {
+            behaviour = new CoopSlimeBehaviour(slime, _clock);
+            _behaviours.Add(slime, behaviour);
+        }
+
+        behaviour.Reset(tick);
+        slime.Begin(behaviour);
+        _slimes[spawn.SlimeId] = behaviour;
     }
 
     private void Finish(CoopBattleEndNtf end)
@@ -293,6 +301,7 @@ public class CoopBattlePresenter : IUpdatable, IDisposable
             _updateService.UnregisterUpdatable(this);
         _running = false;
         _slimes.Clear();
+        _behaviours.Clear();
         _hunters.Clear();
         _projectiles.Clear();
         _piercingProjectiles.Clear();
