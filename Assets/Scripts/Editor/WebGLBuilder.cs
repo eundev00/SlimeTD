@@ -76,6 +76,8 @@ public static class WebGLBuilder
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.template = TemplateName;
         PlayerSettings.WebGL.dataCaching = true;
+        // 빌드 파일 이름이 내용 해시라서 고정 주소로 열어도 새 빌드를 받는다 (index.html은 Pages 캐시 10분)
+        PlayerSettings.WebGL.nameFilesAsHashes = true;
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.FullWithStacktrace;
 
         PlayerSettings.GetScriptingDefineSymbols(target, out var defines);
