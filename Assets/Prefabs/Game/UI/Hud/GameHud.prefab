@@ -1198,7 +1198,7 @@ MonoBehaviour:
   _pulseScale: 1.15
   _pulseUpSeconds: 0.08
   _pulseDownSeconds: 0.17
-  _riseDistance: 70
+  _riseDistance: 55
   _floatSeconds: 0.9
   _fadeOutSeconds: 0.3
   _maxFloats: 5
@@ -1256,7 +1256,7 @@ MonoBehaviour:
   _pulseScale: 1.15
   _pulseUpSeconds: 0.08
   _pulseDownSeconds: 0.17
-  _riseDistance: 70
+  _riseDistance: 55
   _floatSeconds: 0.9
   _fadeOutSeconds: 0.3
   _maxFloats: 5

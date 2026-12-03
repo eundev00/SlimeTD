@@ -50,6 +50,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     private ProjectileLauncher _launcher;
     private Transform _serverTarget;
     private bool _serverAiming;
+    private float _serverHitTime;
     private string _serverTrigger = ServerAttackTrigger;
     private bool _serverVfxPending;
     private readonly List<TowerSkillData> _serverProcs = new List<TowerSkillData>(1);
@@ -255,6 +256,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
 
         _serverTarget = target;
         _serverAiming = true;
+        _serverHitTime = Time.time + remaining;
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
@@ -375,6 +377,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     private void OnServerHitFrame()
     {
         PlayServerSkillVfx();
+        if (_serverAiming && TryGetServerAimRotation(out var hitRotation))
+            transform.rotation = hitRotation;
         _serverAiming = false;
         _animator.ResetTrigger(_serverTrigger);
         if (_launcher != null)
@@ -427,10 +431,14 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     {
         if (_serverClock != null)
         {
-            // 풀로 돌아간 슬라임은 비활성이다
-            if (_serverAiming && !_gameOver && _serverTarget != null && _serverTarget.gameObject.activeInHierarchy
-                && TryGetAimRotation(_serverTarget, out var serverRotation))
-                transform.rotation = Quaternion.Slerp(transform.rotation, serverRotation, 1f - Mathf.Exp(-RotationLerpSpeed * Time.deltaTime));
+            if (_serverAiming && !_gameOver && TryGetServerAimRotation(out var serverRotation))
+            {
+                // 서버 타격 시점이 가까우면 부드러운 회전으로는 다 못 돈다. 남은 시간 안에 반드시 다 돌도록 비율을 올린다
+                float smooth = 1f - Mathf.Exp(-RotationLerpSpeed * Time.deltaTime);
+                float timeLeft = _serverHitTime - Time.time;
+                float due = timeLeft > Time.deltaTime ? Time.deltaTime / timeLeft : 1f;
+                transform.rotation = Quaternion.Slerp(transform.rotation, serverRotation, Mathf.Max(smooth, due));
+            }
             return;
         }
 
@@ -464,6 +472,18 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
         {
             _isAttacking = false;
         }
+    }
+
+    // 풀로 돌아간 슬라임은 비활성이다
+    private bool TryGetServerAimRotation(out Quaternion rotation)
+    {
+        if (_serverTarget == null || !_serverTarget.gameObject.activeInHierarchy)
+        {
+            rotation = transform.rotation;
+            return false;
+        }
+
+        return TryGetAimRotation(_serverTarget, out rotation);
     }
 
     private bool TryGetAimRotation(in TargetInfo target, out Quaternion rotation)
