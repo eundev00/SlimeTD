@@ -22,10 +22,7 @@ public class ProjectLifetimeScope : LifetimeScope
                .As<IUpdateSubscriptionService>();
 
         var options = builder.RegisterMessagePipe();
-        builder.RegisterMessageBroker<SlimeKilledEvent>(options);
-        builder.RegisterMessageBroker<SlimeReachedEndEvent>(options);
         builder.RegisterMessageBroker<GameProgressEvent>(options);
-        builder.RegisterMessageBroker<TowerSpawnRequestedEvent>(options);
         builder.RegisterMessageBroker<CurrencyViewClickedEvent>(options);
         builder.RegisterMessageBroker<HunterGoldGainedEvent>(options);
     }

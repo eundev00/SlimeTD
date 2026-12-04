@@ -3,20 +3,14 @@ using MessagePipe;
 using UniRx;
 using UnityEngine;
 
+// 화면에 보이는 전투 값(라이프, 골드, 웨이브)을 든다. 값은 전투 이벤트(BattleScreenPresenter)가 넣는다
 public class GameplayService : IGameplayService
 {
     private readonly GameplayInfo _info;
     private readonly IAccountService _accountService;
     private readonly ISingleBattleService _singleBattleService;
-    private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
-    private bool _gameOverPublished;
     private bool _gameEnded;
-
-    private int _aliveCount;
-    private bool _spawnFinished;
-    private int _currentWaveIndex;
-    private int _summonCount;
 
     public GameplayInfo Info => _info;
     public GameConfig Config { get; private set; }
@@ -30,19 +24,13 @@ public class GameplayService : IGameplayService
         IResourceLoadService resourceLoadService,
         IAccountService accountService,
         ISingleBattleService singleBattleService,
-        ISubscriber<SlimeReachedEndEvent> reachedEndSubscriber,
-        ISubscriber<SlimeKilledEvent> killedSubscriber,
-        IPublisher<GameProgressEvent> gameProgressPublisher,
         ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _info = new GameplayInfo(0, 0);
-        _gameProgressPublisher = gameProgressPublisher;
         _resourceLoadService = resourceLoadService;
         _accountService = accountService;
         _singleBattleService = singleBattleService;
 
-        reachedEndSubscriber.Subscribe(OnSlimeReachedEnd).AddTo(_disposables);
-        killedSubscriber.Subscribe(OnSlimeKilled).AddTo(_disposables);
         gameProgressSubscriber.Subscribe(OnGameProgress).AddTo(_disposables);
     }
 
@@ -76,22 +64,7 @@ public class GameplayService : IGameplayService
         _info.MaxLife.Value = Stage != null ? Stage.StartingLife : 0;
         _info.Life.SetValueAndForceNotify(Stage != null ? Stage.StartingLife : 0);
         _info.Gold.SetValueAndForceNotify(Stage != null ? Stage.StartingGold : 0);
-        _summonCount = 0;
         _info.SummonCost.SetValueAndForceNotify(Config.SummonBaseCost);
-    }
-
-    public bool TrySpendSummonCost()
-    {
-        if (Config == null || _gameEnded)
-            return false;
-
-        int cost = _info.SummonCost.Value;
-        if (!Config.IgnoreGoldCost && cost > 0 && !TrySpendGold(cost))
-            return false;
-
-        _summonCount++;
-        _info.SummonCost.Value = Config.SummonBaseCost + _summonCount * Config.SummonCostIncrease;
-        return true;
     }
 
     public void SetMaxWave(int maxWave)
@@ -120,26 +93,6 @@ public class GameplayService : IGameplayService
         ReportWaveReached(wave);
     }
 
-    public void AddSkillGold(int amount, Vector2Int cell)
-    {
-        if (amount <= 0 || _gameEnded)
-            return;
-
-        _info.Gold.Value += amount;
-    }
-
-    public bool TrySpendGold(int amount)
-    {
-        if (amount <= 0)
-            return false;
-
-        if (_info.Gold.Value < amount)
-            return false;
-
-        _info.Gold.Value -= amount;
-        return true;
-    }
-
     private void OnGameProgress(GameProgressEvent e)
     {
         if (e.EventType == GameProgressType.GameOver || e.EventType == GameProgressType.StageCleared)
@@ -156,78 +109,18 @@ public class GameplayService : IGameplayService
             return;
         }
 
-        if (_gameEnded)
+        if (_gameEnded || e.EventType != GameProgressType.WaveStarted)
             return;
 
-        switch (e.EventType)
-        {
-            // 웨이브가 겹치므로 덮어쓰면 이전 웨이브 생존분이 카운터에서 사라진다.
-            case GameProgressType.WaveStarted:
-                _currentWaveIndex = e.WaveIndex;
-                _info.CurrentWave.Value = e.WaveIndex;
-                _aliveCount += e.SlimeCount;
+        _info.CurrentWave.Value = e.WaveIndex;
 
-                // 마지막 웨이브는 StageCleared에서만 기록해 완료 표시가 클리어 시에만 켜지게 한다
-                ReportWaveReached(e.IsLastWave ? e.WaveIndex - 1 : e.WaveIndex);
-                Debug.Log($"[GameplayService] 웨이브 {_currentWaveIndex} 시작, 누적 슬라임: {_aliveCount}");
-                break;
-
-            case GameProgressType.WaveSpawnFinished:
-                if (e.IsLastWave)
-                    _spawnFinished = true;
-
-                Debug.Log($"[GameplayService] 웨이브 {e.WaveIndex} 스폰 완료, 남은 슬라임: {_aliveCount}");
-                CheckWaveCleared();
-                break;
-        }
+        // 마지막 웨이브는 StageCleared에서만 기록해 완료 표시가 클리어 시에만 켜지게 한다
+        ReportWaveReached(e.IsLastWave ? e.WaveIndex - 1 : e.WaveIndex);
     }
 
     private void ReportWaveReached(int wave)
     {
         _info.ReachedWave.Value = Mathf.Max(_info.ReachedWave.Value, wave);
-    }
-
-    private void OnSlimeReachedEnd(SlimeReachedEndEvent e)
-    {
-        if (_gameOverPublished || _gameEnded)
-            return;
-
-        _info.Life.Value = e.InstantGameOver ? 0 : Mathf.Max(0, _info.Life.Value - e.LifeCost);
-
-        if (_info.Life.Value <= 0)
-        {
-            _gameOverPublished = true;
-            _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.GameOver));
-            Debug.Log("[GameplayService] 게임오버");
-        }
-
-        OnSlimeRemoved();
-    }
-
-    private void OnSlimeKilled(SlimeKilledEvent e)
-    {
-        if (_gameEnded)
-            return;
-
-        _info.Gold.Value = Mathf.Max(0, _info.Gold.Value + e.GoldReward);
-        Debug.Log($"[GameplayService] 골드 {_info.Gold.Value}");
-
-        OnSlimeRemoved();
-    }
-
-    private void OnSlimeRemoved()
-    {
-        _aliveCount = Mathf.Max(0, _aliveCount - 1);
-        CheckWaveCleared();
-    }
-
-    private void CheckWaveCleared()
-    {
-        if (_spawnFinished && _aliveCount <= 0)
-        {
-            _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveCleared, _currentWaveIndex));
-            Debug.Log($"[GameplayService] 웨이브 {_currentWaveIndex} 클리어");
-        }
     }
 
     public void Dispose()

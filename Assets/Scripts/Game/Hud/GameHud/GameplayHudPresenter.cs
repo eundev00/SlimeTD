@@ -7,8 +7,6 @@ public class GameplayHudPresenter : IStartable, IDisposable
 {
     private readonly GameplayHudView _view;
     private readonly IGameplayService _gameplayService;
-    private readonly ICoopBattleService _coopBattleService;
-    private readonly IPublisher<TowerSpawnRequestedEvent> _spawnRequestedPublisher;
     private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
@@ -18,23 +16,15 @@ public class GameplayHudPresenter : IStartable, IDisposable
     public GameplayHudPresenter(
         GameplayHudView view,
         IGameplayService gameplayService,
-        ICoopBattleService coopBattleService,
-        IPublisher<TowerSpawnRequestedEvent> spawnRequestedPublisher,
         ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _view = view;
         _gameplayService = gameplayService;
-        _coopBattleService = coopBattleService;
-        _spawnRequestedPublisher = spawnRequestedPublisher;
         _gameProgressSubscriber = gameProgressSubscriber;
     }
 
     public void Start()
     {
-        // 협동 소환은 서버가 헌터를 뽑으므로 테스트 소환이 없다
-        _view.SetTestSummonVisible(!_coopBattleService.HasBattle);
-        _view.TestSummonButtonClicked += HandleTestSummonButtonClicked;
-
         var info = _gameplayService.Info;
 
         info.Gold.Subscribe(_view.SetGold).AddTo(_disposables);
@@ -42,7 +32,7 @@ public class GameplayHudPresenter : IStartable, IDisposable
         info.SummonCost.Subscribe(_view.SetSummonCost).AddTo(_disposables);
 
         info.Gold
-            .CombineLatest(info.SummonCost, IsAffordable)
+            .CombineLatest(info.SummonCost, (gold, cost) => gold >= cost)
             .DistinctUntilChanged()
             .Subscribe(_view.SetSummonAffordable)
             .AddTo(_disposables);
@@ -64,26 +54,8 @@ public class GameplayHudPresenter : IStartable, IDisposable
             .AddTo(_disposables);
     }
 
-    private bool IsAffordable(int gold, int cost)
-    {
-        var config = _gameplayService.Config;
-        bool ignoreCost = config != null && config.IgnoreGoldCost && !_coopBattleService.HasBattle;
-        return ignoreCost || gold >= cost;
-    }
-
-    private void HandleTestSummonButtonClicked()
-    {
-        // 테스트 소환은 스킬을 다 보려고 최대 레벨로 낸다
-        _spawnRequestedPublisher.Publish(new TowerSpawnRequestedEvent(_gameplayService.Config?.TestTower, TowerLevelService.MaxLevel));
-    }
-
     public void Dispose()
     {
-        if (_view != null)
-        {
-            _view.TestSummonButtonClicked -= HandleTestSummonButtonClicked;
-        }
-
         _disposables.Dispose();
     }
 }

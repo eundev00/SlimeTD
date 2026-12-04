@@ -5,7 +5,7 @@ using UniRx;
 using UnityEngine;
 using VContainer;
 
-public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpdatable
+public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
 {
     // 사망·기절 연출은 일반 슬라임 몸(반지름 약 0.26) 크기에 맞춰 만들고, 큰 슬라임은 몸 크기 비율만큼 키운다
     public const float VfxBaseRadius = 0.2637f;
@@ -123,26 +123,10 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
         _moving = !_gameOver;
     }
 
-    public void ManagedFixedUpdate()
-    {
-        if (_moving && _behaviour != null)
-            _behaviour.ManagedFixedUpdate();
-    }
-
     public void ManagedUpdate()
     {
         if (_moving && _behaviour != null)
             _behaviour.ManagedUpdate();
-    }
-
-    public void TakeDamage(DamageInfo info)
-    {
-        _behaviour?.TakeDamage(info);
-    }
-
-    public void ApplyStatus(DamageInfo info)
-    {
-        _behaviour?.ApplyStatus(info);
     }
 
     public void ShowDamage(int damage, bool critical)
@@ -170,7 +154,6 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             return;
 
         _updateService.RegisterUpdatable(this);
-        _updateService.RegisterFixedUpdatable(this);
         _updateRegistered = true;
     }
 
@@ -180,7 +163,6 @@ public class BaseSlime : MonoBehaviour, ISlime, IPoolItem, IUpdatable, IFixedUpd
             return;
 
         _updateService.UnregisterUpdatable(this);
-        _updateService.UnregisterFixedUpdatable(this);
         _updateRegistered = false;
     }
 

@@ -9,9 +9,9 @@ public class BattleScreenPresenter : IDisposable
     private readonly IGameplayService _gameplayService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
     private readonly Dictionary<int, SlimeDataBase> _slimeData = new Dictionary<int, SlimeDataBase>();
-    private readonly Dictionary<int, CoopSlimeBehaviour> _slimes = new Dictionary<int, CoopSlimeBehaviour>();
+    private readonly Dictionary<int, EventSlimeBehaviour> _slimes = new Dictionary<int, EventSlimeBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
-    private readonly Dictionary<BaseSlime, CoopSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, CoopSlimeBehaviour>();
+    private readonly Dictionary<BaseSlime, EventSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, EventSlimeBehaviour>();
 
     private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
@@ -90,7 +90,7 @@ public class BattleScreenPresenter : IDisposable
 
         if (!_behaviours.TryGetValue(slime, out var behaviour))
         {
-            behaviour = new CoopSlimeBehaviour(slime, _clock);
+            behaviour = new EventSlimeBehaviour(slime, _clock);
             _behaviours.Add(slime, behaviour);
         }
 
@@ -112,7 +112,7 @@ public class BattleScreenPresenter : IDisposable
     public void MoveSlime(int slimeId, int tick, float distance, float speedRatio, int stunEndTick)
     {
         if (_slimes.TryGetValue(slimeId, out var slime))
-            slime.ApplyServerMove(tick, distance, speedRatio, stunEndTick);
+            slime.ApplyMove(tick, distance, speedRatio, stunEndTick);
     }
 
     public void DamageSlime(int slimeId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
@@ -129,7 +129,7 @@ public class BattleScreenPresenter : IDisposable
 
         if (health <= 0)
             _slimes.Remove(slimeId);
-        slime.ApplyServerDamage(damage, critical, health);
+        slime.ApplyDamage(damage, critical, health);
     }
 
     public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell)

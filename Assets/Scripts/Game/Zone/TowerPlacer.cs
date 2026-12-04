@@ -3,7 +3,7 @@ using UnityEngine;
 using VContainer;
 using Object = UnityEngine.Object;
 
-// 구역 그리드 칸에 타워를 만들고 지운다. 비용·뽑기·기록은 부르는 쪽이 한다. serverClock이 있으면 협동(서버가 공격을 정한다)이다
+// 구역 그리드 칸에 타워를 만들고 지운다. 공격은 전투 이벤트로 그리고 시계(clock)에 맞춘다
 public class TowerPlacer : IDisposable
 {
     private readonly IObjectResolver _resolver;
@@ -11,26 +11,21 @@ public class TowerPlacer : IDisposable
     private readonly ITowerPrefabProvider _prefabProvider;
     private readonly TowerCells _towerCells;
     private readonly Transform _spawnRoot;
-    private readonly IBattleClock _serverClock;
+    private readonly IBattleClock _clock;
 
     private Transform _holder;
 
     public TowerCells Cells => _towerCells;
 
     public TowerPlacer(IObjectResolver resolver, IGroundHeightSampler groundHeightSampler, ITowerPrefabProvider prefabProvider,
-        TowerCells towerCells, Transform spawnRoot, IBattleClock serverClock)
+        TowerCells towerCells, Transform spawnRoot, IBattleClock clock)
     {
         _resolver = resolver;
         _groundHeightSampler = groundHeightSampler;
         _prefabProvider = prefabProvider;
         _towerCells = towerCells;
         _spawnRoot = spawnRoot;
-        _serverClock = serverClock;
-    }
-
-    public bool HasPrefab(TowerData towerData)
-    {
-        return towerData != null && _prefabProvider.TryGet(towerData, out _);
+        _clock = clock;
     }
 
     public bool TryPlace(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
@@ -55,9 +50,7 @@ public class TowerPlacer : IDisposable
             return false;
         }
 
-        if (_serverClock != null)
-            tower.FollowServer(_serverClock);
-
+        tower.FollowServer(_clock);
         tower.Cell = cell;
         _towerCells.Register(cell, tower);
         return true;

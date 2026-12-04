@@ -21,7 +21,6 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SlimePrefabProvider>(Lifetime.Singleton).As<ISlimePrefabProvider>();
         builder.Register<GroundHeightSampler>(Lifetime.Scoped).As<IGroundHeightSampler>();
         builder.Register<SlimeDrawOrderService>(Lifetime.Scoped).As<ISlimeDrawOrderService>();
-        builder.Register<SingleSlimeBehaviourFactory>(Lifetime.Scoped);
         builder.RegisterInstance(new GameSceneSettings(_stageKey));
         builder.RegisterEntryPoint<GameInitiator>();
         builder.Register<BattleScreenPresenter>(Lifetime.Singleton);

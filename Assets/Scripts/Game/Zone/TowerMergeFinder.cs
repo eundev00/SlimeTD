@@ -52,7 +52,7 @@ public class TowerMergeFinder
         var grid = _towerCells.GridMapData;
         int maxRing = grid != null ? Mathf.Max(grid.Width, grid.Height) : 0;
 
-        // 서버 검증과 같은 규칙: 가까운 고리부터, 고리 안에서는 바로 위 칸부터 시계 방향
+        // 전투 코어와 같은 규칙: 가까운 고리부터, 고리 안에서는 바로 위 칸부터 시계 방향
         for (int ring = 1; ring <= maxRing; ring++)
         {
             int count = ring * 8;
@@ -97,15 +97,5 @@ public class TowerMergeFinder
 
         index -= 2 * r;
         return new Vector2Int(-r + index, r);
-    }
-
-    public bool TryResolveMergeResult(TowerData sourceData, out TowerData resultData, SlimeTD.Battle.BattleRandom random = null)
-    {
-        resultData = null;
-
-        if (_catalog == null || sourceData == null)
-            return false;
-
-        return _catalog.TryDrawNextGrade(sourceData, out resultData, _resultFilter, random);
     }
 }

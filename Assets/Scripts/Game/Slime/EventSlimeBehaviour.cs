@@ -1,7 +1,8 @@
 using UnityEngine;
 
-// 협동: 이동·피해·도착은 서버가 정하고 그리기만 한다. 위치는 마지막 이동 기준(나온 틱 또는 slime_move)부터 지난 틱 × 속도다
-public class CoopSlimeBehaviour : ISlimeBehaviour
+// 이동·피해·도착은 전투 이벤트(협동은 서버, 싱글은 로컬 전투 코어)로 정해지고 그리기만 한다.
+// 위치는 마지막 이동 기준(나온 틱 또는 이동 이벤트)부터 지난 틱 × 속도다
+public class EventSlimeBehaviour : ISlimeBehaviour
 {
     private readonly BaseSlime _slime;
     private readonly IBattleClock _clock;
@@ -12,7 +13,7 @@ public class CoopSlimeBehaviour : ISlimeBehaviour
 
     public BaseSlime Slime => _slime;
 
-    public CoopSlimeBehaviour(BaseSlime slime, IBattleClock clock)
+    public EventSlimeBehaviour(BaseSlime slime, IBattleClock clock)
     {
         _slime = slime;
         _clock = clock;
@@ -21,11 +22,7 @@ public class CoopSlimeBehaviour : ISlimeBehaviour
     // 풀에서 다시 꺼낼 때마다 부른다
     public void Reset(int spawnTick)
     {
-        ApplyServerMove(spawnTick, 0f, 1f, spawnTick);
-    }
-
-    public void ManagedFixedUpdate()
-    {
+        ApplyMove(spawnTick, 0f, 1f, spawnTick);
     }
 
     public void ManagedUpdate()
@@ -37,17 +34,8 @@ public class CoopSlimeBehaviour : ISlimeBehaviour
         _slime.StatusVfx.SetSlow(_speedRatio < 1f);
     }
 
-    // 협동 판정은 서버가 한다
-    public void TakeDamage(DamageInfo info)
-    {
-    }
-
-    public void ApplyStatus(DamageInfo info)
-    {
-    }
-
-    // 감속·기절로 속도가 바뀔 때 서버가 보낸다. 틱 t의 거리 = distance + 틱당 속도 × speedRatio × max(0, t - max(tick, stunEndTick))
-    public void ApplyServerMove(int tick, float distance, float speedRatio, int stunEndTick)
+    // 감속·기절로 속도가 바뀔 때 온다. 틱 t의 거리 = distance + 틱당 속도 × speedRatio × max(0, t - max(tick, stunEndTick))
+    public void ApplyMove(int tick, float distance, float speedRatio, int stunEndTick)
     {
         _moveTick = tick;
         _moveDistance = distance;
@@ -55,8 +43,8 @@ public class CoopSlimeBehaviour : ISlimeBehaviour
         _stunEndTick = stunEndTick;
     }
 
-    // 처치 골드는 서버가 gold_change로 주므로 처치 알림을 내지 않는다
-    public void ApplyServerDamage(int damage, bool critical, int health)
+    // 처치 골드는 골드 변경으로 따로 오므로 처치 알림을 내지 않는다
+    public void ApplyDamage(int damage, bool critical, int health)
     {
         if (damage > 0)
             _slime.ShowDamage(damage, critical);

@@ -1,15 +1,11 @@
 using UnityEngine;
 using UnityEngine.Splines;
 
-// 경로 위 거리(월드 단위)를 위치·방향으로 바꾼다. 싱글은 틱마다 거리를 더하고(Advance), 협동은 서버 거리를 바로 그린다(ApplyPose)
+// 경로 위 거리(월드 단위)를 위치·방향으로 바꾼다
 public class SlimePathMover
 {
     private readonly Transform _transform;
     private SlimePath _path;
-    private float _distance;
-    private float _previousDistance;
-
-    public bool ReachedEnd => _path != null && _distance >= _path.Length;
 
     public SlimePathMover(Transform transform)
     {
@@ -19,27 +15,12 @@ public class SlimePathMover
     public void SetPath(SlimePath path)
     {
         _path = path;
-        _distance = 0f;
-        _previousDistance = 0f;
         ApplyPose(0f);
     }
 
     public void Clear()
     {
         _path = null;
-    }
-
-    // 고정 틱마다 부른다. 멈춘 틱도 0으로 불러야 틱 사이 보간이 제자리에 선다
-    public void Advance(float distance)
-    {
-        _previousDistance = _distance;
-        _distance += distance;
-    }
-
-    // 틱 사이는 직전 틱 위치와 보간해서 그린다
-    public void ApplyInterpolated(float alpha)
-    {
-        ApplyPose(Mathf.Lerp(_previousDistance, _distance, alpha));
     }
 
     public void ApplyPose(float distance)
