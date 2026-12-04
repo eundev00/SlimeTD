@@ -78,7 +78,13 @@ public enum VfxAnchor
     Center = 1,
     Head = 2,
     Front = 3,
-    Target = 4,
+}
+
+public enum SlimeVfxAnchor
+{
+    Top = 0,
+    Center = 1,
+    Bottom = 2,
 }
 
 public enum TowerAttackType

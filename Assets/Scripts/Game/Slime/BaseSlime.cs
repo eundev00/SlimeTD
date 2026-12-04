@@ -7,19 +7,14 @@ using VContainer;
 
 public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
 {
-    // 사망·기절 연출은 일반 슬라임 몸(반지름 약 0.26) 크기에 맞춰 만들고, 큰 슬라임은 몸 크기 비율만큼 키운다
-    public const float VfxBaseRadius = 0.2637f;
     public const float TicksPerSecond = 30f;
 
     [NotNull][SerializeField] private Transform _damageTextAnchor;
-    [SerializeField] private GameObject _deathVfx;
-    [SerializeField] private GameObject _topVfx;
-    [SerializeField] private GameObject _bottomVfx;
+    [NotNull][SerializeField] private SlimeVfx _vfx;
     [NotNull][SerializeField] private Collider _bodyCollider;
 
     private SlimeDrawOrder _drawOrder;
     private SlimePathMover _mover;
-    private SlimeStatusVfx _statusVfx;
     private SlimeStats _stats;
     private SlimeDataBase _data;
     private ISlimeBehaviour _behaviour;
@@ -32,13 +27,12 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     private IUpdateSubscriptionService _updateService;
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private DamageTextSpawner _damageTextSpawner;
-    private IVfxPlayer _vfxPlayer;
     private ISlimeDrawOrderService _drawOrderService;
 
     public SlimeStats Stats => _stats;
     public SlimeDataBase Data => _data;
     public SlimePathMover Mover => _mover;
-    public SlimeStatusVfx StatusVfx => _statusVfx;
+    public SlimeVfx Vfx => _vfx;
     public Vector3 Position => transform.position;
     public Vector3 BodyCenter => _bodyCollider.bounds.center;
 
@@ -48,14 +42,12 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
         IUpdateSubscriptionService updateService,
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
         DamageTextSpawner damageTextSpawner,
-        IVfxPlayer vfxPlayer,
         ISlimeDrawOrderService drawOrderService)
     {
         _poolService = poolService;
         _updateService = updateService;
         _gameProgressSubscriber = gameProgressSubscriber;
         _damageTextSpawner = damageTextSpawner;
-        _vfxPlayer = vfxPlayer;
         _drawOrderService = drawOrderService;
     }
 
@@ -69,7 +61,8 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
 
         _drawOrder = new SlimeDrawOrder(gameObject);
         _mover = new SlimePathMover(transform);
-        _statusVfx = new SlimeStatusVfx(transform, _bodyCollider, _topVfx, _bottomVfx, _drawOrder);
+        if (_vfx != null)
+            _vfx.SetDrawOrder(_drawOrder);
         _stats = new SlimeStats(0);
     }
 
@@ -91,7 +84,8 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     public void OnReturnToPool()
     {
         _stats?.Reset(0);
-        _statusVfx?.Hide();
+        if (_vfx != null)
+            _vfx.Clear();
 
         _disposables?.Dispose();
         _disposables = null;
@@ -111,7 +105,8 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
 
         _data = data;
         _stats.Reset(health);
-        _statusVfx.Hide();
+        if (_vfx != null)
+            _vfx.Clear();
         _mover.SetPath(path);
         _drawOrderService?.Add(_drawOrder, data.RenderGroup);
         RegisterUpdate();
@@ -134,11 +129,11 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
         _damageTextSpawner.Show(damage, _damageTextAnchor.position, critical);
     }
 
-    // 죽는 모션 없이 바로 풀로 돌려보내고, 연기는 바닥에 가리지 않게 몸 가운데에서 따로 재생한다
+    // 죽는 모션 없이 바로 풀로 돌려보내고, 연기는 슬라임과 떼어 따로 재생한다
     public void Die()
     {
-        var body = _bodyCollider.bounds;
-        _vfxPlayer?.Play(_deathVfx, body.center, body.extents.y / VfxBaseRadius);
+        if (_vfx != null)
+            _vfx.PlayDeath();
         Release();
     }
 

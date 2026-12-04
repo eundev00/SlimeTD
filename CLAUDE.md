@@ -69,6 +69,10 @@ VContainer는 씬 전체를 자동 주입하지 않는다. `[Inject]`를 받는 
 
 UI가 작을 때는 View 하나로 시작하고, 커지면 3계층으로 승격한다 (예: [LobbyHeader.cs](Assets/Scripts/Lobby/LobbyHeader.cs)).
 
+### 컴포넌트 기반 설계
+
+설계는 컴포넌트 기반으로 한다.
+
 ### 이벤트 (MessagePipe)
 
 씬/시스템 경계를 넘는 통지는 MessagePipe로 발행한다. 네이밍은 `<주어><과거분사>Event` (`GameProgressEvent`, `HunterGoldGainedEvent`).

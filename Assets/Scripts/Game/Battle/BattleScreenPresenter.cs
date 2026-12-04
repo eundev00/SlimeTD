@@ -124,8 +124,9 @@ public class BattleScreenPresenter : IDisposable
         if (!_slimes.TryGetValue(slimeId, out var slime))
             return;
 
-        if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null)
-            hunter.Tower.PlayTargetVfx(skillId, slime.Slime.BodyCenter);
+        if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null
+            && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var hitVfx))
+            slime.Slime.Vfx.PlayHit(skill, hitVfx);
 
         if (health <= 0)
             _slimes.Remove(slimeId);

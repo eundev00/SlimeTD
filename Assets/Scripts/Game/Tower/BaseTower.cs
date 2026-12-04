@@ -28,7 +28,6 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private ITowerLevelService _levelService;
     private IGameplayService _gameplayService;
     private IResourceLoadService _resourceLoadService;
-    private IVfxPlayer _vfxPlayer;
     private IPublisher<HunterGoldGainedEvent> _goldGainedPublisher;
     private TowerSkillController _skills;
     private readonly TowerSkillVfx _skillVfx = new TowerSkillVfx();
@@ -45,7 +44,6 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private string _attackTrigger = DefaultAttackTrigger;
     private bool _vfxPending;
     private readonly List<TowerSkillData> _procs = new List<TowerSkillData>(1);
-    private readonly List<TowerSkillData> _targetProcs = new List<TowerSkillData>(1);
 
     private readonly ReactiveProperty<bool> _isSelected = new ReactiveProperty<bool>(false);
 
@@ -68,10 +66,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         ITowerLevelService levelService,
         IGameplayService gameplayService,
         IResourceLoadService resourceLoadService,
-        IVfxPlayer vfxPlayer,
         IPublisher<HunterGoldGainedEvent> goldGainedPublisher)
     {
-        _vfxPlayer = vfxPlayer;
         _goldGainedPublisher = goldGainedPublisher;
         _updateService = updateService;
         _poolService = poolService;
@@ -248,16 +244,12 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         return bounds;
     }
 
-    // 광역·십자처럼 맞은 슬라임 위치에 띄우는 연출
-    public void PlayTargetVfx(int skillId, Vector3 position)
+    // 이 헌터의 스킬에 맞은 슬라임이 띄울 연출
+    public bool TryGetHitVfx(int skillId, out TowerSkillData skill, out GameObject prefab)
     {
-        var skill = FindActiveSkill(skillId);
-        if (skill == null || skill.VfxAnchor != VfxAnchor.Target)
-            return;
-
-        _targetProcs.Clear();
-        _targetProcs.Add(skill);
-        _skillVfx.PlayAt(_targetProcs, position, _vfxPlayer);
+        prefab = null;
+        skill = FindActiveSkill(skillId);
+        return skill != null && skill.HasHitVfx && _skillVfx.TryGetHitPrefab(skillId, out prefab);
     }
 
     private TowerSkillData FindActiveSkill(int skillId)

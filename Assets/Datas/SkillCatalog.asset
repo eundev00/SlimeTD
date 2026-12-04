@@ -20,7 +20,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -31,6 +30,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10102
@@ -41,7 +42,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -52,6 +52,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10103
@@ -62,7 +64,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 10102
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -73,6 +74,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10301
@@ -82,7 +85,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -93,6 +95,8 @@ MonoBehaviour:
     _vfxKey: VfxSwordSlash
     _vfxAnchor: 3
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10302
@@ -102,7 +106,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -113,6 +116,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10303
@@ -123,7 +128,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -134,6 +138,8 @@ MonoBehaviour:
     _vfxKey: VfxSwordSlashCrush
     _vfxAnchor: 3
     _animTrigger: AttackJump
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0.83
     _attackDuration: 1.33
   - _id: 10401
@@ -143,7 +149,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -154,6 +159,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10402
@@ -164,7 +171,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -175,6 +181,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10403
@@ -185,7 +193,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 10402
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -196,6 +203,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10501
@@ -205,7 +214,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -216,6 +224,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10502
@@ -225,7 +235,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -236,6 +245,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: VfxSlow
+    _hitVfxAnchor: 2
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 10503
@@ -245,7 +256,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 10502
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -256,6 +266,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: VfxSlow
+    _hitVfxAnchor: 2
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20201
@@ -265,7 +277,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -276,6 +287,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20202
@@ -285,7 +298,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -296,6 +308,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20203
@@ -306,7 +320,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -317,6 +330,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20301
@@ -326,7 +341,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -337,6 +351,8 @@ MonoBehaviour:
     _vfxKey: VfxKnightSlash
     _vfxAnchor: 3
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20302
@@ -346,7 +362,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 20301
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -357,6 +372,8 @@ MonoBehaviour:
     _vfxKey: VfxKnightSlash
     _vfxAnchor: 3
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20303
@@ -366,7 +383,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 20302
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -377,6 +393,8 @@ MonoBehaviour:
     _vfxKey: VfxKnightSlash
     _vfxAnchor: 3
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20401
@@ -386,7 +404,6 @@ MonoBehaviour:
     _unlockLevel: 5
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -397,6 +414,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20402
@@ -406,7 +425,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -417,6 +435,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 20403
@@ -427,7 +447,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -438,6 +457,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 30101
@@ -447,7 +468,6 @@ MonoBehaviour:
     _unlockLevel: 3
     _upgradeOfId: 0
     _trigger: 0
-    _nth: 0
     _chance: 0
     _cooldown: 0
     _effects:
@@ -458,6 +478,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: 
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 30102
@@ -468,7 +490,6 @@ MonoBehaviour:
     _unlockLevel: 6
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -479,6 +500,8 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: VfxStun
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 30103
@@ -488,7 +511,6 @@ MonoBehaviour:
     _unlockLevel: 10
     _upgradeOfId: 0
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 5
     _effects:
@@ -496,9 +518,11 @@ MonoBehaviour:
       _value: 1
       _valueType: 0
       _duration: 0
-    _vfxKey: VfxRoundHitBlue
-    _vfxAnchor: 4
+    _vfxKey: 
+    _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: VfxRoundHitBlue
+    _hitVfxAnchor: 1
     _attackHitDelay: 0
     _attackDuration: 0
   - _id: 30104
@@ -509,7 +533,6 @@ MonoBehaviour:
     _unlockLevel: 15
     _upgradeOfId: 30102
     _trigger: 1
-    _nth: 0
     _chance: 50
     _cooldown: 0
     _effects:
@@ -520,5 +543,7 @@ MonoBehaviour:
     _vfxKey: 
     _vfxAnchor: 0
     _animTrigger: 
+    _hitVfxKey: VfxStun
+    _hitVfxAnchor: 0
     _attackHitDelay: 0
     _attackDuration: 0

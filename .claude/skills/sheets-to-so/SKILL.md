@@ -75,23 +75,28 @@ description: SlimeTD-Data 저장소의 기획 시트(CSV)를 클라이언트 Scr
 
 `_colors[gradeId - 1]._name`. 색(`_fill`, `_border`)은 시트에 없으니 건드리지 않는다.
 
-### Skills.csv → `Assets/Datas/SkillCatalog.asset` `_skills`
+### Skills.csv + SkillVisuals.csv → `Assets/Datas/SkillCatalog.asset` `_skills`
+
+`Skills.csv`(서버와 같이 쓰는 값)와 `SkillVisuals.csv`(클라이언트 전용 설명·연출)를 skillId로 합쳐 스킬 하나로 넣는다. 한쪽에만 있는 skillId는 반영하지 말고 보고한다.
 
 정렬: towerId → unlockLevel(비우면 1) → skillId. 행마다:
 
 | 필드 | 값 |
 |---|---|
 | `_id` | skillId |
-| `_displayName`, `_description` | name, description (한글 이스케이프) |
+| `_displayName` | Skills name (한글 이스케이프) |
+| `_description` | SkillVisuals description (한글 이스케이프) |
 | `_towerId` | towerId |
 | `_unlockLevel` | unlockLevel (비우면 1) |
 | `_upgradeOfId` | upgradeOf (비우면 0) |
 | `_trigger` | `SkillTrigger` 값 |
-| `_nth`, `_chance`, `_cooldown` | 같은 이름의 열 (비우면 0) |
+| `_chance`, `_cooldown` | 같은 이름의 열 (비우면 0) |
 | `_effects` | 항목 1개: `_type` = `SkillEffectType` 값, `_value` = value의 숫자, `_valueType` = value에 `%`가 있으면 1(Percent) 없으면 0(Fixed), `_duration` = duration (비우면 0) |
-| `_vfxKey` | vfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
-| `_vfxAnchor` | `VfxAnchor` 값 (비우면 0 = Root) |
-| `_animTrigger` | animTrigger (비우면 빈 문자열) |
+| `_vfxKey` | SkillVisuals vfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
+| `_vfxAnchor` | SkillVisuals vfxAnchor → `VfxAnchor` 값 (비우면 0 = Root) |
+| `_animTrigger` | SkillVisuals animTrigger (비우면 빈 문자열) |
+| `_hitVfxKey` | SkillVisuals hitVfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
+| `_hitVfxAnchor` | SkillVisuals hitVfxAnchor → `SlimeVfxAnchor` 값 (비우면 0 = Top) |
 | `_attackHitDelay`, `_attackDuration` | 같은 이름의 열 (비우면 0 = 타워 값) |
 
 허용 단위(README "effectType과 수치 해석")를 어긴 행은 반영하지 말고 보고한다.
@@ -141,7 +146,7 @@ kind가 `Normal`이면 `SlimeData`, `Boss`면 `BossSlimeData`.
 
 ### Enums.csv → `Assets/Scripts/Data/SheetEnums.cs`
 
-이넘을 손으로 맞춘다 (서버 프로토콜 코드가 생기면 그쪽 이넘으로 교체 예정). 기존 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 에셋에 숫자로 저장돼 있으므로 값이 바뀌면 해당 에셋도 다시 반영해야 한다.
+이넘을 손으로 맞춘다 (서버 프로토콜 코드가 생기면 그쪽 이넘으로 교체 예정). 기존 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeVfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 에셋에 숫자로 저장돼 있으므로 값이 바뀌면 해당 에셋도 다시 반영해야 한다.
 
 ### Items.csv → `Assets/Datas/ItemCatalog.asset` `_items`
 

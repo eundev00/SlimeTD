@@ -30,8 +30,11 @@ public class EventSlimeBehaviour : ISlimeBehaviour
         float tick = _clock.Tick;
         float elapsedTicks = Mathf.Max(0f, tick - Mathf.Max(_moveTick, _stunEndTick));
         _slime.Mover.ApplyPose(_moveDistance + elapsedTicks * _slime.Data.BaseSpeed / BaseSlime.TicksPerSecond * _speedRatio);
-        _slime.StatusVfx.SetStun(tick < _stunEndTick);
-        _slime.StatusVfx.SetSlow(_speedRatio < 1f);
+        // 상태이상 연출은 그 스킬에 맞을 때 켜지고(BattleScreenPresenter.DamageSlime), 상태가 풀리면 여기서 끈다
+        if (tick >= _stunEndTick)
+            _slime.Vfx.StopStatus(SkillEffectType.Stun);
+        if (_speedRatio >= 1f)
+            _slime.Vfx.StopStatus(SkillEffectType.Slow);
     }
 
     // 감속·기절로 속도가 바뀔 때 온다. 틱 t의 거리 = distance + 틱당 속도 × speedRatio × max(0, t - max(tick, stunEndTick))
