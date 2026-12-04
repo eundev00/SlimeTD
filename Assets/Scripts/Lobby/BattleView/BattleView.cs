@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,8 +10,12 @@ public class BattleView : MonoBehaviour
     [NotNull][SerializeField] private Button _startButton;
     [NotNull][SerializeField] private Button _devTestButton;
     [NotNull][SerializeField] private Button _hunterCardGachaButton;
-    [NotNull][SerializeField] private GameObject _hunterCardGachaNotice;
+    [NotNull][SerializeField] private RectTransform _hunterCardGachaLight;
+    [Tooltip("10장 팩을 열 수 있을 때 빛이 한 바퀴 도는 시간(초)")]
+    [SerializeField] private float _hunterCardGachaLightTurnSeconds = 4f;
     [NotNull][SerializeField] private TMP_Text _energyCostText;
+
+    private Tween _hunterCardGachaLightSpin;
 
     public RectTransform WaveScrollSlot => _waveScrollSlot;
 
@@ -18,10 +23,25 @@ public class BattleView : MonoBehaviour
     public event Action DevTestClicked;
     public event Action HunterCardGachaClicked;
 
-    public void SetHunterCardGachaNotice(bool visible)
+    public void SetHunterCardGachaLightSpinning(bool spinning)
     {
-        if (_hunterCardGachaNotice != null)
-            _hunterCardGachaNotice.SetActive(visible);
+        if (_hunterCardGachaLight == null || spinning == (_hunterCardGachaLightSpin != null))
+            return;
+
+        if (spinning)
+        {
+            _hunterCardGachaLightSpin = _hunterCardGachaLight
+                .DOLocalRotate(new Vector3(0f, 0f, -360f), _hunterCardGachaLightTurnSeconds, RotateMode.FastBeyond360)
+                .SetRelative()
+                .SetEase(Ease.Linear)
+                .SetLoops(-1, LoopType.Restart)
+                .SetLink(gameObject);
+            return;
+        }
+
+        _hunterCardGachaLightSpin.Kill();
+        _hunterCardGachaLightSpin = null;
+        _hunterCardGachaLight.localRotation = Quaternion.identity;
     }
 
     public void SetEnergyCost(int cost)
@@ -63,6 +83,9 @@ public class BattleView : MonoBehaviour
 
     private void OnDestroy()
     {
+        _hunterCardGachaLightSpin?.Kill();
+        _hunterCardGachaLightSpin = null;
+
         if (_startButton != null)
             _startButton.onClick.RemoveListener(OnStartButtonClicked);
         if (_devTestButton != null)

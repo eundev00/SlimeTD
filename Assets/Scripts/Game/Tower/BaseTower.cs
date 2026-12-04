@@ -11,6 +11,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 {
     private const float RotationLerpSpeed = 10f;
     private const string DefaultAttackTrigger = "Attack";
+    private const int ProjectilePoolCapacity = 10;
+    private const int ProjectilePoolMaxSize = 20;
 
     private static int _nextSpawnId;
 
@@ -121,6 +123,9 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _stats.Initialize(data, level, _activeSkills);
         _skills = new TowerSkillController(_activeSkills);
         _skillVfx.LoadAsync(_activeSkills, _resourceLoadService, GetComponent<TowerVfxAnchors>(), transform, this.GetCancellationTokenOnDestroy()).Forget();
+
+        if (_launcher != null && _launcher.ProjectilePrefab != null)
+            _poolService.CreatePool(_launcher.ProjectilePrefab, ProjectilePoolCapacity, ProjectilePoolMaxSize);
 
         _animator.PlaySpawn();
     }
