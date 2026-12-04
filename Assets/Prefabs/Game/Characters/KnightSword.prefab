@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6356179323374486834}
   - component: {fileID: 8041868720175598231}
   - component: {fileID: 5223757442591276637}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: KnightSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}

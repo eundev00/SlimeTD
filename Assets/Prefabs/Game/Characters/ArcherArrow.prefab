@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5711752542070728658}
   - component: {fileID: 5546436813502594558}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: ArcherArrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -23,6 +23,7 @@ public class Zone : MonoBehaviour
     private Action<Vector2Int> _emptyCellOverride;
 
     public TowerInputHandler InputHandler => _towerInputHandler;
+    public IBattleInput BattleInput => _input;
 
     [Inject]
     public void Construct(

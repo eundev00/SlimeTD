@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7807659973086999811}
   - component: {fileID: 6626407991143692966}
   - component: {fileID: 8940012206682869356}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: LumberjackAxe
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -92,7 +92,9 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         return null;
     }
 
-    public ResultCode PlaceHunter(int towerId, Vector2Int cell, int level)
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level) => UniTask.FromResult(PlaceHunter(towerId, cell, level));
+
+    private ResultCode PlaceHunter(int towerId, Vector2Int cell, int level)
     {
         if (!_running)
             return ResultCode.NotFound;

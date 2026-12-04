@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4571637131936477278}
   - component: {fileID: 9039518275411023320}
   - component: {fileID: 5834442421348814329}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: CircleSelect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4905,7 +4905,7 @@ GameObject:
   - component: {fileID: 4327900518619580288}
   - component: {fileID: 1551934160230553298}
   - component: {fileID: 3300912979380277347}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4998,7 +4998,7 @@ GameObject:
   - component: {fileID: 2417934597168692462}
   - component: {fileID: 5948318487851798549}
   - component: {fileID: 924277118899551560}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Monolith
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -9,4 +9,6 @@ public interface IBattleInput
     UniTask<ResultCode> SummonAsync(Vector2Int cell);
     UniTask<ResultCode> MergeAsync(Vector2Int cell);
     UniTask<ResultCode> SellAsync(Vector2Int cell);
+    // 치트: 고른 헌터를 비용 없이 그 칸에 놓는다
+    UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level);
 }

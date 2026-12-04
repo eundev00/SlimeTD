@@ -11,6 +11,5 @@ public class HunterTestLifetimeScope : GameLifetimeScope
         base.Configure(builder);
         builder.RegisterInstance(_testSettings);
         builder.Register<HunterTestEventSource>(Lifetime.Singleton);
-        builder.Register<HunterTestCheatService>(Lifetime.Singleton).As<ICheatService>();
     }
 }

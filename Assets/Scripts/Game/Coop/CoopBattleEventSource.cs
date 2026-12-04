@@ -12,6 +12,7 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
     private readonly IUpdateSubscriptionService _updateService;
     private readonly IPopupService _popupService;
     private readonly ISceneLoader _sceneLoader;
+    private readonly ICheatService _cheatService;
     private readonly BattleScreenPresenter _screen;
     private readonly CoopBattleClock _clock;
 
@@ -22,8 +23,9 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
     public bool SellEnabled => true;
 
     public CoopBattleEventSource(ICoopBattleService coopBattleService, IUpdateSubscriptionService updateService, IPopupService popupService, ISceneLoader sceneLoader,
-        BattleScreenPresenter screen)
+        ICheatService cheatService, BattleScreenPresenter screen)
     {
+        _cheatService = cheatService;
         _coopBattleService = coopBattleService;
         _updateService = updateService;
         _popupService = popupService;
@@ -139,6 +141,8 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
     public UniTask<ResultCode> SummonAsync(Vector2Int cell) => _coopBattleService.SummonAsync(cell.x, cell.y);
     public UniTask<ResultCode> MergeAsync(Vector2Int cell) => _coopBattleService.MergeAsync(cell.x, cell.y);
     public UniTask<ResultCode> SellAsync(Vector2Int cell) => _coopBattleService.SellAsync(cell.x, cell.y);
+    // 서버 개발 설정에서만 받아 준다
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level) => _cheatService.SummonHunterAsync(towerId, cell.x, cell.y, level);
 
     private void Finish(CoopBattleEndNtf end)
     {

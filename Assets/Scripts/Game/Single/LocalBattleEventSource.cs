@@ -288,6 +288,14 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         return Enqueue(BattleInput.Sell(NextTick, cell.x, cell.y, MySlot));
     }
 
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level)
+    {
+        if (!_running)
+            return UniTask.FromResult(ResultCode.NotFound);
+
+        return Enqueue(BattleInput.CheatSummon(NextTick, cell.x, cell.y, towerId, MySlot, level));
+    }
+
     private int NextTick => _logic.State.Tick + 1;
 
     private UniTask<ResultCode> Enqueue(BattleInput input)

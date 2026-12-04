@@ -94,7 +94,7 @@ BaseSlime.Initialize()
 
 ### 카메라
 
-슬라임과 캐릭터는 OverlayCamera(Main Camera의 Stack, Clear Depth)로, 땅은 Main Camera로 그린다. 씬 뷰는 카메라 스택과 컬링 마스크를 무시하므로 겹침 확인은 **게임 뷰에서** 한다.
+게임 씬은 Main Camera 하나로 땅·헌터·슬라임·투사체·연출을 모두 그린다 (2026-12-04 OverlayCamera와 Projectile·Tower·Slime·Prop 레이어 삭제). 예전에는 캐릭터를 깊이를 지운 OverlayCamera로 땅 위에 덧그렸는데, Default 레이어인 연출은 Main Camera에 남아 슬라임과 깊이 비교 없이 항상 슬라임 밑에 깔렸다. 겹침 확인은 **게임 뷰에서** 한다.
 
 ---
 

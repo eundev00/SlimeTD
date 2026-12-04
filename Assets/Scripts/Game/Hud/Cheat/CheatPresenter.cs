@@ -5,24 +5,22 @@ using SlimeTD.Protocol;
 using UnityEngine;
 using VContainer.Unity;
 
-// 협동 치트 소환: 패널이 열려 있는 동안 내 구역 빈 칸을 누르면 고른 헌터를 최대 레벨로 그 칸에 놓는다 (비용 없음).
+// 치트 소환: 패널이 열려 있는 동안 내 구역 빈 칸을 누르면 고른 헌터를 최대 레벨로 그 칸에 놓는다 (비용 없음).
 // 화면은 일반 소환 이벤트로 그려진다. 패널이 닫혀 있으면 빈 칸 탭은 일반 소환이다
 public class CheatPresenter : IStartable, IDisposable
 {
     private const string Hint = "빈 칸을 누르면 소환";
 
     private readonly CheatView _view;
-    private readonly ICheatService _cheatService;
     private readonly IGameplayService _gameplayService;
     private readonly Zone _zone;
     private readonly List<TowerData> _towers = new List<TowerData>();
 
     private int _index;
 
-    public CheatPresenter(CheatView view, ICheatService cheatService, IGameplayService gameplayService, Zone zone)
+    public CheatPresenter(CheatView view, IGameplayService gameplayService, Zone zone)
     {
         _view = view;
-        _cheatService = cheatService;
         _gameplayService = gameplayService;
         _zone = zone;
     }
@@ -100,8 +98,18 @@ public class CheatPresenter : IStartable, IDisposable
             SummonAsync(_towers[_index].Id, cell).Forget();
     }
 
+    // 싱글·협동·테스트 씬이 각자의 전투 입력으로 처리한다
     private async UniTaskVoid SummonAsync(int towerId, Vector2Int cell)
     {
-        await _cheatService.SummonHunterAsync(towerId, cell.x, cell.y, TowerLevelService.MaxLevel);
+        var input = _zone.BattleInput;
+        if (input == null)
+        {
+            Debug.Log("[CheatPresenter] 전투가 시작되지 않아 치트 소환을 할 수 없습니다.");
+            return;
+        }
+
+        var result = await input.CheatSummonAsync(cell, towerId, TowerLevelService.MaxLevel);
+        if (result != ResultCode.Ok)
+            Debug.Log($"[CheatPresenter] 치트 소환 실패: {result} (헌터 {towerId}, 칸 {cell})");
     }
 }
