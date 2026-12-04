@@ -10,7 +10,7 @@ using VContainer;
 public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 {
     private const float RotationLerpSpeed = 10f;
-    private const string ServerAttackTrigger = "Attack";
+    private const string DefaultAttackTrigger = "Attack";
 
     private static int _nextSpawnId;
 
@@ -35,15 +35,15 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private CompositeDisposable _disposables;
     private bool _gameOver;
 
-    private IBattleClock _serverClock;
+    private IBattleClock _clock;
     private ProjectileLauncher _launcher;
-    private Transform _serverTarget;
-    private bool _serverAiming;
-    private float _serverHitTime;
-    private string _serverTrigger = ServerAttackTrigger;
-    private bool _serverVfxPending;
-    private readonly List<TowerSkillData> _serverProcs = new List<TowerSkillData>(1);
-    private readonly List<TowerSkillData> _serverTargetProcs = new List<TowerSkillData>(1);
+    private Transform _target;
+    private bool _aiming;
+    private float _hitTime;
+    private string _attackTrigger = DefaultAttackTrigger;
+    private bool _vfxPending;
+    private readonly List<TowerSkillData> _procs = new List<TowerSkillData>(1);
+    private readonly List<TowerSkillData> _targetProcs = new List<TowerSkillData>(1);
 
     private readonly ReactiveProperty<bool> _isSelected = new ReactiveProperty<bool>(false);
 
@@ -148,8 +148,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         if (_animationEventListener != null)
         {
-            _animationEventListener.CastFrame -= OnServerCastFrame;
-            _animationEventListener.HitFrame -= OnServerHitFrame;
+            _animationEventListener.CastFrame -= OnCastFrame;
+            _animationEventListener.HitFrame -= OnHitFrame;
         }
 
         _disposables?.Dispose();
@@ -160,49 +160,49 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _isSelected.Dispose();
     }
 
-    // 타겟 탐색과 판정을 하지 않고 전투 공격 이벤트(PlayServerAttack, FireServerProjectile)로 그리기만 한다
-    public void FollowServer(IBattleClock clock)
+    // 타겟 탐색과 판정을 하지 않고 전투 공격 이벤트(PlayAttack, FireProjectile)로 그리기만 한다
+    public void SetClock(IBattleClock clock)
     {
-        _serverClock = clock;
+        _clock = clock;
         _updateService.RegisterUpdatable(this);
 
         if (_animationEventListener != null)
         {
-            _animationEventListener.CastFrame += OnServerCastFrame;
-            _animationEventListener.HitFrame += OnServerHitFrame;
+            _animationEventListener.CastFrame += OnCastFrame;
+            _animationEventListener.HitFrame += OnHitFrame;
         }
     }
 
     // 타격 프레임이 hit_tick에 오게 남은 시간에 맞춰 모션 속도를 정한다. 스킬이 발동했으면 그 스킬의 모션과 타점을 쓴다
-    public void PlayServerAttack(Transform target, int hitTick, int skillId)
+    public void PlayAttack(Transform target, int hitTick, int skillId)
     {
-        if (_serverClock == null || _data == null || _gameOver)
+        if (_clock == null || _data == null || _gameOver)
             return;
 
         var skill = FindActiveSkill(skillId);
         float hitDelay = skill != null && skill.AttackHitDelay > 0f ? skill.AttackHitDelay
             : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _gameplayService.Config.HunterAttackHitDelay;
-        float tickSeconds = 1f / _serverClock.TicksPerSecond;
-        float remaining = Mathf.Max((hitTick - _serverClock.Tick) * tickSeconds, tickSeconds);
+        float tickSeconds = 1f / _clock.TicksPerSecond;
+        float remaining = Mathf.Max((hitTick - _clock.Tick) * tickSeconds, tickSeconds);
 
-        _serverTarget = target;
-        _serverAiming = true;
-        _serverHitTime = Time.time + remaining;
+        _target = target;
+        _aiming = true;
+        _hitTime = Time.time + remaining;
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
-        _serverProcs.Clear();
+        _procs.Clear();
         if (skill != null)
-            _serverProcs.Add(skill);
-        _serverVfxPending = _serverProcs.Count > 0 || (_skills != null && _skills.AttackVfxSkills.Count > 0);
+            _procs.Add(skill);
+        _vfxPending = _procs.Count > 0 || (_skills != null && _skills.AttackVfxSkills.Count > 0);
 
-        _animator.ResetTrigger(_serverTrigger);
-        _serverTrigger = skill != null && !string.IsNullOrEmpty(skill.AnimTrigger) && _animator.HasParameter(skill.AnimTrigger)
+        _animator.ResetTrigger(_attackTrigger);
+        _attackTrigger = skill != null && !string.IsNullOrEmpty(skill.AnimTrigger) && _animator.HasParameter(skill.AnimTrigger)
             ? skill.AnimTrigger
-            : ServerAttackTrigger;
+            : DefaultAttackTrigger;
 
         _animator.SetAttackSpeed(hitDelay / remaining);
-        _animator.SetTrigger(_serverTrigger);
+        _animator.SetTrigger(_attackTrigger);
 
         // 골드는 골드 변경 이벤트로 오고, 여기서는 누가 벌었는지만 보여 준다
         if (skill != null)
@@ -244,15 +244,15 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // 광역·십자처럼 맞은 슬라임 위치에 띄우는 연출
-    public void PlayServerTargetVfx(int skillId, Vector3 position)
+    public void PlayTargetVfx(int skillId, Vector3 position)
     {
         var skill = FindActiveSkill(skillId);
         if (skill == null || skill.VfxAnchor != VfxAnchor.Target)
             return;
 
-        _serverTargetProcs.Clear();
-        _serverTargetProcs.Add(skill);
-        _skillVfx.PlayAt(_serverTargetProcs, position, _vfxPlayer);
+        _targetProcs.Clear();
+        _targetProcs.Add(skill);
+        _skillVfx.PlayAt(_targetProcs, position, _vfxPlayer);
     }
 
     private TowerSkillData FindActiveSkill(int skillId)
@@ -271,25 +271,25 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // Cast 이벤트가 없는 클립은 타격 때 연출을 띄운다
-    private void OnServerCastFrame()
+    private void OnCastFrame()
     {
-        PlayServerSkillVfx();
+        PlaySkillVfx();
     }
 
-    private void PlayServerSkillVfx()
+    private void PlaySkillVfx()
     {
-        if (!_serverVfxPending)
+        if (!_vfxPending)
             return;
 
-        _serverVfxPending = false;
+        _vfxPending = false;
         if (_skills != null)
             _skillVfx.Play(_skills.AttackVfxSkills);
-        _skillVfx.Play(_serverProcs);
+        _skillVfx.Play(_procs);
     }
 
-    public Projectile FireServerProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
+    public Projectile FireProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
     {
-        OnServerHitFrame();
+        OnHitFrame();
 
         if (_launcher == null || _launcher.ProjectilePrefab == null)
             return null;
@@ -301,42 +301,42 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         Vector3 from = _launcher.FirePoint.position;
         var target = new Vector3(targetX, targetHeight ?? from.y, targetZ);
-        projectile.FlyByServerClock(projectileId, from, target, _serverClock, fireTick, arriveTick, keepFlying);
+        projectile.Fly(projectileId, from, target, _clock, fireTick, arriveTick, keepFlying);
         return projectile;
     }
 
-    private void OnServerHitFrame()
+    private void OnHitFrame()
     {
-        PlayServerSkillVfx();
-        if (_serverAiming && TryGetServerAimRotation(out var hitRotation))
+        PlaySkillVfx();
+        if (_aiming && TryGetTargetAimRotation(out var hitRotation))
             transform.rotation = hitRotation;
-        _serverAiming = false;
-        _animator.ResetTrigger(_serverTrigger);
+        _aiming = false;
+        _animator.ResetTrigger(_attackTrigger);
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(false);
     }
 
     public void ManagedUpdate()
     {
-        if (!_serverAiming || _gameOver || !TryGetServerAimRotation(out var serverRotation))
+        if (!_aiming || _gameOver || !TryGetTargetAimRotation(out var targetRotation))
             return;
 
         // 타격 시점이 가까우면 부드러운 회전으로는 다 못 돈다. 남은 시간 안에 반드시 다 돌도록 비율을 올린다
         float smooth = 1f - Mathf.Exp(-RotationLerpSpeed * Time.deltaTime);
-        float timeLeft = _serverHitTime - Time.time;
+        float timeLeft = _hitTime - Time.time;
         float due = timeLeft > Time.deltaTime ? Time.deltaTime / timeLeft : 1f;
-        transform.rotation = Quaternion.Slerp(transform.rotation, serverRotation, Mathf.Max(smooth, due));
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Mathf.Max(smooth, due));
     }
     // 풀로 돌아간 슬라임은 비활성이다
-    private bool TryGetServerAimRotation(out Quaternion rotation)
+    private bool TryGetTargetAimRotation(out Quaternion rotation)
     {
-        if (_serverTarget == null || !_serverTarget.gameObject.activeInHierarchy)
+        if (_target == null || !_target.gameObject.activeInHierarchy)
         {
             rotation = transform.rotation;
             return false;
         }
 
-        return TryGetAimRotation(_serverTarget, out rotation);
+        return TryGetAimRotation(_target, out rotation);
     }
 
     private bool TryGetAimRotation(Transform target, out Quaternion rotation)

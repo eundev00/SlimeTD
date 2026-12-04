@@ -50,7 +50,7 @@ public class TowerPlacer : IDisposable
             return false;
         }
 
-        tower.FollowServer(_clock);
+        tower.SetClock(_clock);
         tower.Cell = cell;
         _towerCells.Register(cell, tower);
         return true;

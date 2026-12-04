@@ -125,7 +125,7 @@ public class BattleScreenPresenter : IDisposable
             return;
 
         if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null)
-            hunter.Tower.PlayServerTargetVfx(skillId, slime.Slime.BodyCenter);
+            hunter.Tower.PlayTargetVfx(skillId, slime.Slime.BodyCenter);
 
         if (health <= 0)
             _slimes.Remove(slimeId);
@@ -142,7 +142,7 @@ public class BattleScreenPresenter : IDisposable
 
         BaseTower tower = null;
         bool placed = slot == _mySlot
-            ? _myZone.PlaceFromServer(towerData, cell, level, out tower)
+            ? _myZone.PlaceHunter(towerData, cell, level, out tower)
             : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(towerData, cell, level, out tower);
 
         if (placed)
@@ -158,7 +158,7 @@ public class BattleScreenPresenter : IDisposable
 
         _hunters.Remove(hunterId);
         if (hunter.Slot == _mySlot)
-            _myZone.RemoveFromServer(hunter.Cell);
+            _myZone.RemoveHunter(hunter.Cell);
         else if (_teammateBoards.TryGetValue(hunter.Slot, out var board))
             board.Remove(hunter.Cell);
     }
@@ -166,7 +166,7 @@ public class BattleScreenPresenter : IDisposable
     public void HunterAttack(int hunterId, int slimeId, int hitTick, int skillId)
     {
         if (_hunters.TryGetValue(hunterId, out var attacker))
-            attacker.Tower.PlayServerAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
+            attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
     }
 
     public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing)
@@ -176,7 +176,7 @@ public class BattleScreenPresenter : IDisposable
 
         // 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
         float? height = _slimes.TryGetValue(slimeId, out var target) ? target.Slime.BodyCenter.y : null;
-        var projectile = hunter.Tower.FireServerProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing);
+        var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing);
         if (projectile == null)
             return;
 
@@ -192,7 +192,7 @@ public class BattleScreenPresenter : IDisposable
             return;
 
         _projectiles.Remove(projectileId);
-        if (projectile != null && projectile.ServerId == projectileId)
+        if (projectile != null && projectile.BattleId == projectileId)
             projectile.Release();
     }
 

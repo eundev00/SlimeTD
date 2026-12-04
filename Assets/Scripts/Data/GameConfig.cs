@@ -23,9 +23,6 @@ public class GameConfig : ScriptableObject
     [SerializeField] private int _energyCostPerBattle = 5;
 
     [Header("디버그")]
-    [SerializeField] private bool _ignoreGoldCost;
-    [SerializeField] private bool _autoStartWave = true;
-    [SerializeField] private TowerData _testTower;
     [SerializeField] private int _debugTowerLevel = 1;
 
     public int SummonBaseCost => _summonBaseCost;
@@ -37,8 +34,5 @@ public class GameConfig : ScriptableObject
     public float HunterAttackDuration => _hunterAttackDuration;
     public float HunterSpawnAttackDelay => _hunterSpawnAttackDelay;
     public int EnergyCostPerBattle => _energyCostPerBattle;
-    public bool IgnoreGoldCost => _ignoreGoldCost;
-    public bool AutoStartWave => _autoStartWave;
-    public TowerData TestTower => _testTower;
     public int DebugTowerLevel => _debugTowerLevel;
 }

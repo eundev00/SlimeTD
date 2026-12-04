@@ -41,7 +41,7 @@ public class Zone : MonoBehaviour
         _accountService = accountService;
     }
 
-    // 소환·합성·판매는 input에 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceFromServer, RemoveFromServer)로 한다
+    // 소환·합성·판매는 input에 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceHunter, RemoveHunter)로 한다
     public void Initialize(MapZone mapZone, IBattleClock clock, IBattleInput input)
     {
         if (mapZone == null || mapZone.GridMapData == null)
@@ -80,13 +80,13 @@ public class Zone : MonoBehaviour
         return new TowerPlacer(_resolver, _groundHeightSampler, _prefabProvider, cells, _spawnRoot, _clock);
     }
 
-    public bool PlaceFromServer(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
+    public bool PlaceHunter(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
     {
         tower = null;
         return _placer != null && _placer.TryPlace(towerData, cell, level, out tower);
     }
 
-    public void RemoveFromServer(Vector2Int cell)
+    public void RemoveHunter(Vector2Int cell)
     {
         _placer?.Remove(cell);
     }

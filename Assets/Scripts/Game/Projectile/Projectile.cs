@@ -11,7 +11,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
     private bool _isActive;
 
     // 전투 투사체 번호. 풀로 돌아가면 0이라, 재사용된 투사체를 옛 번호로 지우지 않게 확인한다
-    public int ServerId { get; private set; }
+    public int BattleId { get; private set; }
 
     private IBattleClock _clock;
     private Vector3 _from;
@@ -37,9 +37,9 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
         _particles = GetComponentsInChildren<ParticleSystem>(true);
     }
 
-    public void FlyByServerClock(int serverId, Vector3 from, Vector3 to, IBattleClock clock, float fireTick, int arriveTick, bool keepFlying)
+    public void Fly(int battleId, Vector3 from, Vector3 to, IBattleClock clock, float fireTick, int arriveTick, bool keepFlying)
     {
-        ServerId = serverId;
+        BattleId = battleId;
         _clock = clock;
         _from = from;
         _to = to;
@@ -101,7 +101,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
         _updateService.UnregisterUpdatable(this);
         _clock = null;
         _keepFlying = false;
-        ServerId = 0;
+        BattleId = 0;
     }
 
     private void ReturnToPool()

@@ -21,7 +21,4 @@ MonoBehaviour:
   _hunterAttackDuration: 1
   _hunterSpawnAttackDelay: 1
   _energyCostPerBattle: 5
-  _ignoreGoldCost: 0
-  _autoStartWave: 1
-  _testTower: {fileID: 11400000, guid: 7c9bf12d1abd74c4a96351aee94a52ce, type: 2}
   _debugTowerLevel: 1
