@@ -2,6 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 using VContainer.Unity;
 using Object = UnityEngine.Object;
 
@@ -19,10 +20,12 @@ public class GameInitiator : IAsyncStartable
     private readonly ICoopBattleService _coopBattleService;
     private readonly CoopBattleEventSource _coopBattleEventSource;
     private readonly LocalBattleEventSource _localBattleEventSource;
+    private readonly IObjectResolver _resolver;
 
     public GameInitiator(IGameplayService gameplayService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
-        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource)
+        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver)
     {
+        _resolver = resolver;
         _coopBattleService = coopBattleService;
         _coopBattleEventSource = coopBattleEventSource;
         _localBattleEventSource = localBattleEventSource;
@@ -70,6 +73,15 @@ public class GameInitiator : IAsyncStartable
             _gameplayService.SetGold(battleStage.StartingGold, _coopBattleService.StartSummonCost);
             if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths, map.Paths.Count))
                 _coopBattleEventSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+            return;
+        }
+
+        // 헌터 연출 확인 씬(HunterTestLifetimeScope)에만 등록된다
+        if (_resolver.TryResolve<HunterTestEventSource>(out var testSource))
+        {
+            _zone.Initialize(myZone, testSource.Clock, testSource);
+            if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
+                testSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
             return;
         }
 

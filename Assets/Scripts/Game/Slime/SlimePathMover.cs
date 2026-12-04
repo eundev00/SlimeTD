@@ -7,6 +7,8 @@ public class SlimePathMover
     private readonly Transform _transform;
     private SlimePath _path;
 
+    public float Length => _path?.Length ?? 0f;
+
     public SlimePathMover(Transform transform)
     {
         _transform = transform;

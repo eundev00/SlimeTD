@@ -151,6 +151,18 @@ public class BattleScreenPresenter : IDisposable
 
     public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);
 
+    public bool TryGetHunterTower(int hunterId, out BaseTower tower)
+    {
+        tower = _hunters.TryGetValue(hunterId, out var hunter) ? hunter.Tower : null;
+        return tower != null;
+    }
+
+    public bool TryGetSlime(int slimeId, out BaseSlime slime)
+    {
+        slime = _slimes.TryGetValue(slimeId, out var behaviour) ? behaviour.Slime : null;
+        return slime != null;
+    }
+
     public void RemoveHunter(int hunterId)
     {
         if (!_hunters.TryGetValue(hunterId, out var hunter))
