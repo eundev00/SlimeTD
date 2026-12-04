@@ -71,7 +71,7 @@ UI가 작을 때는 View 하나로 시작하고, 커지면 3계층으로 승격�
 
 ### 이벤트 (MessagePipe)
 
-씬/시스템 경계를 넘는 통지는 MessagePipe로 발행한다. 네이밍은 `<주어><과거분사>Event` (`GameProgressEvent`, `SlimeKilledEvent`, `SlimeReachedEndEvent`).
+씬/시스템 경계를 넘는 통지는 MessagePipe로 발행한다. 네이밍은 `<주어><과거분사>Event` (`GameProgressEvent`, `HunterGoldGainedEvent`).
 
 단일 객체 내부 상태 변화는 이벤트 대신 `ReactiveProperty`를 쓴다. 이벤트는 "다른 시스템이 알아야 하는 사실"에만 쓴다.
 
@@ -118,10 +118,10 @@ UI가 작을 때는 View 하나로 시작하고, 커지면 3계층으로 승격�
 
 ## 4. 구현 시 주의점
 
-- **슬라임 이동**: `SplineContainer` 경로를 고정 업데이트(1틱 = 1/30초, `IFixedUpdatable`)마다 `속도 / 30`씩 가고, 화면은 `Update`에서 틱 사이를 보간한다. 웨이브 일정도 틱이다. 프레임 시간으로 움직이면 싱글 서버 검증과 어긋나므로 `SplineAnimate`와 `UniTask.Delay`로 되돌리지 않는다 ([데이터 구조 설계](Doc/슬라임TD_데이터구조설계.md#싱글-전투-서버-검증)). 타겟 탐색 로직은 Service 계층에 두고 View는 표현만 한다
+- **전투 진행**: 싱글은 서버와 같은 전투 코어(`SlimeTD.Battle`, `Assets/Scripts/BattleCore`, 서버 저장소에서 복사)를 로컬에서 돌리고, 협동은 서버가 돌린다. 웨이브 일정, 슬라임 이동, 헌터 공격·투사체·피해·처치, 소환·합성·판매, 골드·라이프는 모두 전투 코어가 틱(1/30초)으로 정한다. 클라이언트는 판정(타겟 탐색, SphereCast, 범위 피해, 감속 계산)을 돌리지 않고, 화면은 전투 이벤트와 전투 시계(`IBattleClock`)로만 그린다. 슬라임 위치는 마지막 이동 이벤트부터 지난 틱 × 속도다
 - **오브젝트 풀링**: 슬라임/발사체는 스폰 빈도가 높다. Unity `ObjectPool<T>`를 쓰고, 반환 시 `ReactiveProperty`와 구독 상태를 반드시 초기화한다
 - **밸런스 수치**: 체력/데미지/골드/라이프 차감량은 ScriptableObject로 분리해 코드에 하드코딩하지 않는다
-- **기획 데이터 파이프라인**: 수치의 원본은 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets`(CSV)다. 클라이언트 프로젝트 안에 CSV 복사본을 두지 않고, 시트는 데이터 저장소에서만 고친다. 클라이언트 SO(TowerData, TowerCatalog, SkillCatalog, HunterCardGachaConfig, 슬라임, `StageData`, GameConfig)는 **서버 연결 전까지 쓰는 임시 데이터**다. 시트를 SO에 반영할 때는 `sheets-to-so` 스킬(`.claude/skills/sheets-to-so`)을 쓰고, 에셋의 숫자 필드를 인스펙터에서 직접 고치지 않는다. 타워 프리팹은 `codeName`과 같은 이름의 프리팹을 `TowerPrefabProvider`가 로드하고, 투사체 모양은 타워 프리팹의 `ProjectileLauncher`가 가진다 (공격 방식과 투사체 속도·판정·수명은 시트 값). 슬라임 프리팹도 `codeName`과 같은 이름의 프리팹을 `SlimePrefabProvider`가 로드한다. 썸네일 연결은 인스펙터에서 한다. 이넘은 `Assets/Scripts/Data/SheetEnums.cs`에 `Enums.csv`를 옮겨 적은 임시 파일이다 (서버 프로토콜 코드가 생기면 교체). 스킬은 타워 한 개에 귀속되고 TowerData는 스킬을 모른다 (타워 생성 시 `SkillCatalog.GetSkills(towerId)`로 찾는다). 열 설명은 데이터 저장소 `Sheets/README.md`, 상세는 [Doc/슬라임TD_데이터구조설계.md](Doc/슬라임TD_데이터구조설계.md) 참고
+- **기획 데이터 파이프라인**: 수치의 원본은 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets`(CSV)다. 클라이언트 프로젝트 안에 CSV 복사본을 커밋하지 않고, 시트는 데이터 저장소에서만 고친다. 전투 코어가 읽는 시트는 메뉴 `SlimeTD > Data > Sync Battle Data`(WebGL 빌드도 자동)로 `Assets/BattleData`에 복사해 쓰며 이 폴더는 git이 무시한다 (`.gitkeep`만 커밋). 클라이언트 SO(TowerData, TowerCatalog, SkillCatalog, HunterCardGachaConfig, 슬라임, `StageData`, GameConfig)는 **서버 연결 전까지 쓰는 임시 데이터**다. 시트를 SO에 반영할 때는 `sheets-to-so` 스킬(`.claude/skills/sheets-to-so`)을 쓰고, 에셋의 숫자 필드를 인스펙터에서 직접 고치지 않는다. 타워 프리팹은 `codeName`과 같은 이름의 프리팹을 `TowerPrefabProvider`가 로드하고, 투사체 모양은 타워 프리팹의 `ProjectileLauncher`가 가진다 (공격 방식과 투사체 속도·판정·수명은 시트 값). 슬라임 프리팹도 `codeName`과 같은 이름의 프리팹을 `SlimePrefabProvider`가 로드한다. 썸네일 연결은 인스펙터에서 한다. 이넘은 `Assets/Scripts/Data/SheetEnums.cs`에 `Enums.csv`를 옮겨 적은 임시 파일이다 (서버 프로토콜 코드가 생기면 교체). 스킬은 타워 한 개에 귀속되고 TowerData는 스킬을 모른다 (타워 생성 시 `SkillCatalog.GetSkills(towerId)`로 찾는다). 열 설명은 데이터 저장소 `Sheets/README.md`, 상세는 [Doc/슬라임TD_데이터구조설계.md](Doc/슬라임TD_데이터구조설계.md) 참고
 - **로비 웨이브 맵**: 전투 탭은 맵 선택 대신 세로 스크롤 웨이브 진행도 맵이다. 프리팹은 메뉴 `SlimeTD > Wave > Build Wave Map Forest`(`WaveMapBuilder`)가 만들며 실행마다 소품 배치가 바뀌고 `WaveForest.prefab`을 덮어쓴다. 상세는 [Doc/슬라임TD_로비UI.md](Doc/슬라임TD_로비UI.md) 참고
 - **데이터 ID 규칙**: 모든 데이터(타워, 스킬 등)의 ID는 종류와 상관없이 서로 겹치지 않아야 한다. 새 시트나 행을 추가할 때 기존 시트의 ID와 비교해 중복을 확인한다. 대역: 타워 101~(3자리), 스킬 타워ID×100+순번(5자리. 궁수 10101~, 일병 10301~), 프로필 이미지 2001~(4자리, 뽑기 팩 1001~과 앞자리로 구분. `Art/UI/ProfileImage/ProfileImage_{ID}.png`). 한 번 정한 ID는 바꾸지 않고, 추가는 그 타워의 다음 빈 번호를 쓴다. 자릿수가 다르면 구조적으로 겹치지 않으니 새 종류의 데이터는 자릿수가 다른 대역을 잡는다. 게임 중 타워 인스턴스를 구분하는 번호는 데이터 ID가 아니라 `BaseTower.SpawnId`다 (생성마다 새로 발급, 저장하지 않음)
 - **외형 (슬라임, 타워)**: 툰 셰이더 `SlimeTD/SlimeFlatKit` 머티리얼 하나만 쓰고 외곽선은 넣지 않는다 (셰이더에서 외곽선 패스를 지웠다). 타워 색은 팔레트 텍스처를 쓴다. 외곽선을 시도했던 기록은 [Doc/슬라임TD_슬라임렌더링.md](Doc/슬라임TD_슬라임렌더링.md) 5장
@@ -131,9 +131,9 @@ UI가 작을 때는 View 하나로 시작하고, 커지면 3계층으로 승격�
 - **인게임 HUD**: 싱글·협동이 같은 `GameHud`·`TowerAction` 프리팹을 쓴다. 인게임 토스트(`GameToast`, 로비 토스트는 따로 만든다)·보스 경고는 씬 캔버스 `Overlay`(팝업 루트 다음 형제)에 떠서 팝업보다 위다 ([인게임 UI](Doc/슬라임TD_인게임UI.md))
 - **데이터 스크립트 위치**: ScriptableObject 정의는 Assets/Scripts/Data/에 둔다 (Game/ 아래에 두지 않는다)
 - **재화**: 인게임은 골드(소환)와 젤리(강화, 지급처는 추후 작업), 메타는 코인(헌터 레벨업)과 다이아(전설 헌터 구매)다. 팩 티켓(헌터 뽑기 팩)과 에너지(입장)는 서버에 들어갔고 클라이언트 화면도 붙였다 (에너지 부족 충전 팝업은 예정) ([메타 재화 밸런스](Doc/슬라임TD_메타재화밸런스.md)). 경험치·유저 레벨은 없다. 이름이 겹치는 골드는 인게임 재화다 (옛 메타 골드는 코인으로 바꿨다)
-- **계정(유저 정보)**: 코인/다이아/헌터 카드(헌터별, `HunterState.Cards`)/헌터 레벨/최고 웨이브/닉네임은 `IAccountService`(전역)가 든다. 유저 정보 이름에는 "Data"를 쓰지 않는다 ("Data"는 테이블 데이터). 계정은 서버가 들고 확정한다: Bootstrap에서 서버에 접속·로그인해 받고(실패하면 Bootstrap의 접속 실패 화면), 레벨업·구매·헌터 카드 뽑기는 서버 요청(`LevelUpAsync`, `PurchaseHunterAsync`, `DrawHunterCardGachaAsync`)이다. 뽑기 확률은 서버가 굴린다. 로컬 저장은 없다. 재화 지급은 아직 서버 기능이 없어 화면에만 반영되고 "서버 미반영" 경고 로그를 남긴다. 싱글 전투는 `ISingleBattleService`가 로비에서 시작 요청(응답의 스테이지로 게임 씬을 연다)을, 끝나면 결과(도착 틱 기록 포함)를 보내고 서버가 다시 계산해 확인한 최고 웨이브를 받는다 (서버 `docs`의 싱글 전투 검증 참고). 서버 주소는 `ServerConfig`(에디터·모바일 TCP), WebGL은 페이지 주소의 `?server=wss://…/ws`다. 네트워크 계층은 `Assets/Scripts/Network`(`GameServerConnection`, 메시지 클래스는 서버 `Protocol/CSharp`에서 복사, 직접 고치지 않음). `TowerTestScene`은 서버 없이 `TowerTestAccountService`를 쓴다. 타워 레벨은 로비에서 정하고 인게임에서는 오르지 않는다
+- **계정(유저 정보)**: 코인/다이아/헌터 카드(헌터별, `HunterState.Cards`)/헌터 레벨/최고 웨이브/닉네임은 `IAccountService`(전역)가 든다. 유저 정보 이름에는 "Data"를 쓰지 않는다 ("Data"는 테이블 데이터). 계정은 서버가 들고 확정한다: Bootstrap에서 서버에 접속·로그인해 받고(실패하면 Bootstrap의 접속 실패 화면), 레벨업·구매·헌터 카드 뽑기는 서버 요청(`LevelUpAsync`, `PurchaseHunterAsync`, `DrawHunterCardGachaAsync`)이다. 뽑기 확률은 서버가 굴린다. 로컬 저장은 없다. 재화 지급은 아직 서버 기능이 없어 화면에만 반영되고 "서버 미반영" 경고 로그를 남긴다. 싱글 전투는 `ISingleBattleService`가 로비에서 시작 요청(응답의 스테이지와 시드로 게임 씬을 연다)을, 끝나면 결과(승패, 도달 웨이브, 라이프, 골드, 끝 틱)만 보낸다. 서버는 전투를 다시 계산하지 않고 가벼운 확인(웨이브 범위, 끝 틱, 걸린 시간)만 한 뒤 최고 웨이브와 보상을 정한다 ([데이터 구조 설계](Doc/슬라임TD_데이터구조설계.md#싱글-전투-서버-검증)). 서버 주소는 `ServerConfig`(에디터·모바일 TCP), WebGL은 페이지 주소의 `?server=wss://…/ws`다. 네트워크 계층은 `Assets/Scripts/Network`(`GameServerConnection`, 메시지 클래스는 서버 `Protocol/CSharp`에서 복사, 직접 고치지 않음). 타워 레벨은 로비에서 정하고 인게임에서는 오르지 않는다
 - **"손맛"이 이 프로젝트의 최우선 품질 기준**이다. 피격/처치 연출은 비용을 아끼지 않는다
-- **게임 씬과 맵**: 게임 씬은 `SingleGameScene`, `MultiGameScene` 두 개이고 맵을 갖지 않는다. 맵은 프리팹(`Assets/Prefabs/Game/Map/<mapKey>.prefab`, 루트에 `GameMap`)이고 스테이지의 `mapKey`(CoopStages.csv, SingleStages.csv)로 `GameInitiator`가 로드해 게임 씬에 넣는다. 씬마다 `GameLifetimeScope._stageKey`로 스테이지를 정한다 (싱글 `Stage_SingleForest01`, 협동 `Stage_CoopNormal`). 맵은 경로(`MapPath`: 입구 번호 + 스플라인) 목록과 배치 구역(`MapZone`: 자리 번호 + 그리드) 목록을 갖는다. 멀티는 두 사람이 맵 하나를 같이 막는 협동이고 경쟁이 아니다: 경로 2개(위·아래 입구 → 가운데 줄 합류 → 기지)와 구역 2개(slot 0 = 나/아래, slot 1 = 팀원/위)다. 웨이브는 게임에 하나(`WaveSpawner`)이고 무리 안에서 입구를 번갈아 내보낸다. 협동은 서버가 전투를 돌리고 클라이언트는 이벤트로 그린다: 소환·합성은 요청만 보내고 헌터는 이벤트(`CoopBattlePresenter`)로 놓으며, 팀원 구역은 입력 없이 그리기만 한다. 헌터 공격·투사체·피해·처치도 서버 이벤트로만 그리고 클라는 판정(타겟 탐색, SphereCast, 범위 피해)을 돌리지 않는다
+- **게임 씬과 맵**: 게임 씬은 `SingleGameScene`, `MultiGameScene` 두 개이고 맵을 갖지 않는다. 맵은 프리팹(`Assets/Prefabs/Game/Map/<mapKey>.prefab`, 루트에 `GameMap`)이고 스테이지의 `mapKey`(CoopStages.csv, SingleStages.csv)로 `GameInitiator`가 로드해 게임 씬에 넣는다. 씬마다 `GameLifetimeScope._stageKey`로 스테이지를 정한다 (싱글 `Stage_SingleForest01`, 협동 `Stage_CoopNormal`). 맵은 경로(`MapPath`: 입구 번호 + 스플라인) 목록과 배치 구역(`MapZone`: 자리 번호 + 그리드) 목록을 갖는다. 멀티는 두 사람이 맵 하나를 같이 막는 협동이고 경쟁이 아니다: 경로 2개(위·아래 입구 → 가운데 줄 합류 → 기지)와 구역 2개(slot 0 = 나/아래, slot 1 = 팀원/위)다. 웨이브는 게임에 하나(`WaveSpawner`)이고 무리 안에서 입구를 번갈아 내보낸다. 전투 이벤트는 협동은 `CoopBattleEventSource`(서버 이벤트), 싱글은 `LocalBattleEventSource`(로컬 전투 코어)가 받아 같은 화면 `BattleScreenPresenter`에 넘긴다. 슬라임·헌터·투사체는 싱글인지 협동인지 모른다. 소환·합성·판매는 `IBattleInput`(이벤트 소스가 구현)에 요청만 보내고 헌터는 이벤트로 놓으며, 팀원 구역은 입력 없이 그리기만 한다. 전투가 끝나면 이벤트 소스가 결과 팝업을 연다
 - **그리드 배치**: 맵은 `GridMapData`(ScriptableObject)로 셀 단위 관리한다. 배치 가능/불가/경로 상태를 셀마다 지정하고, 에디터 도구(`GridMapDataInspector`, `GridSceneViewDrawer`, `GridPaintMode`)로 편집한다
 - **슬라임 렌더 순서**: 먼저 나온 슬라임이 위에 보인다. `SlimeDrawOrderService`가 등장 순서대로 `sortingOrder`와 스텐실 값을 매기고(보스는 항상 맨 위), 셰이더 스텐실이 나중 슬라임이 덮지 못하게 한다. 슬라임 높이는 스플라인이 아니라 경로 땅 표면(레이캐스트)이다. 상세 설계는 [Doc/슬라임TD_슬라임렌더링.md](Doc/슬라임TD_슬라임렌더링.md) 참고
 
@@ -196,8 +196,8 @@ Match를 0으로 두는 이유는 세로 게임에서 **가로 폭이 UI 레이�
 
 ## 6. 정리 대상
 
-- `TowerTestScene.unity`는 타워 공격/스킬 확인용이다. Bootstrap 없이 바로 Play하며 `TowerTestLifetimeScope`가 전역 서비스까지 직접 등록한다. 슬라임 판정은 `BaseSlime`이 아니라 `ISlime`으로 해야 더미(`DummySlime`)도 맞는다
-- 어셈블리 정의(asmdef)가 아직 없다. 스크립트가 늘어나면 컴파일 시간을 위해 도입을 고려한다
+
+- 어셈블리 정의(asmdef)는 전투 코어(`SlimeTD.Battle`)에만 있다. 스크립트가 늘어나면 컴파일 시간을 위해 나머지에도 도입을 고려한다
 
 ---
 

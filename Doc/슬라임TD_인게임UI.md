@@ -8,7 +8,7 @@
 Canvas / SafeArea
  ├─ GameHud (프리팹)            상단 HUD + 하단 HUD
  │   ├─ TopHudView              웨이브, 하트, 프로필 2개
- │   ├─ GameHudView             골드·젤리·소환 비용 (원본 그대로), 싱글 테스트 소환 버튼
+ │   ├─ GameHudView             골드·젤리·소환 비용 (원본 그대로)
  │   └─ HomeButton              왼쪽 아래. TopHudView가 참조한다
  ├─ DamageTextRoot
  ├─ TowerAction (프리팹)        헌터 선택 시 합성·판매 버튼
@@ -43,7 +43,7 @@ CheatView                       협동 씬만. 치트 버튼과 패널
 ## 토스트와 보스 출현 경고 (`GameToastPresenter`)
 
 - 웨이브 시작: "**웨이브 N** 시작!". 그 웨이브에 보스 슬라임(`BossSlimeData`)이 있으면 대신 보스 출현 경고를 띄운다 (10의 배수로 판단하지 않는다)
-- 골드 부족: "**골드**가 부족합니다". 싱글은 소환 전 `TowerSpawner.CanAffordSummon`, 협동은 서버가 `NOT_ENOUGH_GOLD`로 거절했을 때
+- 골드 부족: "**골드**가 부족합니다". 소환 요청이 `NOT_ENOUGH_GOLD`로 거절됐을 때 (싱글은 로컬 전투 코어, 협동은 서버)
 - 보스 출현 경고 (`BossWarningView`, 두 씬의 `Overlay`에 배치): LayerLab 데모 `Play_Warning_Boss`의 띠를 `Art/UI/Game/BossWarning/`에 복사해 쓴다. 화면 폭 꽉(0.83배, 높이 약 220), 위에서 290, 해골 + "보스 출현!"(#FF8484, 외곽선 #4A0812). 화면 가장자리 검정 그림자 두 장, 띠 위아래 그림자. 띠가 위아래로 펼쳐지며 나타나 1.6초 유지 (`FadeInOut`, [팝업 시스템](슬라임TD_팝업시스템.md))
 
 ## 치트 화면 (`CheatView`, `CheatPresenter`, 협동 씬)
