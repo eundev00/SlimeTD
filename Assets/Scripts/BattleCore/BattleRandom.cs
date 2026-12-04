@@ -10,6 +10,7 @@ namespace SlimeTD.Battle
     {
         private const ulong SummonStream = 0x53554D4D4F4E0001;   // "SUMMON"
         private const ulong MergeStream = 0x4D45524745000002;    // "MERGE"
+        private const ulong AttackStream = 0x41545441434B0003;   // "ATTACK"
 
         private ulong _state;
 
@@ -20,6 +21,9 @@ namespace SlimeTD.Battle
 
         /// <summary>합성할 때 다음 등급 중 어떤 헌터가 나올지 뽑는 목록.</summary>
         public static BattleRandom ForMerge(ulong seed) => new BattleRandom(seed ^ MergeStream);
+
+        /// <summary>공격 판정(치명타) 목록. 서버가 공격을 계산하는 협동 전투에서만 쓴다.</summary>
+        public static BattleRandom ForAttack(ulong seed) => new BattleRandom(seed ^ AttackStream);
 
         /// <summary>다음 64비트 숫자.</summary>
         public ulong NextULong()

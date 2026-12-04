@@ -46,7 +46,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     private bool _gameOver;
     private bool _attackRegistered;
 
-    private ICoopBattleClock _serverClock;
+    private IBattleClock _serverClock;
     private ProjectileLauncher _launcher;
     private Transform _serverTarget;
     private bool _serverAiming;
@@ -229,7 +229,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, IPeriodicUpdatable, ITowerIn
     }
 
     // 협동: 타겟 탐색과 판정을 하지 않고 서버 공격 이벤트(PlayServerAttack, FireServerProjectile)로 그리기만 한다
-    public void FollowServer(ICoopBattleClock clock)
+    public void FollowServer(IBattleClock clock)
     {
         _serverClock = clock;
         ApplyAttackActive();

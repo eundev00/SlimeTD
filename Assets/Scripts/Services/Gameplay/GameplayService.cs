@@ -6,8 +6,6 @@ using UnityEngine;
 public class GameplayService : IGameplayService
 {
     private readonly GameplayInfo _info;
-    private readonly IPopupService _popupService;
-    private readonly ISceneLoader _sceneLoader;
     private readonly IAccountService _accountService;
     private readonly ISingleBattleService _singleBattleService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
@@ -30,8 +28,6 @@ public class GameplayService : IGameplayService
 
     public GameplayService(
         IResourceLoadService resourceLoadService,
-        IPopupService popupService,
-        ISceneLoader sceneLoader,
         IAccountService accountService,
         ISingleBattleService singleBattleService,
         ISubscriber<SlimeReachedEndEvent> reachedEndSubscriber,
@@ -42,8 +38,6 @@ public class GameplayService : IGameplayService
         _info = new GameplayInfo(0, 0);
         _gameProgressPublisher = gameProgressPublisher;
         _resourceLoadService = resourceLoadService;
-        _popupService = popupService;
-        _sceneLoader = sceneLoader;
         _accountService = accountService;
         _singleBattleService = singleBattleService;
 
@@ -132,7 +126,6 @@ public class GameplayService : IGameplayService
             return;
 
         _info.Gold.Value += amount;
-        _singleBattleService.RecordSkillGold(cell, amount);
     }
 
     public bool TrySpendGold(int amount)
@@ -145,13 +138,6 @@ public class GameplayService : IGameplayService
 
         _info.Gold.Value -= amount;
         return true;
-    }
-
-    // 서버 응답을 받은 뒤에 결과 팝업(정상) 또는 에러 팝업을 연다
-    private async UniTaskVoid FinishBattleAsync()
-    {
-        var result = await _singleBattleService.FinishAsync(_info.IsCleared.Value, _info.ReachedWave.Value, _info.Life.Value, _info.Gold.Value);
-        await BattleFinishPopups.OpenAsync(result, _popupService, _sceneLoader);
     }
 
     private void OnGameProgress(GameProgressEvent e)
@@ -167,7 +153,6 @@ public class GameplayService : IGameplayService
             if (_info.IsCleared.Value)
                 ReportWaveReached(e.WaveIndex);
 
-            FinishBattleAsync().Forget();
             return;
         }
 
@@ -207,7 +192,6 @@ public class GameplayService : IGameplayService
         if (_gameOverPublished || _gameEnded)
             return;
 
-        _singleBattleService.RecordArrival(e.SpawnNumber);
         _info.Life.Value = e.InstantGameOver ? 0 : Mathf.Max(0, _info.Life.Value - e.LifeCost);
 
         if (_info.Life.Value <= 0)
@@ -225,7 +209,6 @@ public class GameplayService : IGameplayService
         if (_gameEnded)
             return;
 
-        _singleBattleService.RecordKill(e.SpawnNumber);
         _info.Gold.Value = Mathf.Max(0, _info.Gold.Value + e.GoldReward);
         Debug.Log($"[GameplayService] 골드 {_info.Gold.Value}");
 

@@ -26,7 +26,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
     // 협동 투사체 번호. 풀로 돌아가면 0이라, 재사용된 투사체를 옛 번호로 지우지 않게 확인한다
     public int ServerId { get; private set; }
 
-    private ICoopBattleClock _serverClock;
+    private IBattleClock _serverClock;
     private Vector3 _from;
     private Vector3 _to;
     private float _fireTick;
@@ -75,7 +75,7 @@ public class Projectile : MonoBehaviour, IUpdatable, IPoolItem
 
     // 협동: 판정 없이 서버 틱에 맞춰 도착 지점까지 직선으로 날고, arriveTick에 사라진다 (피해는 서버 이벤트).
     // keepFlying(관통)이면 도착 지점을 지나 같은 방향·속도로 계속 날다가 서버 projectile_end에서 사라진다
-    public void FlyByServerClock(int serverId, Vector3 from, Vector3 to, ICoopBattleClock clock, float fireTick, int arriveTick, bool keepFlying)
+    public void FlyByServerClock(int serverId, Vector3 from, Vector3 to, IBattleClock clock, float fireTick, int arriveTick, bool keepFlying)
     {
         ServerId = serverId;
         _serverClock = clock;

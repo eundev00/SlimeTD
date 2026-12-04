@@ -11,14 +11,14 @@ public class TowerPlacer : IDisposable
     private readonly ITowerPrefabProvider _prefabProvider;
     private readonly TowerCells _towerCells;
     private readonly Transform _spawnRoot;
-    private readonly ICoopBattleClock _serverClock;
+    private readonly IBattleClock _serverClock;
 
     private Transform _holder;
 
     public TowerCells Cells => _towerCells;
 
     public TowerPlacer(IObjectResolver resolver, IGroundHeightSampler groundHeightSampler, ITowerPrefabProvider prefabProvider,
-        TowerCells towerCells, Transform spawnRoot, ICoopBattleClock serverClock)
+        TowerCells towerCells, Transform spawnRoot, IBattleClock serverClock)
     {
         _resolver = resolver;
         _groundHeightSampler = groundHeightSampler;

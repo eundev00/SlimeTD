@@ -17,13 +17,15 @@ public class GameInitiator : IAsyncStartable
     private readonly GameSceneSettings _sceneSettings;
     private readonly ISingleBattleService _singleBattleService;
     private readonly ICoopBattleService _coopBattleService;
-    private readonly CoopBattlePresenter _coopBattlePresenter;
+    private readonly CoopBattleEventSource _coopBattleEventSource;
+    private readonly LocalBattleEventSource _localBattleEventSource;
 
     public GameInitiator(IGameplayService gameplayService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
-        ICoopBattleService coopBattleService, CoopBattlePresenter coopBattlePresenter)
+        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource)
     {
         _coopBattleService = coopBattleService;
-        _coopBattlePresenter = coopBattlePresenter;
+        _coopBattleEventSource = coopBattleEventSource;
+        _localBattleEventSource = localBattleEventSource;
         _gameplayService = gameplayService;
         _towerLevelService = towerLevelService;
         _towerPrefabProvider = towerPrefabProvider;
@@ -61,18 +63,19 @@ public class GameInitiator : IAsyncStartable
         if (_gameplayService.Config != null)
             _towerLevelService.SetDefaultLevel(_gameplayService.Config.DebugTowerLevel);
 
-        // 협동은 웨이브, 슬라임 이동, 헌터 소환·합성, 골드를 서버가 돌린다
+        // 전투(웨이브, 슬라임 이동, 공격, 헌터 소환·합성, 골드)는 협동은 서버가, 싱글은 로컬 전투 코어가 돌린다
         if (coop)
         {
-            _zone.Initialize(myZone, _coopBattlePresenter.Clock);
+            _zone.Initialize(myZone, _coopBattleEventSource.Clock, _coopBattleEventSource);
             _gameplayService.SetGold(battleStage.StartingGold, _coopBattleService.StartSummonCost);
             if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths, map.Paths.Count))
-                _coopBattlePresenter.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+                _coopBattleEventSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
             return;
         }
 
-        _zone.Initialize(myZone);
-        _waveSpawner.Initialize(_gameplayService.Stage, map.Paths);
+        _zone.Initialize(myZone, _localBattleEventSource.Clock, _localBattleEventSource);
+        if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
+            await _localBattleEventSource.BeginAsync(_gameplayService.Stage, _waveSpawner, _zone, map);
     }
 
     // 클라이언트 에셋과 서버 시트 값이 다르면 서버 검증 결과가 어긋난다

@@ -4,7 +4,7 @@ using UnityEngine;
 public class CoopSlimeBehaviour : ISlimeBehaviour
 {
     private readonly BaseSlime _slime;
-    private readonly ICoopBattleClock _clock;
+    private readonly IBattleClock _clock;
     private int _moveTick;
     private float _moveDistance;
     private float _speedRatio = 1f;
@@ -12,7 +12,7 @@ public class CoopSlimeBehaviour : ISlimeBehaviour
 
     public BaseSlime Slime => _slime;
 
-    public CoopSlimeBehaviour(BaseSlime slime, ICoopBattleClock clock)
+    public CoopSlimeBehaviour(BaseSlime slime, IBattleClock clock)
     {
         _slime = slime;
         _clock = clock;

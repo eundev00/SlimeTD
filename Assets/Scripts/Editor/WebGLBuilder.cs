@@ -34,6 +34,12 @@ public static class WebGLBuilder
 
             ApplyWebGLSettings();
 
+            if (!BattleDataSync.Sync(out string dataError) || !BattleDataSync.Check())
+            {
+                Fail(dataError ?? "전투 데이터를 읽지 못했습니다.");
+                return;
+            }
+
             AddressableAssetSettings.BuildPlayerContent(out var addressablesResult);
             if (!string.IsNullOrEmpty(addressablesResult.Error))
             {

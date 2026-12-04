@@ -45,7 +45,6 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private IGameplayService _gameplayService;
     private ISlimePrefabProvider _slimePrefabProvider;
-    private ISingleBattleService _singleBattleService;
     private IUpdateSubscriptionService _updateService;
     private IGroundHeightSampler _groundHeightSampler;
     private SingleSlimeBehaviourFactory _singleSlimeBehaviourFactory;
@@ -68,7 +67,6 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
         IGameplayService gameplayService,
         ISlimePrefabProvider slimePrefabProvider,
-        ISingleBattleService singleBattleService,
         IUpdateSubscriptionService updateService,
         IGroundHeightSampler groundHeightSampler,
         SingleSlimeBehaviourFactory singleSlimeBehaviourFactory)
@@ -76,7 +74,6 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
         _singleSlimeBehaviourFactory = singleSlimeBehaviourFactory;
         _updateService = updateService;
         _groundHeightSampler = groundHeightSampler;
-        _singleBattleService = singleBattleService;
         _poolService = poolService;
         _gameProgressPublisher = gameProgressPublisher;
         _gameProgressSubscriber = gameProgressSubscriber;
@@ -272,7 +269,6 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
     private void StartWaves()
     {
         BuildSchedule();
-        _singleBattleService.MarkStarted();
         _updateService.RegisterFixedUpdatable(this);
         _running = true;
     }
@@ -292,7 +288,6 @@ public class WaveSpawner : MonoBehaviour, IFixedUpdatable
             return;
 
         _tick++;
-        _singleBattleService.AdvanceTick();
 
         while (_scheduleIndex < _schedule.Count && _schedule[_scheduleIndex].Tick <= _tick)
         {

@@ -7,17 +7,14 @@ public class TowerSpawner : MonoBehaviour
 
     private IGameplayService _gameplayService;
     private IAccountService _accountService;
-    private ISingleBattleService _singleBattleService;
     private TowerCells _towerCells;
     private TowerPlacer _placer;
 
     [Inject]
     public void Construct(
         IGameplayService gameplayService,
-        IAccountService accountService,
-        ISingleBattleService singleBattleService)
+        IAccountService accountService)
     {
-        _singleBattleService = singleBattleService;
         _gameplayService = gameplayService;
         _accountService = accountService;
     }
@@ -55,24 +52,16 @@ public class TowerSpawner : MonoBehaviour
             return false;
         }
 
-        // 서버 검증: 소환이 실제로 성공할 때만 시드 목록에서 뽑는다. 뒤에서 실패하면 뽑기 전 위치로 되돌린다
-        var random = _singleBattleService.SummonRandom;
-        ulong savedRandom = random != null ? random.Save() : 0;
-        if (towerData == null && !TryDrawTower(out towerData, random))
+        if (towerData == null && !TryDrawTower(out towerData, null))
             return false;
 
         if (!_placer.HasPrefab(towerData) || !_gameplayService.TrySpendSummonCost())
         {
             Debug.Log($"[TowerSpawner] 소환하지 못했습니다: {towerData.CodeName}", this);
-            random?.Restore(savedRandom);
             return false;
         }
 
-        if (!_placer.TryPlace(towerData, cell, level, out _))
-            return false;
-
-        _singleBattleService.RecordSummon(cell, towerData.Id);
-        return true;
+        return _placer.TryPlace(towerData, cell, level, out _);
     }
 
     public bool TryMerge(TowerData resultData, Vector2Int resultCell, Vector2Int partnerCell)
@@ -86,11 +75,7 @@ public class TowerSpawner : MonoBehaviour
         _placer.Remove(resultCell);
         _placer.Remove(partnerCell);
 
-        if (!_placer.TryPlace(resultData, resultCell, 0, out _))
-            return false;
-
-        _singleBattleService.RecordMerge(resultCell, partnerCell, resultData.Id);
-        return true;
+        return _placer.TryPlace(resultData, resultCell, 0, out _);
     }
 
     public bool CanAffordSummon()

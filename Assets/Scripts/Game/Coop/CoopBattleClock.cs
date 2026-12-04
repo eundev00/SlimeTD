@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 서버 틱을 로컬 시간으로 이어 그린다. 알림이 0.1초마다 와서 그대로 쓰면 끊겨 보이므로, 조금 늦게(RenderDelay) 따라가며 오차를 천천히 줄인다
-public class CoopBattleClock : ICoopBattleClock
+public class CoopBattleClock : IBattleClock
 {
     private const float RenderDelaySeconds = 0.15f;
     private const float MaxExtrapolationSeconds = 0.5f;

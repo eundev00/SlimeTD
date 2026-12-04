@@ -15,8 +15,6 @@ public class Zone : MonoBehaviour
     private IGroundHeightSampler _groundHeightSampler;
     private IGameplayService _gameplayService;
     private IAccountService _accountService;
-    private ISingleBattleService _singleBattleService;
-    private ICoopBattleService _coopBattleService;
     private ITowerPrefabProvider _prefabProvider;
     private IGameToastService _toastService;
     private ISubscriber<TowerSpawnRequestedEvent> _spawnRequestedSubscriber;
@@ -25,7 +23,8 @@ public class Zone : MonoBehaviour
     private TowerPlacer _placer;
     private TowerMergeFinder _mergeFinder;
     private CompositeDisposable _disposables;
-    private ICoopBattleClock _serverClock;
+    private IBattleClock _serverClock;
+    private IBattleInput _input;
     private Action<Vector2Int> _emptyCellOverride;
 
     public TowerInputHandler InputHandler => _towerInputHandler;
@@ -37,14 +36,10 @@ public class Zone : MonoBehaviour
         IGameplayService gameplayService,
         IAccountService accountService,
         ISubscriber<TowerSpawnRequestedEvent> spawnRequestedSubscriber,
-        ISingleBattleService singleBattleService,
-        ICoopBattleService coopBattleService,
         ITowerPrefabProvider prefabProvider,
         IGameToastService toastService)
     {
         _toastService = toastService;
-        _singleBattleService = singleBattleService;
-        _coopBattleService = coopBattleService;
         _prefabProvider = prefabProvider;
         _resolver = resolver;
         _groundHeightSampler = groundHeightSampler;
@@ -53,8 +48,8 @@ public class Zone : MonoBehaviour
         _spawnRequestedSubscriber = spawnRequestedSubscriber;
     }
 
-    // serverClock이 있으면(협동) 소환·합성을 서버에 요청만 하고, 놓고 지우는 건 서버 이벤트(PlaceFromServer, RemoveFromServer)로 한다
-    public void Initialize(MapZone mapZone, ICoopBattleClock serverClock = null)
+    // input이 있으면 소환·합성·판매를 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceFromServer, RemoveFromServer)로 한다
+    public void Initialize(MapZone mapZone, IBattleClock serverClock = null, IBattleInput input = null)
     {
         if (mapZone == null || mapZone.GridMapData == null)
         {
@@ -63,6 +58,7 @@ public class Zone : MonoBehaviour
         }
 
         _serverClock = serverClock;
+        _input = input;
         _towerCells = new TowerCells(mapZone.GridMapData);
         _mergeFinder = new TowerMergeFinder(_towerCells, _gameplayService?.Catalog, data => _accountService == null || _accountService.IsAvailable(data.Id));
 
@@ -148,7 +144,7 @@ public class Zone : MonoBehaviour
             return;
         }
 
-        if (_serverClock != null)
+        if (_input != null)
         {
             RequestSummonAsync(cell).Forget();
             return;
@@ -168,7 +164,7 @@ public class Zone : MonoBehaviour
 
     private async UniTaskVoid RequestSummonAsync(Vector2Int cell)
     {
-        var result = await _coopBattleService.SummonAsync(cell.x, cell.y);
+        var result = await _input.SummonAsync(cell);
         if (result == SlimeTD.Protocol.ResultCode.NotEnoughGold)
             _toastService.Show(GameToastMessages.NotEnoughGold);
     }
@@ -201,17 +197,17 @@ public class Zone : MonoBehaviour
         return _mergeFinder.TryFindMergePartner(source, out _, out _, out _);
     }
 
-    // 판매는 협동만 있다. 보상과 헌터 제거는 서버 이벤트로 받는다
+    // 보상과 헌터 제거는 전투 이벤트로 받는다
     public bool CanSell(ITowerInteractionHandler source)
     {
-        return _serverClock != null && source is BaseTower tower && tower != null && tower.Data != null && tower.Data.SellItemId != 0;
+        return _input != null && _input.SellEnabled && source is BaseTower tower && tower != null && tower.Data != null && tower.Data.SellItemId != 0;
     }
 
     public bool TrySell(ITowerInteractionHandler source)
     {
         if (!CanSell(source))
         {
-            Debug.Log("[Zone] 판매 불가: 협동이 아니거나 판매 보상이 없는 헌터입니다.");
+            Debug.Log("[Zone] 판매 불가: 판매할 수 없는 전투이거나 판매 보상이 없는 헌터입니다.");
             return false;
         }
 
@@ -221,7 +217,7 @@ public class Zone : MonoBehaviour
             return false;
         }
 
-        _coopBattleService.SellAsync(cell.x, cell.y).Forget();
+        _input.SellAsync(cell).Forget();
         return true;
     }
 
@@ -236,21 +232,14 @@ public class Zone : MonoBehaviour
         if (!_mergeFinder.TryFindMergePartner(source, out var sourceCell, out var partnerCell, out _))
             return false;
 
-        // 짝과 결과는 서버가 다시 정한다
-        if (_serverClock != null)
+        // 짝과 결과는 전투 코어가 다시 정한다
+        if (_input != null)
         {
-            _coopBattleService.MergeAsync(sourceCell.x, sourceCell.y).Forget();
+            _input.MergeAsync(sourceCell).Forget();
             return true;
         }
 
-        // 서버 검증: 합성이 실제로 일어날 때만 시드 목록에서 뽑고, 실패하면 되돌린다
-        var random = _singleBattleService.MergeRandom;
-        ulong savedRandom = random != null ? random.Save() : 0;
-        if (_mergeFinder.TryResolveMergeResult(sourceTower.Data, out var resultData, random)
-            && _towerSpawner.TryMerge(resultData, sourceCell, partnerCell))
-            return true;
-
-        random?.Restore(savedRandom);
-        return false;
+        return _mergeFinder.TryResolveMergeResult(sourceTower.Data, out var resultData, null)
+            && _towerSpawner.TryMerge(resultData, sourceCell, partnerCell);
     }
 }

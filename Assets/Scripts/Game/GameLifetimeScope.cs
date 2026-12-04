@@ -24,7 +24,10 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SingleSlimeBehaviourFactory>(Lifetime.Scoped);
         builder.RegisterInstance(new GameSceneSettings(_stageKey));
         builder.RegisterEntryPoint<GameInitiator>();
-        builder.Register<CoopBattlePresenter>(Lifetime.Singleton);
+        builder.Register<BattleScreenPresenter>(Lifetime.Singleton);
+        builder.Register<CoopBattleEventSource>(Lifetime.Singleton);
+        builder.Register<BattleDataService>(Lifetime.Singleton).As<IBattleDataService>();
+        builder.Register<LocalBattleEventSource>(Lifetime.Singleton);
 
         builder.RegisterComponentInHierarchy<Zone>();
         builder.RegisterComponentInHierarchy<WaveSpawner>();
