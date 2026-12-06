@@ -12,6 +12,7 @@ public class GameResultPresenter : IPopupPresenter
     private readonly IAccountService _accountService;
     private readonly ISingleBattleService _singleBattleService;
     private readonly IResourceLoadService _resourceLoadService;
+    private readonly IPopupService _popupService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private ItemCatalog _itemCatalog;
@@ -19,8 +20,10 @@ public class GameResultPresenter : IPopupPresenter
     private readonly ICoopBattleService _coopBattleService;
 
     public GameResultPresenter(GameResultPopup popup, ISceneLoader sceneLoader, IGameplayService gameplayService, IAccountService accountService,
-        ISingleBattleService singleBattleService, IResourceLoadService resourceLoadService, ICoopBattleService coopBattleService)
+        ISingleBattleService singleBattleService, IResourceLoadService resourceLoadService, ICoopBattleService coopBattleService,
+        IPopupService popupService)
     {
+        _popupService = popupService;
         _coopBattleService = coopBattleService;
         _popup = popup;
         _sceneLoader = sceneLoader;
@@ -125,10 +128,7 @@ public class GameResultPresenter : IPopupPresenter
         var result = await _coopBattleService.MatchAsync(_gameplayService.Stage.StageId, true);
         if (result != ResultCode.Ok || !await _coopBattleService.WaitStartAsync())
         {
-            if (result == ResultCode.NotEnoughEnergy)
-                ShowNotEnoughEnergy();
-
-            // TODO: 실패 안내 UI
+            ShowStartFailure(_coopBattleService.StartFailure);
             _popup.SetButtonsInteractable(true);
             return;
         }
@@ -146,10 +146,7 @@ public class GameResultPresenter : IPopupPresenter
         var result = await _singleBattleService.StartAsync(_gameplayService.Stage.StageId);
         if (result != ResultCode.Ok)
         {
-            if (result == ResultCode.NotEnoughEnergy)
-                ShowNotEnoughEnergy();
-
-            // TODO: 실패 안내 UI
+            ShowStartFailure(result);
             _popup.SetButtonsInteractable(true);
             return;
         }
@@ -161,6 +158,18 @@ public class GameResultPresenter : IPopupPresenter
     {
         // TODO: 광고 보기 / 다이아 구매 팝업
         Debug.Log($"[GameResultPresenter] 에너지가 부족합니다: {_accountService.Energy.Value}/{EnergyCost}");
+        BattleStartFailurePopup.OpenAsync(ResultCode.NotEnoughEnergy, _popupService).Forget();
+    }
+
+    private void ShowStartFailure(ResultCode result)
+    {
+        if (result == ResultCode.NotEnoughEnergy)
+        {
+            ShowNotEnoughEnergy();
+            return;
+        }
+
+        BattleStartFailurePopup.OpenAsync(result, _popupService).Forget();
     }
 
     private void HandleLobbyButtonClicked()

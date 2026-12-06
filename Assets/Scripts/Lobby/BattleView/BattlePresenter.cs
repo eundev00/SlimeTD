@@ -131,10 +131,7 @@ public class BattlePresenter : IStartable, IDisposable
         var result = await _singleBattleService.StartAsync(_stage.StageId);
         if (result != ResultCode.Ok)
         {
-            if (result == ResultCode.NotEnoughEnergy)
-                ShowNotEnoughEnergy();
-
-            // TODO: 실패 안내 UI
+            ShowStartFailure(result);
             _view.SetStartInteractable(true);
             return;
         }
@@ -146,6 +143,21 @@ public class BattlePresenter : IStartable, IDisposable
     {
         // TODO: 광고 보기 / 다이아 구매 팝업
         Debug.Log($"[BattlePresenter] 에너지가 부족합니다: {_accountService.Energy.Value}/{_energyCost}");
+        BattleStartFailurePopup.OpenAsync(ResultCode.NotEnoughEnergy, _popupService).Forget();
+    }
+
+    private void ShowStartFailure(ResultCode result)
+    {
+        if (_disposed)
+            return;
+
+        if (result == ResultCode.NotEnoughEnergy)
+        {
+            ShowNotEnoughEnergy();
+            return;
+        }
+
+        BattleStartFailurePopup.OpenAsync(result, _popupService).Forget();
     }
 
     // TODO: 협동 M1 확인용. 상대 매칭 화면이 생기기 전까지 서버 봇과 바로 시작한다
@@ -186,10 +198,7 @@ public class BattlePresenter : IStartable, IDisposable
         var result = await _coopBattleService.MatchAsync(coopStage.StageId, false);
         if (result != ResultCode.Ok)
         {
-            if (result == ResultCode.NotEnoughEnergy)
-                ShowNotEnoughEnergy();
-
-            // TODO: 실패 안내 UI
+            ShowStartFailure(result);
             if (!_disposed)
                 _view.SetStartInteractable(true);
             return;
@@ -209,7 +218,8 @@ public class BattlePresenter : IStartable, IDisposable
         await _popupService.CloseAsync(popup);
         if (!started)
         {
-            // TODO: 취소가 아닌 실패(게임 서버 없음, 접속 실패) 안내 UI
+            // 취소면 StartFailure가 Ok라 팝업을 띄우지 않는다
+            ShowStartFailure(_coopBattleService.StartFailure);
             _view.SetStartInteractable(true);
             return;
         }
@@ -248,11 +258,9 @@ public class BattlePresenter : IStartable, IDisposable
         var result = await _coopBattleService.MatchAsync(coopStage.StageId, true);
         if (result != ResultCode.Ok || !await _coopBattleService.WaitStartAsync())
         {
-            if (result == ResultCode.NotEnoughEnergy)
-                ShowNotEnoughEnergy();
-
-            // TODO: 실패 안내 UI
-            _view.SetStartInteractable(true);
+            ShowStartFailure(_coopBattleService.StartFailure);
+            if (!_disposed)
+                _view.SetStartInteractable(true);
             return;
         }
 

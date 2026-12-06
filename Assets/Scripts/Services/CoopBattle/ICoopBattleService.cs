@@ -24,6 +24,9 @@ public interface ICoopBattleService
     UniTask<ResultCode> MatchAsync(int stageId, bool withBot);
     UniTask<bool> WaitStartAsync();
 
+    // WaitStartAsync가 false로 끝난 까닭. Ok면 취소(내가 그만둠)라 안내하지 않는다
+    ResultCode StartFailure { get; }
+
     // 상대를 기다리는 중 (매칭 요청 Ok 뒤, 매칭 알림 전)
     bool IsMatching { get; }
 

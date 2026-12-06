@@ -21,6 +21,8 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     private bool _connectingGame;
     private bool _matched;
 
+    public ResultCode StartFailure { get; private set; }
+
     public bool IsMatching => _startSource != null && !_matched && !HasBattle;
 
     public long BattleId => _battleId;
@@ -70,13 +72,19 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             }
 
             if (res.Result != ResultCode.Ok)
+            {
                 Debug.Log($"[CoopBattleService] 매칭 실패: {res.Result}");
+                FailStart(_startSource, res.Result);
+                _startSource = null;
+            }
 
             return res.Result;
         }
         catch (Exception e)
         {
             Debug.Log($"[CoopBattleService] 매칭 요청 실패: {e.Message}");
+            FailStart(_startSource, ResultCode.ServerError);
+            _startSource = null;
             return ResultCode.ServerError;
         }
     }
@@ -133,7 +141,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             Debug.Log($"[CoopBattleService] 매칭 실패 (방 만들기): {ntf.Result}");
             _accountService.ApplyItems(ntf.Items);
             _accountService.SetEnergyRecoverAt(ntf.EnergyRecoverAtMs);
-            _startSource.TrySetResult(false);
+            FailStart(_startSource, ntf.Result);
             return;
         }
 
@@ -149,7 +157,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         if (!ServerEndpoint.TryResolveGame(config, ntf, out string address))
         {
             Debug.Log($"[CoopBattleService] 게임 서버 주소를 만들지 못했습니다: {ntf.BattleId}");
-            source.TrySetResult(false);
+            FailStart(source, ResultCode.GameServerUnavailable);
             return;
         }
 
@@ -172,7 +180,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
         if (!connected)
         {
-            source.TrySetResult(false);
+            FailStart(source, ResultCode.GameServerUnavailable);
             return;
         }
 
@@ -183,14 +191,14 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             if (res.Result != ResultCode.Ok)
             {
                 Debug.Log($"[CoopBattleService] 게임 서버 입장 실패: {ntf.BattleId}, {res.Result}");
+                FailStart(source, ResultCode.NotFound);
                 _game.Disconnect();
-                source.TrySetResult(false);
             }
         }
         catch (Exception e)
         {
             Debug.Log($"[CoopBattleService] 게임 서버 입장 요청 실패: {e.Message}");
-            source.TrySetResult(false);
+            FailStart(source, ResultCode.ServerError);
         }
     }
 
@@ -348,11 +356,27 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
     private void OnDisconnected()
     {
-        _startSource?.TrySetResult(false);
+        FailStart(_startSource, ResultCode.ServerError);
     }
 
+    private void FailStart(UniTaskCompletionSource<bool> source, ResultCode reason)
+    {
+        if (source == null || source != _startSource || HasBattle)
+            return;
+
+        StartFailure = reason;
+        source.TrySetResult(false);
+    }
+
+    // 기다리던 시작은 취소(StartFailure = Ok)로 끝낸다
     private void Clear(bool keepGameConnection = false)
     {
+        var source = _startSource;
+        _startSource = null;
+        if (source != null && !HasBattle)
+            StartFailure = ResultCode.Ok;
+
+        // 시작 대기를 먼저 떼어 둬야 연결 끊김이 실패로 잡히지 않는다
         if (!keepGameConnection)
             _game.Disconnect();
 
@@ -363,8 +387,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         _battleId = 0;
         _events.Clear();
         _players.Clear();
-        _startSource?.TrySetResult(false);
-        _startSource = null;
+        source?.TrySetResult(false);
     }
 
     public void Dispose()

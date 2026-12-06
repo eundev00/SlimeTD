@@ -25,6 +25,7 @@ Addressables
 | `IPopupService` / `PopupService` | 〃 | 프리팹 키로 팝업 생성(`IObjectResolver.Instantiate`로 주입 포함), 재사용, 스택, 딤 위치, 백키 |
 | `GameResultPopup` | `Scripts/Game/Hud/Result` | 결과 팝업. 제목(클리어/게임오버), 도달 웨이브, 신기록 표시와 다시하기/로비 버튼. 백키 = 로비 버튼 |
 | `MessagePopup` | `Scripts/Common` | 공통 안내 팝업. 제목, 문구, 확인 버튼 하나. `Setup(제목, 문구, 버튼 문구)`로 채우고(버튼 문구를 비우면 "확인") `Confirmed`로 확인 뒤 동작을 정한다 (백키 = 확인). 협동 매칭 대기 팝업도 이 팝업에 "취소" 버튼으로 쓴다. 프리팹 `Assets/Prefabs/Common/MessagePopup.prefab` |
+| `BattleStartFailurePopup` | `Scripts/Lobby/BattleView` | 전투 시작 실패(에너지 부족, 게임 서버 없음, 입장 실패, 서버 오류)를 결과 코드별 문구로 `MessagePopup`에 띄우고 확인하면 닫는다. 로비 시작·협동 매칭과 결과 팝업의 다시 하기가 쓴다. 협동은 `ICoopBattleService.StartFailure`(Ok면 취소라 띄우지 않음) |
 | `BattleFinishPopups` | `Scripts/Game/Hud/Result` | 싱글 전투 종료 응답이 Ok면 결과 팝업, 아니면 결과 코드별 문구로 `MessagePopup`을 열고 확인하면 로비로 간다 |
 | `HunterDetailPopup` | `Scripts/Lobby/HunterDetailPopup` | 로비 헌터 상세. `[PopupPresenter(typeof(HunterDetailPresenter))]`로 Presenter를 붙이고, `SetTowerId`로 대상을 정한다 |
 
