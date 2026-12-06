@@ -18,3 +18,12 @@ public interface IGameServerConnection
     System.IObservable<TMessage> ObserveNotification<TMessage>(MsgId id, MessageParser<TMessage> parser)
         where TMessage : IMessage<TMessage>;
 }
+
+// 협동 전투용 게임 서버 연결. 로비 서버 연결(IGameServerConnection)과 따로 있다.
+// 주소는 로비가 CoopBattleMatchedNtf로 알려 주고, 접속 후 처음 보내는 요청은 CoopBattleEnterReq다 (로그인 대신)
+public interface ICoopGameServerConnection : IGameServerConnection
+{
+    // address: TCP는 host:port, WebGL은 ws(s)://…/ws
+    UniTask<bool> ConnectAsync(string address);
+    void Disconnect();
+}

@@ -16,6 +16,32 @@ public static class ServerEndpoint
         return !string.IsNullOrEmpty(address);
     }
 
+    // 협동 게임 서버 주소. server_host가 비면 로비에 접속한 주소의 호스트를 쓴다
+    public static bool TryResolveGame(ServerConfig config, SlimeTD.Protocol.CoopBattleMatchedNtf matched, out string address)
+    {
+        address = null;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (!string.IsNullOrEmpty(matched.WebSocketUrl))
+        {
+            address = matched.WebSocketUrl;
+            return true;
+        }
+
+        string lobby = GetQueryParameter(Application.absoluteURL, ServerParameter);
+        if (matched.WebSocketPort <= 0 || string.IsNullOrEmpty(lobby) || !Uri.TryCreate(lobby, UriKind.Absolute, out var lobbyUri))
+            return false;
+
+        string host = string.IsNullOrEmpty(matched.ServerHost) ? lobbyUri.Host : matched.ServerHost;
+        string path = string.IsNullOrEmpty(matched.WebSocketPath) ? "/ws" : matched.WebSocketPath;
+        address = $"{lobbyUri.Scheme}://{host}:{matched.WebSocketPort}{path}";
+#else
+        string host = string.IsNullOrEmpty(matched.ServerHost) ? config?.TcpHost : matched.ServerHost;
+        if (!string.IsNullOrEmpty(host) && matched.TcpPort > 0)
+            address = $"{host}:{matched.TcpPort}";
+#endif
+        return !string.IsNullOrEmpty(address);
+    }
+
     public static IServerTransport CreateTransport()
     {
 #if UNITY_WEBGL && !UNITY_EDITOR

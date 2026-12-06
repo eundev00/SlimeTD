@@ -6,15 +6,19 @@ using UniRx;
 using UnityEngine;
 
 // 협동은 서버가 전투를 돌리고 클라이언트는 받은 이벤트로 화면만 그린다 (서버 Protocol/coop_battle.proto)
+// 매칭은 로비 서버, 전투는 로비가 알려 준 게임 서버에 따로 접속해 입장한다
 public class CoopBattleService : ICoopBattleService, IDisposable
 {
-    private readonly IGameServerConnection _connection;
+    private readonly IGameServerConnection _lobby;
+    private readonly ICoopGameServerConnection _game;
+    private readonly IResourceLoadService _resourceLoadService;
     private readonly IAccountService _accountService;
     private readonly Queue<CoopBattleEvent> _events = new Queue<CoopBattleEvent>();
     private readonly List<CoopBattlePlayer> _players = new List<CoopBattlePlayer>();
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private UniTaskCompletionSource<bool> _startSource;
+    private bool _connectingGame;
 
     public long BattleId => _battleId;
     private long _battleId;
@@ -29,15 +33,22 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     public float LatestTickReceivedAt { get; private set; }
     public CoopBattleEndNtf End { get; private set; }
 
-    public CoopBattleService(IGameServerConnection connection, IAccountService accountService)
+    public CoopBattleService(IGameServerConnection lobby, ICoopGameServerConnection game, IResourceLoadService resourceLoadService,
+        IAccountService accountService)
     {
-        _connection = connection;
+        _lobby = lobby;
+        _game = game;
+        _resourceLoadService = resourceLoadService;
         _accountService = accountService;
 
-        _connection.ObserveNotification(MsgId.CoopBattleStartNtf, CoopBattleStartNtf.Parser).Subscribe(OnStart).AddTo(_disposables);
-        _connection.ObserveNotification(MsgId.CoopBattleEventNtf, CoopBattleEventNtf.Parser).Subscribe(OnEvents).AddTo(_disposables);
-        _connection.ObserveNotification(MsgId.CoopBattleEndNtf, CoopBattleEndNtf.Parser).Subscribe(OnEnd).AddTo(_disposables);
-        _connection.IsConnected.Where(connected => !connected).Subscribe(_ => OnDisconnected()).AddTo(_disposables);
+        // 매칭 응답과 같은 묶음으로 올 수 있어 요청 전에 구독해 둔다
+        _lobby.ObserveNotification(MsgId.CoopBattleMatchedNtf, CoopBattleMatchedNtf.Parser).Subscribe(OnMatched).AddTo(_disposables);
+        _lobby.IsConnected.Where(connected => !connected).Subscribe(_ => OnDisconnected()).AddTo(_disposables);
+
+        _game.ObserveNotification(MsgId.CoopBattleStartNtf, CoopBattleStartNtf.Parser).Subscribe(OnStart).AddTo(_disposables);
+        _game.ObserveNotification(MsgId.CoopBattleEventNtf, CoopBattleEventNtf.Parser).Subscribe(OnEvents).AddTo(_disposables);
+        _game.ObserveNotification(MsgId.CoopBattleEndNtf, CoopBattleEndNtf.Parser).Subscribe(OnEnd).AddTo(_disposables);
+        _game.IsConnected.Where(connected => !connected && !_connectingGame).Subscribe(_ => OnDisconnected()).AddTo(_disposables);
     }
 
     public async UniTask<ResultCode> MatchAsync(int stageId, bool withBot)
@@ -47,7 +58,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CoopBattleMatchReq, new CoopBattleMatchReq { StageId = stageId, WithBot = withBot }, MsgId.CoopBattleMatchRes, CoopBattleMatchRes.Parser);
+            var res = await _lobby.RequestAsync(MsgId.CoopBattleMatchReq, new CoopBattleMatchReq { StageId = stageId, WithBot = withBot }, MsgId.CoopBattleMatchRes, CoopBattleMatchRes.Parser);
 
             if (res.Result == ResultCode.Ok || res.Result == ResultCode.NotEnoughEnergy)
             {
@@ -64,6 +75,80 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         {
             Debug.Log($"[CoopBattleService] 매칭 요청 실패: {e.Message}");
             return ResultCode.ServerError;
+        }
+    }
+
+    private void OnMatched(CoopBattleMatchedNtf ntf)
+    {
+        if (_startSource == null)
+        {
+            Debug.Log($"[CoopBattleService] 매칭 대기 중이 아닌데 매칭 알림을 받았습니다: {ntf.BattleId}");
+            return;
+        }
+
+        if (ntf.Result != ResultCode.Ok)
+        {
+            Debug.Log($"[CoopBattleService] 매칭 실패 (방 만들기): {ntf.Result}");
+            _accountService.ApplyItems(ntf.Items);
+            _accountService.SetEnergyRecoverAt(ntf.EnergyRecoverAtMs);
+            _startSource.TrySetResult(false);
+            return;
+        }
+
+        EnterAsync(ntf, _startSource).Forget();
+    }
+
+    private async UniTaskVoid EnterAsync(CoopBattleMatchedNtf ntf, UniTaskCompletionSource<bool> source)
+    {
+        var config = await _resourceLoadService.LoadAsync<ServerConfig>(DataKeys.ServerConfig);
+        if (source != _startSource)
+            return;
+
+        if (!ServerEndpoint.TryResolveGame(config, ntf, out string address))
+        {
+            Debug.Log($"[CoopBattleService] 게임 서버 주소를 만들지 못했습니다: {ntf.BattleId}");
+            source.TrySetResult(false);
+            return;
+        }
+
+        bool connected;
+        _connectingGame = true;
+        try
+        {
+            connected = await _game.ConnectAsync(address);
+        }
+        finally
+        {
+            _connectingGame = false;
+        }
+
+        if (source != _startSource)
+        {
+            _game.Disconnect();
+            return;
+        }
+
+        if (!connected)
+        {
+            source.TrySetResult(false);
+            return;
+        }
+
+        try
+        {
+            var res = await _game.RequestAsync(MsgId.CoopBattleEnterReq, new CoopBattleEnterReq { BattleId = ntf.BattleId, Token = ntf.Token },
+                MsgId.CoopBattleEnterRes, CoopBattleEnterRes.Parser);
+            if (res.Result != ResultCode.Ok)
+            {
+                Debug.Log($"[CoopBattleService] 게임 서버 입장 실패: {ntf.BattleId}, {res.Result}");
+                _game.Disconnect();
+                source.TrySetResult(false);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[CoopBattleService] 게임 서버 입장 요청 실패: {e.Message}");
+            source.TrySetResult(false);
         }
     }
 
@@ -100,7 +185,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CoopBattleSummonReq, new CoopBattleSummonReq { X = x, Y = y }, MsgId.CoopBattleSummonRes, CoopBattleSummonRes.Parser);
+            var res = await _game.RequestAsync(MsgId.CoopBattleSummonReq, new CoopBattleSummonReq { X = x, Y = y }, MsgId.CoopBattleSummonRes, CoopBattleSummonRes.Parser);
             if (res.Result != ResultCode.Ok)
                 Debug.Log($"[CoopBattleService] 소환 실패 ({x}, {y}): {res.Result}");
             return res.Result;
@@ -120,7 +205,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         try
         {
             Debug.Log($"[CoopBattleService] 합성 요청 보냄 CoopBattleMergeReq ({x}, {y})");
-            var res = await _connection.RequestAsync(MsgId.CoopBattleMergeReq, new CoopBattleMergeReq { X = x, Y = y }, MsgId.CoopBattleMergeRes, CoopBattleMergeRes.Parser);
+            var res = await _game.RequestAsync(MsgId.CoopBattleMergeReq, new CoopBattleMergeReq { X = x, Y = y }, MsgId.CoopBattleMergeRes, CoopBattleMergeRes.Parser);
             Debug.Log($"[CoopBattleService] 합성 응답 CoopBattleMergeRes ({x}, {y}): {res.Result}");
             return res.Result;
         }
@@ -142,7 +227,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         try
         {
             Debug.Log($"[CoopBattleService] 판매 요청 보냄 CoopBattleSellReq ({x}, {y})");
-            var res = await _connection.RequestAsync(MsgId.CoopBattleSellReq, new CoopBattleSellReq { X = x, Y = y }, MsgId.CoopBattleSellRes, CoopBattleSellRes.Parser);
+            var res = await _game.RequestAsync(MsgId.CoopBattleSellReq, new CoopBattleSellReq { X = x, Y = y }, MsgId.CoopBattleSellRes, CoopBattleSellRes.Parser);
             Debug.Log($"[CoopBattleService] 판매 응답 CoopBattleSellRes ({x}, {y}): {res.Result}");
             return res.Result;
         }
@@ -162,17 +247,19 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         }
 
         long battleId = _battleId;
-        Clear();
+        Clear(keepGameConnection: true);
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CoopBattleLeaveReq, new CoopBattleLeaveReq(), MsgId.CoopBattleLeaveRes, CoopBattleLeaveRes.Parser);
+            var res = await _game.RequestAsync(MsgId.CoopBattleLeaveReq, new CoopBattleLeaveReq(), MsgId.CoopBattleLeaveRes, CoopBattleLeaveRes.Parser);
             Debug.Log($"[CoopBattleService] 전투 나가기: {battleId} ({res.Result})");
         }
         catch (Exception e)
         {
             Debug.Log($"[CoopBattleService] 나가기 요청 실패: {e.Message}");
         }
+
+        _game.Disconnect();
     }
 
     private void OnStart(CoopBattleStartNtf ntf)
@@ -222,8 +309,11 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         _startSource?.TrySetResult(false);
     }
 
-    private void Clear()
+    private void Clear(bool keepGameConnection = false)
     {
+        if (!keepGameConnection)
+            _game.Disconnect();
+
         HasBattle = false;
         Stage = null;
         End = null;

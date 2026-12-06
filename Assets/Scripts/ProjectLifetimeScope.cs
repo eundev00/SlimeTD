@@ -11,6 +11,7 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.Register<ResourceLoadService>(Lifetime.Singleton).As<IResourceLoadService>();
         builder.Register<TowerLevelService>(Lifetime.Singleton).As<ITowerLevelService>();
         builder.Register<GameServerConnection>(Lifetime.Singleton).As<IGameServerConnection>();
+        builder.Register<CoopGameServerConnection>(Lifetime.Singleton).As<ICoopGameServerConnection>();
         builder.Register<AccountService>(Lifetime.Singleton).As<IAccountService>();
         builder.Register<SingleBattleService>(Lifetime.Singleton).As<ISingleBattleService>();
         builder.Register<CoopBattleService>(Lifetime.Singleton).As<ICoopBattleService>();

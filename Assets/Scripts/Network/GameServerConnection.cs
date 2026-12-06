@@ -41,6 +41,15 @@ public class GameServerConnection : IGameServerConnection, IDisposable
             return false;
         }
 
+        return await ConnectAsync(address);
+    }
+
+    // 정해진 주소로 새로 접속한다. 이미 연결돼 있으면 끊고 다시 붙는다
+    public async UniTask<bool> ConnectAsync(string address)
+    {
+        if (_isConnected.Value)
+            Disconnect();
+
         CloseTransport();
         _reader.Clear();
         _transport = ServerEndpoint.CreateTransport();
@@ -141,6 +150,17 @@ public class GameServerConnection : IGameServerConnection, IDisposable
         var error = new InvalidOperationException($"서버 연결이 끊겼습니다: {reason}");
         while (_pending.Count > 0)
             _pending.Dequeue().Source.TrySetException(error);
+    }
+
+    // 내 쪽에서 끊는다. 기다리던 요청은 실패로 끝낸다
+    public void Disconnect()
+    {
+        if (_transport == null && !_isConnected.Value)
+            return;
+
+        CloseTransport();
+        _reader.Clear();
+        OnClosed("연결을 끊었습니다");
     }
 
     private void CloseTransport()

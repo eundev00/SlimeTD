@@ -6,11 +6,13 @@ using UnityEngine;
 public class CheatService : ICheatService
 {
     private readonly IGameServerConnection _connection;
+    private readonly ICoopGameServerConnection _coopGame;
     private readonly IAccountService _accountService;
 
-    public CheatService(IGameServerConnection connection, IAccountService accountService)
+    public CheatService(IGameServerConnection connection, ICoopGameServerConnection coopGame, IAccountService accountService)
     {
         _connection = connection;
+        _coopGame = coopGame;
         _accountService = accountService;
     }
 
@@ -54,9 +56,13 @@ public class CheatService : ICheatService
         if (!_accountService.IsInitialized)
             return ResultCode.NotLoggedIn;
 
+        // 소환 치트는 협동 전투에 입장한 게임 서버 연결로 보낸다 (로비는 답하지 않는다)
+        if (!_coopGame.IsConnected.Value)
+            return ResultCode.NotAvailable;
+
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CheatSummonHunterReq,
+            var res = await _coopGame.RequestAsync(MsgId.CheatSummonHunterReq,
                 new CheatSummonHunterReq { TowerId = towerId, X = x, Y = y, Level = level },
                 MsgId.CheatSummonHunterRes, CheatSummonHunterRes.Parser);
             if (res.Result != ResultCode.Ok)
