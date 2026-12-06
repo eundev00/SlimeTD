@@ -10,6 +10,9 @@ public class MessagePopup : PopupBase
     [NotNull][SerializeField] private TMP_Text _messageText;
     [NotNull][SerializeField] private Button _confirmButton;
 
+    private TMP_Text _confirmLabel;
+    private string _defaultConfirmLabel;
+
     public event Action Confirmed;
 
     private void Start()
@@ -29,8 +32,13 @@ public class MessagePopup : PopupBase
             _confirmButton.onClick.RemoveListener(Confirm);
     }
 
-    public void Setup(string title, string message)
+    // confirmLabel이 null이면 프리팹 문구(확인). 팝업은 재사용되므로 매번 되돌린다
+    public void Setup(string title, string message, string confirmLabel = null)
     {
+        var label = GetConfirmLabel();
+        if (label != null)
+            label.text = confirmLabel ?? _defaultConfirmLabel;
+
         if (_titleText != null)
             _titleText.text = title;
 
@@ -39,6 +47,24 @@ public class MessagePopup : PopupBase
 
         if (_confirmButton != null)
             _confirmButton.interactable = true;
+    }
+
+    public void SetConfirmInteractable(bool interactable)
+    {
+        if (_confirmButton != null)
+            _confirmButton.interactable = interactable;
+    }
+
+    private TMP_Text GetConfirmLabel()
+    {
+        if (_confirmLabel == null && _confirmButton != null)
+        {
+            _confirmLabel = _confirmButton.GetComponentInChildren<TMP_Text>(true);
+            if (_confirmLabel != null)
+                _defaultConfirmLabel = _confirmLabel.text;
+        }
+
+        return _confirmLabel;
     }
 
     protected override void OnBackPressed()

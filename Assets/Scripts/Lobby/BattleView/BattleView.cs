@@ -9,6 +9,7 @@ public class BattleView : MonoBehaviour
     [NotNull][SerializeField] private RectTransform _waveScrollSlot;
     [NotNull][SerializeField] private Button _startButton;
     [NotNull][SerializeField] private Button _devTestButton;
+    [NotNull][SerializeField] private Button _coopMatchButton;
     [NotNull][SerializeField] private Button _hunterCardGachaButton;
     [NotNull][SerializeField] private RectTransform _hunterCardGachaLight;
     [Tooltip("10장 팩을 열 수 있을 때 빛이 한 바퀴 도는 시간(초)")]
@@ -21,6 +22,7 @@ public class BattleView : MonoBehaviour
 
     public event Action StartClicked;
     public event Action DevTestClicked;
+    public event Action CoopMatchClicked;
     public event Action HunterCardGachaClicked;
 
     public void SetHunterCardGachaLightSpinning(bool spinning)
@@ -55,6 +57,8 @@ public class BattleView : MonoBehaviour
         _startButton.interactable = interactable;
         if (_devTestButton != null)
             _devTestButton.interactable = interactable;
+        if (_coopMatchButton != null)
+            _coopMatchButton.interactable = interactable;
     }
 
     private void Start()
@@ -66,6 +70,11 @@ public class BattleView : MonoBehaviour
         }
 
         _startButton.onClick.AddListener(OnStartButtonClicked);
+
+        if (_coopMatchButton == null)
+            Debug.Log("[BattleView] 협동 매칭 버튼이 연결되지 않았다", this);
+        else
+            _coopMatchButton.onClick.AddListener(OnCoopMatchButtonClicked);
 
         if (_hunterCardGachaButton == null)
             Debug.Log("[BattleView] 헌터 카드 뽑기 버튼이 연결되지 않았다", this);
@@ -90,6 +99,8 @@ public class BattleView : MonoBehaviour
             _startButton.onClick.RemoveListener(OnStartButtonClicked);
         if (_devTestButton != null)
             _devTestButton.onClick.RemoveListener(OnDevTestButtonClicked);
+        if (_coopMatchButton != null)
+            _coopMatchButton.onClick.RemoveListener(OnCoopMatchButtonClicked);
         if (_hunterCardGachaButton != null)
             _hunterCardGachaButton.onClick.RemoveListener(OnHunterCardGachaButtonClicked);
     }
@@ -107,5 +118,10 @@ public class BattleView : MonoBehaviour
     private void OnDevTestButtonClicked()
     {
         DevTestClicked?.Invoke();
+    }
+
+    private void OnCoopMatchButtonClicked()
+    {
+        CoopMatchClicked?.Invoke();
     }
 }

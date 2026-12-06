@@ -8,6 +8,10 @@ using VContainer.Unity;
 public class BattlePresenter : IStartable, IDisposable
 {
     private const int TenCardPack = 10;
+    private const string CoopMatchTitle = "협동 매칭";
+    private const string CoopMatchWaiting = "함께 막을 헌터를 찾고 있어요";
+    private const string CoopMatchFound = "함께할 헌터를 찾았어요!\n곧 시작해요";
+    private const string CoopMatchCancel = "취소";
 
     private readonly BattleView _view;
     private readonly ISceneLoader _sceneLoader;
@@ -41,6 +45,7 @@ public class BattlePresenter : IStartable, IDisposable
     {
         _view.StartClicked += HandleStartClicked;
         _view.DevTestClicked += HandleDevTestClicked;
+        _view.CoopMatchClicked += HandleCoopMatchClicked;
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
         LoadEnergyCostAsync().Forget();
         BindHunterCardGachaLightAsync().Forget();
@@ -60,6 +65,7 @@ public class BattlePresenter : IStartable, IDisposable
 
         _view.StartClicked -= HandleStartClicked;
         _view.DevTestClicked -= HandleDevTestClicked;
+        _view.CoopMatchClicked -= HandleCoopMatchClicked;
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
     }
 
@@ -152,6 +158,80 @@ public class BattlePresenter : IStartable, IDisposable
         }
 
         StartCoopWithBotAsync().Forget();
+    }
+
+    private void HandleCoopMatchClicked()
+    {
+        if (_accountService.Energy.Value < _energyCost)
+        {
+            ShowNotEnoughEnergy();
+            return;
+        }
+
+        StartCoopMatchAsync().Forget();
+    }
+
+    // 상대를 기다리는 동안 매칭 팝업을 띄운다. 취소하면 서버가 에너지를 돌려준다
+    private async UniTaskVoid StartCoopMatchAsync()
+    {
+        _view.SetStartInteractable(false);
+
+        var coopStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_CoopNormal);
+        if (coopStage == null || _disposed)
+        {
+            _view.SetStartInteractable(true);
+            return;
+        }
+
+        var result = await _coopBattleService.MatchAsync(coopStage.StageId, false);
+        if (result != ResultCode.Ok)
+        {
+            if (result == ResultCode.NotEnoughEnergy)
+                ShowNotEnoughEnergy();
+
+            // TODO: 실패 안내 UI
+            if (!_disposed)
+                _view.SetStartInteractable(true);
+            return;
+        }
+
+        var popup = await _popupService.OpenAsync<MessagePopup>(PrefabKeys.MessagePopup);
+        popup.Setup(CoopMatchTitle, CoopMatchWaiting, CoopMatchCancel);
+        Action cancel = () => CancelCoopMatchAsync(popup).Forget();
+        popup.Confirmed += cancel;
+
+        bool started = await _coopBattleService.WaitStartAsync();
+
+        popup.Confirmed -= cancel;
+        if (_disposed)
+            return;
+
+        await _popupService.CloseAsync(popup);
+        if (!started)
+        {
+            // TODO: 취소가 아닌 실패(게임 서버 없음, 접속 실패) 안내 UI
+            _view.SetStartInteractable(true);
+            return;
+        }
+
+        _sceneLoader.TransitionAsync(SceneNames.Lobby, SceneNames.MultiGame).Forget();
+    }
+
+    private async UniTaskVoid CancelCoopMatchAsync(MessagePopup popup)
+    {
+        var result = await _coopBattleService.CancelMatchAsync();
+        if (result == ResultCode.Ok || _disposed)
+            return;
+
+        // 이미 상대를 찾아 게임 서버로 들어가는 중이면 취소하지 못하고 곧 시작한다
+        if (result == ResultCode.NotAvailable || result == ResultCode.NotFound)
+        {
+            popup.Setup(CoopMatchTitle, CoopMatchFound, CoopMatchCancel);
+            popup.SetConfirmInteractable(false);
+            return;
+        }
+
+        popup.SetConfirmInteractable(true);
     }
 
     private async UniTaskVoid StartCoopWithBotAsync()
