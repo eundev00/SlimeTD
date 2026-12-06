@@ -51,6 +51,10 @@ public class BattlePresenter : IStartable, IDisposable
         _disposed = true;
         _disposables.Dispose();
 
+        // 상대를 기다리다 로비 화면을 떠나면 대기를 취소해 에너지를 돌려받는다
+        if (_coopBattleService.IsMatching)
+            _coopBattleService.CancelMatchAsync().Forget();
+
         if (_view == null)
             return;
 

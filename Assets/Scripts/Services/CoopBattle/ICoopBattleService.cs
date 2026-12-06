@@ -24,6 +24,13 @@ public interface ICoopBattleService
     UniTask<ResultCode> MatchAsync(int stageId, bool withBot);
     UniTask<bool> WaitStartAsync();
 
+    // 상대를 기다리는 중 (매칭 요청 Ok 뒤, 매칭 알림 전)
+    bool IsMatching { get; }
+
+    // 매칭 대기를 그만두고 쓴 에너지를 돌려받는다. Ok면 WaitStartAsync는 false로 끝난다.
+    // 이미 매칭돼 게임 서버로 들어가는 중이면 NotAvailable (에너지는 돌려받지 못하고 전투는 그대로 시작된다)
+    UniTask<ResultCode> CancelMatchAsync();
+
     // 받은 순서대로 꺼낸다. 게임 씬이 뜨기 전에 온 이벤트도 쌓여 있다
     bool TryPeekEvent(out CoopBattleEvent battleEvent);
     void DequeueEvent();

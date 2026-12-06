@@ -19,6 +19,9 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
     private UniTaskCompletionSource<bool> _startSource;
     private bool _connectingGame;
+    private bool _matched;
+
+    public bool IsMatching => _startSource != null && !_matched && !HasBattle;
 
     public long BattleId => _battleId;
     private long _battleId;
@@ -78,13 +81,52 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         }
     }
 
+    public async UniTask<ResultCode> CancelMatchAsync()
+    {
+        if (_startSource == null || HasBattle)
+            return ResultCode.NotFound;
+
+        if (_matched)
+            return ResultCode.NotAvailable;
+
+        var source = _startSource;
+        try
+        {
+            var res = await _lobby.RequestAsync(MsgId.CoopBattleMatchCancelReq, new CoopBattleMatchCancelReq(),
+                MsgId.CoopBattleMatchCancelRes, CoopBattleMatchCancelRes.Parser);
+
+            // NotFound: 취소 요청이 가는 사이 매칭됐다. 매칭 알림이 오면 그대로 입장한다
+            if (res.Result != ResultCode.Ok)
+            {
+                Debug.Log($"[CoopBattleService] 매칭 취소 실패: {res.Result}");
+                return _matched ? ResultCode.NotAvailable : res.Result;
+            }
+
+            _accountService.ApplyItems(res.Items);
+            _accountService.SetEnergyRecoverAt(res.EnergyRecoverAtMs);
+            Debug.Log("[CoopBattleService] 매칭 취소");
+
+            if (source == _startSource)
+                Clear();
+
+            return ResultCode.Ok;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[CoopBattleService] 매칭 취소 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
+    }
+
     private void OnMatched(CoopBattleMatchedNtf ntf)
     {
-        if (_startSource == null)
+        if (_startSource == null || _matched)
         {
             Debug.Log($"[CoopBattleService] 매칭 대기 중이 아닌데 매칭 알림을 받았습니다: {ntf.BattleId}");
             return;
         }
+
+        _matched = true;
 
         if (ntf.Result != ResultCode.Ok)
         {
@@ -315,6 +357,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             _game.Disconnect();
 
         HasBattle = false;
+        _matched = false;
         Stage = null;
         End = null;
         _battleId = 0;
