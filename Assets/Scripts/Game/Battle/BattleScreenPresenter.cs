@@ -17,6 +17,8 @@ public class BattleScreenPresenter : IDisposable
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
     private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
     private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
+    // 기절·감속 스킬은 피해 없이 상태이상만 걸어 SlimeDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
+    private readonly List<(int SlimeId, int HunterId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
 
     private WaveSpawner _spawner;
     private Zone _myZone;
@@ -98,8 +100,36 @@ public class BattleScreenPresenter : IDisposable
 
     public void MoveSlime(int slimeId, int tick, float distance, float speedRatio, int stunEndTick)
     {
-        if (_slimes.TryGetValue(slimeId, out var slime))
-            slime.ApplyMove(tick, distance, speedRatio, stunEndTick);
+        if (!_slimes.TryGetValue(slimeId, out var slime))
+            return;
+
+        slime.ApplyMove(tick, distance, speedRatio, stunEndTick);
+        PlayPendingStatuses(slime, slimeId, tick, speedRatio, stunEndTick);
+    }
+
+    private void PlayPendingStatuses(EventSlimeBehaviour slime, int slimeId, int tick, float speedRatio, int stunEndTick)
+    {
+        for (int i = _pendingStatuses.Count - 1; i >= 0; i--)
+        {
+            var pending = _pendingStatuses[i];
+            if (pending.HitTick < tick)
+            {
+                _pendingStatuses.RemoveAt(i);
+                continue;
+            }
+
+            if (pending.SlimeId != slimeId || pending.HitTick != tick)
+                continue;
+
+            _pendingStatuses.RemoveAt(i);
+            if (!_hunters.TryGetValue(pending.HunterId, out var hunter) || hunter.Tower == null
+                || !hunter.Tower.TryGetHitVfx(pending.SkillId, out var skill, out var visual, out var hitVfx))
+                continue;
+
+            bool applied = skill.EffectType == SkillEffectType.Stun ? stunEndTick > tick : speedRatio < 1f;
+            if (applied)
+                slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
+        }
     }
 
     public void DamageSlime(int slimeId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
@@ -167,6 +197,10 @@ public class BattleScreenPresenter : IDisposable
     {
         if (_hunters.TryGetValue(hunterId, out var attacker))
             attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
+
+        if (skillId != 0 && _tableService.SkillMap.TryGetValue(skillId, out var skill)
+            && (skill.EffectType == SkillEffectType.Stun || skill.EffectType == SkillEffectType.Slow))
+            _pendingStatuses.Add((slimeId, hunterId, skillId, hitTick));
     }
 
     public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing)
@@ -224,6 +258,7 @@ public class BattleScreenPresenter : IDisposable
         _hunters.Clear();
         _projectiles.Clear();
         _piercingProjectiles.Clear();
+        _pendingStatuses.Clear();
 
         foreach (var board in _teammateBoards.Values)
             board.Dispose();
