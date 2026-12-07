@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4764968287961293091}
   - component: {fileID: 8471071871371062918}
   - component: {fileID: 5939049122294192716}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: CrossbowBow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

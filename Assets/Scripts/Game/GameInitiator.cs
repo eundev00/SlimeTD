@@ -1,12 +1,12 @@
-using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 using VContainer.Unity;
 using Object = UnityEngine.Object;
 
-public class GameInitiator : IAsyncStartable, IDisposable
+public class GameInitiator : IAsyncStartable
 {
     private readonly IGameplayService _gameplayService;
     private readonly ITowerLevelService _towerLevelService;
@@ -17,10 +17,18 @@ public class GameInitiator : IAsyncStartable, IDisposable
     private readonly WaveSpawner _waveSpawner;
     private readonly GameSceneSettings _sceneSettings;
     private readonly ISingleBattleService _singleBattleService;
-    private readonly SlimeDepthBucketBinder _depthBucketBinder = new SlimeDepthBucketBinder();
+    private readonly ICoopBattleService _coopBattleService;
+    private readonly CoopBattleEventSource _coopBattleEventSource;
+    private readonly LocalBattleEventSource _localBattleEventSource;
+    private readonly IObjectResolver _resolver;
 
-    public GameInitiator(IGameplayService gameplayService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService)
+    public GameInitiator(IGameplayService gameplayService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
+        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver)
     {
+        _resolver = resolver;
+        _coopBattleService = coopBattleService;
+        _coopBattleEventSource = coopBattleEventSource;
+        _localBattleEventSource = localBattleEventSource;
         _gameplayService = gameplayService;
         _towerLevelService = towerLevelService;
         _towerPrefabProvider = towerPrefabProvider;
@@ -34,7 +42,8 @@ public class GameInitiator : IAsyncStartable, IDisposable
 
     public async UniTask StartAsync(CancellationToken ct)
     {
-        var battleStage = _singleBattleService.HasBattle ? _singleBattleService.Stage : null;
+        bool coop = _coopBattleService.HasBattle;
+        var battleStage = coop ? _coopBattleService.Stage : _singleBattleService.HasBattle ? _singleBattleService.Stage : null;
         string stageKey = battleStage != null ? "Stage_" + battleStage.CodeName : _sceneSettings.StageKey;
         await _gameplayService.InitializeAsync(stageKey);
         if (battleStage != null)
@@ -46,8 +55,7 @@ public class GameInitiator : IAsyncStartable, IDisposable
         if (map == null)
             return;
 
-        // TODO: 팀원 구역(slot 1)은 서버가 붙기 전까지 Zone 없이 비워 둔다
-        var myZone = map.GetZone(0);
+        var myZone = map.GetZone(coop ? _coopBattleService.MySlot : 0);
         if (myZone == null || map.Paths.Count == 0)
         {
             Debug.Log("[GameInitiator] 맵에 내 배치 구역(slot 0) 또는 경로가 없습니다.", map);
@@ -58,9 +66,28 @@ public class GameInitiator : IAsyncStartable, IDisposable
         if (_gameplayService.Config != null)
             _towerLevelService.SetDefaultLevel(_gameplayService.Config.DebugTowerLevel);
 
-        _depthBucketBinder.Bind(_gameplayService.DepthBucketSettings);
-        _zone.Initialize(myZone);
-        _waveSpawner.Initialize(_gameplayService.Stage, map.Paths);
+        // 전투(웨이브, 슬라임 이동, 공격, 헌터 소환·합성, 골드)는 협동은 서버가, 싱글은 로컬 전투 코어가 돌린다
+        if (coop)
+        {
+            _zone.Initialize(myZone, _coopBattleEventSource.Clock, _coopBattleEventSource);
+            _gameplayService.SetGold(battleStage.StartingGold, _coopBattleService.StartSummonCost);
+            if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths, map.Paths.Count))
+                _coopBattleEventSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+            return;
+        }
+
+        // 헌터 연출 확인 씬(HunterTestLifetimeScope)에만 등록된다
+        if (_resolver.TryResolve<HunterTestEventSource>(out var testSource))
+        {
+            _zone.Initialize(myZone, testSource.Clock, testSource);
+            if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
+                testSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+            return;
+        }
+
+        _zone.Initialize(myZone, _localBattleEventSource.Clock, _localBattleEventSource);
+        if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
+            await _localBattleEventSource.BeginAsync(_gameplayService.Stage, _waveSpawner, _zone, map);
     }
 
     // 클라이언트 에셋과 서버 시트 값이 다르면 서버 검증 결과가 어긋난다
@@ -102,10 +129,5 @@ public class GameInitiator : IAsyncStartable, IDisposable
             Debug.Log($"[GameInitiator] 맵 프리팹에 GameMap이 없습니다: {stage.MapKey}", instance);
 
         return map;
-    }
-
-    public void Dispose()
-    {
-        _depthBucketBinder.Dispose();
     }
 }

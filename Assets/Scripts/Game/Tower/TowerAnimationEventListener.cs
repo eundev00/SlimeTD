@@ -1,35 +1,23 @@
+using System;
 using UnityEngine;
 
 public class TowerAnimationEventListener : MonoBehaviour
 {
-    private IAttackBehaviour _attack;
-
-    public void SetAttack(IAttackBehaviour attack)
-    {
-        _attack = attack;
-    }
+    public event Action CastFrame;
+    public event Action HitFrame;
 
     public void OnAttackCast()
     {
-        if (_attack == null)
-            return;
-
-        _attack.OnAnimationCast();
+        CastFrame?.Invoke();
     }
 
     public void OnAttackHit()
     {
-        if (_attack == null)
-            return;
-
-        _attack.OnAnimationHit();
+        HitFrame?.Invoke();
     }
 
+    // 클립의 OnAttackEnd는 모션 길이(시트 attackDuration을 뽑는 기준) 표시라 받기만 한다
     public void OnAttackEnd()
     {
-        if (_attack == null)
-            return;
-
-        _attack.OnAnimationEnd();
     }
 }

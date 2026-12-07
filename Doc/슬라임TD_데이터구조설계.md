@@ -66,20 +66,22 @@ TowerData (SO, 종류당 1개)
 ├─ projectilePrefab  : GameObject               // Projectile일 때. 풀 크기는 코드 상수
 ├─ baseAttack        : float                    // 등급 시트의 기준공격력
 ├─ attackGrowthRate  : float                    // 레벨당 공격력 증가율 %
-├─ attackCooldown    : float                    // 시트
+├─ attackInterval    : float                    // 공격 시작부터 다음 공격 시작까지(초). 시트
+├─ attackHitDelay / attackDuration : float      // 타격 시점 / 모션 길이(초). 0이면 GameConfig 기본값. 시트
 ├─ critChance        : float = 10               // %. 시트
 ├─ critBonus         : float = 100              // %. 시트
+├─ sellItemId / sellAmount : int                // 협동 판매 보상 (등급 시트 Grades.sellItemId·sellAmount). 0이면 판매 불가. 판정은 서버
 ├─ unlockDiamondPrice: int                      // 잠긴 헌터의 다이아 구매 가격 (표시용, 판정은 서버). 0이면 구매 불가
 ├─ levelUpCost       : LevelUpCostRule          // LevelUpCosts 시트의 레벨별 카드/코인 (표시용, 판정은 서버)
 └─ thumbnailSmall/Large : Sprite                // 카드(54px) / 상세 팝업(128px). 인스펙터에서 연결
 
 스킬은 TowerData가 가지지 않는다. SkillCatalog가 towerId로 찾아 준다 (아래 "타워 스킬")
 
-AttackBehaviourFactory.Create(towerData) -> MeleeAttack / ProjectileAttack / BeamAttack
-  BeamAttack: 타격 프레임에 대상에게 바로 데미지를 주고, ProjectileLauncher.FirePoint에서 대상까지 빔을 그린다 (빔 연출은 임시 LineRenderer)
+
+
 ```
 
-공격 애니메이션은 모든 타워가 Animator의 `Attack` 트리거 하나를 쓴다(`AttackBehaviourBase`의 상수). 타워 프리팹의 Animator Controller에 `Attack` Trigger 파라미터가 없으면 조용히 무시되고 애니메이션이 재생되지 않는다.
+공격 판정(타겟, 간격, 치명타, 스킬 발동, 피해)은 전투 코어가 하고 타워는 공격 이벤트로 모션만 재생한다. 공격 애니메이션은 모든 타워가 Animator의 `Attack` 트리거 하나를 쓰고, 발동한 스킬에 `animTrigger`가 있으면 그 트리거를 쓴다. 이벤트의 타격 틱에 클립의 `OnAttackHit`이 오도록 남은 시간으로 모션 속도를 정한다(`BaseTower.PlayServerAttack`). 투사체는 이벤트의 발사·도착 틱에 맞춰 직선으로 날고 피해는 피해 이벤트로 받는다. 타워 프리팹의 Animator Controller에 `Attack` Trigger 파라미터가 없으면 조용히 무시되고 애니메이션이 재생되지 않는다.
 
 ## 시트 → SO 임포트
  숫자의 원천은 CSV다. 1줄은 영문 키이고 열 설명은 데이터 저장소 `Sheets/README.md`에 있다. 위치는 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets\`다 (클라이언트 프로젝트 안에 복사본을 두지 않는다).
@@ -87,7 +89,7 @@ AttackBehaviourFactory.Create(towerData) -> MeleeAttack / ProjectileAttack / Bea
 | 시트 | 키 | 열 |
 |---|---|---|
 | `Grades.csv` | `gradeId` | `name`, `baseAttack`, `attackGrowthRate`, `gachaWeight` (레벨별 비용은 `LevelUpCosts.csv`의 `cards`, `coin`) |
-| `Towers.csv` | `towerId` | `codeName`, `name`, `gradeId`, `enabled`, `attackRange`, `attackCooldown`, `critChance`, `critBonus`, `startUnlocked`(1/0, 비우면 잠금), `unlockDiamondPrice` |
+| `Towers.csv` | `towerId` | `codeName`, `name`, `gradeId`, `enabled`, `attackRange`, `attackInterval`, `critChance`, `critBonus`, `startUnlocked`(1/0, 비우면 잠금), `unlockDiamondPrice`, `attackHitDelay`, `attackDuration` |
 | `Skills.csv` | `skillId` | 아래 [타워 스킬](#타워-스킬) 참고 |
 
 - 실행: `sheets-to-so` 스킬로 반영한다. 변환 코드나 메뉴 없이 시트 값을 `TowerData_<코드명>` 에셋에 직접 쓰고 `TowerCatalog`를 시트 기준으로 맞춘다
@@ -98,7 +100,7 @@ AttackBehaviourFactory.Create(towerData) -> MeleeAttack / ProjectileAttack / Bea
 
 스킬은 **타워 한 개에 귀속**되고, 시트(`Skills.csv`) 한 파일이 원천이다. 임포트하면 `SkillCatalog` 하나가 스킬 데이터를 직접 가진다 (스킬별 에셋 파일은 없다). `TowerData`는 스킬을 모르고, 스킬이 자기 소속(`towerId`)을 가진다. 지금은 궁수, 일병, 나무꾼, 착한 슬라임, 석궁병, 레인저, 기사 스킬이 들어 있고, 전투에서 실행되는 것은 상시 스탯 효과(`Attack`, `AttackSpeed`, `CritChance`, `CritBonus`), 상시 관통(`Pierce`. 화살 한 발의 판정을 맞은 모든 대상이 공유한다), 상시 감속(`Slow`. 맞은 적에게 건다)과 공격 시 발동 효과(`MultiShot`, `DamageMultiplier`, `Splash`, `GoldGain`)다.
 
-공격 1회마다 `OnAttack` 스킬의 확률과 쿨타임을 한 번만 판정해(`TowerSkillController.RollAttack`) 결과(`AttackSkillRoll`)를 공격 방식에 넘긴다. **데미지 스킬(`MultiShot`, `DamageMultiplier`, `Splash`)이 발동한 공격은 치명타 판정을 하지 않고**, 그 공격의 모든 화살이 같은 데미지를 가진다. 광역(`Splash`)은 맞은 대상 중심 반경 안의 다른 슬라임에게 같은 `DamageInfo`를 준다 (`SplashDamage`). 골드 획득(`GoldGain`)은 데미지와 무관해 치명타 규칙에 영향이 없으며, 공격을 시작할 때 발동이 정해지면 타격 결과와 상관없이 바로 지급한다 (`IGameplayService.AddSkillGold`). 쿨타임은 발동했을 때부터 `Time.time` 기준으로 흐르고 공격속도와 무관하다. 그 밖의 트리거와 효과는 아직 없다. 기존 [타워 스킬 설계](슬라임TD_타워스킬설계.md)의 스킬 목록은 참고용이다.
+공격 1회마다 `OnAttack` 스킬의 확률과 쿨타임을 한 번만 판정하고(전투 코어), 발동한 스킬은 공격 이벤트의 스킬 ID로 온다. **데미지 스킬(`MultiShot`, `DamageMultiplier`, `Splash`)이 발동한 공격은 치명타 판정을 하지 않고**, 그 공격의 모든 화살이 같은 데미지를 가진다. 광역(`Splash`)은 맞은 대상 중심 반경 안의 다른 슬라임에게 같은 피해를 준다. 골드 획득(`GoldGain`)은 데미지와 무관해 치명타 규칙에 영향이 없으며, 공격을 시작할 때 발동이 정해지면 타격 결과와 상관없이 바로 지급한다. 쿨타임은 발동했을 때부터 틱 기준으로 흐르고 공격속도와 무관하다. 그 밖의 트리거와 효과는 아직 없다. 기존 [타워 스킬 설계](슬라임TD_타워스킬설계.md)의 스킬 목록은 참고용이다.
 
 **정의와 런타임을 나눈다.** `SkillCatalog`의 데이터는 읽기 전용이고, 타워가 만들어질 때(`BaseTower.Initialize`) 레벨에 맞는 활성 스킬을 구해 `TowerStats`(상시 스탯 합산)와 `TowerSkillController`(공격 시 확률 판정)에 넘긴다.
 
@@ -148,9 +150,9 @@ TowerSkillData ([Serializable] 클래스. SkillCatalog 안에 들어 있다)
 - 업그레이드: 같은 스킬을 강화하는 단계(예: 2연발 확률 10% → 20%)는 새 행을 만들고 `upgradeOf`에 이전 단계의 스킬 ID를 넣는다. 같은 계열인지는 이 연결로 안다 (대표 = `upgradeOf`가 없는 스킬, 따라가면 계열 전체). 업그레이드가 해금되면 이전 단계는 비활성이 되고 가장 높게 해금된 단계 하나만 활성이다. 대체 대상은 같은 타워의 더 낮은 해금 레벨 스킬이어야 하고, 아니면 임포트 때 경고한다
 - 지원하지 않는 단위 조합이나 해석할 수 없는 값이 있는 행은 로그를 남기고 건너뛴다
 - 공격력(레벨) = `baseAttack × (1 + attackGrowthRate / 100 × (레벨 - 1))`. 공격속도는 레벨로 오르지 않는다. 기본 100%이고 스킬이 가산한다
-- 데미지는 발사 시점(근접은 타격 프레임)에 `DamageInfo`(데미지, 치명타 여부)로 확정되어 슬라임에게 전달된다. 효과 목록은 이후 단계에서 `DamageInfo`에 추가한다. 공격 시 확률로 골드를 얻는 스킬(운빨존많겜 산적 방식)은 타워가 공격을 시작할 때 바로 지급한다 (타격 때 대상이 죽어 있어도 받는다)
+- 데미지·치명타·스킬 발동·골드 스킬은 전투 코어가 계산하고, 클라이언트는 피해 이벤트(남은 체력 포함)와 골드 변경으로 그린다. 공격 시 확률로 골드를 얻는 스킬은 공격을 시작할 때 바로 지급한다 (타격 때 대상이 죽어 있어도 받는다)
 - **타워 레벨**은 로비에서 올리는 영구 성장이며 최대 15다. 타워 종류별로 저장하며 합성과 무관하다. 인게임에서는 오르지 않고, 게임 시작 시 정해진 값을 타워 생성 시점에 스냅샷으로 받는다 (`ITowerLevelService`, 전역 스코프)
-- 버프/디버프 중첩은 [타워 스킬 설계 5장](슬라임TD_타워스킬설계.md#5-버프--디버프)을 따른다. 감속은 타워 단위(`SpawnId`)로 구분해 다른 타워끼리 곱연산으로 쌓고, 같은 타워는 지속 시간만 갱신한다. 감속 정보는 타격 정보(`DamageInfo.SourceSpawnId`, `SlowPercent`, `SlowDuration`)에 실려 슬라임의 `SlimeSlow`가 관리한다. 광역과 관통으로 맞은 대상에도 같이 걸린다
+- 버프/디버프 중첩은 [타워 스킬 설계 5장](슬라임TD_타워스킬설계.md#5-버프--디버프)을 따른다. 감속은 헌터 단위로 구분해 다른 헌터끼리 곱연산으로 쌓고, 같은 헌터는 지속 시간만 갱신한다. 계산은 전투 코어가 하고 클라이언트는 이동 이벤트(속도 비율, 기절 끝 틱)로 그린다
 - **타워 강화**(전투 중 성장)는 런타임 상태로만 존재하고 전투가 끝나면 초기화된다. 후순위
 
 ## 계정 (메타)
@@ -178,23 +180,20 @@ IAccountService (Project 스코프)
 
 ## 싱글 전투 서버 검증
 
-싱글은 클라이언트가 혼자 플레이하고, 서버는 시작과 끝만 받는다. 서버는 받은 기록으로 같은 전투를 자기 전투 코어(`SlimeTD.Battle`)로 다시 계산해 결과가 같은지 확인하고, 같으면 최고 웨이브를 기록한다. 서버 형식은 서버 저장소 `Protocol/single_battle.proto`.
+싱글은 클라이언트가 서버와 같은 전투 코어(`SlimeTD.Battle`)를 로컬에서 돌린다 (`LocalBattleEventSource`). 서버는 시작과 끝만 받고, 전투를 다시 계산하지 않는다. 필요해지면 그때 검증을 다시 넣는다. 서버 형식은 서버 저장소 `Protocol/single_battle.proto`.
 
 ```
 ISingleBattleService (Project 스코프)
 ├─ StartAsync(stageId)        // 로비 싱글 버튼. 응답의 battle_id, seed, 스테이지(code_name, map_key 등)를 들고 게임 씬을 연다
-├─ MarkStarted / AdvanceTick  // WaveSpawner가 부른다. 틱 = 고정 업데이트 1번
-├─ RecordArrival / RecordKill / RecordSummon / RecordMerge / RecordSkillGold
-├─ SummonRandom, MergeRandom  // seed로 만든 BattleRandom (서버 파일 그대로 복사)
-└─ FinishAsync(승패, 도달 웨이브, 라이프, 골드)   // 불일치면 서버가 준 차이 목록을 로그로 남긴다
+├─ Seed                       // 로컬 전투 코어의 시드
+└─ FinishAsync(승패, 도달 웨이브, 라이프, 골드, 끝 틱)   // 전투 코어 상태에서 읽어 보낸다. 기록 목록은 비워 보낸다
 ```
 
-- **틱**: 1틱 = 1/30초 = 고정 업데이트 1번 (`TimeManager` Fixed Timestep 1/30). 웨이브 일정(웨이브 시작, 소환, 스폰 완료)은 시작할 때 틱으로 미리 정하고(초 × 30을 반올림), 슬라임은 틱마다 `속도 / 30`만큼 경로를 간다. 화면은 틱 사이를 보간한다. 프레임 시간으로 움직이면 서버 계산과 몇 틱씩 어긋난다
-- **슬라임 번호**: 전투 안에서 소환 순서대로 1, 2, 3...
-- **좌표**: 내 구역(slot 0) 그리드 좌표 (x 0부터 오른쪽, y 0부터 위쪽)
-- **소환·합성 결과**: 서버가 준 seed로 만든 난수에서 뽑는다 (용도별 목록: 소환용, 합성용). 후보는 해금된 헌터를 towerId 오름차순으로 놓는다. 실제로 성공할 때만 뽑고, 뽑은 뒤 실패하면 뽑기 전 위치로 되돌린다. 치명타와 스킬 확률은 서버가 계산하지 않아 `UnityEngine.Random`을 쓴다
-- **골드 스킬**(벌목 수익 등): 발동하면 바로 지급한다 (`IGameplayService.AddSkillGold(양, 칸)`)
-- 진행 중인 싱글 전투가 없으면(멀티, 게임 씬 단독 실행) 기록하지 않고 소환·합성은 `UnityEngine.Random`으로 뽑는다
+- **서버 확인**: 도달 웨이브가 0~최종 웨이브 안인지(승리면 최종 웨이브), 끝 틱이 그 웨이브 시작 틱(승리면 마지막 스폰 끝 틱) 이상인지, 실제 걸린 시간이 게임 시간 × 0.9 이상인지. 하나라도 어긋나면 `BATTLE_MISMATCH`(보상 없음)이고 이유는 `mismatches`로 온다
+- **틱**: 1틱 = 1/30초. 로컬 전투 시계(`LocalBattleClock`)는 `Time.deltaTime`으로 흐르고, 시계가 지난 만큼 코어를 한 틱씩 돌린다. 배속을 넣으면 걸린 시간 확인에 걸리므로 서버와 다시 맞춘다
+- **입력**: 소환·합성·판매는 다음 틱에 코어 입력으로 넣는다. 합성 짝은 코어 규칙(`FindMergePartner`)으로 찾는다. 판매 보상은 전투 안 재화라 서버가 지급할 것이 없다
+- **헌터 레벨**: 계정에서 해금한 헌터와 그 레벨을 쓴다 (서버도 시작할 때 같은 값을 쓴다). 로비를 거치지 않은 에디터 테스트는 `ITowerLevelService` 값을 쓴다
+- 진행 중인 싱글 전투가 없으면(게임 씬 단독 실행) 아무 시드로 돌리고 결과를 보내지 않는다
 - 끝나기 전에 게임 씬을 나가면 전투를 버린다. 서버 쪽 전투는 다음 시작 때 무효가 된다
 
 ## 런타임 상태
@@ -206,14 +205,8 @@ TowerStats
 └─ AttackRange       : ReactiveProperty<float>  // TowerRangeIndicator가 구독. 인스턴스 교체 금지
 
 SlimeStats
-├─ CurrentHealth     : ReactiveProperty<int>
+├─ CurrentHealth     : ReactiveProperty<int>    // 피해 이벤트의 남은 체력
 └─ IsDead            : bool                     // CurrentHealth <= 0
-
-TargetInfo (readonly struct)
-├─ Transform         : Transform
-├─ Slime             : ISlime
-├─ SqrDistance       : float
-└─ IsValid           : bool                     // null/비활성/사망 여부. 풀 반환 판별에 사용
 ```
 
-`SlimeStats.Reset(0)`이 풀 반환 시 호출되므로, `IsDead`는 "죽었거나 풀에 반환된 상태"를 뜻한다. `TargetInfo.IsValid`가 이를 검사해 이미 처치된 슬라임에 데미지가 들어가는 것을 막는다.
+`SlimeStats.Reset(0)`이 풀 반환 시 호출되므로, `IsDead`는 "죽었거나 풀에 반환된 상태"를 뜻한다.

@@ -19,6 +19,8 @@ public class AccountService : IAccountService, IDisposable
     private readonly ReactiveProperty<int> _energyMax = new ReactiveProperty<int>();
     private readonly ReactiveProperty<long> _energyRecoverAtMs = new ReactiveProperty<long>();
     private readonly ReactiveProperty<int> _bestWave = new ReactiveProperty<int>();
+    private readonly ReactiveProperty<string> _nickname = new ReactiveProperty<string>(string.Empty);
+    private readonly ReactiveProperty<long> _nicknameChangeCost = new ReactiveProperty<long>();
     private readonly List<HunterState> _hunters = new List<HunterState>();
     private readonly Dictionary<int, HunterState> _huntersById = new Dictionary<int, HunterState>();
 
@@ -36,6 +38,8 @@ public class AccountService : IAccountService, IDisposable
     public IReadOnlyReactiveProperty<long> EnergyRecoverAtMs => _energyRecoverAtMs;
     public long ServerNowMs => _connection.ServerNowMs;
     public IReadOnlyReactiveProperty<int> BestWave => _bestWave;
+    public IReadOnlyReactiveProperty<string> Nickname => _nickname;
+    public IReadOnlyReactiveProperty<long> NicknameChangeCost => _nicknameChangeCost;
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
     public AccountService(
@@ -55,7 +59,7 @@ public class AccountService : IAccountService, IDisposable
 
         var catalog = await _resourceLoadService.LoadAsync<TowerCatalog>(DataKeys.TowerCatalog);
         var items = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
-        var bestWaveStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_SingleNormal);
+        var bestWaveStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_SingleForest01);
         if (catalog == null || items == null || bestWaveStage == null)
         {
             Debug.Log("[AccountService] 타워·아이템·스테이지 데이터를 읽지 못했습니다.");
@@ -127,6 +131,8 @@ public class AccountService : IAccountService, IDisposable
         }
 
         ApplyItems(player.Items);
+        _nickname.Value = player.Nickname;
+        _nicknameChangeCost.Value = player.NicknameChangeCost;
         _energyMax.Value = player.EnergyMax;
         SetEnergyRecoverAt(player.EnergyRecoverAtMs);
 
@@ -155,6 +161,20 @@ public class AccountService : IAccountService, IDisposable
             else if (item.ItemId == _energyItemId)
                 _energy.Value = amount;
         }
+    }
+
+    public bool TryGetItemId(CurrencyType type, out int itemId)
+    {
+        switch (type)
+        {
+            case CurrencyType.Coin: itemId = _coinItemId; break;
+            case CurrencyType.Diamond: itemId = _diamondItemId; break;
+            case CurrencyType.PackTicket: itemId = _packTicketItemId; break;
+            case CurrencyType.Energy: itemId = _energyItemId; break;
+            default: itemId = 0; break;
+        }
+
+        return itemId != 0;
     }
 
     // 다음 에너지 1 회복 시각 (서버 시계 Unix ms). 0이면 최대치 이상이라 회복하지 않는다
@@ -186,6 +206,12 @@ public class AccountService : IAccountService, IDisposable
         {
             Debug.Log($"[AccountService] 계정 정보 갱신 요청 실패: {e.Message}");
         }
+    }
+
+    public void ApplyHunters(IEnumerable<Hunter> hunters)
+    {
+        foreach (var hunter in hunters)
+            ApplyHunter(hunter);
     }
 
     private void ApplyHunter(Hunter record)
@@ -257,6 +283,34 @@ public class AccountService : IAccountService, IDisposable
         catch (Exception e)
         {
             Debug.Log($"[AccountService] 헌터 레벨업 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
+    }
+
+    public async UniTask<ResultCode> ChangeNicknameAsync(string nickname)
+    {
+        if (!IsInitialized)
+            return ResultCode.NotLoggedIn;
+
+        try
+        {
+            var res = await _connection.RequestAsync(MsgId.NicknameChangeReq, new NicknameChangeReq { Nickname = nickname }, MsgId.NicknameChangeRes, NicknameChangeRes.Parser);
+            if (res.Result == ResultCode.Ok)
+            {
+                ApplyItems(res.Items);
+                _nickname.Value = res.Nickname;
+                _nicknameChangeCost.Value = res.NextChangeCost;
+            }
+            else
+            {
+                Debug.Log($"[AccountService] 닉네임 변경 실패: {res.Result}");
+            }
+
+            return res.Result;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[AccountService] 닉네임 변경 요청 실패: {e.Message}");
             return ResultCode.ServerError;
         }
     }
@@ -388,5 +442,7 @@ public class AccountService : IAccountService, IDisposable
         _energyMax.Dispose();
         _energyRecoverAtMs.Dispose();
         _bestWave.Dispose();
+        _nickname.Dispose();
+        _nicknameChangeCost.Dispose();
     }
 }

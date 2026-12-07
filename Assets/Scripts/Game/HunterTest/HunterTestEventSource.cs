@@ -1,0 +1,501 @@
+using System;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using Services.UpdateService;
+using SlimeTD.Protocol;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+// 헌터 연출 확인용: 전투 코어 대신 죽지 않는 더미 슬라임을 세워 두고 헌터 공격·스킬을 흉내 내 화면(BattleScreenPresenter)에 넘긴다.
+// 공격 간격·타점·스킬 발동 순서는 전투 코어 규칙을 따르지만 판정(타겟, 관통, 광역 범위)은 대략이다. 게임에서는 쓰지 않는다
+public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
+{
+    private const int MySlot = 0;
+    // 기준 틱을 먼 미래로 두면 EventSlimeBehaviour가 지난 틱을 0으로 보고 슬라임을 제자리에 둔다
+    private const int StandStillTick = int.MaxValue;
+    // 전투 코어 십자 판정의 띠 반폭 (칸 절반)
+    private const float CrossHalfWidth = 0.5f;
+
+    private readonly BattleScreenPresenter _screen;
+    private readonly IGameplayService _gameplayService;
+    private readonly IUpdateSubscriptionService _updateService;
+    private readonly HunterTestSettings _settings;
+    private readonly LocalBattleClock _clock = new LocalBattleClock();
+    private readonly List<Dummy> _dummies = new List<Dummy>();
+    private readonly Dictionary<int, Hunter> _hunters = new Dictionary<int, Hunter>();
+    private readonly List<Shot> _shots = new List<Shot>();
+    private readonly List<TowerSkillData> _skillBuffer = new List<TowerSkillData>();
+    private readonly List<int> _hunterOrder = new List<int>();
+
+    private bool _running;
+    private int _tick;
+    private int _hunterCount;
+    private int _projectileCount;
+
+    public IBattleClock Clock => _clock;
+    public bool SellEnabled => true;
+
+    public HunterTestEventSource(BattleScreenPresenter screen, IGameplayService gameplayService, IUpdateSubscriptionService updateService, HunterTestSettings settings)
+    {
+        _screen = screen;
+        _gameplayService = gameplayService;
+        _updateService = updateService;
+        _settings = settings;
+    }
+
+    public void Begin(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map)
+    {
+        _clock.Reset();
+        _tick = 0;
+        _screen.Begin(stage, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
+        _screen.SetGold(MySlot, 0, 0, 0);
+        SpawnDummies(stage);
+
+        _running = true;
+        _updateService.RegisterUpdatable(this);
+    }
+
+    private void SpawnDummies(StageData stage)
+    {
+        var data = FindNormalSlime(stage);
+        if (data == null)
+        {
+            Debug.Log($"[HunterTestEventSource] 스테이지에 일반 슬라임이 없습니다: {stage.name}");
+            return;
+        }
+
+        int count = Mathf.Max(1, _settings.DummyCount);
+        for (int i = 0; i < count; i++)
+        {
+            int id = i + 1;
+            _screen.SpawnSlime(id, data.SlimeId, _settings.DummyHealth, 0, 0);
+            if (!_screen.TryGetSlime(id, out var slime))
+                continue;
+
+            float ratio = count == 1 ? _settings.PathStartRatio : Mathf.Lerp(_settings.PathStartRatio, _settings.PathEndRatio, i / (float)(count - 1));
+            var dummy = new Dummy { Id = id, Distance = slime.Mover.Length * ratio, Health = _settings.DummyHealth };
+            _dummies.Add(dummy);
+            SendMove(dummy);
+        }
+    }
+
+    private static SlimeDataBase FindNormalSlime(StageData stage)
+    {
+        for (int wave = 1; wave <= stage.FinalWave; wave++)
+        {
+            foreach (var group in stage.GetWave(wave).Groups)
+            {
+                if (group.Slime != null && group.Slime.Kind != SlimeKind.Boss)
+                    return group.Slime;
+            }
+        }
+        return null;
+    }
+
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level) => UniTask.FromResult(PlaceHunter(towerId, cell, level));
+
+    private ResultCode PlaceHunter(int towerId, Vector2Int cell, int level)
+    {
+        if (!_running)
+            return ResultCode.NotFound;
+
+        foreach (var placed in _hunters.Values)
+        {
+            if (placed.Cell == cell)
+                return ResultCode.CellNotAvailable;
+        }
+
+        var catalog = _gameplayService.Catalog;
+        if (catalog == null || !catalog.TryGetById(towerId, out var data))
+            return ResultCode.NotFound;
+
+        int id = ++_hunterCount;
+        _screen.PlaceHunter(MySlot, id, towerId, level, cell);
+        if (!_screen.TryGetHunterTower(id, out var tower))
+            return ResultCode.CellNotAvailable;
+
+        var hunter = new Hunter { Id = id, Cell = cell, Data = data, Tower = tower };
+        SetCombatStats(hunter, level);
+        _hunters.Add(id, hunter);
+        _hunterOrder.Add(id);
+        return ResultCode.Ok;
+    }
+
+    // 전투 코어 SetCombatStats와 같은 규칙 (실수 계산)
+    private void SetCombatStats(Hunter hunter, int level)
+    {
+        var config = _gameplayService.Config;
+        var data = hunter.Data;
+        float attackPercent = 0f, attackFlat = 0f, speedPercent = 0f, critChance = 0f, critBonus = 0f;
+
+        _gameplayService.SkillCatalog?.GetActiveSkills(data.Id, level, _skillBuffer);
+        foreach (var skill in _skillBuffer)
+        {
+            if (skill.Trigger == SkillTrigger.OnAttack)
+            {
+                hunter.OnAttackSkills.Add(skill);
+                continue;
+            }
+            if (skill.Trigger != SkillTrigger.Always || skill.Effects.Count == 0)
+                continue;
+
+            var effect = skill.Effects[0];
+            switch (effect.Type)
+            {
+                case SkillEffectType.Attack:
+                    if (effect.ValueType == SkillValueType.Percent) attackPercent += effect.Value; else attackFlat += effect.Value;
+                    break;
+                case SkillEffectType.AttackSpeed:
+                    speedPercent += effect.Value;
+                    break;
+                case SkillEffectType.CritChance:
+                    critChance += effect.Value;
+                    break;
+                case SkillEffectType.CritBonus:
+                    critBonus += effect.Value;
+                    break;
+                case SkillEffectType.Pierce:
+                    hunter.Pierce += Mathf.RoundToInt(effect.Value);
+                    break;
+            }
+        }
+
+        hunter.OnAttackSkills.Sort((a, b) => a.UnlockLevel != b.UnlockLevel ? b.UnlockLevel.CompareTo(a.UnlockLevel) : b.Id.CompareTo(a.Id));
+        foreach (var _ in hunter.OnAttackSkills)
+            hunter.SkillReadyTicks.Add(0);
+
+        hunter.Attack = data.GetAttack(level) * (100f + attackPercent) / 100f + attackFlat;
+        hunter.Damage = (int)hunter.Attack;
+        hunter.CritDamage = (int)(hunter.Attack * (100f + data.CritBonus + critBonus) / 100f);
+        hunter.CritChance = data.CritChance + critChance;
+        hunter.AttackSpeed = Mathf.Max(0.01f, 1f + speedPercent / 100f);
+        hunter.IntervalTicks = Mathf.Max(1, ScaledTicks(hunter, data.AttackInterval));
+        float hitDelay = data.AttackHitDelay > 0f ? data.AttackHitDelay : config != null ? config.HunterAttackHitDelay : 0f;
+        hunter.HitDelayTicks = Mathf.Min(hunter.IntervalTicks - 1, ScaledTicks(hunter, hitDelay));
+        hunter.NextAttackTick = _tick + (config != null ? SecondsToTicks(config.HunterSpawnAttackDelay) : 0);
+    }
+
+    private int ScaledTicks(Hunter hunter, float seconds) => Mathf.RoundToInt(seconds * _clock.TicksPerSecond / hunter.AttackSpeed);
+    private int SecondsToTicks(float seconds) => Mathf.RoundToInt(seconds * _clock.TicksPerSecond);
+
+    public void ManagedUpdate()
+    {
+        if (!_running)
+            return;
+
+        _clock.Advance(Time.deltaTime);
+        int targetTick = Mathf.FloorToInt(_clock.Tick);
+        while (_tick < targetTick)
+            StepOnce(++_tick);
+    }
+
+    private void StepOnce(int tick)
+    {
+        AdvanceShots(tick);
+
+        for (int i = 0; i < _hunterOrder.Count; i++)
+        {
+            if (!_hunters.TryGetValue(_hunterOrder[i], out var hunter))
+                continue;
+            if (hunter.PendingHitTick == tick)
+                ResolveHit(hunter, tick);
+            if (hunter.PendingHitTick == 0 && tick >= hunter.NextAttackTick)
+                StartAttack(hunter, tick);
+        }
+
+        foreach (var dummy in _dummies)
+        {
+            if (dummy.SlowEndTick != 0 && tick >= dummy.SlowEndTick)
+            {
+                dummy.SlowEndTick = 0;
+                dummy.SpeedRatio = 1f;
+                SendMove(dummy);
+            }
+        }
+    }
+
+    private void StartAttack(Hunter hunter, int tick)
+    {
+        var target = FindTarget(hunter);
+        if (target == null)
+            return;
+
+        TowerSkillData proc = null;
+        bool always = _settings.AlwaysProcSkill;
+        for (int i = 0; i < hunter.OnAttackSkills.Count; i++)
+        {
+            var skill = hunter.OnAttackSkills[i];
+            if (!always && skill.Cooldown > 0f && tick < hunter.SkillReadyTicks[i])
+                continue;
+            if (!always && skill.Chance > 0f && Random.value * 100f >= skill.Chance)
+                continue;
+            if (skill.Cooldown > 0f)
+                hunter.SkillReadyTicks[i] = tick + SecondsToTicks(skill.Cooldown);
+            proc = skill;
+            break;
+        }
+
+        hunter.PendingSkill = proc;
+        hunter.PendingCrit = proc == null && hunter.CritChance > 0f && Random.value * 100f < hunter.CritChance;
+        hunter.PendingTarget = target;
+        int hitDelay = proc != null && proc.AttackHitDelay > 0f
+            ? Mathf.Min(hunter.IntervalTicks - 1, ScaledTicks(hunter, proc.AttackHitDelay))
+            : hunter.HitDelayTicks;
+        hunter.PendingHitTick = tick + hitDelay;
+        hunter.NextAttackTick = tick + hunter.IntervalTicks;
+        _screen.HunterAttack(hunter.Id, target.Id, hunter.PendingHitTick, proc?.Id ?? 0);
+
+        if (hitDelay == 0)
+            ResolveHit(hunter, tick);
+    }
+
+    private void ResolveHit(Hunter hunter, int tick)
+    {
+        var target = hunter.PendingTarget;
+        var skill = hunter.PendingSkill;
+        bool crit = hunter.PendingCrit;
+        hunter.PendingHitTick = 0;
+        hunter.PendingTarget = null;
+        hunter.PendingSkill = null;
+        hunter.PendingCrit = false;
+        if (target == null)
+            return;
+
+        var effect = skill != null && skill.Effects.Count > 0 ? skill.Effects[0] : null;
+        if (effect != null && (effect.Type == SkillEffectType.Stun || effect.Type == SkillEffectType.Slow))
+        {
+            ApplyStatus(target, effect, tick);
+            return;
+        }
+
+        int damage = crit ? hunter.CritDamage : hunter.Damage;
+        if (effect?.Type == SkillEffectType.DamageMultiplier)
+            damage = (int)(hunter.Attack * effect.Value / 100f);
+        float splash = effect?.Type == SkillEffectType.Splash ? effect.Value : 0f;
+        int skillId = skill?.Id ?? 0;
+
+        var projectile = hunter.Data.Projectile;
+        if (effect?.Type == SkillEffectType.Cross)
+        {
+            CrossHit(target, Mathf.RoundToInt(effect.Value), hunter, damage, crit, skillId);
+        }
+        else if (hunter.Data.AttackType != TowerAttackType.Projectile || projectile.Speed <= 0f)
+        {
+            HitWithSplash(target, splash, hunter, 0, skillId, damage, crit);
+        }
+        else
+        {
+            if (!TryGetPosition(target, out var targetPosition))
+                return;
+
+            Vector3 from = hunter.Tower.transform.position;
+            float distance = Vector2.Distance(new Vector2(from.x, from.z), new Vector2(targetPosition.x, targetPosition.z));
+            float speedPerTick = projectile.Speed / _clock.TicksPerSecond;
+            int flight = Mathf.Max(1, Mathf.CeilToInt((distance - projectile.HitRadius) / speedPerTick));
+            bool piercing = hunter.Pierce > 0;
+            int shots = 1 + (effect?.Type == SkillEffectType.MultiShot ? Mathf.RoundToInt(effect.Value) : 0);
+            for (int i = 0; i < shots; i++)
+            {
+                var shot = new Shot
+                {
+                    Id = ++_projectileCount, Hunter = hunter, Target = target, ArriveTick = tick + flight,
+                    EndTick = piercing ? tick + flight + SecondsToTicks(projectile.Lifetime) : tick + flight,
+                    Damage = damage, Crit = crit, SkillId = skillId, Splash = splash, Piercing = piercing,
+                };
+                _shots.Add(shot);
+                _screen.FireProjectile(shot.Id, hunter.Id, target.Id, targetPosition.x, targetPosition.z, tick, shot.ArriveTick, piercing);
+            }
+        }
+    }
+
+    // 관통 투사체는 타겟만 맞히고 수명이 끝날 때 사라진다 (지나가며 다른 슬라임을 맞히지 않는다)
+    private void AdvanceShots(int tick)
+    {
+        for (int i = _shots.Count - 1; i >= 0; i--)
+        {
+            var shot = _shots[i];
+            if (!shot.Arrived && tick >= shot.ArriveTick)
+            {
+                shot.Arrived = true;
+                HitWithSplash(shot.Target, shot.Splash, shot.Hunter, shot.Id, shot.SkillId, shot.Damage, shot.Crit);
+            }
+
+            if (tick < shot.EndTick)
+                continue;
+
+            if (shot.Piercing)
+                _screen.EndProjectile(shot.Id);
+            _shots.RemoveAt(i);
+        }
+    }
+
+    private void HitWithSplash(Dummy target, float radius, Hunter hunter, int projectileId, int skillId, int damage, bool crit)
+    {
+        Damage(target, hunter, projectileId, skillId, damage, crit);
+        if (radius <= 0f || !TryGetPosition(target, out var center))
+            return;
+
+        foreach (var dummy in _dummies)
+        {
+            if (dummy != target && TryGetPosition(dummy, out var position) && FlatDistance(center, position) <= radius)
+                Damage(dummy, hunter, projectileId, skillId, damage, crit);
+        }
+    }
+
+    private void CrossHit(Dummy target, int range, Hunter hunter, int damage, bool crit, int skillId)
+    {
+        if (!TryGetPosition(target, out var center))
+            return;
+
+        float reach = range + CrossHalfWidth;
+        foreach (var dummy in _dummies)
+        {
+            if (!TryGetPosition(dummy, out var position))
+                continue;
+
+            float dx = Mathf.Abs(position.x - center.x), dz = Mathf.Abs(position.z - center.z);
+            if (dummy == target || (dx <= CrossHalfWidth && dz <= reach) || (dz <= CrossHalfWidth && dx <= reach))
+                Damage(dummy, hunter, 0, skillId, damage, crit);
+        }
+    }
+
+    // 죽지 않는 더미라 체력이 바닥나면 다시 채운다 (0이 되면 처치 연출로 사라진다)
+    private void Damage(Dummy dummy, Hunter hunter, int projectileId, int skillId, int damage, bool crit)
+    {
+        dummy.Health -= damage;
+        if (dummy.Health <= 0)
+            dummy.Health = _settings.DummyHealth;
+        _screen.DamageSlime(dummy.Id, hunter.Id, projectileId, skillId, damage, crit, dummy.Health);
+    }
+
+    private void ApplyStatus(Dummy target, SkillEffectEntry effect, int tick)
+    {
+        int ticks = SecondsToTicks(effect.Duration);
+        if (effect.Type == SkillEffectType.Stun)
+        {
+            target.StunEndTick = Mathf.Max(target.StunEndTick, tick + ticks);
+        }
+        else
+        {
+            float minRatio = _gameplayService.Config != null ? _gameplayService.Config.SlowMinSpeedRatio : 0f;
+            target.SpeedRatio = Mathf.Max(minRatio, 1f - effect.Value / 100f);
+            target.SlowEndTick = tick + ticks;
+        }
+        SendMove(target);
+    }
+
+    private void SendMove(Dummy dummy)
+    {
+        _screen.MoveSlime(dummy.Id, StandStillTick, dummy.Distance, dummy.SpeedRatio, dummy.StunEndTick);
+    }
+
+    // 연출 확인용이라 사거리와 상관없이 가장 가까운 더미를 친다
+    private Dummy FindTarget(Hunter hunter)
+    {
+        Dummy best = null;
+        float bestDistance = float.MaxValue;
+        Vector3 from = hunter.Tower.transform.position;
+        foreach (var dummy in _dummies)
+        {
+            if (!TryGetPosition(dummy, out var position))
+                continue;
+
+            float distance = FlatDistance(from, position);
+            if (distance < bestDistance)
+            {
+                best = dummy;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private bool TryGetPosition(Dummy dummy, out Vector3 position)
+    {
+        position = default;
+        if (!_screen.TryGetSlime(dummy.Id, out var slime))
+            return false;
+
+        position = slime.Position;
+        return true;
+    }
+
+    private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
+
+    public UniTask<ResultCode> SummonAsync(Vector2Int cell) => UniTask.FromResult(ResultCode.NotAvailable);
+    public UniTask<ResultCode> MergeAsync(Vector2Int cell) => UniTask.FromResult(ResultCode.NotAvailable);
+
+    public UniTask<ResultCode> SellAsync(Vector2Int cell)
+    {
+        foreach (var hunter in _hunters.Values)
+        {
+            if (hunter.Cell != cell)
+                continue;
+
+            _hunters.Remove(hunter.Id);
+            _hunterOrder.Remove(hunter.Id);
+            _screen.RemoveHunter(hunter.Id);
+            return UniTask.FromResult(ResultCode.Ok);
+        }
+        return UniTask.FromResult(ResultCode.InvalidRequest);
+    }
+
+    public void Dispose()
+    {
+        if (_running)
+            _updateService.UnregisterUpdatable(this);
+        _running = false;
+        _dummies.Clear();
+        _hunters.Clear();
+        _hunterOrder.Clear();
+        _shots.Clear();
+    }
+
+    private class Dummy
+    {
+        public int Id;
+        public float Distance;
+        public int Health;
+        public float SpeedRatio = 1f;
+        public int SlowEndTick;
+        public int StunEndTick;
+    }
+
+    private class Hunter
+    {
+        public int Id;
+        public Vector2Int Cell;
+        public TowerData Data;
+        public BaseTower Tower;
+        public readonly List<TowerSkillData> OnAttackSkills = new List<TowerSkillData>();
+        public readonly List<int> SkillReadyTicks = new List<int>();
+        public float Attack;
+        public int Damage;
+        public int CritDamage;
+        public float CritChance;
+        public float AttackSpeed;
+        public int IntervalTicks;
+        public int HitDelayTicks;
+        public int Pierce;
+        public int NextAttackTick;
+        public int PendingHitTick;
+        public Dummy PendingTarget;
+        public TowerSkillData PendingSkill;
+        public bool PendingCrit;
+    }
+
+    private class Shot
+    {
+        public int Id;
+        public Hunter Hunter;
+        public Dummy Target;
+        public int ArriveTick;
+        public int EndTick;
+        public int Damage;
+        public bool Crit;
+        public int SkillId;
+        public float Splash;
+        public bool Piercing;
+        public bool Arrived;
+    }
+}

@@ -15,6 +15,9 @@ public interface IAccountService
     IReadOnlyReactiveProperty<long> EnergyRecoverAtMs { get; }
     long ServerNowMs { get; }
     IReadOnlyReactiveProperty<int> BestWave { get; }
+    IReadOnlyReactiveProperty<string> Nickname { get; }
+    // 다음 닉네임 변경 비용 (다이아). 0이면 무료
+    IReadOnlyReactiveProperty<long> NicknameChangeCost { get; }
     IReadOnlyList<HunterState> Hunters { get; }
 
     // 서버 접속, 로그인, 계정 받기까지 한다. 실패하면 false
@@ -31,10 +34,13 @@ public interface IAccountService
     void AddHunterCards(int towerId, int amount);
     void SetBestWave(int wave);
     void ApplyItems(IEnumerable<ItemStack> items);
+    bool TryGetItemId(CurrencyType type, out int itemId);
+    void ApplyHunters(IEnumerable<Hunter> hunters);
     void SetEnergyRecoverAt(long serverMs);
     UniTask RefreshItemsAsync();
     bool TryGetLevelUpCost(int towerId, out int cards, out int coin);
     bool CanLevelUp(int towerId);
     UniTask<ResultCode> LevelUpAsync(int towerId);
+    UniTask<ResultCode> ChangeNicknameAsync(string nickname);
     UniTask<(ResultCode Result, IReadOnlyList<HunterCardGachaCard> Cards)> DrawHunterCardGachaAsync(int packId);
 }

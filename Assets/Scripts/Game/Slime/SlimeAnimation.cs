@@ -6,7 +6,7 @@ public class SlimeAnimation : MonoBehaviour, IPoolItem
     [NotNull][SerializeField] private Animator _animator;
     [NotNull][SerializeField] private Animator _faceAnimator;
 
-    private ISlime _slime;
+    private BaseSlime _slime;
     private CompositeDisposable _disposables;
 
     private static readonly int IdleStateHash = Animator.StringToHash("Idle");
@@ -15,10 +15,10 @@ public class SlimeAnimation : MonoBehaviour, IPoolItem
 
     private void Awake()
     {
-        _slime = GetComponent<ISlime>();
+        _slime = GetComponent<BaseSlime>();
         if (_slime == null)
         {
-            Debug.Log("[SlimeAnimation] ISlime 컴포넌트가 없습니다.", this);
+            Debug.Log("[SlimeAnimation] BaseSlime 컴포넌트가 없습니다.", this);
             return;
         }
 
@@ -31,13 +31,6 @@ public class SlimeAnimation : MonoBehaviour, IPoolItem
         {
             Debug.Log("[SlimeAnimation] _faceAnimator가 연결되지 않았습니다.", this);
         }
-    }
-
-    // 풀을 쓰지 않는 슬라임(DummySlime)은 OnGetFromPool이 호출되지 않는다.
-    private void Start()
-    {
-        if (_disposables == null)
-            Subscribe();
     }
 
     private void OnDestroy()

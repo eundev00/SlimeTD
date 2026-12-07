@@ -8,29 +8,49 @@ public class TopHudPresenter : IStartable, IDisposable
     private readonly TopHudView _view;
     private readonly ISceneLoader _sceneLoader;
     private readonly IGameplayService _gameplayService;
+    private readonly ICoopBattleService _coopBattleService;
+    private readonly IAccountService _accountService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-    public TopHudPresenter(TopHudView view, ISceneLoader sceneLoader, IGameplayService gameplayService)
+    public TopHudPresenter(TopHudView view, ISceneLoader sceneLoader, IGameplayService gameplayService,
+        ICoopBattleService coopBattleService, IAccountService accountService)
     {
         _view = view;
         _sceneLoader = sceneLoader;
         _gameplayService = gameplayService;
+        _coopBattleService = coopBattleService;
+        _accountService = accountService;
     }
 
     public void Start()
     {
         _view.LobbyButtonClicked += HandleLobbyButtonClicked;
+        _view.SetProfiles(_coopBattleService.HasBattle, _accountService.Nickname.Value, FindTeammateNickname());
 
         var info = _gameplayService.Info;
 
         info.CurrentWave
-            .CombineLatest(info.MaxWave, (current, max) => (current, max))
-            .Subscribe(x => _view.SetWave(x.current, x.max))
+            .Subscribe(_view.SetWave)
             .AddTo(_disposables);
 
         info.Life
-            .Subscribe(_view.SetLife)
+            .CombineLatest(info.MaxLife, (life, max) => (life, max))
+            .Subscribe(x => _view.SetLife(x.life, x.max))
             .AddTo(_disposables);
+    }
+
+    private string FindTeammateNickname()
+    {
+        if (!_coopBattleService.HasBattle)
+            return null;
+
+        foreach (var player in _coopBattleService.Players)
+        {
+            if (player.Slot != _coopBattleService.MySlot)
+                return player.Nickname;
+        }
+
+        return null;
     }
 
     private void HandleLobbyButtonClicked()

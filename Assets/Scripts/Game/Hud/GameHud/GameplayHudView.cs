@@ -1,7 +1,5 @@
-using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GameplayHudView : MonoBehaviour
 {
@@ -10,28 +8,8 @@ public class GameplayHudView : MonoBehaviour
     [NotNull][SerializeField] private TMP_Text _summonCostText;
     [SerializeField] private Color _affordableCostColor = Color.white;
     [SerializeField] private Color _unaffordableCostColor = new Color(1f, 0.42f, 0.42f);
-    [SerializeField] private Button _testSummonButton;
-
-    public event Action TestSummonButtonClicked;
-
-    private void Start()
-    {
-        if (_testSummonButton != null)
-            _testSummonButton.onClick.AddListener(OnTestSummonButtonClicked);
-    }
-
-    private void OnDestroy()
-    {
-        if (_testSummonButton != null)
-        {
-            _testSummonButton.onClick.RemoveListener(OnTestSummonButtonClicked);
-        }
-    }
-
-    private void OnTestSummonButtonClicked()
-    {
-        TestSummonButtonClicked?.Invoke();
-    }
+    [SerializeField] private InGameGainView _goldGain;
+    [SerializeField] private InGameGainView _jellyGain;
 
     public void SetGold(int gold)
     {
@@ -43,6 +21,18 @@ public class GameplayHudView : MonoBehaviour
     {
         if (_jellyText != null)
             _jellyText.text = jelly.ToString();
+    }
+
+    public void ShowGoldGain(int amount)
+    {
+        if (_goldGain != null)
+            _goldGain.Show(amount);
+    }
+
+    public void ShowJellyGain(int amount)
+    {
+        if (_jellyGain != null)
+            _jellyGain.Show(amount);
     }
 
     public void SetSummonCost(int cost)

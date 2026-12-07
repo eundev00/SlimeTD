@@ -12,6 +12,7 @@ public class OfflineAccountService : IAccountService, IDisposable
     private const int StartCoin = 10000;
     private const int StartDiamond = 10000;
     private const int StartEnergy = 30;
+    private const string StartNickname = "Offline";
 
     private readonly IResourceLoadService _resourceLoadService;
     private readonly ITowerLevelService _towerLevelService;
@@ -23,6 +24,8 @@ public class OfflineAccountService : IAccountService, IDisposable
     private readonly ReactiveProperty<int> _energyMax = new ReactiveProperty<int>();
     private readonly ReactiveProperty<long> _energyRecoverAtMs = new ReactiveProperty<long>();
     private readonly ReactiveProperty<int> _bestWave = new ReactiveProperty<int>();
+    private readonly ReactiveProperty<string> _nickname = new ReactiveProperty<string>(StartNickname);
+    private readonly ReactiveProperty<long> _nicknameChangeCost = new ReactiveProperty<long>();
     private readonly List<HunterState> _hunters = new List<HunterState>();
     private readonly Dictionary<int, HunterState> _huntersById = new Dictionary<int, HunterState>();
 
@@ -35,6 +38,8 @@ public class OfflineAccountService : IAccountService, IDisposable
     public IReadOnlyReactiveProperty<long> EnergyRecoverAtMs => _energyRecoverAtMs;
     public long ServerNowMs => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     public IReadOnlyReactiveProperty<int> BestWave => _bestWave;
+    public IReadOnlyReactiveProperty<string> Nickname => _nickname;
+    public IReadOnlyReactiveProperty<long> NicknameChangeCost => _nicknameChangeCost;
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
     public OfflineAccountService(IResourceLoadService resourceLoadService, ITowerLevelService towerLevelService)
@@ -137,6 +142,33 @@ public class OfflineAccountService : IAccountService, IDisposable
 
     public void ApplyItems(IEnumerable<ItemStack> items) { }
 
+    // 오프라인은 아이템 카탈로그 ID를 쓰지 않는다
+    public bool TryGetItemId(CurrencyType type, out int itemId)
+    {
+        itemId = 0;
+        return false;
+    }
+
+    public void ApplyHunters(IEnumerable<Hunter> hunters)
+    {
+        foreach (var record in hunters)
+        {
+            if (record == null || !_huntersById.TryGetValue(record.TowerId, out var hunter))
+                continue;
+
+            hunter.Cards.Value = record.Cards;
+            hunter.Unlocked.Value = record.Unlocked;
+            hunter.Level.Value = record.Level;
+            _towerLevelService.SetLevel(record.TowerId, record.Level);
+        }
+    }
+
+    public UniTask<ResultCode> ChangeNicknameAsync(string nickname)
+    {
+        _nickname.Value = nickname;
+        return UniTask.FromResult(ResultCode.Ok);
+    }
+
     public void SetEnergyRecoverAt(long serverMs) { }
 
     public UniTask RefreshItemsAsync() => UniTask.CompletedTask;
@@ -202,5 +234,7 @@ public class OfflineAccountService : IAccountService, IDisposable
         _energyMax.Dispose();
         _energyRecoverAtMs.Dispose();
         _bestWave.Dispose();
+        _nickname.Dispose();
+        _nicknameChangeCost.Dispose();
     }
 }

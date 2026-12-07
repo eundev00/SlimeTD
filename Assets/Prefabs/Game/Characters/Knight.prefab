@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8184241881127334224}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: handslot.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5158143853108471775}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: foot.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74,7 +74,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5646454880528981582}
   - component: {fileID: 5512118187843830024}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_LegLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -188,7 +188,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3348729103147932184}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 6583080133682948031}
   - component: {fileID: 3333411503708553658}
   - component: {fileID: 6596259901513375534}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -265,8 +265,6 @@ MonoBehaviour:
   _rangeIndicator: {fileID: 6583080133682948031}
   _animator: {fileID: 6304550979438566945}
   _animationEventListener: {fileID: 8668825013524613853}
-  _liftTarget: {fileID: 6664335346177747793}
-  _liftHeight: 0.35
 --- !u!114 &6304550979438566945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,7 +338,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4716146415031075660}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: lowerarm.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -373,7 +371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5775566290403594260}
   - component: {fileID: 5395561415471395369}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -487,7 +485,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5006314228779905757}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: upperleg.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -519,7 +517,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7987503495966841287}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: toes.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -552,7 +550,7 @@ GameObject:
   - component: {fileID: 9150142654449927346}
   - component: {fileID: 331216800503848038}
   - component: {fileID: 8738602714400529808}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: CircleSelect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5444,7 +5442,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7567629559664837170}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: wrist.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5477,7 +5475,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1811872262735962464}
   - component: {fileID: 4983009517025641604}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_ArmRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5591,7 +5589,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2606793072954168697}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: upperleg.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5623,7 +5621,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5121689592164982973}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Rig_Medium
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5655,7 +5653,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7825642580802850341}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: hand.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5687,7 +5685,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6546703876848851283}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5719,7 +5717,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8096562229943890224}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: lowerarm.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5751,7 +5749,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1305539263627452460}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: lowerleg.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5784,7 +5782,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3354567379031370522}
   - component: {fileID: 3332349349510219843}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_LegRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5900,7 +5898,8 @@ GameObject:
   - component: {fileID: 6664335346177747793}
   - component: {fileID: 6235985311278781914}
   - component: {fileID: 8668825013524613853}
-  m_Layer: 8
+  - component: {fileID: 2137255114460333530}
+  m_Layer: 0
   m_Name: Knight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5966,6 +5965,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a4b2c1c33d69414a80afde031b951fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAnimationEventListener
+--- !u!114 &2137255114460333530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546556572980567102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55929824ad40a3d40ac459c868105d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hovl.HS_SwordTrailAnimationEvents
+  swordTrails:
+  - {fileID: 7836055510174712415}
+  workWithoutAnimation: 0
 --- !u!1 &5196473570073419459
 GameObject:
   m_ObjectHideFlags: 0
@@ -5975,7 +5989,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4018210935652178776}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: foot.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6008,7 +6022,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3851330293275012703}
   - component: {fileID: 1391203527791600274}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6153,7 +6167,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8639613714839618267}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: wrist.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6185,7 +6199,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3983675219454014334}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: handslot.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6217,7 +6231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3507818178091852875}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6251,7 +6265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 853368554966791572}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: toes.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6283,7 +6297,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7982179596202837041}
   - component: {fileID: 1884323907756286113}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_HelmetVisor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6398,7 +6412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1927821384966942366}
   - component: {fileID: 5539470522835761949}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_Cape
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6512,7 +6526,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4641584567456960349}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6546,7 +6560,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1050669475113807712}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: upperarm.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6578,7 +6592,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1924202885687919557}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: lowerleg.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6610,7 +6624,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7952899120654307446}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: hand.l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6643,7 +6657,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5762161101110722399}
   - component: {fileID: 189598281205858951}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_ArmLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6757,7 +6771,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2901482497387372359}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6779,6 +6793,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4641584567456960349}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8158702267700291284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5245857253250634268}
+  m_Layer: 0
+  m_Name: Trail Top
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5245857253250634268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8158702267700291284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0000037252903, y: -0.36576563, z: 0.000000067055225}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8364408854772673994}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8392665920309812406
 GameObject:
   m_ObjectHideFlags: 0
@@ -6789,7 +6834,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6151804615703244031}
   - component: {fileID: 9167368557917837340}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Knight_Helmet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6903,7 +6948,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7884119510623162392}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: upperarm.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6925,6 +6970,37 @@ Transform:
   m_Children:
   - {fileID: 8096562229943890224}
   m_Father: {fileID: 4641584567456960349}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8587829324402181362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1187318079063931489}
+  m_Layer: 0
+  m_Name: Trail Bottom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1187318079063931489
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8587829324402181362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0000037252903, y: 1.4094956, z: 0.000000067055225}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8364408854772673994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2412106304957103155
 PrefabInstance:
@@ -7050,11 +7126,91 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6356179323374486834, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5245857253250634268}
+    - targetCorrespondingSourceObject: {fileID: 6356179323374486834, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1187318079063931489}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6016386647319060360, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7836055510174712415}
   m_SourcePrefab: {fileID: 100100000, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
 --- !u!4 &8364408854772673994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6356179323374486834, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
   m_PrefabInstance: {fileID: 3180094264481687800}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &9178205361544050544 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6016386647319060360, guid: b5088480d5a994f09ac3193dd506cef8, type: 3}
+  m_PrefabInstance: {fileID: 3180094264481687800}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7836055510174712415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9178205361544050544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62cbe53ec0e8b004ab83d7b663b93274, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hovl.HS_SwordMeshTrail
+  preset: {fileID: 11400000, guid: 4a608e5bedc59af448dbe1c4d6d963d6, type: 2}
+  trailMaterial: {fileID: 0}
+  dissolvePropertyName: _Dissolve
+  maximumDissolve: 0
+  trailLifetime: 0.3
+  minimumSectionDistance: 0.015
+  sampleInterval: 0
+  linesAlongTrail: 2
+  useCustomIntermediatePoints: 0
+  customIntermediatePoints: []
+  fadeAlphaOverLifetime: 1
+  alphaOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -2.1748688
+      outSlope: -2.1748688
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.08048779
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  startActive: 0
+  clearPreviousTrailOnStart: 1
+  optimizeForMobile: 0
+  smoothLowFps: 1
+  maximumSmoothedSectionDistance: 0.08
+  maxIntermediateSectionsPerFrame: 8
+  pointA: {fileID: 5245857253250634268}
+  pointB: {fileID: 1187318079063931489}
+  automaticAxis: 0
+  recalculatePointsOnAwake: 0
+  pointAInset: 0
+  pointBInset: 0
+  endpointPadding: 0
+  sortingOrder: 0
+  receiveShadows: 0
+  shadowCastingMode: 0
+  lockAutomaticEditorUpdates: 0
+  presetPointAEffectInstances: []
+  appliedEffectPreset: {fileID: 11400000, guid: 4a608e5bedc59af448dbe1c4d6d963d6, type: 2}

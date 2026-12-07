@@ -58,9 +58,11 @@ description: SlimeTD-Data 저장소의 기획 시트(CSV)를 클라이언트 Scr
 | `_codeName` | codeName |
 | `_towerName` | name (한글 이스케이프) |
 | `_attackType` | attackType → `TowerAttackType` 값 (Melee 0, Projectile 1, Beam 2) |
-| `_attackRange`, `_attackCooldown`, `_critChance`, `_critBonus` | 같은 이름의 열 |
+| `_attackRange`, `_attackInterval`, `_critChance`, `_critBonus` | 같은 이름의 열 |
 | `_baseAttack`, `_attackGrowthRate` | 그 등급의 Grades.csv `baseAttack`, `attackGrowthRate` |
+| `_sellItemId`, `_sellAmount` | 그 등급의 Grades.csv `sellItemId`, `sellAmount` (비우면 0 = 판매 불가) |
 | `_projectileSpeed`, `_projectileHitRadius`, `_projectileLifetime` | TowerProjectiles.csv의 `speed`, `hitRadius`, `lifetime`. 행이 없으면 0 |
+| `_attackHitDelay`, `_attackDuration` | 같은 이름의 열 (비우면 0 = `GameConfig` 기본값) |
 | `_unlockDiamondPrice` | unlockDiamondPrice (비우면 0). 화면 표시용 |
 | `_levelUpCost._cards`, `_coin` | 그 등급의 LevelUpCosts.csv를 level 1~14 순서로 14개 (hex 배열). 화면 표시용 |
 
@@ -73,23 +75,29 @@ description: SlimeTD-Data 저장소의 기획 시트(CSV)를 클라이언트 Scr
 
 `_colors[gradeId - 1]._name`. 색(`_fill`, `_border`)은 시트에 없으니 건드리지 않는다.
 
-### Skills.csv → `Assets/Datas/SkillCatalog.asset` `_skills`
+### Skills.csv + SkillVisuals.csv → `Assets/Datas/SkillCatalog.asset` `_skills`
+
+`Skills.csv`(서버와 같이 쓰는 값)와 `SkillVisuals.csv`(클라이언트 전용 설명·연출)를 skillId로 합쳐 스킬 하나로 넣는다. 한쪽에만 있는 skillId는 반영하지 말고 보고한다.
 
 정렬: towerId → unlockLevel(비우면 1) → skillId. 행마다:
 
 | 필드 | 값 |
 |---|---|
 | `_id` | skillId |
-| `_displayName`, `_description` | name, description (한글 이스케이프) |
+| `_displayName` | Skills name (한글 이스케이프) |
+| `_description` | SkillVisuals description (한글 이스케이프) |
 | `_towerId` | towerId |
 | `_unlockLevel` | unlockLevel (비우면 1) |
 | `_upgradeOfId` | upgradeOf (비우면 0) |
 | `_trigger` | `SkillTrigger` 값 |
-| `_nth`, `_chance`, `_cooldown` | 같은 이름의 열 (비우면 0) |
+| `_chance`, `_cooldown` | 같은 이름의 열 (비우면 0) |
 | `_effects` | 항목 1개: `_type` = `SkillEffectType` 값, `_value` = value의 숫자, `_valueType` = value에 `%`가 있으면 1(Percent) 없으면 0(Fixed), `_duration` = duration (비우면 0) |
-| `_vfxKey` | vfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
-| `_vfxAnchor` | `VfxAnchor` 값 (비우면 0 = Root) |
-| `_animTrigger` | animTrigger (비우면 빈 문자열) |
+| `_vfxKey` | SkillVisuals vfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
+| `_vfxAnchor` | SkillVisuals vfxAnchor → `VfxAnchor` 값 (비우면 0 = Root) |
+| `_animTrigger` | SkillVisuals animTrigger (비우면 빈 문자열) |
+| `_hitVfxKey` | SkillVisuals hitVfxKey (비우면 빈 문자열). `PrefabKeys`에 없는 키면 보고한다 |
+| `_hitVfxAnchor` | SkillVisuals hitVfxAnchor → `SlimeVfxAnchor` 값 (비우면 0 = Top) |
+| `_attackHitDelay`, `_attackDuration` | 같은 이름의 열 (비우면 0 = 타워 값) |
 
 허용 단위(README "effectType과 수치 해석")를 어긴 행은 반영하지 말고 보고한다.
 
@@ -110,25 +118,27 @@ kind가 `Normal`이면 `SlimeData`, `Boss`면 `BossSlimeData`.
 | `_renderGroup` | `SlimeRenderGroup` 값 (Normal 0, Boss 1) |
 | `_instantGameOver` | 보스만. instantGameOver |
 
+- `radius`는 옮기지 않는다. 클라이언트는 프리팹 충돌체를 쓰고, 시트 값은 데이터 저장소 `extract-combat-values` 스킬로 충돌체에서 뽑는다
 - 슬라임 프리팹은 시트에 없다. `codeName`과 같은 이름의 프리팹(`Assets/Prefabs/Game/Slime/<codeName>.prefab`)을 `SlimePrefabProvider`가 로드한다. 프리팹이 없으면 사용자에게 알린다
 
-### Stages.csv + Waves/<codeName>.csv → `Assets/Datas/Stages/Stage_<codeName>.asset`
+### CoopStages.csv / SingleStages.csv + Waves/<codeName>.csv → `Assets/Datas/Stages/Stage_<codeName>.asset`
 
 | 필드 | 값 |
 |---|---|
 | `_stageId`, `_codeName` | stageId, codeName |
-| `_mode`, `_difficulty` | `GameMode`, `Difficulty` 값 |
+| `_mode` | 시트에 따라 정한다: CoopStages = 2(`Coop`), SingleStages = 1(`Single`) |
+| `_difficulty` | CoopStages의 difficulty → `Difficulty` 값. SingleStages에는 열이 없으니 건드리지 않는다 |
 | `_displayName` | name (한글 이스케이프) |
 | `_enabled` | enabled |
 | `_startingLife`, `_startingGold`, `_spawnInterval`, `_interWaveDelay`, `_normalHpGrowth` | 같은 이름의 열 |
 | `_mapKey` | mapKey. 같은 이름의 맵 프리팹(`Assets/Prefabs/Game/Map/<mapKey>.prefab`)이 없으면 보고한다 |
 | `_waves` | 웨이브 1부터 순서대로 항목 하나씩. 각 항목의 `_groups`는 order 순서로 `_slime` = 그 slimeId 슬라임 에셋 참조, `_count`, `_delay`(비우면 0) |
 
-로비 웨이브 맵은 `LobbyScene`의 `LobbyLifetimeScope._stage`가 가리키는 스테이지를 읽는다 (지금 `Stage_SingleNormal`).
+로비 웨이브 맵은 `LobbyScene`의 `LobbyLifetimeScope._stage`가 가리키는 스테이지를 읽는다 (지금 `Stage_SingleForest01`).
 
 ### GameConstants.csv → `Assets/Datas/GameConfig.asset`
 
-`_summonBaseCost`, `_summonCostIncrease`, `_summonGradeId`, `_slowMinSpeedRatio`, `_bossSlowScale` = 같은 이름의 key.
+`_summonBaseCost`, `_summonCostIncrease`, `_summonGradeId`, `_slowMinSpeedRatio`, `_bossSlowScale` = 같은 이름의 key. `_hunterAttackHitDelay`, `_hunterAttackDuration`, `_hunterSpawnAttackDelay` = `hunter.attackHitDelay`, `hunter.attackDuration`, `hunter.spawnAttackDelay`.
 
 ### 서버 전용 시트 (반영하지 않는다)
 
@@ -136,8 +146,8 @@ kind가 `Normal`이면 `SlimeData`, `Boss`면 `BossSlimeData`.
 
 ### Enums.csv → `Assets/Scripts/Data/SheetEnums.cs`
 
-이넘을 손으로 맞춘다 (서버 프로토콜 코드가 생기면 그쪽 이넘으로 교체 예정). 기존 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 에셋에 숫자로 저장돼 있으므로 값이 바뀌면 해당 에셋도 다시 반영해야 한다.
+이넘을 손으로 맞춘다 (서버 프로토콜 코드가 생기면 그쪽 이넘으로 교체 예정). 기존 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeVfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 에셋에 숫자로 저장돼 있으므로 값이 바뀌면 해당 에셋도 다시 반영해야 한다.
 
 ### Items.csv → `Assets/Datas/ItemCatalog.asset` `_items`
 
-행마다 `_itemId` = itemId, `_codeName` = codeName (itemId 순서). 클라이언트는 서버가 보내는 아이템 ID를 codeName(`Coin`, `Diamond`)으로 찾는다.
+행마다 `_itemId` = itemId, `_codeName` = codeName, `_displayName` = name (한글 이스케이프) (itemId 순서). 클라이언트는 서버가 보내는 아이템 ID를 codeName(`Coin`, `Diamond`)으로 찾는다.

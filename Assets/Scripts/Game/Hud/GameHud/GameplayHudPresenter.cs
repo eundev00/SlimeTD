@@ -7,23 +7,24 @@ public class GameplayHudPresenter : IStartable, IDisposable
 {
     private readonly GameplayHudView _view;
     private readonly IGameplayService _gameplayService;
-    private readonly IPublisher<TowerSpawnRequestedEvent> _spawnRequestedPublisher;
+    private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
+
+    // 시작 재화를 채우는 것은 획득 연출을 띄우지 않는다
+    private bool _waveStarted;
 
     public GameplayHudPresenter(
         GameplayHudView view,
         IGameplayService gameplayService,
-        IPublisher<TowerSpawnRequestedEvent> spawnRequestedPublisher)
+        ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _view = view;
         _gameplayService = gameplayService;
-        _spawnRequestedPublisher = spawnRequestedPublisher;
+        _gameProgressSubscriber = gameProgressSubscriber;
     }
 
     public void Start()
     {
-        _view.TestSummonButtonClicked += HandleTestSummonButtonClicked;
-
         var info = _gameplayService.Info;
 
         info.Gold.Subscribe(_view.SetGold).AddTo(_disposables);
@@ -31,30 +32,30 @@ public class GameplayHudPresenter : IStartable, IDisposable
         info.SummonCost.Subscribe(_view.SetSummonCost).AddTo(_disposables);
 
         info.Gold
-            .CombineLatest(info.SummonCost, IsAffordable)
+            .CombineLatest(info.SummonCost, (gold, cost) => gold >= cost)
             .DistinctUntilChanged()
             .Subscribe(_view.SetSummonAffordable)
             .AddTo(_disposables);
-    }
 
-    private bool IsAffordable(int gold, int cost)
-    {
-        var config = _gameplayService.Config;
-        return (config != null && config.IgnoreGoldCost) || gold >= cost;
-    }
+        _gameProgressSubscriber.Subscribe(e =>
+        {
+            if (e.EventType == GameProgressType.WaveStarted)
+                _waveStarted = true;
+        }).AddTo(_disposables);
 
-    private void HandleTestSummonButtonClicked()
-    {
-        _spawnRequestedPublisher.Publish(new TowerSpawnRequestedEvent(_gameplayService.Config?.TestTower));
+        info.Gold.Pairwise()
+            .Where(p => _waveStarted && p.Current > p.Previous)
+            .Subscribe(p => _view.ShowGoldGain(p.Current - p.Previous))
+            .AddTo(_disposables);
+
+        info.Jelly.Pairwise()
+            .Where(p => _waveStarted && p.Current > p.Previous)
+            .Subscribe(p => _view.ShowJellyGain(p.Current - p.Previous))
+            .AddTo(_disposables);
     }
 
     public void Dispose()
     {
-        if (_view != null)
-        {
-            _view.TestSummonButtonClicked -= HandleTestSummonButtonClicked;
-        }
-
         _disposables.Dispose();
     }
 }

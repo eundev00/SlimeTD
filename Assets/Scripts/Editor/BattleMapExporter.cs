@@ -1,21 +1,22 @@
-using System.Globalization;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using SlimeTD.Battle.Maps;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Splines;
 
-// 형식: SlimeTD-Server/docs/map-format.md (formatVersion 1)
+// 서버용 맵 파일. 형식: SlimeTD-Server/docs/map-format.md (formatVersion 1). 클라이언트는 파일 없이 프리팹에서 바로 만든다 (BattleMapBuilder)
 public static class BattleMapExporter
 {
     private const int FormatVersion = 1;
-    private const float SampleStep = 0.05f;
     private const string MapFolder = "Assets/Prefabs/Game/Map";
+
+    public static string OutDir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "SlimeTD-Data", "Maps"));
 
     [MenuItem("SlimeTD/Data/Export Battle Maps")]
     public static void ExportAll()
     {
-        string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "SlimeTD-Data", "Maps"));
+        string outDir = OutDir;
         if (!Directory.Exists(Path.GetDirectoryName(outDir)))
         {
             Debug.LogError($"[BattleMapExporter] 데이터 저장소를 찾을 수 없습니다: {outDir}");
@@ -25,18 +26,9 @@ public static class BattleMapExporter
         Directory.CreateDirectory(outDir);
 
         int count = 0;
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { MapFolder }))
+        foreach (var (mapKey, json) in BuildAll())
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            var map = prefab != null ? prefab.GetComponent<GameMap>() : null;
-            if (map == null)
-                continue;
-
-            if (!TryBuildJson(map, prefab.name, out string json))
-                continue;
-
-            string file = Path.Combine(outDir, prefab.name + ".json");
+            string file = Path.Combine(outDir, mapKey + ".json");
             File.WriteAllText(file, json, new UTF8Encoding(false));
             Debug.Log($"[BattleMapExporter] 내보냄: {file}");
             count++;
@@ -45,37 +37,51 @@ public static class BattleMapExporter
         Debug.Log($"[BattleMapExporter] 완료: {count}개");
     }
 
-    private static bool TryBuildJson(GameMap map, string mapKey, out string json)
+    // 실패한 맵은 에러 로그를 남기고 뺀다
+    public static List<(string MapKey, string Json)> BuildAll()
     {
-        json = null;
+        var result = new List<(string, string)>();
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { MapFolder }))
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+            var map = prefab != null ? prefab.GetComponent<GameMap>() : null;
+            if (map == null)
+                continue;
+
+            if (!BattleMapBuilder.TryBuild(map, prefab.name, out MapData data, out string error))
+            {
+                Debug.LogError($"[BattleMapExporter] {error}", prefab);
+                continue;
+            }
+
+            result.Add((prefab.name, ToJson(data)));
+        }
+        return result;
+    }
+
+    private static string ToJson(MapData map)
+    {
         var sb = new StringBuilder();
         sb.Append("{\n");
         sb.Append($"  \"formatVersion\": {FormatVersion},\n");
-        sb.Append($"  \"mapKey\": \"{mapKey}\",\n");
+        sb.Append($"  \"mapKey\": \"{map.MapKey}\",\n");
 
         sb.Append("  \"zones\": [");
         for (int i = 0; i < map.Zones.Count; i++)
         {
             var zone = map.Zones[i];
-            var grid = zone != null ? zone.GridMapData : null;
-            if (grid == null)
-            {
-                Debug.LogError($"[BattleMapExporter] {mapKey}: 구역 {i}에 GridMapData가 없습니다.", map);
-                return false;
-            }
-
             sb.Append(i == 0 ? "\n" : ",\n");
             sb.Append("    {\n");
             sb.Append($"      \"slot\": {zone.Slot},\n");
-            sb.Append($"      \"center\": {Vec(grid.CenterPosition)},\n");
-            sb.Append($"      \"width\": {grid.Width},\n");
-            sb.Append($"      \"height\": {grid.Height},\n");
+            sb.Append($"      \"center\": {Vec(zone.Center)},\n");
+            sb.Append($"      \"width\": {zone.Width},\n");
+            sb.Append($"      \"height\": {zone.Height},\n");
             sb.Append("      \"rows\": [");
-            for (int y = 0; y < grid.Height; y++)
+            for (int y = 0; y < zone.Height; y++)
             {
-                var row = new StringBuilder(grid.Width);
-                for (int x = 0; x < grid.Width; x++)
-                    row.Append((int)grid.GetCellState(x, y));
+                var row = new StringBuilder(zone.Width);
+                for (int x = 0; x < zone.Width; x++)
+                    row.Append((int)zone.GetCell(x, y));
 
                 sb.Append(y == 0 ? "" : ", ").Append('"').Append(row).Append('"');
             }
@@ -87,62 +93,19 @@ public static class BattleMapExporter
         for (int i = 0; i < map.Paths.Count; i++)
         {
             var path = map.Paths[i];
-            var container = path != null ? path.Spline : null;
-            if (container == null || container.Splines.Count != 1)
-            {
-                Debug.LogError($"[BattleMapExporter] {mapKey}: 경로 {i}의 스플라인은 정확히 1개여야 합니다.", map);
-                return false;
-            }
-
             sb.Append(i == 0 ? "\n" : ",\n");
             sb.Append($"    {{ \"entrance\": {path.Entrance}, \"points\": [");
-            AppendSamples(sb, container);
+            for (int p = 0; p < path.Points.Count; p++)
+                sb.Append(p == 0 ? "" : ", ").Append(Vec(path.Points[p]));
             sb.Append("] }");
         }
         sb.Append("\n  ]\n}\n");
 
-        json = sb.ToString();
-        return true;
+        return sb.ToString();
     }
 
-    // 스플라인 로컬 길이와 월드 길이가 다를 수 있어(스케일) 월드 간격을 로컬 거리로 바꿔 샘플링한다
-    private static void AppendSamples(StringBuilder sb, SplineContainer container)
+    private static string Vec(MapPoint p)
     {
-        var spline = container.Splines[0];
-        float worldLength = container.CalculateLength(0);
-        float localLength = spline.GetLength();
-        float localPerWorld = worldLength > 0f ? localLength / worldLength : 1f;
-
-        int steps = Mathf.FloorToInt(worldLength / SampleStep);
-        bool first = true;
-        for (int i = 0; i <= steps; i++)
-        {
-            float t = spline.ConvertIndexUnit(i * SampleStep * localPerWorld, PathIndexUnit.Distance, PathIndexUnit.Normalized);
-            if (i > 0 && t >= 1f)
-                break;
-
-            AppendPoint(sb, container.EvaluatePosition(0, i == 0 ? 0f : t), ref first);
-        }
-
-        AppendPoint(sb, container.EvaluatePosition(0, 1f), ref first);
-    }
-
-    private static void AppendPoint(StringBuilder sb, Vector3 position, ref bool first)
-    {
-        sb.Append(first ? "" : ", ").Append(Vec(position));
-        first = false;
-    }
-
-    private static string Vec(Vector3 v)
-    {
-        return $"[{Num(v.x)}, {Num(v.y)}, {Num(v.z)}]";
-    }
-
-    private static string Num(float value)
-    {
-        double rounded = System.Math.Round(value, 4);
-        if (rounded == 0d)
-            rounded = 0d;
-        return rounded.ToString("0.####", CultureInfo.InvariantCulture);
+        return $"[{BattleMapBuilder.Format(p.X)}, {BattleMapBuilder.Format(p.Y)}, {BattleMapBuilder.Format(p.Z)}]";
     }
 }

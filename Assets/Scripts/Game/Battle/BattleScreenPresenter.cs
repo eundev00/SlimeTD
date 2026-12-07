@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using MessagePipe;
+using UnityEngine;
+
+// 전투 결과를 화면에 반영한다. 결과가 서버(협동)에서 왔는지 로컬 코어(싱글)에서 왔는지 모른다
+public class BattleScreenPresenter : IDisposable
+{
+    private readonly IGameplayService _gameplayService;
+    private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
+    private readonly Dictionary<int, SlimeDataBase> _slimeData = new Dictionary<int, SlimeDataBase>();
+    private readonly Dictionary<int, EventSlimeBehaviour> _slimes = new Dictionary<int, EventSlimeBehaviour>();
+    // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
+    private readonly Dictionary<BaseSlime, EventSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, EventSlimeBehaviour>();
+
+    private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
+    private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
+    private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
+    private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
+
+    private WaveSpawner _spawner;
+    private Zone _myZone;
+    private StageData _stage;
+    private IBattleClock _clock;
+    private int _mySlot;
+    private bool _finished;
+
+    public BattleScreenPresenter(IGameplayService gameplayService, IPublisher<GameProgressEvent> gameProgressPublisher)
+    {
+        _gameplayService = gameplayService;
+        _gameProgressPublisher = gameProgressPublisher;
+    }
+
+    public void Begin(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map, IBattleClock clock, int mySlot, IEnumerable<int> teammateSlots)
+    {
+        _stage = stage;
+        _spawner = spawner;
+        _myZone = myZone;
+        _clock = clock;
+        _mySlot = mySlot;
+        _finished = false;
+        CollectSlimeData(stage);
+        CreateTeammateBoards(map, teammateSlots);
+    }
+
+    private void CollectSlimeData(StageData stage)
+    {
+        _slimeData.Clear();
+        for (int wave = 1; wave <= stage.FinalWave; wave++)
+        {
+            foreach (var group in stage.GetWave(wave).Groups)
+            {
+                if (group.Slime != null)
+                    _slimeData[group.Slime.SlimeId] = group.Slime;
+            }
+        }
+    }
+
+    private void CreateTeammateBoards(GameMap map, IEnumerable<int> teammateSlots)
+    {
+        foreach (int slot in teammateSlots)
+        {
+            var board = _myZone.CreateViewOnlyPlacer(map.GetZone(slot));
+            if (board == null)
+            {
+                Debug.Log($"[BattleScreenPresenter] 맵에 팀원 구역(slot {slot})이 없습니다.", map);
+                continue;
+            }
+
+            _teammateBoards[slot] = board;
+        }
+    }
+
+    public void StartWave(int wave, int slimeCount)
+    {
+        _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveStarted, wave, slimeCount, wave == _stage.FinalWave));
+    }
+
+    public void SpawnSlime(int slimeId, int slimeDataId, int health, int pathIndex, int tick)
+    {
+        if (!_slimeData.TryGetValue(slimeDataId, out var data))
+        {
+            Debug.Log($"[BattleScreenPresenter] 스테이지에 없는 슬라임입니다: {slimeDataId}");
+            return;
+        }
+
+        var slime = _spawner.SpawnSlime(data, health, pathIndex);
+        if (slime == null)
+            return;
+
+        if (!_behaviours.TryGetValue(slime, out var behaviour))
+        {
+            behaviour = new EventSlimeBehaviour(slime, _clock);
+            _behaviours.Add(slime, behaviour);
+        }
+
+        behaviour.Reset(tick);
+        slime.Begin(behaviour);
+        _slimes[slimeId] = behaviour;
+    }
+
+    public void SlimeArrived(int slimeId, int life)
+    {
+        if (_slimes.TryGetValue(slimeId, out var slime))
+        {
+            _slimes.Remove(slimeId);
+            slime.Remove();
+        }
+        _gameplayService.SetLife(life);
+    }
+
+    public void MoveSlime(int slimeId, int tick, float distance, float speedRatio, int stunEndTick)
+    {
+        if (_slimes.TryGetValue(slimeId, out var slime))
+            slime.ApplyMove(tick, distance, speedRatio, stunEndTick);
+    }
+
+    public void DamageSlime(int slimeId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
+    {
+        // 관통 투사체는 맞혀도 계속 날고 EndProjectile에서 사라진다
+        if (projectileId != 0 && !_piercingProjectiles.Contains(projectileId))
+            EndProjectile(projectileId);
+
+        if (!_slimes.TryGetValue(slimeId, out var slime))
+            return;
+
+        if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null
+            && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var hitVfx))
+            slime.Slime.Vfx.PlayHit(skill, hitVfx);
+
+        if (health <= 0)
+            _slimes.Remove(slimeId);
+        slime.ApplyDamage(damage, critical, health);
+    }
+
+    public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell)
+    {
+        if (_gameplayService.Catalog == null || !_gameplayService.Catalog.TryGetById(towerId, out var towerData))
+        {
+            Debug.Log($"[BattleScreenPresenter] 카탈로그에 없는 헌터입니다: {towerId}");
+            return;
+        }
+
+        BaseTower tower = null;
+        bool placed = slot == _mySlot
+            ? _myZone.PlaceHunter(towerData, cell, level, out tower)
+            : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(towerData, cell, level, out tower);
+
+        if (placed)
+            _hunters[hunterId] = (slot, cell, tower);
+    }
+
+    public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);
+
+    public bool TryGetHunterTower(int hunterId, out BaseTower tower)
+    {
+        tower = _hunters.TryGetValue(hunterId, out var hunter) ? hunter.Tower : null;
+        return tower != null;
+    }
+
+    public bool TryGetSlime(int slimeId, out BaseSlime slime)
+    {
+        slime = _slimes.TryGetValue(slimeId, out var behaviour) ? behaviour.Slime : null;
+        return slime != null;
+    }
+
+    public void RemoveHunter(int hunterId)
+    {
+        if (!_hunters.TryGetValue(hunterId, out var hunter))
+            return;
+
+        _hunters.Remove(hunterId);
+        if (hunter.Slot == _mySlot)
+            _myZone.RemoveHunter(hunter.Cell);
+        else if (_teammateBoards.TryGetValue(hunter.Slot, out var board))
+            board.Remove(hunter.Cell);
+    }
+
+    public void HunterAttack(int hunterId, int slimeId, int hitTick, int skillId)
+    {
+        if (_hunters.TryGetValue(hunterId, out var attacker))
+            attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
+    }
+
+    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing)
+    {
+        if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
+            return;
+
+        // 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
+        float? height = _slimes.TryGetValue(slimeId, out var target) ? target.Slime.BodyCenter.y : null;
+        var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing);
+        if (projectile == null)
+            return;
+
+        _projectiles[projectileId] = projectile;
+        if (piercing)
+            _piercingProjectiles.Add(projectileId);
+    }
+
+    public void EndProjectile(int projectileId)
+    {
+        _piercingProjectiles.Remove(projectileId);
+        if (!_projectiles.TryGetValue(projectileId, out var projectile))
+            return;
+
+        _projectiles.Remove(projectileId);
+        if (projectile != null && projectile.BattleId == projectileId)
+            projectile.Release();
+    }
+
+    public void SetGold(int slot, int gold, int summonCost, int jelly)
+    {
+        if (slot != _mySlot)
+            return;
+
+        _gameplayService.SetGold(gold, summonCost);
+        _gameplayService.SetJelly(jelly);
+    }
+
+    public void Finish(bool victory, int reachedWave)
+    {
+        if (_finished)
+            return;
+
+        _finished = true;
+        _gameplayService.ReportReachedWave(reachedWave);
+        _gameProgressPublisher.Publish(victory
+            ? new GameProgressEvent(GameProgressType.StageCleared, reachedWave)
+            : new GameProgressEvent(GameProgressType.GameOver));
+    }
+
+    public void Dispose()
+    {
+        _slimes.Clear();
+        _behaviours.Clear();
+        _hunters.Clear();
+        _projectiles.Clear();
+        _piercingProjectiles.Clear();
+
+        foreach (var board in _teammateBoards.Values)
+            board.Dispose();
+        _teammateBoards.Clear();
+    }
+}

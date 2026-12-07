@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 680165699924061034}
   - component: {fileID: 8113993091855852011}
   - component: {fileID: 3552660595142011349}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Slime_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,7 +125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8545729162567274237}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: center
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,6 +148,37 @@ Transform:
   - {fileID: 822099406426809203}
   m_Father: {fileID: 5645138852216188246}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2259991758807015155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3384963178783738613}
+  m_Layer: 0
+  m_Name: VfxTop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3384963178783738613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2259991758807015155}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6690842, z: -0.05812919}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7385034156950563216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2615344337420566995
 GameObject:
   m_ObjectHideFlags: 0
@@ -159,7 +190,7 @@ GameObject:
   - component: {fileID: 2088057710811316931}
   - component: {fileID: 4132043665068717296}
   - component: {fileID: 5565167224121393741}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Slime_Face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +305,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 822099406426809203}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -305,10 +336,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7385034156950563216}
-  - component: {fileID: 5028046557049172747}
   - component: {fileID: 1006846176720098267}
   - component: {fileID: 9215837291409383890}
-  m_Layer: 9
+  - component: {fileID: 7418132030213935400}
+  m_Layer: 0
   m_Name: Boss_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,31 +361,11 @@ Transform:
   m_Children:
   - {fileID: 7724224282956611632}
   - {fileID: 8381064368676710082}
+  - {fileID: 3384963178783738613}
+  - {fileID: 6994372936399673045}
+  - {fileID: 5559038116908519225}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5028046557049172747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4941929678292297010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29a074d529cf945029ef7cf40540c9df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineAnimate
-  m_Target: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_LoopMode: 1
-  m_Method: 1
-  m_Duration: 1
-  m_MaxSpeed: 10
-  m_EasingMode: 0
-  m_AlignmentMode: 1
-  m_ObjectForwardAxis: 2
-  m_ObjectUpAxis: 1
-  m_StartOffset: 0
 --- !u!114 &1006846176720098267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,12 +378,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cafa8867af1f4772806c795bd687a41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseSlime
-  _depthBucketRenderers:
-  - {fileID: 8113993091855852011}
-  - {fileID: 4132043665068717296}
   _damageTextAnchor: {fileID: 7724224282956611632}
-  _deathVfx: {fileID: 187952, guid: 074112fabd878e149b43553a8e625993, type: 3}
-  _stunVfx: {fileID: 109542, guid: 824536e9998293848ab1cfbe44114bd1, type: 3}
+  _vfx: {fileID: 7418132030213935400}
   _bodyCollider: {fileID: 3552660595142011349}
 --- !u!114 &9215837291409383890
 MonoBehaviour:
@@ -388,6 +395,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlimeAnimation
   _animator: {fileID: 3786998700065698170}
   _faceAnimator: {fileID: 5565167224121393741}
+--- !u!114 &7418132030213935400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941929678292297010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6784f87a325df114c8e5f104e50b6d51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeVfx
+  _top: {fileID: 3384963178783738613}
+  _center: {fileID: 6994372936399673045}
+  _bottom: {fileID: 5559038116908519225}
+  _deathVfx: {fileID: 187952, guid: 074112fabd878e149b43553a8e625993, type: 3}
 --- !u!1 &5424309055250506194
 GameObject:
   m_ObjectHideFlags: 0
@@ -397,7 +420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5645138852216188246}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -420,6 +443,68 @@ Transform:
   - {fileID: 8545729162567274237}
   m_Father: {fileID: 8381064368676710082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6795989516990074442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6994372936399673045}
+  m_Layer: 0
+  m_Name: VfxCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6994372936399673045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6795989516990074442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.2734766, z: -0.05812919}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7385034156950563216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7176818789488834061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5559038116908519225}
+  m_Layer: 0
+  m_Name: VfxBottom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5559038116908519225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7176818789488834061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7385034156950563216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8513430276613308434
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,7 +514,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7724224282956611632}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DamageAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461,7 +546,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8381064368676710082}
   - component: {fileID: 3786998700065698170}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Cute_Slime_A_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

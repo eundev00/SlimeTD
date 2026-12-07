@@ -1,4 +1,4 @@
-﻿using Services.PoolService;
+using Services.PoolService;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -6,7 +6,8 @@ using VContainer.Unity;
 public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
-    [SerializeField] private string _stageKey = DataKeys.Stage_SingleNormal;
+    [SerializeField] private RectTransform _overlayRoot;
+    [SerializeField] private string _stageKey = DataKeys.Stage_SingleForest01;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -22,6 +23,10 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SlimeDrawOrderService>(Lifetime.Scoped).As<ISlimeDrawOrderService>();
         builder.RegisterInstance(new GameSceneSettings(_stageKey));
         builder.RegisterEntryPoint<GameInitiator>();
+        builder.Register<BattleScreenPresenter>(Lifetime.Singleton);
+        builder.Register<CoopBattleEventSource>(Lifetime.Singleton);
+        builder.Register<BattleDataService>(Lifetime.Singleton).As<IBattleDataService>();
+        builder.Register<LocalBattleEventSource>(Lifetime.Singleton);
 
         builder.RegisterComponentInHierarchy<Zone>();
         builder.RegisterComponentInHierarchy<WaveSpawner>();
@@ -34,10 +39,22 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterInstance(_popupRoot);
         builder.RegisterEntryPoint<PopupService>();
+        builder.Register<GameToastService>(Lifetime.Singleton).As<IGameToastService>().WithParameter(_overlayRoot);
 
         builder.RegisterComponentInHierarchy<TowerActionView>();
         builder.RegisterEntryPoint<TowerActionPresenter>();
 
         builder.RegisterComponentInHierarchy<DamageTextSpawner>();
+        builder.RegisterComponentInHierarchy<HunterGainFloatSpawner>();
+        builder.RegisterComponentInHierarchy<BossWarningView>();
+        builder.RegisterEntryPoint<GameToastPresenter>();
+
+        // 치트 화면이 있는 씬만 (싱글·협동·헌터 테스트)
+        var cheatView = FindFirstObjectByType<CheatView>(FindObjectsInactive.Include);
+        if (cheatView != null)
+        {
+            builder.RegisterComponent(cheatView);
+            builder.RegisterEntryPoint<CheatPresenter>();
+        }
     }
 }

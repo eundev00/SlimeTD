@@ -1,11 +1,10 @@
-﻿using MessagePipe;
-using UniRx;
+using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using VContainer;
 
 public class Zone : MonoBehaviour
 {
-    [NotNull][SerializeField] private TowerSpawner _towerSpawner;
     [NotNull][SerializeField] private TowerInputHandler _towerInputHandler;
     [NotNull][SerializeField] private Transform _spawnRoot;
 
@@ -13,14 +12,18 @@ public class Zone : MonoBehaviour
     private IGroundHeightSampler _groundHeightSampler;
     private IGameplayService _gameplayService;
     private IAccountService _accountService;
-    private ISingleBattleService _singleBattleService;
-    private ISubscriber<TowerSpawnRequestedEvent> _spawnRequestedSubscriber;
+    private ITowerPrefabProvider _prefabProvider;
+    private IGameToastService _toastService;
 
     private TowerCells _towerCells;
+    private TowerPlacer _placer;
     private TowerMergeFinder _mergeFinder;
-    private CompositeDisposable _disposables;
+    private IBattleClock _clock;
+    private IBattleInput _input;
+    private Action<Vector2Int> _emptyCellOverride;
 
     public TowerInputHandler InputHandler => _towerInputHandler;
+    public IBattleInput BattleInput => _input;
 
     [Inject]
     public void Construct(
@@ -28,18 +31,19 @@ public class Zone : MonoBehaviour
         IGroundHeightSampler groundHeightSampler,
         IGameplayService gameplayService,
         IAccountService accountService,
-        ISubscriber<TowerSpawnRequestedEvent> spawnRequestedSubscriber,
-        ISingleBattleService singleBattleService)
+        ITowerPrefabProvider prefabProvider,
+        IGameToastService toastService)
     {
-        _singleBattleService = singleBattleService;
+        _toastService = toastService;
+        _prefabProvider = prefabProvider;
         _resolver = resolver;
         _groundHeightSampler = groundHeightSampler;
         _gameplayService = gameplayService;
         _accountService = accountService;
-        _spawnRequestedSubscriber = spawnRequestedSubscriber;
     }
 
-    public void Initialize(MapZone mapZone)
+    // 소환·합성·판매는 input에 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceHunter, RemoveHunter)로 한다
+    public void Initialize(MapZone mapZone, IBattleClock clock, IBattleInput input)
     {
         if (mapZone == null || mapZone.GridMapData == null)
         {
@@ -47,14 +51,13 @@ public class Zone : MonoBehaviour
             return;
         }
 
+        _clock = clock;
+        _input = input;
         _towerCells = new TowerCells(mapZone.GridMapData);
         _mergeFinder = new TowerMergeFinder(_towerCells, _gameplayService?.Catalog, data => _accountService == null || _accountService.IsAvailable(data.Id));
 
-        if (_towerSpawner != null)
-        {
-            _resolver.Inject(_towerSpawner);
-            _towerSpawner.Initialize(_towerCells, _spawnRoot);
-        }
+        _placer?.Dispose();
+        _placer = CreatePlacer(_towerCells);
 
         if (_towerInputHandler != null)
         {
@@ -62,36 +65,66 @@ public class Zone : MonoBehaviour
             _towerInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
             _towerInputHandler.EmptyCellTapped += OnEmptyCellTapped;
         }
+    }
 
-        _disposables?.Dispose();
-        _disposables = new CompositeDisposable();
-        _spawnRequestedSubscriber.Subscribe(e => OnTowerSpawnRequested(e.TowerData)).AddTo(_disposables);
+    // 팀원 구역처럼 입력 없이 그리기만 하는 칸들. 부르는 쪽이 Dispose한다
+    public TowerPlacer CreateViewOnlyPlacer(MapZone mapZone)
+    {
+        if (mapZone == null || mapZone.GridMapData == null)
+            return null;
+
+        return CreatePlacer(new TowerCells(mapZone.GridMapData));
+    }
+
+    private TowerPlacer CreatePlacer(TowerCells cells)
+    {
+        return new TowerPlacer(_resolver, _groundHeightSampler, _prefabProvider, cells, _spawnRoot, _clock);
+    }
+
+    public bool PlaceHunter(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
+    {
+        tower = null;
+        return _placer != null && _placer.TryPlace(towerData, cell, level, out tower);
+    }
+
+    public void RemoveHunter(Vector2Int cell)
+    {
+        _placer?.Remove(cell);
     }
 
     // MessagePipe 브로커는 ProjectLifetimeScope 소속이라 씬을 넘어 산다. 여기서 안 끊으면 죽은 Zone이 계속 받는다.
     private void OnDestroy()
     {
-        _disposables?.Dispose();
-        _disposables = null;
+        _placer?.Dispose();
+        _placer = null;
 
         if (_towerInputHandler != null)
             _towerInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
     }
 
-    private void OnTowerSpawnRequested(TowerData towerData)
+    // 치트 화면처럼 빈 칸 탭을 잠시 가로챌 때 쓴다. null이면 일반 소환
+    public void SetEmptyCellOverride(Action<Vector2Int> handler)
     {
-        if (_towerSpawner == null)
-            return;
-
-        _towerSpawner.TrySpawn(towerData);
+        _emptyCellOverride = handler;
     }
 
     private void OnEmptyCellTapped(Vector2Int cell)
     {
-        if (_towerSpawner == null)
+        if (_emptyCellOverride != null)
+        {
+            _emptyCellOverride(cell);
             return;
+        }
 
-        _towerSpawner.TrySpawn(null, cell);
+        if (_input != null)
+            RequestSummonAsync(cell).Forget();
+    }
+
+    private async UniTaskVoid RequestSummonAsync(Vector2Int cell)
+    {
+        var result = await _input.SummonAsync(cell);
+        if (result == SlimeTD.Protocol.ResultCode.NotEnoughGold)
+            _toastService.Show(GameToastMessages.NotEnoughGold);
     }
 
     public bool TryGetCellCenter(Vector3 worldPosition, out Vector3 cellCenter)
@@ -122,25 +155,40 @@ public class Zone : MonoBehaviour
         return _mergeFinder.TryFindMergePartner(source, out _, out _, out _);
     }
 
+    // 보상과 헌터 제거는 전투 이벤트로 받는다
+    public bool CanSell(ITowerInteractionHandler source)
+    {
+        return _input != null && _input.SellEnabled && source is BaseTower tower && tower != null && tower.Data != null && tower.Data.SellItemId != 0;
+    }
+
+    public bool TrySell(ITowerInteractionHandler source)
+    {
+        if (!CanSell(source))
+        {
+            Debug.Log("[Zone] 판매 불가: 판매할 수 없는 전투이거나 판매 보상이 없는 헌터입니다.");
+            return false;
+        }
+
+        if (!_towerCells.TryFindCell(source, out var cell))
+        {
+            Debug.Log("[Zone] 판매 불가: 헌터가 있는 칸을 찾지 못했습니다.");
+            return false;
+        }
+
+        _input.SellAsync(cell).Forget();
+        return true;
+    }
+
     public bool TryMerge(ITowerInteractionHandler source)
     {
-        if (_mergeFinder == null || _towerSpawner == null)
+        if (_input == null || _mergeFinder == null)
             return false;
 
-        if (source is not BaseTower sourceTower || sourceTower == null)
+        if (!_mergeFinder.TryFindMergePartner(source, out var sourceCell, out _, out _))
             return false;
 
-        if (!_mergeFinder.TryFindMergePartner(source, out var sourceCell, out var partnerCell, out var partner))
-            return false;
-
-        // 서버 검증: 합성이 실제로 일어날 때만 시드 목록에서 뽑고, 실패하면 되돌린다
-        var random = _singleBattleService.MergeRandom;
-        ulong savedRandom = random != null ? random.Save() : 0;
-        if (_mergeFinder.TryResolveMergeResult(sourceTower.Data, out var resultData, random)
-            && _towerSpawner.TryMerge(resultData, sourceCell, source, partnerCell, partner))
-            return true;
-
-        random?.Restore(savedRandom);
-        return false;
+        // 짝과 결과는 전투 코어가 다시 정한다
+        _input.MergeAsync(sourceCell).Forget();
+        return true;
     }
 }

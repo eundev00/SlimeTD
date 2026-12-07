@@ -1,11 +1,14 @@
 ﻿using System;
 using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
+using UniRx;
 using UnityEngine;
 using VContainer.Unity;
 
 public class BattlePresenter : IStartable, IDisposable
 {
+    private const int TenCardPack = 10;
+
     private readonly BattleView _view;
     private readonly ISceneLoader _sceneLoader;
     private readonly IPopupService _popupService;
@@ -13,12 +16,18 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly IAccountService _accountService;
     private readonly IResourceLoadService _resourceLoadService;
     private readonly StageData _stage;
+    private readonly ICoopBattleService _coopBattleService;
+    private readonly IHunterCardGachaService _gachaService;
+    private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private int _energyCost;
+    private bool _disposed;
 
     public BattlePresenter(BattleView view, ISceneLoader sceneLoader, IPopupService popupService, ISingleBattleService singleBattleService,
-        IAccountService accountService, IResourceLoadService resourceLoadService, StageData stage)
+        IAccountService accountService, IResourceLoadService resourceLoadService, StageData stage, ICoopBattleService coopBattleService, IHunterCardGachaService gachaService)
     {
+        _gachaService = gachaService;
+        _coopBattleService = coopBattleService;
         _view = view;
         _sceneLoader = sceneLoader;
         _popupService = popupService;
@@ -33,12 +42,15 @@ public class BattlePresenter : IStartable, IDisposable
         _view.StartClicked += HandleStartClicked;
         _view.DevTestClicked += HandleDevTestClicked;
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
-        _view.SetHunterCardGachaNotice(false);
         LoadEnergyCostAsync().Forget();
+        BindHunterCardGachaLightAsync().Forget();
     }
 
     public void Dispose()
     {
+        _disposed = true;
+        _disposables.Dispose();
+
         if (_view == null)
             return;
 
@@ -55,6 +67,34 @@ public class BattlePresenter : IStartable, IDisposable
 
         _energyCost = config.EnergyCostPerBattle;
         _view.SetEnergyCost(_energyCost);
+    }
+
+    // 10장 팩을 열 수 있는 티켓이 있으면 버튼 빛을 돌린다
+    private async UniTaskVoid BindHunterCardGachaLightAsync()
+    {
+        var config = await _gachaService.GetConfigAsync();
+        if (_disposed || config == null)
+            return;
+
+        int price = -1;
+        foreach (var pack in config.Packs)
+        {
+            if (pack.CardCount == TenCardPack)
+            {
+                price = pack.Price;
+                break;
+            }
+        }
+
+        if (price < 0)
+        {
+            Debug.Log($"[BattlePresenter] 뽑기 설정에 {TenCardPack}장 팩이 없습니다");
+            return;
+        }
+
+        _accountService.PackTicket
+            .Subscribe(tickets => _view.SetHunterCardGachaLightSpinning(tickets >= price))
+            .AddTo(_disposables);
     }
 
     private void HandleHunterCardGachaClicked()
@@ -98,9 +138,40 @@ public class BattlePresenter : IStartable, IDisposable
         Debug.Log($"[BattlePresenter] 에너지가 부족합니다: {_accountService.Energy.Value}/{_energyCost}");
     }
 
+    // TODO: 협동 M1 확인용. 상대 매칭 화면이 생기기 전까지 서버 봇과 바로 시작한다
     private void HandleDevTestClicked()
     {
+        if (_accountService.Energy.Value < _energyCost)
+        {
+            ShowNotEnoughEnergy();
+            return;
+        }
+
+        StartCoopWithBotAsync().Forget();
+    }
+
+    private async UniTaskVoid StartCoopWithBotAsync()
+    {
         _view.SetStartInteractable(false);
+
+        var coopStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_CoopNormal);
+        if (coopStage == null)
+        {
+            _view.SetStartInteractable(true);
+            return;
+        }
+
+        var result = await _coopBattleService.MatchAsync(coopStage.StageId, true);
+        if (result != ResultCode.Ok || !await _coopBattleService.WaitStartAsync())
+        {
+            if (result == ResultCode.NotEnoughEnergy)
+                ShowNotEnoughEnergy();
+
+            // TODO: 실패 안내 UI
+            _view.SetStartInteractable(true);
+            return;
+        }
+
         _sceneLoader.TransitionAsync(SceneNames.Lobby, SceneNames.MultiGame).Forget();
     }
 }

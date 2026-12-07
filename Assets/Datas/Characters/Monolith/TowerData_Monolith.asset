@@ -19,14 +19,18 @@ MonoBehaviour:
   _towerName: "\uBAA8\uB178\uB9AC\uC2A4"
   _attackType: 1
   _attackRange: 2.5
-  _baseAttack: 1000
+  _baseAttack: 1
   _attackGrowthRate: 5
-  _attackCooldown: 1.2
+  _attackInterval: 2
   _critChance: 10
   _critBonus: 100
+  _sellItemId: 1000003
+  _sellAmount: 3
   _projectileSpeed: 5
-  _projectileHitRadius: 0.15
+  _projectileHitRadius: 0.1
   _projectileLifetime: 3
+  _attackHitDelay: 0.27
+  _attackDuration: 0.7
   _unlockDiamondPrice: 100
   _levelUpCost:
     _cards: 020000000400000006000000080000000a000000180000002600000034000000420000005000000069000000820000009b000000b4000000

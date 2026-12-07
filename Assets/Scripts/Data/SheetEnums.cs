@@ -4,7 +4,7 @@ public enum GameMode
 {
     None = 0,
     Single = 1,
-    Multi = 2,
+    Coop = 2,
 }
 
 public enum Difficulty
@@ -69,6 +69,7 @@ public enum SkillEffectType
     DamageMultiplier = 8,
     Splash = 9,
     Stun = 10,
+    Cross = 11,
 }
 
 public enum VfxAnchor
@@ -77,6 +78,13 @@ public enum VfxAnchor
     Center = 1,
     Head = 2,
     Front = 3,
+}
+
+public enum SlimeVfxAnchor
+{
+    Top = 0,
+    Center = 1,
+    Bottom = 2,
 }
 
 public enum TowerAttackType

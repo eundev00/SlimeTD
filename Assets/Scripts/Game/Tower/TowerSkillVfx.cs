@@ -6,8 +6,10 @@ using UnityEngine;
 public class TowerSkillVfx
 {
     private readonly Dictionary<int, ParticleSystem> _effects = new Dictionary<int, ParticleSystem>();
+    private readonly Dictionary<int, GameObject> _hitPrefabs = new Dictionary<int, GameObject>();
 
     // 타워가 스폰될 때 활성 스킬의 연출만 로드해 앵커 밑에 꺼 둔다. 같은 키는 ResourceLoadService가 캐시한다.
+    // 피격 연출은 맞은 슬라임이 띄우므로 프리팹만 들고 있는다.
     public async UniTaskVoid LoadAsync(
         IReadOnlyList<TowerSkillData> skills,
         IResourceLoadService loader,
@@ -18,13 +20,28 @@ public class TowerSkillVfx
         var pending = new List<TowerSkillData>();
         for (int i = 0; i < skills.Count; i++)
         {
-            if (skills[i] != null && skills[i].HasVfx)
+            if (skills[i] != null && (skills[i].HasVfx || skills[i].HasHitVfx))
                 pending.Add(skills[i]);
         }
 
         for (int i = 0; i < pending.Count; i++)
         {
             var skill = pending[i];
+            if (skill.HasHitVfx)
+            {
+                var hitPrefab = await loader.LoadAsync<GameObject>(skill.HitVfxKey);
+                if (token.IsCancellationRequested || fallback == null)
+                    return;
+
+                if (hitPrefab != null)
+                    _hitPrefabs[skill.Id] = hitPrefab;
+                else
+                    Debug.Log($"[TowerSkillVfx] 피격 연출 프리팹을 로드하지 못했습니다. 스킬: {skill.Id}, 키: {skill.HitVfxKey}");
+            }
+
+            if (!skill.HasVfx)
+                continue;
+
             var prefab = await loader.LoadAsync<GameObject>(skill.VfxKey);
             if (token.IsCancellationRequested || fallback == null)
                 return;
@@ -62,5 +79,10 @@ public class TowerSkillVfx
             effect.Clear(true);
             effect.Play(true);
         }
+    }
+
+    public bool TryGetHitPrefab(int skillId, out GameObject prefab)
+    {
+        return _hitPrefabs.TryGetValue(skillId, out prefab) && prefab != null;
     }
 }
