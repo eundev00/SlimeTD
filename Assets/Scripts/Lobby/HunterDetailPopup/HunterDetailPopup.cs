@@ -112,11 +112,11 @@ public class HunterDetailPopup : PopupBase
         _towerId.Value = 0;
     }
 
-    public void SetHunterInfo(string name, int gradeId)
+    public void SetHunterInfo(string name, int gradeId, string gradeName)
     {
         _nameText.text = name;
-        _gradeBadge.Show(gradeId);
-        _gradeTagText.text = _gradeBadge.Label;
+        _gradeBadge.Show(gradeId, gradeName);
+        _gradeTagText.text = gradeName;
 
         if (_gradeStyle.TryGetColors(gradeId, out var colors))
             _decoLine.color = colors.Fill;
@@ -174,9 +174,9 @@ public class HunterDetailPopup : PopupBase
         _speedValueText.text = attackSpeed;
     }
 
-    public void SetSkills(SkillCatalog catalog, SpriteAtlas atlas, int towerId, int level)
+    public void SetSkills(ITableService tables, SpriteAtlas atlas, int towerId, int level)
     {
-        _skillSlots.Show(catalog, atlas, towerId, level);
+        _skillSlots.Show(tables, atlas, towerId, level);
     }
 
     public void ShowBuy(string costText, bool enabled)

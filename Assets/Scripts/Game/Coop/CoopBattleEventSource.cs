@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Services.UpdateService;
@@ -34,7 +34,7 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
         _clock = new CoopBattleClock(coopBattleService);
     }
 
-    public void Begin(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map)
+    public void Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map)
     {
         _battleId = _coopBattleService.BattleId;
 
@@ -45,7 +45,7 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 teammateSlots.Add(player.Slot);
         }
 
-        _screen.Begin(stage, spawner, myZone, map, _clock, _coopBattleService.MySlot, teammateSlots);
+        _screen.Begin(waves, spawner, myZone, map, _clock, _coopBattleService.MySlot, teammateSlots);
 
         _running = true;
         _updateService.RegisterUpdatable(this);

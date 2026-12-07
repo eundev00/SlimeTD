@@ -164,7 +164,7 @@ public class HunterCardPresenter : IStartable, IDisposable
         _accountService.TryGetLevelUpCost(hunter.TowerId, out int neededCards, out _);
 
         entry.Card.Set(
-            hunter.Data.TowerName,
+            hunter.Data.Name,
             _thumbnails.GetSprite(hunter.Data.ThumbnailName),
             hunter.Data.GradeId,
             hunter.Unlocked.Value,

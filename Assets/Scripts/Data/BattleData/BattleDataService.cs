@@ -1,40 +1,24 @@
-using System.IO;
-using Cysharp.Threading.Tasks;
-using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
+using SlimeTD.Battle.Hunters;
 
-// 전투 시트는 Addressables 폴더 Assets/BattleData에 있다 (데이터 저장소에서 SlimeTD > Data > Sync Battle Data로 복사, 커밋하지 않음).
-// 동기화마다 다시 복사되는 파일이라 키 표(ResourceKeys)에 넣지 않고 경로 주소로 바로 읽는다
+// 전투 코어 데이터는 테이블에서 만든다. 헌터 규칙은 한 번 만들고, 스테이지는 그 스테이지 웨이브로 만든다
 public class BattleDataService : IBattleDataService
 {
-    public const string Root = "Assets/BattleData";
+    private readonly ITableService _tableService;
 
-    public BattleData Data { get; private set; }
+    private HunterRulesData _hunterRules;
 
-    public async UniTask<BattleData> LoadAsync()
+    public BattleDataService(ITableService tableService)
     {
-        if (Data != null)
-            return Data;
-
-        Data = await BattleDataLoader.LoadAsync(sheet => ReadAsync($"{Root}/Sheets/{sheet}.csv"));
-        return Data;
+        _tableService = tableService;
     }
 
-    private static async UniTask<string> ReadAsync(string address)
+    public HunterRulesData GetHunterRules()
     {
-        var handle = Addressables.LoadAssetAsync<TextAsset>(address);
-        try
-        {
-            var asset = await handle;
-            if (handle.Status != AsyncOperationStatus.Succeeded || asset == null)
-                throw new InvalidDataException($"[BattleDataService] 전투 데이터 파일이 없습니다: {address} (SlimeTD > Data > Sync Battle Data)");
+        return _hunterRules ??= BattleDataLoader.BuildHunterRules(_tableService);
+    }
 
-            return asset.text;
-        }
-        finally
-        {
-            Addressables.Release(handle);
-        }
+    public SlimeTD.Battle.StageData BuildStage(StageWaves waves)
+    {
+        return BattleDataLoader.BuildStage(_tableService, waves);
     }
 }

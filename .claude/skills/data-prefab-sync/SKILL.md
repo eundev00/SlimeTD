@@ -55,7 +55,7 @@ description: 기획 데이터(SlimeTD-Data 시트)가 이름으로 참조하는 
 
 ### 4. 클라 데이터
 
-`sheets-to-so` 스킬로 바뀐 시트를 반영한다. 키 이름만 바뀐 경우 해당 에셋의 값만 고치면 된다 (예: `SkillCatalog.asset`의 `_vfxKey`).
+`tables-to-json` 스킬로 바뀐 데이터를 `Assets/TableDatas`에 반영한다.
 
 ### 5. 확인
 

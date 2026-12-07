@@ -10,20 +10,21 @@ public class HunterDetailPresenter : IPopupPresenter
     private readonly HunterDetailPopup _popup;
     private readonly IAccountService _accountService;
     private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private HunterState _hunter;
-    private SkillCatalog _skillCatalog;
     private SpriteAtlas _skillAtlas;
     private SpriteAtlasCache _thumbnails = new SpriteAtlasCache(null);
     private bool _disposed;
     private bool _requesting;
 
-    public HunterDetailPresenter(HunterDetailPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService)
+    public HunterDetailPresenter(HunterDetailPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService, ITableService tableService)
     {
         _popup = popup;
         _accountService = accountService;
         _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
     }
 
     public void Initialize()
@@ -46,15 +47,11 @@ public class HunterDetailPresenter : IPopupPresenter
     // 전역 ResourceLoadService가 캐시하므로 팝업을 다시 열어도 다시 읽지 않는다.
     private async UniTaskVoid LoadSkillResourcesAsync()
     {
-        var catalog = await _resourceLoadService.LoadAsync<SkillCatalog>(DataKeys.SkillCatalog);
         var atlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.SkillIconAtlas);
         var thumbnailAtlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.ThumbnailAtlas);
 
         if (_disposed)
             return;
-
-        if (catalog == null)
-            Debug.Log($"[HunterDetailPresenter] {DataKeys.SkillCatalog} 로드에 실패했습니다.");
 
         if (atlas == null)
             Debug.Log($"[HunterDetailPresenter] {AtlasKeys.SkillIconAtlas} 로드에 실패했습니다.");
@@ -63,7 +60,6 @@ public class HunterDetailPresenter : IPopupPresenter
             Debug.Log($"[HunterDetailPresenter] {AtlasKeys.ThumbnailAtlas} 로드에 실패했습니다.");
 
         _thumbnails = new SpriteAtlasCache(thumbnailAtlas);
-        _skillCatalog = catalog;
         _skillAtlas = atlas;
         Render();
     }
@@ -178,13 +174,13 @@ public class HunterDetailPresenter : IPopupPresenter
         RenderAction(unlocked, maxLevel);
 
         // 보유하지 않은 헌터는 레벨 0으로 넘겨 모든 스킬을 잠김으로 보여 준다.
-        _popup.SetSkills(_skillCatalog, _skillAtlas, _hunter.TowerId, unlocked ? level : 0);
+        _popup.SetSkills(_tableService, _skillAtlas, _hunter.TowerId, unlocked ? level : 0);
     }
 
     private void RenderInfo()
     {
         var data = _hunter.Data;
-        _popup.SetHunterInfo(data.TowerName, data.GradeId);
+        _popup.SetHunterInfo(data.Name, data.GradeId, _tableService.GetGradeName(data.GradeId));
     }
 
     private void RenderLevel(int level, bool maxLevel, bool canLevelUp)
@@ -192,7 +188,7 @@ public class HunterDetailPresenter : IPopupPresenter
         _popup.SetLevel(level, TowerLevelService.MaxLevel, canLevelUp);
 
         // 전설처럼 레벨업에 카드를 쓰지 않는 헌터는 카드 게이지를 숨긴다
-        bool usesCards = _hunter.Data.LevelUpCost.GetCards(1) > 0;
+        bool usesCards = _tableService.TryGetLevelUpCost(_hunter.Data.GradeId, 1, out var firstCost) && firstCost.Cards > 0;
         _popup.SetCardProgressVisible(usesCards);
         if (!usesCards)
             return;
@@ -215,14 +211,14 @@ public class HunterDetailPresenter : IPopupPresenter
         string attackBonus = string.Empty;
         if (!maxLevel)
         {
-            int delta = Mathf.RoundToInt(data.GetAttack(level + 1)) - Mathf.RoundToInt(data.GetAttack(level));
+            int delta = Mathf.RoundToInt(_tableService.GetAttack(data, level + 1)) - Mathf.RoundToInt(_tableService.GetAttack(data, level));
             attackBonus = delta > 0 ? $"+{delta}" : string.Empty;
         }
 
-        float attackSpeed = data.AttackInterval > 0f ? data.AttackSpeedPercent / 100f / data.AttackInterval : 0f;
+        float attackSpeed = data.AttackInterval > 0f ? 1f / data.AttackInterval : 0f;
 
         _popup.SetStats(
-            Mathf.RoundToInt(data.GetAttack(level)).ToString("N0"),
+            Mathf.RoundToInt(_tableService.GetAttack(data, level)).ToString("N0"),
             attackBonus,
             attackSpeed.ToString("0.0#"));
     }

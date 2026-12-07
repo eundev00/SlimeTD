@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Services.PoolService;
 using UnityEngine;
 using VContainer;
@@ -10,10 +10,11 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private int _overlapWaveWindow = 3;
     [NotNull][SerializeField] private Transform _spawnRoot;
 
-    private StageData _stage;
+    private StageWaves _waves;
     private IReadOnlyList<MapPath> _paths;
     private IGameObjectPoolService _poolService;
     private IGameplayService _gameplayService;
+    private ITableService _tableService;
     private ISlimePrefabProvider _slimePrefabProvider;
     private IGroundHeightSampler _groundHeightSampler;
     private SlimePath[] _slimePaths;
@@ -23,19 +24,21 @@ public class WaveSpawner : MonoBehaviour
     public void Construct(
         IGameObjectPoolService poolService,
         IGameplayService gameplayService,
+        ITableService tableService,
         ISlimePrefabProvider slimePrefabProvider,
         IGroundHeightSampler groundHeightSampler)
     {
         _groundHeightSampler = groundHeightSampler;
         _poolService = poolService;
         _gameplayService = gameplayService;
+        _tableService = tableService;
         _slimePrefabProvider = slimePrefabProvider;
     }
 
     // spawnsPerPlan: 무리 한 줄이 몇 번 나오는지 (협동은 입구마다 웨이브 전부라 입구 수)
-    public bool Prepare(StageData stage, IReadOnlyList<MapPath> paths, int spawnsPerPlan = 1)
+    public bool Prepare(StageWaves waves, IReadOnlyList<MapPath> paths, int spawnsPerPlan = 1)
     {
-        _stage = stage;
+        _waves = waves;
         _paths = paths;
 
         if (_paths == null || _paths.Count == 0)
@@ -44,13 +47,13 @@ public class WaveSpawner : MonoBehaviour
             return false;
         }
 
-        if (_stage == null || _stage.FinalWave <= 0)
+        if (_waves == null || _waves.FinalWave <= 0)
         {
             Debug.Log("[WaveSpawner] 스테이지 데이터가 없거나 웨이브가 비어 있습니다.", this);
             return false;
         }
 
-        _gameplayService.SetMaxWave(_stage.FinalWave);
+        _gameplayService.SetMaxWave(_waves.FinalWave);
         BuildSlimePaths();
         PreparePools(Mathf.Max(1, spawnsPerPlan));
         return true;
@@ -91,22 +94,19 @@ public class WaveSpawner : MonoBehaviour
 
     private void PreparePools(int spawnsPerPlan)
     {
-        int finalWave = _stage.FinalWave;
-        var plans = new List<SpawnPlan>();
+        int finalWave = _waves.FinalWave;
         var perWave = new List<Dictionary<GameObject, int>>(finalWave + 1) { null };
 
         for (int waveIndex = 1; waveIndex <= finalWave; waveIndex++)
         {
-            WaveResolver.Resolve(_stage, waveIndex, plans, false);
-
             var demand = new Dictionary<GameObject, int>();
-            foreach (var plan in plans)
+            foreach (var group in _waves.GetWave(waveIndex))
             {
-                if (!_slimePrefabProvider.TryGet(plan.SlimeData, out var prefab))
+                if (!_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) || !_slimePrefabProvider.TryGet(slime, out var prefab))
                     continue;
 
                 demand.TryGetValue(prefab, out int current);
-                demand[prefab] = current + spawnsPerPlan;
+                demand[prefab] = current + group.Count * spawnsPerPlan;
             }
 
             perWave.Add(demand);
@@ -148,7 +148,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 동작을 붙여야 움직인다
-    public BaseSlime SpawnSlime(SlimeDataBase slimeData, int health, int pathIndex)
+    public BaseSlime SpawnSlime(SlimeData slimeData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {

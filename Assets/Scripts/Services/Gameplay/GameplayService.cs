@@ -13,58 +13,46 @@ public class GameplayService : IGameplayService
     private bool _gameEnded;
 
     public GameplayInfo Info => _info;
-    public GameConfig Config { get; private set; }
-    public TowerCatalog Catalog { get; private set; }
-    public SkillCatalog SkillCatalog { get; private set; }
     public StageData Stage { get; private set; }
+    public StageWaves Waves { get; private set; }
 
-    private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
 
     public GameplayService(
-        IResourceLoadService resourceLoadService,
+        ITableService tableService,
         IAccountService accountService,
         ISingleBattleService singleBattleService,
         ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _info = new GameplayInfo(0, 0);
-        _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
         _accountService = accountService;
         _singleBattleService = singleBattleService;
 
         gameProgressSubscriber.Subscribe(OnGameProgress).AddTo(_disposables);
     }
 
-    public async UniTask InitializeAsync(string stageKey = DataKeys.Stage_SingleForest01)
+    public async UniTask<bool> InitializeAsync(string stageCode)
     {
         _info.PreviousBestWave.Value = _accountService.BestWave.Value;
         _info.ReachedWave.Value = 0;
 
-        Config =await _resourceLoadService.LoadAsync<GameConfig>(DataKeys.GameConfig);
-        if (Config == null)
+        if (!_tableService.TryGetStage(stageCode, out var stage))
         {
-            Debug.Log($"[GameplayService] {DataKeys.GameConfig} 로드에 실패했습니다.");
-            return;
+            Debug.Log($"[GameplayService] 스테이지 테이블에 {stageCode}가 없습니다.");
+            return false;
         }
 
-        Catalog = await _resourceLoadService.LoadAsync<TowerCatalog>(DataKeys.TowerCatalog);
-        if (Catalog == null)
-        {
-            Debug.Log($"[GameplayService] {DataKeys.TowerCatalog} 로드에 실패했습니다.");
-            return;
-        }
+        Stage = stage;
+        Waves = await _tableService.LoadWavesAsync(stage);
+        if (Waves == null)
+            return false;
 
-        SkillCatalog = await _resourceLoadService.LoadAsync<SkillCatalog>(DataKeys.SkillCatalog);
-        if (SkillCatalog == null)
-            Debug.Log($"[GameplayService] {DataKeys.SkillCatalog} 로드에 실패했습니다.");
-
-        Stage = await _resourceLoadService.LoadAsync<StageData>(stageKey);
-        if (Stage == null)
-            Debug.Log($"[GameplayService] {stageKey} 로드에 실패했습니다.");
-
-        _info.MaxLife.Value = Stage != null ? Stage.StartingLife : 0;
-        _info.Life.SetValueAndForceNotify(Stage != null ? Stage.StartingLife : 0);
-        _info.Gold.SetValueAndForceNotify(Stage != null ? Stage.StartingGold : 0);
-        _info.SummonCost.SetValueAndForceNotify(Config.SummonBaseCost);
+        _info.MaxLife.Value = Stage.StartingLife;
+        _info.Life.SetValueAndForceNotify(Stage.StartingLife);
+        _info.Gold.SetValueAndForceNotify(Stage.StartingGold);
+        _info.SummonCost.SetValueAndForceNotify(_tableService.GameConstants.GetInt(GameConstantKeys.SummonBaseCost));
+        return true;
     }
 
     public void SetMaxWave(int maxWave)

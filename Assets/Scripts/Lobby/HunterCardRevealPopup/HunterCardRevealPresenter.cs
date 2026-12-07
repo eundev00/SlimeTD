@@ -16,15 +16,19 @@ public class HunterCardRevealPresenter : IPopupPresenter
     private readonly HunterCardRevealPopup _popup;
     private readonly IAccountService _accountService;
     private readonly IResourceLoadService _resourceLoadService;
+    private readonly IPopupService _popupService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
     private readonly CancellationTokenSource _cts = new CancellationTokenSource();
 
     private bool[] _opened = Array.Empty<bool>();
     private bool _openingAll;
+    private bool _showingResult;
     private bool _disposed;
 
-    public HunterCardRevealPresenter(HunterCardRevealPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService)
+    public HunterCardRevealPresenter(HunterCardRevealPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService,
+        IPopupService popupService)
     {
+        _popupService = popupService;
         _popup = popup;
         _accountService = accountService;
         _resourceLoadService = resourceLoadService;
@@ -68,7 +72,7 @@ public class HunterCardRevealPresenter : IPopupPresenter
         foreach (var card in result.Cards)
         {
             if (_accountService.TryGetHunter(card.TowerId, out var hunter))
-                items.Add(new HunterCardRevealItem(hunter.Data.TowerName, card.GradeId, thumbnails.GetSprite(hunter.Data.ThumbnailName)));
+                items.Add(new HunterCardRevealItem(hunter.Data.Name, card.GradeId, thumbnails.GetSprite(hunter.Data.ThumbnailName)));
             else
                 items.Add(new HunterCardRevealItem(card.TowerId.ToString(), card.GradeId, null));
         }
@@ -91,12 +95,26 @@ public class HunterCardRevealPresenter : IPopupPresenter
 
         if (AllOpened())
         {
-            _popup.RequestClose();
+            if (!_showingResult)
+                ShowResultAsync().Forget();
             return;
         }
 
         if (!_openingAll)
             OpenAllAsync().Forget();
+    }
+
+    // 결과 화면을 먼저 띄우고 그 아래에서 공개 팝업을 닫는다
+    private async UniTaskVoid ShowResultAsync()
+    {
+        _showingResult = true;
+        var result = _popup.Result.Value;
+
+        var resultPopup = await _popupService.OpenAsync<HunterCardResultPopup>(PrefabKeys.HunterCardResultPopup);
+        if (resultPopup != null)
+            resultPopup.SetResult(result);
+
+        _popup.RequestClose();
     }
 
     private async UniTaskVoid OpenAllAsync()

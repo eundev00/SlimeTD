@@ -13,14 +13,11 @@ public class TowerPrefabProvider : ITowerPrefabProvider
         _resourceLoadService = resourceLoadService;
     }
 
-    public async UniTask LoadAsync(TowerCatalog catalog)
+    public async UniTask LoadAsync(IEnumerable<TowerData> towers)
     {
-        if (catalog == null || catalog.Towers == null)
-            return;
-
-        foreach (var tower in catalog.Towers)
+        foreach (var tower in towers)
         {
-            if (tower == null || !tower.Enabled || _prefabs.ContainsKey(tower.CodeName))
+            if (!tower.Enabled || _prefabs.ContainsKey(tower.CodeName))
                 continue;
 
             var prefab = await _resourceLoadService.LoadAsync<GameObject>(tower.CodeName);

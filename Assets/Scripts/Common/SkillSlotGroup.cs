@@ -13,7 +13,7 @@ public class SkillSlotGroup : MonoBehaviour
     [SerializeField] private SkillSlotItem[] _slots;
 
     private readonly List<SkillSlot> _buffer = new List<SkillSlot>();
-    private readonly List<TowerSkillData> _chain = new List<TowerSkillData>();
+    private readonly List<SkillData> _chain = new List<SkillData>();
     private readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
     private SpriteAtlas _atlas;
 
@@ -27,11 +27,9 @@ public class SkillSlotGroup : MonoBehaviour
     }
 
     // 레벨 0을 넘기면 모든 슬롯이 잠김으로 보인다 (보유하지 않은 헌터).
-    public void Show(SkillCatalog catalog, SpriteAtlas atlas, int towerId, int level)
+    public void Show(ITableService tables, SpriteAtlas atlas, int towerId, int level)
     {
-        _buffer.Clear();
-        if (catalog != null)
-            catalog.GetSlots(towerId, level, _buffer);
+        tables.GetSkillSlots(towerId, level, _buffer);
 
         if (_buffer.Count > _slots.Length)
             Debug.Log($"[SkillSlotGroup] 스킬 계열이 {_buffer.Count}개인데 슬롯은 {_slots.Length}개입니다. 슬롯을 추가하세요. 타워 {towerId}", this);
@@ -49,7 +47,7 @@ public class SkillSlotGroup : MonoBehaviour
             var slot = _buffer[i];
             var shown = slot.Current ?? slot.Root;
 
-            _slots[i].Show(GetSprite(shown.IconName), slot.IsLocked, slot.HasNextUpgrade, BuildTooltip(catalog, slot));
+            _slots[i].Show(GetSprite(shown.IconName), slot.IsLocked, slot.HasNextUpgrade, BuildTooltip(tables, slot));
         }
     }
 
@@ -74,10 +72,10 @@ public class SkillSlotGroup : MonoBehaviour
     }
 
     // 현재 단계 뒤에 남은 단계를 모두 보여 준다. 잠긴 계열의 "현재"는 첫 단계다.
-    private SkillTooltipContent BuildTooltip(SkillCatalog catalog, SkillSlot slot)
+    private SkillTooltipContent BuildTooltip(ITableService tables, SkillSlot slot)
     {
         var shown = slot.Current ?? slot.Root;
-        catalog.GetChain(slot.Root, _chain);
+        tables.GetSkillChain(slot.Root, _chain);
 
         int index = Mathf.Max(0, _chain.IndexOf(shown));
         string unlock = slot.IsLocked ? $"Lv.{shown.UnlockLevel}에서 해금" : null;
@@ -87,10 +85,10 @@ public class SkillSlotGroup : MonoBehaviour
         {
             var stage = _chain[index + 1 + i];
             string header = i == 0 ? $"다음 단계 · Lv.{stage.UnlockLevel}에서 해금" : $"Lv.{stage.UnlockLevel}에서 해금";
-            upcoming[i] = new SkillTooltipStage(header, stage.DisplayName, HighlightValues(stage.Description));
+            upcoming[i] = new SkillTooltipStage(header, stage.Name, HighlightValues(tables.GetSkillVisual(stage.SkillId)?.Description));
         }
 
-        return new SkillTooltipContent(unlock, shown.DisplayName, HighlightValues(shown.Description), upcoming);
+        return new SkillTooltipContent(unlock, shown.Name, HighlightValues(tables.GetSkillVisual(shown.SkillId)?.Description), upcoming);
     }
 
     private static string HighlightValues(string description)

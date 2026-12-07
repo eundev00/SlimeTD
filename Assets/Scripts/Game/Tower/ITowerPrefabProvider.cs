@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public interface ITowerPrefabProvider
 {
-    UniTask LoadAsync(TowerCatalog catalog);
+    UniTask LoadAsync(IEnumerable<TowerData> towers);
     bool TryGet(TowerData data, out GameObject prefab);
 }

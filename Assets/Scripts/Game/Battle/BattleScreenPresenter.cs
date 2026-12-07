@@ -7,8 +7,8 @@ using UnityEngine;
 public class BattleScreenPresenter : IDisposable
 {
     private readonly IGameplayService _gameplayService;
+    private readonly ITableService _tableService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
-    private readonly Dictionary<int, SlimeDataBase> _slimeData = new Dictionary<int, SlimeDataBase>();
     private readonly Dictionary<int, EventSlimeBehaviour> _slimes = new Dictionary<int, EventSlimeBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
     private readonly Dictionary<BaseSlime, EventSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, EventSlimeBehaviour>();
@@ -20,40 +20,27 @@ public class BattleScreenPresenter : IDisposable
 
     private WaveSpawner _spawner;
     private Zone _myZone;
-    private StageData _stage;
+    private StageWaves _waves;
     private IBattleClock _clock;
     private int _mySlot;
     private bool _finished;
 
-    public BattleScreenPresenter(IGameplayService gameplayService, IPublisher<GameProgressEvent> gameProgressPublisher)
+    public BattleScreenPresenter(IGameplayService gameplayService, ITableService tableService, IPublisher<GameProgressEvent> gameProgressPublisher)
     {
         _gameplayService = gameplayService;
+        _tableService = tableService;
         _gameProgressPublisher = gameProgressPublisher;
     }
 
-    public void Begin(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map, IBattleClock clock, int mySlot, IEnumerable<int> teammateSlots)
+    public void Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map, IBattleClock clock, int mySlot, IEnumerable<int> teammateSlots)
     {
-        _stage = stage;
+        _waves = waves;
         _spawner = spawner;
         _myZone = myZone;
         _clock = clock;
         _mySlot = mySlot;
         _finished = false;
-        CollectSlimeData(stage);
         CreateTeammateBoards(map, teammateSlots);
-    }
-
-    private void CollectSlimeData(StageData stage)
-    {
-        _slimeData.Clear();
-        for (int wave = 1; wave <= stage.FinalWave; wave++)
-        {
-            foreach (var group in stage.GetWave(wave).Groups)
-            {
-                if (group.Slime != null)
-                    _slimeData[group.Slime.SlimeId] = group.Slime;
-            }
-        }
     }
 
     private void CreateTeammateBoards(GameMap map, IEnumerable<int> teammateSlots)
@@ -73,14 +60,14 @@ public class BattleScreenPresenter : IDisposable
 
     public void StartWave(int wave, int slimeCount)
     {
-        _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveStarted, wave, slimeCount, wave == _stage.FinalWave));
+        _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveStarted, wave, slimeCount, wave == _waves.FinalWave));
     }
 
     public void SpawnSlime(int slimeId, int slimeDataId, int health, int pathIndex, int tick)
     {
-        if (!_slimeData.TryGetValue(slimeDataId, out var data))
+        if (!_tableService.SlimeMap.TryGetValue(slimeDataId, out var data))
         {
-            Debug.Log($"[BattleScreenPresenter] 스테이지에 없는 슬라임입니다: {slimeDataId}");
+            Debug.Log($"[BattleScreenPresenter] Slimes 테이블에 없는 슬라임입니다: {slimeDataId}");
             return;
         }
 
@@ -125,8 +112,8 @@ public class BattleScreenPresenter : IDisposable
             return;
 
         if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null
-            && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var hitVfx))
-            slime.Slime.Vfx.PlayHit(skill, hitVfx);
+            && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
+            slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
 
         if (health <= 0)
             _slimes.Remove(slimeId);
@@ -135,9 +122,9 @@ public class BattleScreenPresenter : IDisposable
 
     public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell)
     {
-        if (_gameplayService.Catalog == null || !_gameplayService.Catalog.TryGetById(towerId, out var towerData))
+        if (!_tableService.TowerMap.TryGetValue(towerId, out var towerData))
         {
-            Debug.Log($"[BattleScreenPresenter] 카탈로그에 없는 헌터입니다: {towerId}");
+            Debug.Log($"[BattleScreenPresenter] Towers 테이블에 없는 헌터입니다: {towerId}");
             return;
         }
 

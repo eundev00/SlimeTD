@@ -4,13 +4,13 @@ using UnityEngine;
 public class TowerMergeFinder
 {
     private readonly TowerCells _towerCells;
-    private readonly TowerCatalog _catalog;
+    private readonly ITableService _tables;
     private readonly Func<TowerData, bool> _resultFilter;
 
-    public TowerMergeFinder(TowerCells towerCells, TowerCatalog catalog, Func<TowerData, bool> resultFilter = null)
+    public TowerMergeFinder(TowerCells towerCells, ITableService tables, Func<TowerData, bool> resultFilter = null)
     {
         _towerCells = towerCells;
-        _catalog = catalog;
+        _tables = tables;
         _resultFilter = resultFilter;
 
         if (_towerCells == null)
@@ -18,10 +18,6 @@ public class TowerMergeFinder
             Debug.Log("[TowerMergeFinder] TowerCells가 없어 합성이 비활성화됩니다.");
         }
 
-        if (_catalog == null)
-        {
-            Debug.Log("[TowerMergeFinder] TowerCatalog가 없어 합성이 비활성화됩니다.");
-        }
     }
 
     public bool TryFindMergePartner(
@@ -43,7 +39,7 @@ public class TowerMergeFinder
         if (sourceTower.Data == null)
             return false;
 
-        if (_catalog == null || !_catalog.HasNextGrade(sourceTower.Data, _resultFilter))
+        if (!_tables.HasNextGrade(sourceTower.Data, _resultFilter))
             return false;
 
         if (!_towerCells.TryFindCell(source, out sourceCell))
@@ -65,7 +61,7 @@ public class TowerMergeFinder
                 if (candidate is not BaseTower candidateTower || candidateTower == null)
                     continue;
 
-                if (candidateTower.Data == null || candidateTower.Data.Id != sourceTower.Data.Id)
+                if (candidateTower.Data == null || candidateTower.Data.TowerId != sourceTower.Data.TowerId)
                     continue;
 
                 partnerCell = cell;

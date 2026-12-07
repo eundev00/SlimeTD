@@ -1224,15 +1224,7 @@ MonoBehaviour:
   _nameText: {fileID: 6182106411762335947}
   _levelText: {fileID: 1423467659252963326}
   _upgradeBadge: {fileID: 4208595557089698186}
-  _gaugeBackground: {fileID: 7148807383403762179}
-  _progressSlider: {fileID: 1337921415847755040}
-  _progressFill: {fileID: 7620791571221839022}
-  _progressText: {fileID: 4637561105341645761}
-  _progressLock: {fileID: 3613255347487744429}
-  _gaugeEmptyColor: {r: 0.20392157, g: 0.2509804, b: 0.29803923, a: 1}
-  _gaugeLockedColor: {r: 0.5254902, g: 0.50980395, b: 0.5137255, a: 1}
-  _gaugePartialColor: {r: 1, g: 0.83137256, b: 0.23921569, a: 1}
-  _gaugeFullColor: {r: 0.08235294, g: 0.93333334, b: 0.5411765, a: 1}
+  _gauge: {fileID: 8622364570405222921}
   _button: {fileID: 5305773748521953812}
 --- !u!1 &7734927565756411587
 GameObject:
@@ -1354,6 +1346,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6999724361142352503}
+  - component: {fileID: 8622364570405222921}
   m_Layer: 0
   m_Name: HunterLevelGauge
   m_TagString: Untagged
@@ -1384,6 +1377,27 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -236}
   m_SizeDelta: {x: 204, y: 40}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &8622364570405222921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8310388505569383063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e66ea519f44f8fe46baaac0086967084, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HunterLevelGauge
+  _background: {fileID: 7148807383403762179}
+  _slider: {fileID: 1337921415847755040}
+  _fill: {fileID: 7620791571221839022}
+  _text: {fileID: 4637561105341645761}
+  _lock: {fileID: 3613255347487744429}
+  _emptyColor: {r: 0.20392157, g: 0.2509804, b: 0.29803923, a: 1}
+  _lockedColor: {r: 0.5254902, g: 0.50980395, b: 0.5137255, a: 1}
+  _partialColor: {r: 1, g: 0.83137256, b: 0.23921569, a: 1}
+  _fullColor: {r: 0.08235294, g: 0.93333334, b: 0.5411765, a: 1}
 --- !u!1 &8933484883149434960
 GameObject:
   m_ObjectHideFlags: 0

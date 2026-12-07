@@ -13,7 +13,7 @@ public static class ResourceKeysGenerator
     [MenuItem("Tools/SlimeTD/Resource Keys/Create Data Keys")]
     public static void CreateDataKeys()
     {
-        Generate("DataKeys", "DataPaths", "GetDataPath", "t:ScriptableObject", new[] { "Assets/Datas" });
+        Generate("DataKeys", "DataPaths", "GetDataPath", "t:ScriptableObject", new[] { "Assets/Configs" });
     }
 
     [MenuItem("Tools/SlimeTD/Resource Keys/Create Prefab Keys")]

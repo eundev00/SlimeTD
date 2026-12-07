@@ -7,18 +7,19 @@ public class HunterCardGachaPresenter : IPopupPresenter
 {
     private readonly HunterCardGachaPopup _popup;
     private readonly IHunterCardGachaService _gachaService;
+    private readonly ITableService _tableService;
     private readonly IAccountService _accountService;
     private readonly IPopupService _popupService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-    private HunterCardGachaConfig _config;
     private bool _drawing;
     private bool _disposed;
 
-    public HunterCardGachaPresenter(HunterCardGachaPopup popup, IHunterCardGachaService gachaService, IAccountService accountService, IPopupService popupService)
+    public HunterCardGachaPresenter(HunterCardGachaPopup popup, IHunterCardGachaService gachaService, ITableService tableService, IAccountService accountService, IPopupService popupService)
     {
         _popup = popup;
         _gachaService = gachaService;
+        _tableService = tableService;
         _accountService = accountService;
         _popupService = popupService;
     }
@@ -28,11 +29,15 @@ public class HunterCardGachaPresenter : IPopupPresenter
         _popup.PackClicked += HandlePackClicked;
         _popup.CloseClicked += HandleCloseClicked;
 
-        // 설정을 읽기 전에는 가격을 모르므로 일단 모두 비활성으로 둔다
         foreach (var pack in _popup.Packs)
-            pack.SetAffordable(false);
+        {
+            if (_tableService.HunterCardGachaPackMap.TryGetValue(pack.PackId, out var data))
+                pack.SetPrice(data.Price);
+            else
+                Debug.Log($"[HunterCardGachaPresenter] HunterCardGachaPacks 테이블에 없는 팩입니다: {pack.PackId}", pack);
+        }
 
-        LoadAsync().Forget();
+        _accountService.PackTicket.Subscribe(_ => RenderAffordable()).AddTo(_disposables);
     }
 
     public void Dispose()
@@ -43,33 +48,12 @@ public class HunterCardGachaPresenter : IPopupPresenter
         _disposables.Dispose();
     }
 
-    private async UniTaskVoid LoadAsync()
-    {
-        var config = await _gachaService.GetConfigAsync();
-        if (_disposed || config == null)
-            return;
-
-        _config = config;
-        foreach (var pack in _popup.Packs)
-        {
-            if (config.TryGetPack(pack.PackId, out var data))
-                pack.SetPrice(data.Price);
-            else
-                Debug.Log($"[HunterCardGachaPresenter] 설정에 없는 팩입니다: {pack.PackId}", pack);
-        }
-
-        _accountService.PackTicket.Subscribe(_ => RenderAffordable()).AddTo(_disposables);
-    }
-
     private void RenderAffordable()
     {
-        if (_config == null)
-            return;
-
         int tickets = _accountService.PackTicket.Value;
         foreach (var pack in _popup.Packs)
         {
-            bool affordable = !_drawing && _config.TryGetPack(pack.PackId, out var data) && tickets >= data.Price;
+            bool affordable = !_drawing && _tableService.HunterCardGachaPackMap.TryGetValue(pack.PackId, out var data) && tickets >= data.Price;
             pack.SetAffordable(affordable);
         }
     }

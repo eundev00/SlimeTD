@@ -92,7 +92,7 @@ public class TowerActionView : MonoBehaviour
         _sellButton.gameObject.SetActive(true);
         _sellButton.interactable = true;
         if (_sellIcon != null)
-            _sellIcon.sprite = itemCodeName == ItemCatalog.Jelly ? _jellyIcon : _goldIcon;
+            _sellIcon.sprite = itemCodeName == ItemData.Jelly ? _jellyIcon : _goldIcon;
         if (_sellAmount != null)
             _sellAmount.text = amount.ToString();
     }

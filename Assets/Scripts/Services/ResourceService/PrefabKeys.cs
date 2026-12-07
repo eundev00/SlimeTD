@@ -38,8 +38,10 @@ public static class PrefabKeys
     public const string GroundTeamLight = "GroundTeamLight";
     public const string HunterCard = "HunterCard";
     public const string HunterCardGachaPopup = "HunterCardGachaPopup";
+    public const string HunterCardResultPopup = "HunterCardResultPopup";
     public const string HunterCardRevealPopup = "HunterCardRevealPopup";
     public const string HunterDetailPopup = "HunterDetailPopup";
+    public const string HunterGainFloats = "HunterGainFloats";
     public const string Knight = "Knight";
     public const string KnightShield = "KnightShield";
     public const string KnightSword = "KnightSword";
@@ -52,6 +54,7 @@ public static class PrefabKeys
     public const string Lumberjack = "Lumberjack";
     public const string LumberjackAxe = "LumberjackAxe";
     public const string Map_Coop01 = "Map_Coop01";
+    public const string Map_Coop02 = "Map_Coop02";
     public const string Map_Forest01 = "Map_Forest01";
     public const string MessagePopup = "MessagePopup";
     public const string Monolith = "Monolith";
@@ -132,8 +135,10 @@ public static class PrefabKeys
         { GroundTeamLight, "Assets/Prefabs/Game/Ground/GroundTeamLight.prefab" },
         { HunterCard, "Assets/Prefabs/Lobby/LobbyMain/HunterCard.prefab" },
         { HunterCardGachaPopup, "Assets/Prefabs/Lobby/HunterCardGachaPopup.prefab" },
+        { HunterCardResultPopup, "Assets/Prefabs/Lobby/HunterCardResultPopup.prefab" },
         { HunterCardRevealPopup, "Assets/Prefabs/Lobby/HunterCardRevealPopup.prefab" },
         { HunterDetailPopup, "Assets/Prefabs/Lobby/HunterDetailPopup.prefab" },
+        { HunterGainFloats, "Assets/Prefabs/Game/UI/Hud/HunterGainFloats.prefab" },
         { Knight, "Assets/Prefabs/Game/Characters/Knight.prefab" },
         { KnightShield, "Assets/Prefabs/Game/Characters/KnightShield.prefab" },
         { KnightSword, "Assets/Prefabs/Game/Characters/KnightSword.prefab" },
@@ -146,6 +151,7 @@ public static class PrefabKeys
         { Lumberjack, "Assets/Prefabs/Game/Characters/Lumberjack.prefab" },
         { LumberjackAxe, "Assets/Prefabs/Game/Characters/LumberjackAxe.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
+        { Map_Coop02, "Assets/Prefabs/Game/Map/Map_Coop02.prefab" },
         { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
         { MessagePopup, "Assets/Prefabs/Common/MessagePopup.prefab" },
         { Monolith, "Assets/Prefabs/Game/Characters/Monolith.prefab" },

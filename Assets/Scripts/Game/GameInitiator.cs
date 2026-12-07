@@ -9,6 +9,7 @@ using Object = UnityEngine.Object;
 public class GameInitiator : IAsyncStartable
 {
     private readonly IGameplayService _gameplayService;
+    private readonly ITableService _tableService;
     private readonly ITowerLevelService _towerLevelService;
     private readonly ITowerPrefabProvider _towerPrefabProvider;
     private readonly ISlimePrefabProvider _slimePrefabProvider;
@@ -22,7 +23,7 @@ public class GameInitiator : IAsyncStartable
     private readonly LocalBattleEventSource _localBattleEventSource;
     private readonly IObjectResolver _resolver;
 
-    public GameInitiator(IGameplayService gameplayService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
+    public GameInitiator(IGameplayService gameplayService, ITableService tableService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver)
     {
         _resolver = resolver;
@@ -30,6 +31,7 @@ public class GameInitiator : IAsyncStartable
         _coopBattleEventSource = coopBattleEventSource;
         _localBattleEventSource = localBattleEventSource;
         _gameplayService = gameplayService;
+        _tableService = tableService;
         _towerLevelService = towerLevelService;
         _towerPrefabProvider = towerPrefabProvider;
         _slimePrefabProvider = slimePrefabProvider;
@@ -44,12 +46,13 @@ public class GameInitiator : IAsyncStartable
     {
         bool coop = _coopBattleService.HasBattle;
         var battleStage = coop ? _coopBattleService.Stage : _singleBattleService.HasBattle ? _singleBattleService.Stage : null;
-        string stageKey = battleStage != null ? "Stage_" + battleStage.CodeName : _sceneSettings.StageKey;
-        await _gameplayService.InitializeAsync(stageKey);
+        string stageCode = battleStage != null ? battleStage.CodeName : _sceneSettings.StageCode;
+        if (!await _gameplayService.InitializeAsync(stageCode))
+            return;
         if (battleStage != null)
-            WarnStageDifference(_gameplayService.Stage, battleStage);
-        await _towerPrefabProvider.LoadAsync(_gameplayService.Catalog);
-        await _slimePrefabProvider.LoadAsync(_gameplayService.Stage);
+            WarnStageDifference(_gameplayService.Waves, battleStage);
+        await _towerPrefabProvider.LoadAsync(_tableService.Towers);
+        await _slimePrefabProvider.LoadAsync(_gameplayService.Waves);
 
         var map = await CreateMapAsync(_gameplayService.Stage);
         if (map == null)
@@ -63,16 +66,15 @@ public class GameInitiator : IAsyncStartable
         }
 
         // 로비에서 레벨을 정하는 구조가 생기기 전까지 디버그 레벨을 기본값으로 쓴다.
-        if (_gameplayService.Config != null)
-            _towerLevelService.SetDefaultLevel(_gameplayService.Config.DebugTowerLevel);
+        _towerLevelService.SetDefaultLevel(_sceneSettings.DebugTowerLevel);
 
         // 전투(웨이브, 슬라임 이동, 공격, 헌터 소환·합성, 골드)는 협동은 서버가, 싱글은 로컬 전투 코어가 돌린다
         if (coop)
         {
             _zone.Initialize(myZone, _coopBattleEventSource.Clock, _coopBattleEventSource);
             _gameplayService.SetGold(battleStage.StartingGold, _coopBattleService.StartSummonCost);
-            if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths, map.Paths.Count))
-                _coopBattleEventSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+            if (_waveSpawner.Prepare(_gameplayService.Waves, map.Paths, map.Paths.Count))
+                _coopBattleEventSource.Begin(_gameplayService.Waves, _waveSpawner, _zone, map);
             return;
         }
 
@@ -80,27 +82,26 @@ public class GameInitiator : IAsyncStartable
         if (_resolver.TryResolve<HunterTestEventSource>(out var testSource))
         {
             _zone.Initialize(myZone, testSource.Clock, testSource);
-            if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
-                testSource.Begin(_gameplayService.Stage, _waveSpawner, _zone, map);
+            if (_waveSpawner.Prepare(_gameplayService.Waves, map.Paths))
+                testSource.Begin(_gameplayService.Waves, _waveSpawner, _zone, map);
             return;
         }
 
         _zone.Initialize(myZone, _localBattleEventSource.Clock, _localBattleEventSource);
-        if (_waveSpawner.Prepare(_gameplayService.Stage, map.Paths))
-            await _localBattleEventSource.BeginAsync(_gameplayService.Stage, _waveSpawner, _zone, map);
+        if (_waveSpawner.Prepare(_gameplayService.Waves, map.Paths))
+            _localBattleEventSource.Begin(_gameplayService.Waves, _waveSpawner, _zone, map);
     }
 
-    // 클라이언트 에셋과 서버 시트 값이 다르면 서버 검증 결과가 어긋난다
-    private static void WarnStageDifference(StageData local, SlimeTD.Protocol.BattleStage server)
+    // 클라이언트 테이블과 서버 데이터 값이 다르면 서버 검증 결과가 어긋난다
+    private static void WarnStageDifference(StageWaves waves, SlimeTD.Protocol.BattleStage server)
     {
-        if (local == null)
-            return;
-
-        if (local.StageId != server.StageId || local.MapKey != server.MapKey || local.FinalWave != server.FinalWave
+        var local = waves.Stage;
+        int finalWave = waves.FinalWave;
+        if (local.StageId != server.StageId || local.MapKey != server.MapKey || finalWave != server.FinalWave
             || local.StartingLife != server.StartingLife || local.StartingGold != server.StartingGold
             || !Mathf.Approximately(local.SpawnInterval, server.SpawnInterval) || !Mathf.Approximately(local.InterWaveDelay, server.InterWaveDelay))
         {
-            Debug.LogWarning($"[GameInitiator] 스테이지 값이 서버와 다릅니다. 클라 {local.StageId}/{local.MapKey}/웨이브 {local.FinalWave}/라이프 {local.StartingLife}/골드 {local.StartingGold}/간격 {local.SpawnInterval}/대기 {local.InterWaveDelay}, " +
+            Debug.LogWarning($"[GameInitiator] 스테이지 값이 서버와 다릅니다. 클라 {local.StageId}/{local.MapKey}/웨이브 {finalWave}/라이프 {local.StartingLife}/골드 {local.StartingGold}/간격 {local.SpawnInterval}/대기 {local.InterWaveDelay}, " +
                 $"서버 {server.StageId}/{server.MapKey}/웨이브 {server.FinalWave}/라이프 {server.StartingLife}/골드 {server.StartingGold}/간격 {server.SpawnInterval}/대기 {server.InterWaveDelay}");
         }
     }

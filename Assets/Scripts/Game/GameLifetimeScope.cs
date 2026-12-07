@@ -7,7 +7,8 @@ public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
     [SerializeField] private RectTransform _overlayRoot;
-    [SerializeField] private string _stageKey = DataKeys.Stage_SingleForest01;
+    [SerializeField] private string _stageCode = StageCodes.SingleForest01;
+    [SerializeField] private int _debugTowerLevel = 1;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -21,7 +22,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SlimePrefabProvider>(Lifetime.Singleton).As<ISlimePrefabProvider>();
         builder.Register<GroundHeightSampler>(Lifetime.Scoped).As<IGroundHeightSampler>();
         builder.Register<SlimeDrawOrderService>(Lifetime.Scoped).As<ISlimeDrawOrderService>();
-        builder.RegisterInstance(new GameSceneSettings(_stageKey));
+        builder.RegisterInstance(new GameSceneSettings(_stageCode, _debugTowerLevel));
         builder.RegisterEntryPoint<GameInitiator>();
         builder.Register<BattleScreenPresenter>(Lifetime.Singleton);
         builder.Register<CoopBattleEventSource>(Lifetime.Singleton);

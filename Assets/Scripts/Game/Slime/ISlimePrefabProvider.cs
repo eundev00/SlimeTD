@@ -3,6 +3,6 @@ using UnityEngine;
 
 public interface ISlimePrefabProvider
 {
-    UniTask LoadAsync(StageData stage);
-    bool TryGet(SlimeDataBase data, out GameObject prefab);
+    UniTask LoadAsync(StageWaves waves);
+    bool TryGet(SlimeData data, out GameObject prefab);
 }

@@ -7,15 +7,17 @@ public class GameToastPresenter : IStartable, IDisposable
 {
     private readonly IGameToastService _toastService;
     private readonly IGameplayService _gameplayService;
+    private readonly ITableService _tableService;
     private readonly BossWarningView _bossWarningView;
     private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private IDisposable _subscription;
 
-    public GameToastPresenter(IGameToastService toastService, IGameplayService gameplayService, BossWarningView bossWarningView,
+    public GameToastPresenter(IGameToastService toastService, IGameplayService gameplayService, ITableService tableService, BossWarningView bossWarningView,
         ISubscriber<GameProgressEvent> gameProgressSubscriber)
     {
         _toastService = toastService;
         _gameplayService = gameplayService;
+        _tableService = tableService;
         _bossWarningView = bossWarningView;
         _gameProgressSubscriber = gameProgressSubscriber;
     }
@@ -43,13 +45,13 @@ public class GameToastPresenter : IStartable, IDisposable
 
     private bool HasBoss(int wave)
     {
-        var stage = _gameplayService.Stage;
-        if (stage == null || wave < 1 || wave > stage.FinalWave)
+        var waves = _gameplayService.Waves;
+        if (waves == null)
             return false;
 
-        foreach (var group in stage.GetWave(wave).Groups)
+        foreach (var group in waves.GetWave(wave))
         {
-            if (group.Slime is BossSlimeData)
+            if (_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) && slime.IsBoss)
                 return true;
         }
 

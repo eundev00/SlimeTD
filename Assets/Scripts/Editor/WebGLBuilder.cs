@@ -34,9 +34,9 @@ public static class WebGLBuilder
 
             ApplyWebGLSettings();
 
-            if (!BattleDataSync.Sync(out string dataError) || !BattleDataSync.Check())
+            if (!BattleDataCheck.Check())
             {
-                Fail(dataError ?? "전투 데이터를 읽지 못했습니다.");
+                Fail("테이블·맵 데이터 확인에 실패했습니다.");
                 return;
             }
 

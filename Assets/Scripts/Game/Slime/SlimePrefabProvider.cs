@@ -6,24 +6,25 @@ using UnityEngine;
 public class SlimePrefabProvider : ISlimePrefabProvider
 {
     private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly Dictionary<string, GameObject> _prefabs = new Dictionary<string, GameObject>();
 
-    public SlimePrefabProvider(IResourceLoadService resourceLoadService)
+    public SlimePrefabProvider(IResourceLoadService resourceLoadService, ITableService tableService)
     {
         _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
     }
 
-    public async UniTask LoadAsync(StageData stage)
+    public async UniTask LoadAsync(StageWaves waves)
     {
-        if (stage == null)
+        if (waves == null)
             return;
 
-        for (int wave = 1; wave <= stage.FinalWave; wave++)
+        for (int wave = 1; wave <= waves.FinalWave; wave++)
         {
-            foreach (var group in stage.GetWave(wave).Groups)
+            foreach (var group in waves.GetWave(wave))
             {
-                var slime = group?.Slime;
-                if (slime == null || string.IsNullOrEmpty(slime.CodeName) || _prefabs.ContainsKey(slime.CodeName))
+                if (!_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) || string.IsNullOrEmpty(slime.CodeName) || _prefabs.ContainsKey(slime.CodeName))
                     continue;
 
                 var prefab = await _resourceLoadService.LoadAsync<GameObject>(slime.CodeName);
@@ -38,7 +39,7 @@ public class SlimePrefabProvider : ISlimePrefabProvider
         }
     }
 
-    public bool TryGet(SlimeDataBase data, out GameObject prefab)
+    public bool TryGet(SlimeData data, out GameObject prefab)
     {
         prefab = null;
         return data != null && !string.IsNullOrEmpty(data.CodeName) && _prefabs.TryGetValue(data.CodeName, out prefab) && prefab != null;
