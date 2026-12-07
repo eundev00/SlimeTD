@@ -11,6 +11,7 @@ public class HunterDetailPresenter : IPopupPresenter
     private readonly IAccountService _accountService;
     private readonly IResourceLoadService _resourceLoadService;
     private readonly ITableService _tableService;
+    private readonly ISkillVisualService _skillVisualService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private HunterState _hunter;
@@ -19,12 +20,13 @@ public class HunterDetailPresenter : IPopupPresenter
     private bool _disposed;
     private bool _requesting;
 
-    public HunterDetailPresenter(HunterDetailPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService, ITableService tableService)
+    public HunterDetailPresenter(HunterDetailPopup popup, IAccountService accountService, IResourceLoadService resourceLoadService, ITableService tableService, ISkillVisualService skillVisualService)
     {
         _popup = popup;
         _accountService = accountService;
         _resourceLoadService = resourceLoadService;
         _tableService = tableService;
+        _skillVisualService = skillVisualService;
     }
 
     public void Initialize()
@@ -174,7 +176,7 @@ public class HunterDetailPresenter : IPopupPresenter
         RenderAction(unlocked, maxLevel);
 
         // 보유하지 않은 헌터는 레벨 0으로 넘겨 모든 스킬을 잠김으로 보여 준다.
-        _popup.SetSkills(_tableService, _skillAtlas, _hunter.TowerId, unlocked ? level : 0);
+        _popup.SetSkills(_tableService, _skillVisualService, _skillAtlas, _hunter.TowerId, unlocked ? level : 0);
     }
 
     private void RenderInfo()

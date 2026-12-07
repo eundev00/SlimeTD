@@ -10,6 +10,7 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.Register<SceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
         builder.Register<ResourceLoadService>(Lifetime.Singleton).As<IResourceLoadService>();
         builder.Register<TableService>(Lifetime.Singleton).As<ITableService>();
+        builder.Register<SkillVisualService>(Lifetime.Singleton).As<ISkillVisualService>();
         builder.Register<TowerLevelService>(Lifetime.Singleton).As<ITowerLevelService>();
         builder.Register<GameServerConnection>(Lifetime.Singleton).As<IGameServerConnection>();
         builder.Register<AccountService>(Lifetime.Singleton).As<IAccountService>();

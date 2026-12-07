@@ -1,4 +1,3 @@
-using Cysharp.Threading.Tasks;
 using MessagePipe;
 using Services.PoolService;
 using Services.UpdateService;
@@ -27,12 +26,12 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private ITowerLevelService _levelService;
     private ITableService _tableService;
-    private IResourceLoadService _resourceLoadService;
+    private ISkillVisualService _skillVisualService;
     private IPublisher<HunterGoldGainedEvent> _goldGainedPublisher;
     private TowerSkillController _skills;
     private readonly TowerSkillVfx _skillVfx = new TowerSkillVfx();
     private readonly List<SkillData> _activeSkills = new List<SkillData>();
-    private readonly List<SkillVisualData> _activeVisuals = new List<SkillVisualData>();
+    private readonly List<SkillVisual> _activeVisuals = new List<SkillVisual>();
 
     private CompositeDisposable _disposables;
     private bool _gameOver;
@@ -44,7 +43,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private float _hitTime;
     private string _attackTrigger = DefaultAttackTrigger;
     private bool _vfxPending;
-    private readonly List<SkillVisualData> _procs = new List<SkillVisualData>(1);
+    private readonly List<SkillVisual> _procs = new List<SkillVisual>(1);
 
     private readonly ReactiveProperty<bool> _isSelected = new ReactiveProperty<bool>(false);
 
@@ -66,7 +65,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
         ITowerLevelService levelService,
         ITableService tableService,
-        IResourceLoadService resourceLoadService,
+        ISkillVisualService skillVisualService,
         IPublisher<HunterGoldGainedEvent> goldGainedPublisher)
     {
         _goldGainedPublisher = goldGainedPublisher;
@@ -75,7 +74,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _gameProgressSubscriber = gameProgressSubscriber;
         _levelService = levelService;
         _tableService = tableService;
-        _resourceLoadService = resourceLoadService;
+        _skillVisualService = skillVisualService;
     }
 
     private void Awake()
@@ -119,17 +118,24 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _activeVisuals.Clear();
         foreach (var skill in _activeSkills)
         {
-            var visual = _tableService.GetSkillVisual(skill.SkillId);
+            var visual = _skillVisualService.Get(skill.SkillId);
             if (visual != null)
                 _activeVisuals.Add(visual);
         }
 
         _stats.Initialize(data, level, _activeSkills);
-        _skills = new TowerSkillController(_activeSkills, _tableService);
-        _skillVfx.LoadAsync(_activeVisuals, _resourceLoadService, GetComponent<TowerVfxAnchors>(), transform, this.GetCancellationTokenOnDestroy()).Forget();
+        _skills = new TowerSkillController(_activeSkills, _skillVisualService);
+        _skillVfx.Create(_activeVisuals, GetComponent<TowerVfxAnchors>(), transform);
 
         if (_launcher != null && _launcher.ProjectilePrefab != null)
+        {
             _poolService.CreatePool(_launcher.ProjectilePrefab, ProjectilePoolCapacity, ProjectilePoolMaxSize);
+            foreach (var visual in _activeVisuals)
+            {
+                if (visual.Projectile != null)
+                    _poolService.CreatePool(visual.Projectile, ProjectilePoolCapacity, ProjectilePoolMaxSize);
+            }
+        }
 
         _animator.PlaySpawn();
     }
@@ -200,7 +206,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
-        var visual = skill != null ? _tableService.GetSkillVisual(skill.SkillId) : null;
+        var visual = skill != null ? _skillVisualService.Get(skill.SkillId) : null;
         _procs.Clear();
         if (visual != null)
             _procs.Add(visual);
@@ -247,12 +253,12 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // 이 헌터의 스킬에 맞은 슬라임이 띄울 연출
-    public bool TryGetHitVfx(int skillId, out SkillData skill, out SkillVisualData visual, out GameObject prefab)
+    public bool TryGetHitVfx(int skillId, out SkillData skill, out SkillVisual visual, out GameObject prefab)
     {
-        prefab = null;
         skill = FindActiveSkill(skillId);
-        visual = skill != null ? _tableService.GetSkillVisual(skillId) : null;
-        return visual != null && visual.HasHitVfx && _skillVfx.TryGetHitPrefab(skillId, out prefab);
+        visual = skill != null ? _skillVisualService.Get(skillId) : null;
+        prefab = visual != null ? visual.HitVfx : null;
+        return prefab != null;
     }
 
     private SkillData FindActiveSkill(int skillId)
@@ -294,7 +300,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         if (_launcher == null || _launcher.ProjectilePrefab == null)
             return null;
 
-        var projectileObject = _poolService.Get(_launcher.ProjectilePrefab);
+        var projectileObject = _poolService.Get(GetProjectilePrefab());
         var projectile = projectileObject != null ? projectileObject.GetComponent<Projectile>() : null;
         if (projectile == null)
             return null;
@@ -303,6 +309,19 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         var target = new Vector3(targetX, targetHeight ?? from.y, targetZ);
         projectile.Fly(projectileId, from, target, _clock, fireTick, arriveTick, keepFlying);
         return projectile;
+    }
+
+    // 발동한 스킬 → 상시 스킬 → 헌터 기본 투사체 순서로 쓴다
+    private GameObject GetProjectilePrefab()
+    {
+        for (int i = 0; i < _procs.Count; i++)
+        {
+            if (_procs[i].Projectile != null)
+                return _procs[i].Projectile;
+        }
+
+        var always = _skills != null ? _skills.AlwaysProjectileSkill : null;
+        return always != null ? always.Projectile : _launcher.ProjectilePrefab;
     }
 
     private void OnHitFrame()

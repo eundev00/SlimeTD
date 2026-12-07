@@ -96,20 +96,6 @@ public class SkillData : TableData
     }
 }
 
-public class SkillVisualData : TableData
-{
-    public int SkillId { get; private set; }
-    public string Description { get; private set; }
-    public string VfxKey { get; private set; }
-    public VfxAnchor VfxAnchor { get; private set; }
-    public string AnimTrigger { get; private set; }
-    public string HitVfxKey { get; private set; }
-    public SlimeVfxAnchor HitVfxAnchor { get; private set; }
-
-    public bool HasVfx => !string.IsNullOrEmpty(VfxKey);
-    public bool HasHitVfx => !string.IsNullOrEmpty(HitVfxKey);
-}
-
 public class SlimeData : TableData
 {
     public int SlimeId { get; private set; }

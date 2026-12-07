@@ -7,7 +7,6 @@
     <type fullname="LevelUpCostData" preserve="all" />
     <type fullname="TowerProjectileData" preserve="all" />
     <type fullname="SkillData" preserve="all" />
-    <type fullname="SkillVisualData" preserve="all" />
     <type fullname="SlimeData" preserve="all" />
     <type fullname="StageData" preserve="all" />
     <type fullname="SingleStageData" preserve="all" />

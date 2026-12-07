@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8936d5dc8014e8187f77fe96cd22b4f, type: 3}
+  m_Name: SkillVisual_10503
+  m_EditorClassIdentifier: Assembly-CSharp::SkillVisual
+  _skillId: 10503
+  _skillName: "\uB048\uC801 \uC2AC\uB77C\uC784 II"
+  _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 5% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
+  _vfx: {fileID: 0}
+  _vfxAnchor: 0
+  _animTrigger: 
+  _hitVfx: {fileID: 181232, guid: dfd89af6197942eabd1d5989d4a7a131, type: 3}
+  _hitVfxAnchor: 2
+  _projectile: {fileID: 0}

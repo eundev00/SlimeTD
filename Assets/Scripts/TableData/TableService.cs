@@ -50,8 +50,6 @@ public class TableService : ITableService
     public IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; private set; } = new Dictionary<int, TowerProjectileData>();
     public IReadOnlyList<SkillData> Skills { get; private set; } = Array.Empty<SkillData>();
     public IReadOnlyDictionary<int, SkillData> SkillMap { get; private set; } = new Dictionary<int, SkillData>();
-    public IReadOnlyList<SkillVisualData> SkillVisuals { get; private set; } = Array.Empty<SkillVisualData>();
-    public IReadOnlyDictionary<int, SkillVisualData> SkillVisualMap { get; private set; } = new Dictionary<int, SkillVisualData>();
     public IReadOnlyList<SlimeData> Slimes { get; private set; } = Array.Empty<SlimeData>();
     public IReadOnlyDictionary<int, SlimeData> SlimeMap { get; private set; } = new Dictionary<int, SlimeData>();
     public IReadOnlyList<SingleStageData> SingleStages { get; private set; } = Array.Empty<SingleStageData>();
@@ -79,7 +77,6 @@ public class TableService : ITableService
         Register<LevelUpCostData>("LevelUpCosts", rows => { LevelUpCosts = rows; Fill(_levelUpCostMap, "LevelUpCosts", rows, x => (x.GradeId, x.Level)); });
         Register<TowerProjectileData>("TowerProjectiles", rows => { TowerProjectiles = rows; TowerProjectileMap = ToMap("TowerProjectiles", rows, x => x.TowerId); });
         Register<SkillData>("Skills", rows => { Skills = rows; SkillMap = ToMap("Skills", rows, x => x.SkillId); IndexSkills(rows); });
-        Register<SkillVisualData>("SkillVisuals", rows => { SkillVisuals = rows; SkillVisualMap = ToMap("SkillVisuals", rows, x => x.SkillId); });
         Register<SlimeData>("Slimes", rows => { Slimes = rows; SlimeMap = ToMap("Slimes", rows, x => x.SlimeId); });
         Register<SingleStageData>("SingleStages", rows => { SingleStages = rows; IndexStages(rows); });
         Register<CoopStageData>("CoopStages", rows => { CoopStages = rows; IndexStages(rows); });

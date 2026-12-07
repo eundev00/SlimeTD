@@ -54,11 +54,6 @@ public static class TableQueries
         return tables.ItemMap.TryGetValue(itemId, out var item) ? item.Name : null;
     }
 
-    public static SkillVisualData GetSkillVisual(this ITableService tables, int skillId)
-    {
-        return tables.SkillVisualMap.TryGetValue(skillId, out var visual) ? visual : null;
-    }
-
     // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 HunterData.GetActiveSkills와 같다)
     public static void GetActiveSkills(this ITableService tables, int towerId, int level, List<SkillData> buffer)
     {

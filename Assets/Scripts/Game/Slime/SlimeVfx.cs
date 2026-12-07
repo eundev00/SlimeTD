@@ -3,7 +3,7 @@ using UnityEngine;
 using VContainer;
 
 // 슬라임에 뜨는 연출. 위치와 크기는 슬라임 프리팹의 앵커 오브젝트가 정한다.
-// 피격 연출은 스킬 데이터(hitVfxKey, hitVfxAnchor)가 정하고, 지속시간이 있는 상태이상 연출은 그 상태가 끝날 때까지 붙어 있는다
+// 피격 연출은 스킬 연출 SO(SkillVisual)가 정하고, 지속시간이 있는 상태이상 연출은 그 상태가 끝날 때까지 붙어 있는다
 public class SlimeVfx : MonoBehaviour
 {
     [NotNull][SerializeField] private Transform _top;
@@ -29,7 +29,7 @@ public class SlimeVfx : MonoBehaviour
         _drawOrder = drawOrder;
     }
 
-    public void PlayHit(SkillData skill, SkillVisualData visual, GameObject prefab)
+    public void PlayHit(SkillData skill, SkillVisual visual, GameObject prefab)
     {
         if (skill == null || visual == null || prefab == null)
             return;

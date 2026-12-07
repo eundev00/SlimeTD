@@ -7,8 +7,8 @@ public static class DataKeys
 
     public static readonly Dictionary<string, string> DataPaths = new Dictionary<string, string>()
     {
-        { GradeStyle, "Assets/Configs/GradeStyle.asset" },
-        { ServerConfig, "Assets/Configs/ServerConfig.asset" },
+        { GradeStyle, "Assets/SODatas/Config/GradeStyle.asset" },
+        { ServerConfig, "Assets/SODatas/Config/ServerConfig.asset" },
     };
 
     public static string GetDataPath(string key)
