@@ -1,11 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
 public class LobbyLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
-    [SerializeField] private StageData _stage;
+    [SerializeField] private string _stageCode = StageCodes.SingleForest01;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -14,7 +14,7 @@ public class LobbyLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<LobbyProfileView>();
         builder.RegisterEntryPoint<CurrencyCheatHandler>();
 
-        builder.RegisterInstance(_stage);
+        builder.RegisterInstance(new LobbySettings(_stageCode));
         builder.RegisterComponentInHierarchy<BattleView>();
         builder.RegisterEntryPoint<BattlePresenter>();
 

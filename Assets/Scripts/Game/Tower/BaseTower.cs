@@ -26,12 +26,13 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private IGameObjectPoolService _poolService;
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private ITowerLevelService _levelService;
-    private IGameplayService _gameplayService;
+    private ITableService _tableService;
     private IResourceLoadService _resourceLoadService;
     private IPublisher<HunterGoldGainedEvent> _goldGainedPublisher;
     private TowerSkillController _skills;
     private readonly TowerSkillVfx _skillVfx = new TowerSkillVfx();
-    private readonly List<TowerSkillData> _activeSkills = new List<TowerSkillData>();
+    private readonly List<SkillData> _activeSkills = new List<SkillData>();
+    private readonly List<SkillVisualData> _activeVisuals = new List<SkillVisualData>();
 
     private CompositeDisposable _disposables;
     private bool _gameOver;
@@ -43,14 +44,14 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private float _hitTime;
     private string _attackTrigger = DefaultAttackTrigger;
     private bool _vfxPending;
-    private readonly List<TowerSkillData> _procs = new List<TowerSkillData>(1);
+    private readonly List<SkillVisualData> _procs = new List<SkillVisualData>(1);
 
     private readonly ReactiveProperty<bool> _isSelected = new ReactiveProperty<bool>(false);
 
     public TowerStats Stats => _stats;
     public TowerData Data => _data;
 
-    // 데이터 ID(TowerData.Id)와 다르다. 소환과 합성으로 생길 때마다 새로 받는 게임 중 번호다.
+    // 데이터 ID(TowerData.TowerId)와 다르다. 소환과 합성으로 생길 때마다 새로 받는 게임 중 번호다.
     public int SpawnId { get; private set; }
 
     // 배치 구역 그리드 좌표. 배치할 때 TowerPlacer가 정한다
@@ -64,7 +65,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         IGameObjectPoolService poolService,
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
         ITowerLevelService levelService,
-        IGameplayService gameplayService,
+        ITableService tableService,
         IResourceLoadService resourceLoadService,
         IPublisher<HunterGoldGainedEvent> goldGainedPublisher)
     {
@@ -73,7 +74,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _poolService = poolService;
         _gameProgressSubscriber = gameProgressSubscriber;
         _levelService = levelService;
-        _gameplayService = gameplayService;
+        _tableService = tableService;
         _resourceLoadService = resourceLoadService;
     }
 
@@ -113,12 +114,19 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         SpawnId = ++_nextSpawnId;
 
         if (level <= 0)
-            level = _levelService.GetLevel(data.Id);
-        _gameplayService.SkillCatalog?.GetActiveSkills(data.Id, level, _activeSkills);
+            level = _levelService.GetLevel(data.TowerId);
+        _tableService.GetActiveSkills(data.TowerId, level, _activeSkills);
+        _activeVisuals.Clear();
+        foreach (var skill in _activeSkills)
+        {
+            var visual = _tableService.GetSkillVisual(skill.SkillId);
+            if (visual != null)
+                _activeVisuals.Add(visual);
+        }
 
         _stats.Initialize(data, level, _activeSkills);
-        _skills = new TowerSkillController(_activeSkills);
-        _skillVfx.LoadAsync(_activeSkills, _resourceLoadService, GetComponent<TowerVfxAnchors>(), transform, this.GetCancellationTokenOnDestroy()).Forget();
+        _skills = new TowerSkillController(_activeSkills, _tableService);
+        _skillVfx.LoadAsync(_activeVisuals, _resourceLoadService, GetComponent<TowerVfxAnchors>(), transform, this.GetCancellationTokenOnDestroy()).Forget();
 
         if (_launcher != null && _launcher.ProjectilePrefab != null)
             _poolService.CreatePool(_launcher.ProjectilePrefab, ProjectilePoolCapacity, ProjectilePoolMaxSize);
@@ -182,7 +190,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         var skill = FindActiveSkill(skillId);
         float hitDelay = skill != null && skill.AttackHitDelay > 0f ? skill.AttackHitDelay
-            : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _gameplayService.Config.HunterAttackHitDelay;
+            : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _tableService.GameConstants.GetFloat(GameConstantKeys.HunterAttackHitDelay);
         float tickSeconds = 1f / _clock.TicksPerSecond;
         float remaining = Mathf.Max((hitTick - _clock.Tick) * tickSeconds, tickSeconds);
 
@@ -192,14 +200,15 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
+        var visual = skill != null ? _tableService.GetSkillVisual(skill.SkillId) : null;
         _procs.Clear();
-        if (skill != null)
-            _procs.Add(skill);
+        if (visual != null)
+            _procs.Add(visual);
         _vfxPending = _procs.Count > 0 || (_skills != null && _skills.AttackVfxSkills.Count > 0);
 
         _animator.ResetTrigger(_attackTrigger);
-        _attackTrigger = skill != null && !string.IsNullOrEmpty(skill.AnimTrigger) && _animator.HasParameter(skill.AnimTrigger)
-            ? skill.AnimTrigger
+        _attackTrigger = visual != null && !string.IsNullOrEmpty(visual.AnimTrigger) && _animator.HasParameter(visual.AnimTrigger)
+            ? visual.AnimTrigger
             : DefaultAttackTrigger;
 
         _animator.SetAttackSpeed(hitDelay / remaining);
@@ -210,16 +219,9 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
             PublishGoldGained(SumGoldGain(skill));
     }
 
-    private static int SumGoldGain(TowerSkillData skill)
+    private static int SumGoldGain(SkillData skill)
     {
-        int gold = 0;
-        var effects = skill.Effects;
-        for (int i = 0; i < effects.Count; i++)
-        {
-            if (effects[i].Type == SkillEffectType.GoldGain)
-                gold += Mathf.RoundToInt(effects[i].Value);
-        }
-        return gold;
+        return skill.EffectType == SkillEffectType.GoldGain ? Mathf.RoundToInt(skill.Amount) : 0;
     }
 
     private void PublishGoldGained(int amount)
@@ -245,21 +247,22 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // 이 헌터의 스킬에 맞은 슬라임이 띄울 연출
-    public bool TryGetHitVfx(int skillId, out TowerSkillData skill, out GameObject prefab)
+    public bool TryGetHitVfx(int skillId, out SkillData skill, out SkillVisualData visual, out GameObject prefab)
     {
         prefab = null;
         skill = FindActiveSkill(skillId);
-        return skill != null && skill.HasHitVfx && _skillVfx.TryGetHitPrefab(skillId, out prefab);
+        visual = skill != null ? _tableService.GetSkillVisual(skillId) : null;
+        return visual != null && visual.HasHitVfx && _skillVfx.TryGetHitPrefab(skillId, out prefab);
     }
 
-    private TowerSkillData FindActiveSkill(int skillId)
+    private SkillData FindActiveSkill(int skillId)
     {
         if (skillId == 0)
             return null;
 
         for (int i = 0; i < _activeSkills.Count; i++)
         {
-            if (_activeSkills[i].Id == skillId)
+            if (_activeSkills[i].SkillId == skillId)
                 return _activeSkills[i];
         }
 

@@ -1,5 +1,4 @@
 using System;
-using Cysharp.Threading.Tasks;
 using MessagePipe;
 using Services.UpdateService;
 using UniRx;
@@ -12,10 +11,9 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
     private readonly Zone _zone;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly ISubscriber<GameProgressEvent> _gameProgressSubscriber;
-    private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-    private ItemCatalog _itemCatalog;
     private TowerInputHandler _inputHandler;
     private ITowerInteractionHandler _selected;
     private Camera _camera;
@@ -26,13 +24,13 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         Zone zone,
         IUpdateSubscriptionService updateService,
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
-        IResourceLoadService resourceLoadService)
+        ITableService tableService)
     {
         _view = view;
         _zone = zone;
         _updateService = updateService;
         _gameProgressSubscriber = gameProgressSubscriber;
-        _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
     }
 
     public void Start()
@@ -42,7 +40,6 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         _view.MergeButtonClicked += HandleMergeButtonClicked;
         _view.SellButtonClicked += HandleSellButtonClicked;
         _view.Hide();
-        LoadItemCatalogAsync().Forget();
 
         _inputHandler = _zone != null ? _zone.InputHandler : null;
         if (_inputHandler == null)
@@ -84,8 +81,9 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         }
 
         _view.SetMergeButtonInteractable(_zone.CanMerge(tower));
-        if (_zone.CanSell(tower))
-            _view.ShowSellButton(_itemCatalog != null ? _itemCatalog.GetCodeName(selectedTower.Data.SellItemId) : null, selectedTower.Data.SellAmount);
+        var grade = _tableService.GetGrade(selectedTower.Data.GradeId);
+        if (_zone.CanSell(tower) && grade != null)
+            _view.ShowSellButton(_tableService.GetItemCodeName(grade.SellItemId), grade.SellAmount);
         else
             _view.HideSellButton();
         _view.Show();
@@ -147,11 +145,6 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
         return _selected is BaseTower tower && tower != null && tower.Data != null
             ? $"{tower.Data.CodeName} (SpawnId {tower.SpawnId})"
             : "선택된 헌터 없음";
-    }
-
-    private async UniTaskVoid LoadItemCatalogAsync()
-    {
-        _itemCatalog = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
     }
 
     private void HandleGameProgress(GameProgressEvent e)

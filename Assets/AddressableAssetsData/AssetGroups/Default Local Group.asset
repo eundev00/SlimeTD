@@ -27,14 +27,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ef1cf775bca034460b413def0a4c2769
-    m_Address: Assets/Datas
+  - m_GUID: 9ed94f607ff449c18d1690378168e88a
+    m_Address: Assets/Configs
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d3adaf56de224c0aa464be6d468e336c
-    m_Address: Assets/BattleData
+  - m_GUID: 2a569fbb13e84e4ba7f2c00ef5c0f7bb
+    m_Address: Assets/TableDatas
     m_ReadOnly: 0
     m_SerializedLabels:
     - default

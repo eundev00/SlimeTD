@@ -4,12 +4,11 @@ using Cysharp.Threading.Tasks;
 public interface IGameplayService : IDisposable
 {
     GameplayInfo Info { get; }
-    GameConfig Config { get; }
-    TowerCatalog Catalog { get; }
-    SkillCatalog SkillCatalog { get; }
     StageData Stage { get; }
+    StageWaves Waves { get; }
 
-    UniTask InitializeAsync(string stageKey = DataKeys.Stage_SingleForest01);
+    // 실패하면 false
+    UniTask<bool> InitializeAsync(string stageCode);
     void SetMaxWave(int maxWave);
 
     // 라이프, 골드, 소환 비용, 도달 웨이브는 전투 이벤트 값을 그대로 쓴다

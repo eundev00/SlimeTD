@@ -47,22 +47,19 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         _screen = screen;
     }
 
-    public async UniTask<bool> BeginAsync(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map)
+    public bool Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map)
     {
-        BattleData data;
+        var stage = waves.Stage;
+        HunterRulesData rules;
+        SlimeTD.Battle.StageData battleStage;
         try
         {
-            data = await _battleDataService.LoadAsync();
+            rules = _battleDataService.GetHunterRules();
+            battleStage = _battleDataService.BuildStage(waves);
         }
         catch (Exception e)
         {
-            Debug.Log($"[LocalBattleEventSource] 전투 데이터를 읽지 못했습니다: {e.Message}");
-            return false;
-        }
-
-        if (!data.Stages.TryGetValue(stage.StageId, out var stageInfo))
-        {
-            Debug.Log($"[LocalBattleEventSource] 전투 데이터에 없는 스테이지입니다: {stage.StageId}");
+            Debug.Log($"[LocalBattleEventSource] 전투 데이터를 만들지 못했습니다: {e.Message}");
             return false;
         }
 
@@ -77,10 +74,10 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
         // 서버 전투가 아니면(에디터에서 게임 씬만 실행) 결과를 보내지 않으므로 아무 시드나 쓴다
         ulong seed = _singleBattleService.HasBattle ? _singleBattleService.Seed : unchecked((ulong)DateTime.UtcNow.Ticks);
-        _logic = new BattleLogic(stageInfo.Stage, mapData, data.HunterRules, HunterLevels(data.HunterRules), seed) { SimulateAttacks = true };
+        _logic = new BattleLogic(battleStage, mapData, rules, HunterLevels(rules), seed) { SimulateAttacks = true };
 
         _clock.Reset();
-        _screen.Begin(stage, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
+        _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
         _shownGold = (-1, -1, -1);
         ShowGold();
 

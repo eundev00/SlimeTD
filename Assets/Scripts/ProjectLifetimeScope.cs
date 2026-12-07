@@ -9,6 +9,7 @@ public class ProjectLifetimeScope : LifetimeScope
     {
         builder.Register<SceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
         builder.Register<ResourceLoadService>(Lifetime.Singleton).As<IResourceLoadService>();
+        builder.Register<TableService>(Lifetime.Singleton).As<ITableService>();
         builder.Register<TowerLevelService>(Lifetime.Singleton).As<ITowerLevelService>();
         builder.Register<GameServerConnection>(Lifetime.Singleton).As<IGameServerConnection>();
         // 오프라인 테스트 브랜치: 서버에 접속하지 않고 실행마다 새 계정으로 시작한다

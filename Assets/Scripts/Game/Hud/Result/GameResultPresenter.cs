@@ -11,15 +11,13 @@ public class GameResultPresenter : IPopupPresenter
     private readonly IGameplayService _gameplayService;
     private readonly IAccountService _accountService;
     private readonly ISingleBattleService _singleBattleService;
-    private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
-
-    private ItemCatalog _itemCatalog;
 
     private readonly ICoopBattleService _coopBattleService;
 
     public GameResultPresenter(GameResultPopup popup, ISceneLoader sceneLoader, IGameplayService gameplayService, IAccountService accountService,
-        ISingleBattleService singleBattleService, IResourceLoadService resourceLoadService, ICoopBattleService coopBattleService)
+        ISingleBattleService singleBattleService, ITableService tableService, ICoopBattleService coopBattleService)
     {
         _coopBattleService = coopBattleService;
         _popup = popup;
@@ -27,7 +25,7 @@ public class GameResultPresenter : IPopupPresenter
         _gameplayService = gameplayService;
         _accountService = accountService;
         _singleBattleService = singleBattleService;
-        _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
     }
 
     public void Initialize()
@@ -46,15 +44,11 @@ public class GameResultPresenter : IPopupPresenter
         _popup.RestartButtonClicked += HandleRestartButtonClicked;
         _popup.LobbyButtonClicked += HandleLobbyButtonClicked;
 
-        SubscribeRewardsAsync().Forget();
+        SubscribeRewards();
     }
 
-    private async UniTaskVoid SubscribeRewardsAsync()
+    private void SubscribeRewards()
     {
-        _itemCatalog = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
-        if (_disposables.IsDisposed)
-            return;
-
         // 협동은 끝 알림을 받아야 결과 팝업이 열리므로 보상이 이미 와 있다
         if (IsCoopBattle)
         {
@@ -70,7 +64,7 @@ public class GameResultPresenter : IPopupPresenter
 
     private void ShowRewards(IReadOnlyList<ItemStack> rewards)
     {
-        if (rewards == null || _itemCatalog == null)
+        if (rewards == null)
         {
             _popup.SetRewards(null);
             return;
@@ -78,7 +72,7 @@ public class GameResultPresenter : IPopupPresenter
 
         var list = new List<(string, long)>(rewards.Count);
         foreach (var reward in rewards)
-            list.Add((_itemCatalog.GetCodeName(reward.ItemId), reward.Amount));
+            list.Add((_tableService.GetItemCodeName(reward.ItemId), reward.Amount));
 
         _popup.SetRewards(list);
     }
@@ -136,7 +130,7 @@ public class GameResultPresenter : IPopupPresenter
         _sceneLoader.ReloadAsync(_popup.SceneName).Forget();
     }
 
-    private int EnergyCost => _gameplayService.Config != null ? _gameplayService.Config.EnergyCostPerBattle : 0;
+    private int EnergyCost => _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
 
     // 다시 하기도 새 전투라 서버에 시작을 받은 뒤에 씬을 다시 연다
     private async UniTaskVoid RestartSingleAsync()

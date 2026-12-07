@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
 using UniRx;
@@ -14,27 +14,24 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly IPopupService _popupService;
     private readonly ISingleBattleService _singleBattleService;
     private readonly IAccountService _accountService;
-    private readonly IResourceLoadService _resourceLoadService;
-    private readonly StageData _stage;
+    private readonly ITableService _tableService;
+    private readonly LobbySettings _settings;
     private readonly ICoopBattleService _coopBattleService;
-    private readonly IHunterCardGachaService _gachaService;
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private int _energyCost;
-    private bool _disposed;
 
     public BattlePresenter(BattleView view, ISceneLoader sceneLoader, IPopupService popupService, ISingleBattleService singleBattleService,
-        IAccountService accountService, IResourceLoadService resourceLoadService, StageData stage, ICoopBattleService coopBattleService, IHunterCardGachaService gachaService)
+        IAccountService accountService, ITableService tableService, LobbySettings settings, ICoopBattleService coopBattleService)
     {
-        _gachaService = gachaService;
         _coopBattleService = coopBattleService;
         _view = view;
         _sceneLoader = sceneLoader;
         _popupService = popupService;
         _singleBattleService = singleBattleService;
         _accountService = accountService;
-        _resourceLoadService = resourceLoadService;
-        _stage = stage;
+        _tableService = tableService;
+        _settings = settings;
     }
 
     public void Start()
@@ -42,13 +39,13 @@ public class BattlePresenter : IStartable, IDisposable
         _view.StartClicked += HandleStartClicked;
         _view.DevTestClicked += HandleDevTestClicked;
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
-        LoadEnergyCostAsync().Forget();
-        BindHunterCardGachaLightAsync().Forget();
+        _energyCost = _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
+        _view.SetEnergyCost(_energyCost);
+        BindHunterCardGachaLight();
     }
 
     public void Dispose()
     {
-        _disposed = true;
         _disposables.Dispose();
 
         if (_view == null)
@@ -59,25 +56,11 @@ public class BattlePresenter : IStartable, IDisposable
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
     }
 
-    private async UniTaskVoid LoadEnergyCostAsync()
-    {
-        var config = await _resourceLoadService.LoadAsync<GameConfig>(DataKeys.GameConfig);
-        if (config == null || _view == null)
-            return;
-
-        _energyCost = config.EnergyCostPerBattle;
-        _view.SetEnergyCost(_energyCost);
-    }
-
     // 10장 팩을 열 수 있는 티켓이 있으면 버튼 빛을 돌린다
-    private async UniTaskVoid BindHunterCardGachaLightAsync()
+    private void BindHunterCardGachaLight()
     {
-        var config = await _gachaService.GetConfigAsync();
-        if (_disposed || config == null)
-            return;
-
         int price = -1;
-        foreach (var pack in config.Packs)
+        foreach (var pack in _tableService.HunterCardGachaPacks)
         {
             if (pack.CardCount == TenCardPack)
             {
@@ -88,7 +71,7 @@ public class BattlePresenter : IStartable, IDisposable
 
         if (price < 0)
         {
-            Debug.Log($"[BattlePresenter] 뽑기 설정에 {TenCardPack}장 팩이 없습니다");
+            Debug.Log($"[BattlePresenter] HunterCardGachaPacks 테이블에 {TenCardPack}장 팩이 없습니다");
             return;
         }
 
@@ -118,7 +101,14 @@ public class BattlePresenter : IStartable, IDisposable
     {
         _view.SetStartInteractable(false);
 
-        var result = await _singleBattleService.StartAsync(_stage.StageId);
+        if (!_tableService.TryGetStage(_settings.StageCode, out var stage))
+        {
+            Debug.Log($"[BattlePresenter] 스테이지 테이블에 {_settings.StageCode}가 없습니다.");
+            _view.SetStartInteractable(true);
+            return;
+        }
+
+        var result = await _singleBattleService.StartAsync(stage.StageId);
         if (result != ResultCode.Ok)
         {
             if (result == ResultCode.NotEnoughEnergy)
@@ -154,9 +144,9 @@ public class BattlePresenter : IStartable, IDisposable
     {
         _view.SetStartInteractable(false);
 
-        var coopStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_CoopNormal);
-        if (coopStage == null)
+        if (!_tableService.TryGetStage(StageCodes.CoopNormal, out var coopStage))
         {
+            Debug.Log($"[BattlePresenter] 스테이지 테이블에 {StageCodes.CoopNormal}가 없습니다.");
             _view.SetStartInteractable(true);
             return;
         }

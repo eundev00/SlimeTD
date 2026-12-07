@@ -17,14 +17,14 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private const float CrossHalfWidth = 0.5f;
 
     private readonly BattleScreenPresenter _screen;
-    private readonly IGameplayService _gameplayService;
+    private readonly ITableService _tableService;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly HunterTestSettings _settings;
     private readonly LocalBattleClock _clock = new LocalBattleClock();
     private readonly List<Dummy> _dummies = new List<Dummy>();
     private readonly Dictionary<int, Hunter> _hunters = new Dictionary<int, Hunter>();
     private readonly List<Shot> _shots = new List<Shot>();
-    private readonly List<TowerSkillData> _skillBuffer = new List<TowerSkillData>();
+    private readonly List<SkillData> _skillBuffer = new List<SkillData>();
     private readonly List<int> _hunterOrder = new List<int>();
 
     private bool _running;
@@ -35,32 +35,32 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     public IBattleClock Clock => _clock;
     public bool SellEnabled => true;
 
-    public HunterTestEventSource(BattleScreenPresenter screen, IGameplayService gameplayService, IUpdateSubscriptionService updateService, HunterTestSettings settings)
+    public HunterTestEventSource(BattleScreenPresenter screen, ITableService tableService, IUpdateSubscriptionService updateService, HunterTestSettings settings)
     {
         _screen = screen;
-        _gameplayService = gameplayService;
+        _tableService = tableService;
         _updateService = updateService;
         _settings = settings;
     }
 
-    public void Begin(StageData stage, WaveSpawner spawner, Zone myZone, GameMap map)
+    public void Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map)
     {
         _clock.Reset();
         _tick = 0;
-        _screen.Begin(stage, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
+        _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
         _screen.SetGold(MySlot, 0, 0, 0);
-        SpawnDummies(stage);
+        SpawnDummies(waves);
 
         _running = true;
         _updateService.RegisterUpdatable(this);
     }
 
-    private void SpawnDummies(StageData stage)
+    private void SpawnDummies(StageWaves waves)
     {
-        var data = FindNormalSlime(stage);
+        var data = FindNormalSlime(waves);
         if (data == null)
         {
-            Debug.Log($"[HunterTestEventSource] 스테이지에 일반 슬라임이 없습니다: {stage.name}");
+            Debug.Log($"[HunterTestEventSource] 스테이지에 일반 슬라임이 없습니다: {waves.Stage.CodeName}");
             return;
         }
 
@@ -79,14 +79,14 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         }
     }
 
-    private static SlimeDataBase FindNormalSlime(StageData stage)
+    private SlimeData FindNormalSlime(StageWaves waves)
     {
-        for (int wave = 1; wave <= stage.FinalWave; wave++)
+        for (int wave = 1; wave <= waves.FinalWave; wave++)
         {
-            foreach (var group in stage.GetWave(wave).Groups)
+            foreach (var group in waves.GetWave(wave))
             {
-                if (group.Slime != null && group.Slime.Kind != SlimeKind.Boss)
-                    return group.Slime;
+                if (_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) && !slime.IsBoss)
+                    return slime;
             }
         }
         return null;
@@ -105,8 +105,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
                 return ResultCode.CellNotAvailable;
         }
 
-        var catalog = _gameplayService.Catalog;
-        if (catalog == null || !catalog.TryGetById(towerId, out var data))
+        if (!_tableService.TowerMap.TryGetValue(towerId, out var data))
             return ResultCode.NotFound;
 
         int id = ++_hunterCount;
@@ -124,11 +123,11 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     // 전투 코어 SetCombatStats와 같은 규칙 (실수 계산)
     private void SetCombatStats(Hunter hunter, int level)
     {
-        var config = _gameplayService.Config;
+        var constants = _tableService.GameConstants;
         var data = hunter.Data;
         float attackPercent = 0f, attackFlat = 0f, speedPercent = 0f, critChance = 0f, critBonus = 0f;
 
-        _gameplayService.SkillCatalog?.GetActiveSkills(data.Id, level, _skillBuffer);
+        _tableService.GetActiveSkills(data.TowerId, level, _skillBuffer);
         foreach (var skill in _skillBuffer)
         {
             if (skill.Trigger == SkillTrigger.OnAttack)
@@ -136,43 +135,42 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
                 hunter.OnAttackSkills.Add(skill);
                 continue;
             }
-            if (skill.Trigger != SkillTrigger.Always || skill.Effects.Count == 0)
+            if (skill.Trigger != SkillTrigger.Always)
                 continue;
 
-            var effect = skill.Effects[0];
-            switch (effect.Type)
+            switch (skill.EffectType)
             {
                 case SkillEffectType.Attack:
-                    if (effect.ValueType == SkillValueType.Percent) attackPercent += effect.Value; else attackFlat += effect.Value;
+                    if (skill.IsPercent) attackPercent += skill.Amount; else attackFlat += skill.Amount;
                     break;
                 case SkillEffectType.AttackSpeed:
-                    speedPercent += effect.Value;
+                    speedPercent += skill.Amount;
                     break;
                 case SkillEffectType.CritChance:
-                    critChance += effect.Value;
+                    critChance += skill.Amount;
                     break;
                 case SkillEffectType.CritBonus:
-                    critBonus += effect.Value;
+                    critBonus += skill.Amount;
                     break;
                 case SkillEffectType.Pierce:
-                    hunter.Pierce += Mathf.RoundToInt(effect.Value);
+                    hunter.Pierce += Mathf.RoundToInt(skill.Amount);
                     break;
             }
         }
 
-        hunter.OnAttackSkills.Sort((a, b) => a.UnlockLevel != b.UnlockLevel ? b.UnlockLevel.CompareTo(a.UnlockLevel) : b.Id.CompareTo(a.Id));
+        hunter.OnAttackSkills.Sort((a, b) => a.UnlockLevel != b.UnlockLevel ? b.UnlockLevel.CompareTo(a.UnlockLevel) : b.SkillId.CompareTo(a.SkillId));
         foreach (var _ in hunter.OnAttackSkills)
             hunter.SkillReadyTicks.Add(0);
 
-        hunter.Attack = data.GetAttack(level) * (100f + attackPercent) / 100f + attackFlat;
+        hunter.Attack = _tableService.GetAttack(data, level) * (100f + attackPercent) / 100f + attackFlat;
         hunter.Damage = (int)hunter.Attack;
         hunter.CritDamage = (int)(hunter.Attack * (100f + data.CritBonus + critBonus) / 100f);
         hunter.CritChance = data.CritChance + critChance;
         hunter.AttackSpeed = Mathf.Max(0.01f, 1f + speedPercent / 100f);
         hunter.IntervalTicks = Mathf.Max(1, ScaledTicks(hunter, data.AttackInterval));
-        float hitDelay = data.AttackHitDelay > 0f ? data.AttackHitDelay : config != null ? config.HunterAttackHitDelay : 0f;
+        float hitDelay = data.AttackHitDelay > 0f ? data.AttackHitDelay : constants.GetFloat(GameConstantKeys.HunterAttackHitDelay);
         hunter.HitDelayTicks = Mathf.Min(hunter.IntervalTicks - 1, ScaledTicks(hunter, hitDelay));
-        hunter.NextAttackTick = _tick + (config != null ? SecondsToTicks(config.HunterSpawnAttackDelay) : 0);
+        hunter.NextAttackTick = _tick + SecondsToTicks(constants.GetFloat(GameConstantKeys.HunterSpawnAttackDelay));
     }
 
     private int ScaledTicks(Hunter hunter, float seconds) => Mathf.RoundToInt(seconds * _clock.TicksPerSecond / hunter.AttackSpeed);
@@ -220,7 +218,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         if (target == null)
             return;
 
-        TowerSkillData proc = null;
+        SkillData proc = null;
         bool always = _settings.AlwaysProcSkill;
         for (int i = 0; i < hunter.OnAttackSkills.Count; i++)
         {
@@ -243,7 +241,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             : hunter.HitDelayTicks;
         hunter.PendingHitTick = tick + hitDelay;
         hunter.NextAttackTick = tick + hunter.IntervalTicks;
-        _screen.HunterAttack(hunter.Id, target.Id, hunter.PendingHitTick, proc?.Id ?? 0);
+        _screen.HunterAttack(hunter.Id, target.Id, hunter.PendingHitTick, proc?.SkillId ?? 0);
 
         if (hitDelay == 0)
             ResolveHit(hunter, tick);
@@ -261,25 +259,25 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         if (target == null)
             return;
 
-        var effect = skill != null && skill.Effects.Count > 0 ? skill.Effects[0] : null;
-        if (effect != null && (effect.Type == SkillEffectType.Stun || effect.Type == SkillEffectType.Slow))
+        var effect = skill;
+        if (effect != null && (effect.EffectType == SkillEffectType.Stun || effect.EffectType == SkillEffectType.Slow))
         {
             ApplyStatus(target, effect, tick);
             return;
         }
 
         int damage = crit ? hunter.CritDamage : hunter.Damage;
-        if (effect?.Type == SkillEffectType.DamageMultiplier)
-            damage = (int)(hunter.Attack * effect.Value / 100f);
-        float splash = effect?.Type == SkillEffectType.Splash ? effect.Value : 0f;
-        int skillId = skill?.Id ?? 0;
+        if (effect?.EffectType == SkillEffectType.DamageMultiplier)
+            damage = (int)(hunter.Attack * effect.Amount / 100f);
+        float splash = effect?.EffectType == SkillEffectType.Splash ? effect.Amount : 0f;
+        int skillId = skill?.SkillId ?? 0;
 
-        var projectile = hunter.Data.Projectile;
-        if (effect?.Type == SkillEffectType.Cross)
+        var projectile = _tableService.GetProjectile(hunter.Data.TowerId);
+        if (effect?.EffectType == SkillEffectType.Cross)
         {
-            CrossHit(target, Mathf.RoundToInt(effect.Value), hunter, damage, crit, skillId);
+            CrossHit(target, Mathf.RoundToInt(effect.Amount), hunter, damage, crit, skillId);
         }
-        else if (hunter.Data.AttackType != TowerAttackType.Projectile || projectile.Speed <= 0f)
+        else if (hunter.Data.AttackType != TowerAttackType.Projectile || projectile == null || projectile.Speed <= 0f)
         {
             HitWithSplash(target, splash, hunter, 0, skillId, damage, crit);
         }
@@ -293,7 +291,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             float speedPerTick = projectile.Speed / _clock.TicksPerSecond;
             int flight = Mathf.Max(1, Mathf.CeilToInt((distance - projectile.HitRadius) / speedPerTick));
             bool piercing = hunter.Pierce > 0;
-            int shots = 1 + (effect?.Type == SkillEffectType.MultiShot ? Mathf.RoundToInt(effect.Value) : 0);
+            int shots = 1 + (effect?.EffectType == SkillEffectType.MultiShot ? Mathf.RoundToInt(effect.Amount) : 0);
             for (int i = 0; i < shots; i++)
             {
                 var shot = new Shot
@@ -368,17 +366,17 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         _screen.DamageSlime(dummy.Id, hunter.Id, projectileId, skillId, damage, crit, dummy.Health);
     }
 
-    private void ApplyStatus(Dummy target, SkillEffectEntry effect, int tick)
+    private void ApplyStatus(Dummy target, SkillData effect, int tick)
     {
         int ticks = SecondsToTicks(effect.Duration);
-        if (effect.Type == SkillEffectType.Stun)
+        if (effect.EffectType == SkillEffectType.Stun)
         {
             target.StunEndTick = Mathf.Max(target.StunEndTick, tick + ticks);
         }
         else
         {
-            float minRatio = _gameplayService.Config != null ? _gameplayService.Config.SlowMinSpeedRatio : 0f;
-            target.SpeedRatio = Mathf.Max(minRatio, 1f - effect.Value / 100f);
+            float minRatio = _tableService.GameConstants.GetFloat(GameConstantKeys.SlowMinSpeedRatio);
+            target.SpeedRatio = Mathf.Max(minRatio, 1f - effect.Amount / 100f);
             target.SlowEndTick = tick + ticks;
         }
         SendMove(target);
@@ -467,7 +465,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         public Vector2Int Cell;
         public TowerData Data;
         public BaseTower Tower;
-        public readonly List<TowerSkillData> OnAttackSkills = new List<TowerSkillData>();
+        public readonly List<SkillData> OnAttackSkills = new List<SkillData>();
         public readonly List<int> SkillReadyTicks = new List<int>();
         public float Attack;
         public int Damage;
@@ -480,7 +478,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         public int NextAttackTick;
         public int PendingHitTick;
         public Dummy PendingTarget;
-        public TowerSkillData PendingSkill;
+        public SkillData PendingSkill;
         public bool PendingCrit;
     }
 

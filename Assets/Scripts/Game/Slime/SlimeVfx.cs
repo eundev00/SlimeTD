@@ -29,19 +29,19 @@ public class SlimeVfx : MonoBehaviour
         _drawOrder = drawOrder;
     }
 
-    public void PlayHit(TowerSkillData skill, GameObject prefab)
+    public void PlayHit(SkillData skill, SkillVisualData visual, GameObject prefab)
     {
-        if (skill == null || prefab == null)
+        if (skill == null || visual == null || prefab == null)
             return;
 
-        var anchor = GetAnchor(skill.HitVfxAnchor);
+        var anchor = GetAnchor(visual.HitVfxAnchor);
         if (!TryGetStatus(skill, out var status))
         {
             _vfxPlayer?.Play(prefab, anchor.position, anchor.lossyScale.x);
             return;
         }
 
-        var instance = GetInstance(prefab, skill.HitVfxAnchor, anchor);
+        var instance = GetInstance(prefab, visual.HitVfxAnchor, anchor);
         if (_statuses.TryGetValue(status, out var current) && current != null && current != instance)
             current.SetActive(false);
 
@@ -74,19 +74,10 @@ public class SlimeVfx : MonoBehaviour
         _statuses.Clear();
     }
 
-    private static bool TryGetStatus(TowerSkillData skill, out SkillEffectType status)
+    private static bool TryGetStatus(SkillData skill, out SkillEffectType status)
     {
-        foreach (var effect in skill.Effects)
-        {
-            if (effect.Duration > 0f)
-            {
-                status = effect.Type;
-                return true;
-            }
-        }
-
-        status = default;
-        return false;
+        status = skill.EffectType;
+        return skill.Duration > 0f;
     }
 
     private GameObject GetInstance(GameObject prefab, SlimeVfxAnchor anchorType, Transform anchor)

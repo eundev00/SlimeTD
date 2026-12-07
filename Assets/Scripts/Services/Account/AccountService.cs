@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class AccountService : IAccountService, IDisposable
 {
-    private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly ITowerLevelService _towerLevelService;
     private readonly IGameServerConnection _connection;
 
@@ -43,11 +43,11 @@ public class AccountService : IAccountService, IDisposable
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
     public AccountService(
-        IResourceLoadService resourceLoadService,
+        ITableService tableService,
         ITowerLevelService towerLevelService,
         IGameServerConnection connection)
     {
-        _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
         _towerLevelService = towerLevelService;
         _connection = connection;
     }
@@ -57,19 +57,16 @@ public class AccountService : IAccountService, IDisposable
         if (IsInitialized)
             return true;
 
-        var catalog = await _resourceLoadService.LoadAsync<TowerCatalog>(DataKeys.TowerCatalog);
-        var items = await _resourceLoadService.LoadAsync<ItemCatalog>(DataKeys.ItemCatalog);
-        var bestWaveStage = await _resourceLoadService.LoadAsync<StageData>(DataKeys.Stage_SingleForest01);
-        if (catalog == null || items == null || bestWaveStage == null)
+        if (!_tableService.TryGetStage(StageCodes.SingleForest01, out var bestWaveStage))
         {
-            Debug.Log("[AccountService] 타워·아이템·스테이지 데이터를 읽지 못했습니다.");
+            Debug.Log($"[AccountService] 스테이지 테이블에 {StageCodes.SingleForest01}가 없습니다.");
             return false;
         }
 
-        if (!items.TryGetItemId(ItemCatalog.Coin, out _coinItemId) || !items.TryGetItemId(ItemCatalog.Diamond, out _diamondItemId)
-            || !items.TryGetItemId(ItemCatalog.PackTicket, out _packTicketItemId) || !items.TryGetItemId(ItemCatalog.Energy, out _energyItemId))
+        if (!_tableService.TryGetItemId(ItemData.Coin, out _coinItemId) || !_tableService.TryGetItemId(ItemData.Diamond, out _diamondItemId)
+            || !_tableService.TryGetItemId(ItemData.PackTicket, out _packTicketItemId) || !_tableService.TryGetItemId(ItemData.Energy, out _energyItemId))
         {
-            Debug.Log("[AccountService] ItemCatalog에 Coin, Diamond, PackTicket, Energy 중 없는 것이 있습니다.");
+            Debug.Log("[AccountService] Items 테이블에 Coin, Diamond, PackTicket, Energy 중 없는 것이 있습니다.");
             return false;
         }
 
@@ -93,7 +90,7 @@ public class AccountService : IAccountService, IDisposable
             }
 
             Debug.Log($"[AccountService] 로그인: 계정 {login.AccountId}, 새 계정 {login.IsNewAccount}");
-            Apply(info.Player, catalog, bestWaveStage.StageId);
+            Apply(info.Player, bestWaveStage.StageId);
         }
         catch (Exception e)
         {
@@ -105,7 +102,7 @@ public class AccountService : IAccountService, IDisposable
         return true;
     }
 
-    private void Apply(PlayerInfo player, TowerCatalog catalog, int bestWaveStageId)
+    private void Apply(PlayerInfo player, int bestWaveStageId)
     {
         ClearHunters();
 
@@ -113,21 +110,21 @@ public class AccountService : IAccountService, IDisposable
         foreach (var hunter in player.Hunters)
             serverHunters[hunter.TowerId] = hunter;
 
-        foreach (var tower in catalog.Towers)
+        foreach (var tower in _tableService.Towers)
         {
-            if (tower == null || _huntersById.ContainsKey(tower.Id))
+            if (_huntersById.ContainsKey(tower.TowerId))
                 continue;
 
-            if (!serverHunters.TryGetValue(tower.Id, out var record))
+            if (!serverHunters.TryGetValue(tower.TowerId, out var record))
             {
-                Debug.Log($"[AccountService] 서버 헌터 목록에 없는 타워입니다 (데이터 버전 차이): {tower.Id} {tower.CodeName}");
+                Debug.Log($"[AccountService] 서버 헌터 목록에 없는 타워입니다 (데이터 버전 차이): {tower.TowerId} {tower.CodeName}");
                 continue;
             }
 
             var state = new HunterState(tower, record.Level, record.Unlocked, record.Cards);
             _hunters.Add(state);
-            _huntersById.Add(tower.Id, state);
-            _towerLevelService.SetLevel(tower.Id, record.Level);
+            _huntersById.Add(tower.TowerId, state);
+            _towerLevelService.SetLevel(tower.TowerId, record.Level);
         }
 
         ApplyItems(player.Items);
@@ -327,9 +324,11 @@ public class AccountService : IAccountService, IDisposable
         if (level >= TowerLevelService.MaxLevel)
             return false;
 
-        var rule = hunter.Data.LevelUpCost;
-        cards = rule.GetCards(level);
-        coin = rule.GetCoin(level);
+        if (!_tableService.TryGetLevelUpCost(hunter.Data.GradeId, level, out var cost))
+            return false;
+
+        cards = cost.Cards;
+        coin = cost.Coin;
         return true;
     }
 

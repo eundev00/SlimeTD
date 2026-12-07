@@ -1,0 +1,22 @@
+<linker>
+  <!-- 테이블 행 클래스는 Newtonsoft가 리플렉션으로 채운다. 코드 스트리핑이 setter를 지우지 않게 둔다 -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="TableData" preserve="all" />
+    <type fullname="TowerData" preserve="all" />
+    <type fullname="GradeData" preserve="all" />
+    <type fullname="LevelUpCostData" preserve="all" />
+    <type fullname="TowerProjectileData" preserve="all" />
+    <type fullname="SkillData" preserve="all" />
+    <type fullname="SkillVisualData" preserve="all" />
+    <type fullname="SlimeData" preserve="all" />
+    <type fullname="StageData" preserve="all" />
+    <type fullname="SingleStageData" preserve="all" />
+    <type fullname="CoopStageData" preserve="all" />
+    <type fullname="StageRewardData" preserve="all" />
+    <type fullname="WaveData" preserve="all" />
+    <type fullname="ItemData" preserve="all" />
+    <type fullname="NewAccountData" preserve="all" />
+    <type fullname="HunterCardGachaPackData" preserve="all" />
+    <type fullname="KeyValueData" preserve="all" />
+  </assembly>
+</linker>

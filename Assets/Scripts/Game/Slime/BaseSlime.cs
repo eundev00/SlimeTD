@@ -16,7 +16,7 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     private SlimeDrawOrder _drawOrder;
     private SlimePathMover _mover;
     private SlimeStats _stats;
-    private SlimeDataBase _data;
+    private SlimeData _data;
     private ISlimeBehaviour _behaviour;
     private CompositeDisposable _disposables;
     private bool _moving;
@@ -30,7 +30,7 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     private ISlimeDrawOrderService _drawOrderService;
 
     public SlimeStats Stats => _stats;
-    public SlimeDataBase Data => _data;
+    public SlimeData Data => _data;
     public SlimePathMover Mover => _mover;
     public SlimeVfx Vfx => _vfx;
     public Vector3 Position => transform.position;
@@ -98,7 +98,7 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     }
 
     // 몸과 경로만 준비한다. 움직이기 시작하는 건 Begin으로 상태를 정할 쪽을 붙인 뒤다
-    public void Initialize(SlimePath path, SlimeDataBase data, int health)
+    public void Initialize(SlimePath path, SlimeData data, int health)
     {
         if (data == null)
             return;

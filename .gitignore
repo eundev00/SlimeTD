@@ -110,7 +110,3 @@ InitTestScene*.unity*
 
 # 다른 머신 WebGL 빌드 설정 (터널 주소, 경로)
 /Tools/WebGL/WebGLBuild.local.json
-
-# 전투 데이터 복사본 (원본은 SlimeTD-Data, SlimeTD > Data > Sync Battle Data로 복사)
-/Assets/BattleData/*
-!/Assets/BattleData/.gitkeep

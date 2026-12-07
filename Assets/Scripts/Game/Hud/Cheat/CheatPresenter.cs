@@ -12,16 +12,16 @@ public class CheatPresenter : IStartable, IDisposable
     private const string Hint = "빈 칸을 누르면 소환";
 
     private readonly CheatView _view;
-    private readonly IGameplayService _gameplayService;
+    private readonly ITableService _tableService;
     private readonly Zone _zone;
     private readonly List<TowerData> _towers = new List<TowerData>();
 
     private int _index;
 
-    public CheatPresenter(CheatView view, IGameplayService gameplayService, Zone zone)
+    public CheatPresenter(CheatView view, ITableService tableService, Zone zone)
     {
         _view = view;
-        _gameplayService = gameplayService;
+        _tableService = tableService;
         _zone = zone;
     }
 
@@ -49,19 +49,14 @@ public class CheatPresenter : IStartable, IDisposable
         _zone.SetEmptyCellOverride(visible ? HandleEmptyCellTapped : null);
     }
 
-    // 카탈로그는 GameInitiator가 비동기로 읽으므로 쓸 때마다 확인한다
     private bool EnsureTowers()
     {
         if (_towers.Count > 0)
             return true;
 
-        var catalog = _gameplayService.Catalog;
-        if (catalog == null || catalog.Towers == null)
-            return false;
-
-        foreach (var tower in catalog.Towers)
+        foreach (var tower in _tableService.Towers)
         {
-            if (tower != null && tower.Enabled)
+            if (tower.Enabled)
                 _towers.Add(tower);
         }
 
@@ -89,13 +84,13 @@ public class CheatPresenter : IStartable, IDisposable
         }
 
         var tower = _towers[_index];
-        _view.SetTowerLabel($"{tower.TowerName} ({tower.Id})");
+        _view.SetTowerLabel($"{tower.Name} ({tower.TowerId})");
     }
 
     private void HandleEmptyCellTapped(Vector2Int cell)
     {
         if (EnsureTowers())
-            SummonAsync(_towers[_index].Id, cell).Forget();
+            SummonAsync(_towers[_index].TowerId, cell).Forget();
     }
 
     // 싱글·협동·테스트 씬이 각자의 전투 입력으로 처리한다

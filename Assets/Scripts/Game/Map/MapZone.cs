@@ -4,8 +4,13 @@ using UnityEngine;
 public class MapZone : MonoBehaviour
 {
     [SerializeField] private int _slot;
-    [NotNull][SerializeField] private GridMapReference _gridMapReference;
+    [SerializeField] private GridMapData _grid = new GridMapData();
 
     public int Slot => _slot;
-    public GridMapData GridMapData => _gridMapReference != null ? _gridMapReference.GridMapData : null;
+    public GridMapData GridMapData => _grid;
+
+    private void OnValidate()
+    {
+        _grid?.Revalidate();
+    }
 }

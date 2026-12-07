@@ -10,7 +10,7 @@ public class Zone : MonoBehaviour
 
     private IObjectResolver _resolver;
     private IGroundHeightSampler _groundHeightSampler;
-    private IGameplayService _gameplayService;
+    private ITableService _tableService;
     private IAccountService _accountService;
     private ITowerPrefabProvider _prefabProvider;
     private IGameToastService _toastService;
@@ -29,7 +29,7 @@ public class Zone : MonoBehaviour
     public void Construct(
         IObjectResolver resolver,
         IGroundHeightSampler groundHeightSampler,
-        IGameplayService gameplayService,
+        ITableService tableService,
         IAccountService accountService,
         ITowerPrefabProvider prefabProvider,
         IGameToastService toastService)
@@ -38,7 +38,7 @@ public class Zone : MonoBehaviour
         _prefabProvider = prefabProvider;
         _resolver = resolver;
         _groundHeightSampler = groundHeightSampler;
-        _gameplayService = gameplayService;
+        _tableService = tableService;
         _accountService = accountService;
     }
 
@@ -54,7 +54,7 @@ public class Zone : MonoBehaviour
         _clock = clock;
         _input = input;
         _towerCells = new TowerCells(mapZone.GridMapData);
-        _mergeFinder = new TowerMergeFinder(_towerCells, _gameplayService?.Catalog, data => _accountService == null || _accountService.IsAvailable(data.Id));
+        _mergeFinder = new TowerMergeFinder(_towerCells, _tableService, data => _accountService == null || _accountService.IsAvailable(data.TowerId));
 
         _placer?.Dispose();
         _placer = CreatePlacer(_towerCells);
@@ -158,7 +158,7 @@ public class Zone : MonoBehaviour
     // 보상과 헌터 제거는 전투 이벤트로 받는다
     public bool CanSell(ITowerInteractionHandler source)
     {
-        return _input != null && _input.SellEnabled && source is BaseTower tower && tower != null && tower.Data != null && tower.Data.SellItemId != 0;
+        return _input != null && _input.SellEnabled && source is BaseTower tower && tower != null && tower.Data != null && _tableService.GetGrade(tower.Data.GradeId)?.SellItemId > 0;
     }
 
     public bool TrySell(ITowerInteractionHandler source)

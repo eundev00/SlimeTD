@@ -2423,7 +2423,8 @@ MonoBehaviour:
   autoInjectGameObjects: []
   _popupRoot: {fileID: 1436157988}
   _overlayRoot: {fileID: 1037576507}
-  _stageKey: Stage_CoopNormal
+  _stageCode: CoopNormal
+  _debugTowerLevel: 1
 --- !u!4 &1772568649
 Transform:
   m_ObjectHideFlags: 0

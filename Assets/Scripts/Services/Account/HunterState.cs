@@ -10,7 +10,7 @@ public class HunterState
 
     public HunterState(TowerData data, int level, bool unlocked, int cards)
     {
-        TowerId = data.Id;
+        TowerId = data.TowerId;
         Data = data;
         Level = new ReactiveProperty<int>(level);
         Unlocked = new ReactiveProperty<bool>(unlocked);
