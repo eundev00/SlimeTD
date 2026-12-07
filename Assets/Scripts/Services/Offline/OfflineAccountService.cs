@@ -14,7 +14,7 @@ public class OfflineAccountService : IAccountService, IDisposable
     private const int StartEnergy = 30;
     private const string StartNickname = "Offline";
 
-    private readonly IResourceLoadService _resourceLoadService;
+    private readonly ITableService _tableService;
     private readonly ITowerLevelService _towerLevelService;
 
     private readonly ReactiveProperty<int> _coin = new ReactiveProperty<int>();
@@ -42,34 +42,27 @@ public class OfflineAccountService : IAccountService, IDisposable
     public IReadOnlyReactiveProperty<long> NicknameChangeCost => _nicknameChangeCost;
     public IReadOnlyList<HunterState> Hunters => _hunters;
 
-    public OfflineAccountService(IResourceLoadService resourceLoadService, ITowerLevelService towerLevelService)
+    public OfflineAccountService(ITableService tableService, ITowerLevelService towerLevelService)
     {
-        _resourceLoadService = resourceLoadService;
+        _tableService = tableService;
         _towerLevelService = towerLevelService;
     }
 
-    public async UniTask<bool> InitializeAsync()
+    public UniTask<bool> InitializeAsync()
     {
         if (IsInitialized)
-            return true;
+            return UniTask.FromResult(true);
 
-        var catalog = await _resourceLoadService.LoadAsync<TowerCatalog>(DataKeys.TowerCatalog);
-        if (catalog == null)
+        foreach (var tower in _tableService.Towers)
         {
-            Debug.Log("[OfflineAccountService] 타워 데이터를 읽지 못했습니다.");
-            return false;
-        }
-
-        foreach (var tower in catalog.Towers)
-        {
-            if (tower == null || _huntersById.ContainsKey(tower.Id))
+            if (!tower.Enabled || _huntersById.ContainsKey(tower.TowerId))
                 continue;
 
             // 서버 새 계정과 같이 다이아 가격이 없는 헌터만 열려 있다
             var state = new HunterState(tower, 1, tower.UnlockDiamondPrice <= 0, 0);
             _hunters.Add(state);
-            _huntersById.Add(tower.Id, state);
-            _towerLevelService.SetLevel(tower.Id, 1);
+            _huntersById.Add(tower.TowerId, state);
+            _towerLevelService.SetLevel(tower.TowerId, 1);
         }
 
         _coin.Value = StartCoin;
@@ -81,7 +74,7 @@ public class OfflineAccountService : IAccountService, IDisposable
 
         Debug.Log("[OfflineAccountService] 오프라인 모드: 새 계정으로 시작합니다 (저장하지 않음)");
         IsInitialized = true;
-        return true;
+        return UniTask.FromResult(true);
     }
 
     public bool TryGetHunter(int towerId, out HunterState hunter)
@@ -185,9 +178,11 @@ public class OfflineAccountService : IAccountService, IDisposable
         if (level >= TowerLevelService.MaxLevel)
             return false;
 
-        var rule = hunter.Data.LevelUpCost;
-        cards = rule.GetCards(level);
-        coin = rule.GetCoin(level);
+        if (!_tableService.TryGetLevelUpCost(hunter.Data.GradeId, level, out var cost))
+            return false;
+
+        cards = cost.Cards;
+        coin = cost.Coin;
         return true;
     }
 
