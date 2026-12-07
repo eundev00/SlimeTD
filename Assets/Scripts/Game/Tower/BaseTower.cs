@@ -40,8 +40,13 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private IBattleClock _clock;
     private ProjectileLauncher _launcher;
     private Transform _target;
+    private Vector3 _aimPoint;
+    private bool _hasAimPoint;
     private bool _aiming;
     private float _hitTime;
+    private int _hitTick;
+    private bool _awaitingShot;
+    private bool _meleeHitConfirmed;
     private string _attackTrigger = DefaultAttackTrigger;
     private bool _vfxPending;
     private readonly List<SkillVisualData> _procs = new List<SkillVisualData>(1);
@@ -195,8 +200,14 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         float remaining = Mathf.Max((hitTick - _clock.Tick) * tickSeconds, tickSeconds);
 
         _target = target;
+        _hasAimPoint = target != null;
+        if (_hasAimPoint)
+            _aimPoint = target.position;
         _aiming = true;
         _hitTime = Time.time + remaining;
+        _hitTick = hitTick;
+        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null;
+        _meleeHitConfirmed = false;
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
 
@@ -287,10 +298,61 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _skillVfx.Play(_procs);
     }
 
+    // 전투 코어는 쏘는 순간 타겟을 다시 잡는다. 실제로 쏜 곳을 보고 쏜다
     public Projectile FireProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
     {
+        _awaitingShot = false;
+        SetAimPoint(new Vector3(targetX, transform.position.y, targetZ));
         OnHitFrame();
 
+        return LaunchProjectile(projectileId, targetX, targetZ, targetHeight, fireTick, arriveTick, keepFlying);
+    }
+
+    // 근접은 쏘는 이벤트가 없어 처음 맞은 슬라임으로 실제 타겟을 안다
+    public void ConfirmMeleeHit(Vector3 slimePosition)
+    {
+        if (_launcher != null || _meleeHitConfirmed || _clock == null || _clock.Tick < _hitTick)
+            return;
+
+        _meleeHitConfirmed = true;
+        SetAimPoint(slimePosition);
+    }
+
+    // 사라진 슬라임은 풀에서 다른 슬라임으로 다시 나오므로 놓고, 마지막 위치를 계속 본다
+    public void ReleaseTarget(Transform slime)
+    {
+        if (_target == slime)
+            _target = null;
+    }
+
+    private void SetAimPoint(Vector3 point)
+    {
+        _target = null;
+        _aimPoint = point;
+        _hasAimPoint = true;
+        if (TryGetAimRotation(_aimPoint, out var rotation))
+            transform.rotation = rotation;
+    }
+
+    // 사거리에 슬라임이 없으면 전투 코어가 공격을 취소해 발사 이벤트가 오지 않는다. 화면에서만 보던 곳으로 쏜다
+    private void FireMissedShot()
+    {
+        _awaitingShot = false;
+        var projectileData = _tableService.GetProjectile(_data.TowerId);
+        if (!_hasAimPoint || projectileData == null || projectileData.Speed <= 0f)
+            return;
+
+        SetAimPoint(_aimPoint);
+        OnHitFrame();
+
+        Vector3 from = _launcher.FirePoint.position;
+        float distance = Vector2.Distance(new Vector2(from.x, from.z), new Vector2(_aimPoint.x, _aimPoint.z));
+        int flightTicks = Mathf.Max(1, Mathf.CeilToInt(distance / projectileData.Speed * _clock.TicksPerSecond));
+        LaunchProjectile(0, _aimPoint.x, _aimPoint.z, null, _hitTick, _hitTick + flightTicks, false);
+    }
+
+    private Projectile LaunchProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
+    {
         if (_launcher == null || _launcher.ProjectilePrefab == null)
             return null;
 
@@ -308,7 +370,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private void OnHitFrame()
     {
         PlaySkillVfx();
-        if (_aiming && TryGetTargetAimRotation(out var hitRotation))
+        if (_aiming && TryGetAimRotation(out var hitRotation))
             transform.rotation = hitRotation;
         _aiming = false;
         _animator.ResetTrigger(_attackTrigger);
@@ -318,7 +380,20 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
     public void ManagedUpdate()
     {
-        if (!_aiming || _gameOver || !TryGetTargetAimRotation(out var targetRotation))
+        if (_gameOver)
+            return;
+
+        // 풀로 돌아간 슬라임은 비활성이다
+        if (_target != null && !_target.gameObject.activeInHierarchy)
+            _target = null;
+        if (_target != null)
+            _aimPoint = _target.position;
+
+        // 이벤트는 그 틱이 되면 오므로, 타격 틱이 지나도 발사가 없으면 취소된 공격이다
+        if (_awaitingShot && _clock.Tick >= _hitTick + 1)
+            FireMissedShot();
+
+        if (!_aiming || !TryGetAimRotation(out var targetRotation))
             return;
 
         // 타격 시점이 가까우면 부드러운 회전으로는 다 못 돈다. 남은 시간 안에 반드시 다 돌도록 비율을 올린다
@@ -327,26 +402,22 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         float due = timeLeft > Time.deltaTime ? Time.deltaTime / timeLeft : 1f;
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Mathf.Max(smooth, due));
     }
-    // 풀로 돌아간 슬라임은 비활성이다
-    private bool TryGetTargetAimRotation(out Quaternion rotation)
+    private bool TryGetAimRotation(out Quaternion rotation)
     {
-        if (_target == null || !_target.gameObject.activeInHierarchy)
+        if (!_hasAimPoint)
         {
             rotation = transform.rotation;
             return false;
         }
 
-        return TryGetAimRotation(_target, out rotation);
+        return TryGetAimRotation(_aimPoint, out rotation);
     }
 
-    private bool TryGetAimRotation(Transform target, out Quaternion rotation)
+    private bool TryGetAimRotation(Vector3 point, out Quaternion rotation)
     {
         rotation = transform.rotation;
 
-        if (target == null)
-            return false;
-
-        Vector3 horizontalDirection = target.position - transform.position;
+        Vector3 horizontalDirection = point - transform.position;
         horizontalDirection.y = 0;
 
         if (horizontalDirection.sqrMagnitude <= Mathf.Epsilon)

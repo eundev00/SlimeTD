@@ -93,9 +93,19 @@ public class BattleScreenPresenter : IDisposable
         if (_slimes.TryGetValue(slimeId, out var slime))
         {
             _slimes.Remove(slimeId);
+            ReleaseHunterTargets(slime);
             slime.Remove();
         }
         _gameplayService.SetLife(life);
+    }
+
+    private void ReleaseHunterTargets(EventSlimeBehaviour slime)
+    {
+        foreach (var hunter in _hunters.Values)
+        {
+            if (hunter.Tower != null)
+                hunter.Tower.ReleaseTarget(slime.Slime.transform);
+        }
     }
 
     public void MoveSlime(int slimeId, int tick, float distance, float speedRatio, int stunEndTick)
@@ -141,12 +151,20 @@ public class BattleScreenPresenter : IDisposable
         if (!_slimes.TryGetValue(slimeId, out var slime))
             return;
 
-        if (skillId != 0 && _hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null
-            && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
-            slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
+        if (_hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null)
+        {
+            if (projectileId == 0)
+                hunter.Tower.ConfirmMeleeHit(slime.Slime.transform.position);
+
+            if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
+                slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
+        }
 
         if (health <= 0)
+        {
             _slimes.Remove(slimeId);
+            ReleaseHunterTargets(slime);
+        }
         slime.ApplyDamage(damage, critical, health);
     }
 
