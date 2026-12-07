@@ -27,10 +27,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9ed94f607ff449c18d1690378168e88a
-    m_Address: Assets/Configs
+  - m_GUID: cab9bcb9b50c449c9620362d56689ab7
+    m_Address: Assets/SODatas
     m_ReadOnly: 0
     m_SerializedLabels:
+    - SkillVisual
     - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2a569fbb13e84e4ba7f2c00ef5c0f7bb

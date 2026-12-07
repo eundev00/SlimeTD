@@ -14,8 +14,6 @@ public interface ITableService
     IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; }
     IReadOnlyList<SkillData> Skills { get; }
     IReadOnlyDictionary<int, SkillData> SkillMap { get; }
-    IReadOnlyList<SkillVisualData> SkillVisuals { get; }
-    IReadOnlyDictionary<int, SkillVisualData> SkillVisualMap { get; }
     IReadOnlyList<SlimeData> Slimes { get; }
     IReadOnlyDictionary<int, SlimeData> SlimeMap { get; }
     IReadOnlyList<SingleStageData> SingleStages { get; }

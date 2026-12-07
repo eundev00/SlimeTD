@@ -10,7 +10,7 @@ $sheets = Join-Path $DataRoot 'Sheets'
 $OutDir = [IO.Path]::GetFullPath($OutDir)
 
 # Common.json에 들어가는 테이블 (순서대로). 스테이지·웨이브는 파일이 따로다
-$commonTables = 'Towers', 'Grades', 'LevelUpCosts', 'TowerProjectiles', 'Skills', 'SkillVisuals', 'Slimes', 'StageRewards',
+$commonTables = 'Towers', 'Grades', 'LevelUpCosts', 'TowerProjectiles', 'Skills', 'Slimes', 'StageRewards',
     'Items', 'NewAccount', 'HunterCardGachaPacks', 'HunterCardGachaSettings', 'GameConstants'
 
 # 0/1을 true/false로 쓰는 열

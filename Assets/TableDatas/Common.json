@@ -125,7 +125,7 @@
                        "critChance":  10,
                        "critBonus":  100,
                        "startUnlocked":  true,
-                       "unlockDiamondPrice":  100,
+                       "unlockDiamondPrice":  0,
                        "inGacha":  true,
                        "attackHitDelay":  0.27,
                        "attackDuration":  0.7
@@ -790,129 +790,6 @@
                        "duration":  1
                    }
                ],
-    "SkillVisuals":  [
-                         {
-                             "skillId":  10101,
-                             "description":  "공격력이 3% 증가한다"
-                         },
-                         {
-                             "skillId":  10102,
-                             "description":  "공격할 때 50% 확률로 화살을 2발 쏜다"
-                         },
-                         {
-                             "skillId":  10103,
-                             "description":  "공격할 때 50% 확률로 화살을 2발 쏜다"
-                         },
-                         {
-                             "skillId":  10301,
-                             "description":  "공격속도가 5% 증가한다",
-                             "vfxKey":  "VfxSwordSlash",
-                             "vfxAnchor":  "Front"
-                         },
-                         {
-                             "skillId":  10302,
-                             "description":  "치명타 확률이 5%p 증가한다"
-                         },
-                         {
-                             "skillId":  10303,
-                             "description":  "공격할 때 50% 확률로 공격력의 300% 피해를 준다",
-                             "vfxKey":  "VfxSwordSlashCrush",
-                             "vfxAnchor":  "Front",
-                             "animTrigger":  "AttackJump"
-                         },
-                         {
-                             "skillId":  10401,
-                             "description":  "공격력이 5% 증가한다"
-                         },
-                         {
-                             "skillId":  10402,
-                             "description":  "공격할 때 50% 확률로 골드를 10 얻는다"
-                         },
-                         {
-                             "skillId":  10403,
-                             "description":  "공격할 때 50% 확률로 골드를 10 얻는다"
-                         },
-                         {
-                             "skillId":  20401,
-                             "description":  "공격력이 5% 증가한다"
-                         },
-                         {
-                             "skillId":  20402,
-                             "description":  "치명타 확률이 10%p 증가한다"
-                         },
-                         {
-                             "skillId":  20403,
-                             "description":  "화살이 적을 관통해 최대 2마리를 공격한다"
-                         },
-                         {
-                             "skillId":  20201,
-                             "description":  "공격력이 10% 증가한다"
-                         },
-                         {
-                             "skillId":  20202,
-                             "description":  "공격속도가 10% 증가한다"
-                         },
-                         {
-                             "skillId":  20203,
-                             "description":  "공격할 때 50% 확률로 맞은 적 주변 반경 1.5의 적도 함께 공격한다"
-                         },
-                         {
-                             "skillId":  20301,
-                             "description":  "공격력이 5% 증가한다",
-                             "vfxKey":  "VfxKnightSlash",
-                             "vfxAnchor":  "Front"
-                         },
-                         {
-                             "skillId":  20302,
-                             "description":  "공격력이 10% 증가한다",
-                             "vfxKey":  "VfxKnightSlash",
-                             "vfxAnchor":  "Front"
-                         },
-                         {
-                             "skillId":  20303,
-                             "description":  "공격력이 20% 증가한다",
-                             "vfxKey":  "VfxKnightSlash",
-                             "vfxAnchor":  "Front"
-                         },
-                         {
-                             "skillId":  10501,
-                             "description":  "공격속도가 3% 증가한다"
-                         },
-                         {
-                             "skillId":  10502,
-                             "description":  "공격할 때 50% 확률로 적의 이동속도를 1초 동안 3% 감소시킨다",
-                             "hitVfxKey":  "VfxSlow",
-                             "hitVfxAnchor":  "Bottom"
-                         },
-                         {
-                             "skillId":  10503,
-                             "description":  "공격할 때 50% 확률로 적의 이동속도를 1초 동안 5% 감소시킨다",
-                             "hitVfxKey":  "VfxSlow",
-                             "hitVfxAnchor":  "Bottom"
-                         },
-                         {
-                             "skillId":  30101,
-                             "description":  "공격력이 5% 증가한다"
-                         },
-                         {
-                             "skillId":  30102,
-                             "description":  "공격할 때 50% 확률로 적을 1초 동안 기절시킨다",
-                             "hitVfxKey":  "VfxStun",
-                             "hitVfxAnchor":  "Top"
-                         },
-                         {
-                             "skillId":  30103,
-                             "description":  "공격할 때 50% 확률로 맞은 적과 앞뒤좌우 1칸의 적을 즉시 함께 공격한다 (쿨타임 5초)",
-                             "hitVfxKey":  "VfxRoundHitBlue",
-                             "hitVfxAnchor":  "Center"
-                         },
-                         {
-                             "skillId":  30104,
-                             "description":  "공격할 때 50% 확률로 적을 1초 동안 기절시킨다",
-                             "hitVfxKey":  "VfxStun",
-                             "hitVfxAnchor":  "Top"
-                         }
-                     ],
     "Slimes":  [
                    {
                        "slimeId":  100001,

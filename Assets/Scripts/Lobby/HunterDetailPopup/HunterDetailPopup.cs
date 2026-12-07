@@ -174,9 +174,9 @@ public class HunterDetailPopup : PopupBase
         _speedValueText.text = attackSpeed;
     }
 
-    public void SetSkills(ITableService tables, SpriteAtlas atlas, int towerId, int level)
+    public void SetSkills(ITableService tables, ISkillVisualService visuals, SpriteAtlas atlas, int towerId, int level)
     {
-        _skillSlots.Show(tables, atlas, towerId, level);
+        _skillSlots.Show(tables, visuals, atlas, towerId, level);
     }
 
     public void ShowBuy(string costText, bool enabled)

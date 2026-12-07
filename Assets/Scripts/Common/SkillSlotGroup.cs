@@ -27,7 +27,7 @@ public class SkillSlotGroup : MonoBehaviour
     }
 
     // 레벨 0을 넘기면 모든 슬롯이 잠김으로 보인다 (보유하지 않은 헌터).
-    public void Show(ITableService tables, SpriteAtlas atlas, int towerId, int level)
+    public void Show(ITableService tables, ISkillVisualService visuals, SpriteAtlas atlas, int towerId, int level)
     {
         tables.GetSkillSlots(towerId, level, _buffer);
 
@@ -47,7 +47,7 @@ public class SkillSlotGroup : MonoBehaviour
             var slot = _buffer[i];
             var shown = slot.Current ?? slot.Root;
 
-            _slots[i].Show(GetSprite(shown.IconName), slot.IsLocked, slot.HasNextUpgrade, BuildTooltip(tables, slot));
+            _slots[i].Show(GetSprite(shown.IconName), slot.IsLocked, slot.HasNextUpgrade, BuildTooltip(tables, visuals, slot));
         }
     }
 
@@ -72,7 +72,7 @@ public class SkillSlotGroup : MonoBehaviour
     }
 
     // 현재 단계 뒤에 남은 단계를 모두 보여 준다. 잠긴 계열의 "현재"는 첫 단계다.
-    private SkillTooltipContent BuildTooltip(ITableService tables, SkillSlot slot)
+    private SkillTooltipContent BuildTooltip(ITableService tables, ISkillVisualService visuals, SkillSlot slot)
     {
         var shown = slot.Current ?? slot.Root;
         tables.GetSkillChain(slot.Root, _chain);
@@ -85,10 +85,20 @@ public class SkillSlotGroup : MonoBehaviour
         {
             var stage = _chain[index + 1 + i];
             string header = i == 0 ? $"다음 단계 · Lv.{stage.UnlockLevel}에서 해금" : $"Lv.{stage.UnlockLevel}에서 해금";
-            upcoming[i] = new SkillTooltipStage(header, stage.Name, HighlightValues(tables.GetSkillVisual(stage.SkillId)?.Description));
+            var stageVisual = GetVisual(visuals, stage);
+            upcoming[i] = new SkillTooltipStage(header, stageVisual?.SkillName, HighlightValues(stageVisual?.Description));
         }
 
-        return new SkillTooltipContent(unlock, shown.Name, HighlightValues(tables.GetSkillVisual(shown.SkillId)?.Description), upcoming);
+        var shownVisual = GetVisual(visuals, shown);
+        return new SkillTooltipContent(unlock, shownVisual?.SkillName, HighlightValues(shownVisual?.Description), upcoming);
+    }
+
+    private SkillVisual GetVisual(ISkillVisualService visuals, SkillData skill)
+    {
+        var visual = visuals.Get(skill.SkillId);
+        if (visual == null)
+            Debug.Log($"[SkillSlotGroup] 스킬 연출 SO가 없어 이름과 설명을 못 띄웁니다: {skill.SkillId}", this);
+        return visual;
     }
 
     private static string HighlightValues(string description)
