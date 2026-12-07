@@ -30,7 +30,7 @@ public class EventSlimeBehaviour : ISlimeBehaviour
         float tick = _clock.Tick;
         float elapsedTicks = Mathf.Max(0f, tick - Mathf.Max(_moveTick, _stunEndTick));
         _slime.Mover.ApplyPose(_moveDistance + elapsedTicks * _slime.Data.BaseSpeed / BaseSlime.TicksPerSecond * _speedRatio);
-        // 상태이상 연출은 그 스킬에 맞을 때 켜지고(BattleScreenPresenter.DamageSlime), 상태가 풀리면 여기서 끈다
+        // 상태이상 연출은 그 스킬이 걸릴 때 켜지고(BattleScreenPresenter.MoveSlime), 상태가 풀리면 여기서 끈다
         if (tick >= _stunEndTick)
             _slime.Vfx.StopStatus(SkillEffectType.Stun);
         if (_speedRatio >= 1f)
