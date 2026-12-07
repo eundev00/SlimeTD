@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "GridMapData", menuName = "SlimeTD/Grid Map Data", order = 1)]
-public class GridMapData : ScriptableObject
+// 배치 구역 하나의 그리드. 맵과 1대1이라 맵 프리팹의 MapZone이 직접 든다
+[Serializable]
+public class GridMapData
 {
     public const float FixedCellSize = 1f;
 
@@ -60,17 +62,7 @@ public class GridMapData : ScriptableObject
         _cellStates[y * _width + x] = state;
     }
 
-    private void OnEnable()
-    {
-        Revalidate();
-    }
-
-    private void OnValidate()
-    {
-        Revalidate();
-    }
-
-    private void Revalidate()
+    public void Revalidate()
     {
         _width = Mathf.Max(1, _width);
         _height = Mathf.Max(1, _height);

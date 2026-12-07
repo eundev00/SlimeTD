@@ -1,8 +1,8 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(GridMapData))]
-public class GridMapDataInspector : Editor
+[CustomEditor(typeof(MapZone))]
+public class MapZoneInspector : Editor
 {
     private static readonly string[] PaintModeLabels = { "Placeable", "Blocked", "Path" };
 
@@ -10,9 +10,12 @@ public class GridMapDataInspector : Editor
     {
         serializedObject.Update();
 
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("_centerPosition"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("_width"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("_height"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_slot"));
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("그리드", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_grid._centerPosition"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_grid._width"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_grid._height"));
 
         if (serializedObject.ApplyModifiedProperties())
         {
@@ -31,35 +34,36 @@ public class GridMapDataInspector : Editor
 
         EditorGUILayout.Space();
 
-        var gridMapData = (GridMapData)target;
+        var zone = (MapZone)target;
 
         if (GUILayout.Button("전체 Placeable로 초기화"))
         {
-            FillAll(gridMapData, GridCellState.Placeable);
+            FillAll(zone, GridCellState.Placeable);
         }
 
         if (GUILayout.Button("전체 Blocked로 초기화"))
         {
-            FillAll(gridMapData, GridCellState.Blocked);
+            FillAll(zone, GridCellState.Blocked);
         }
 
         EditorGUILayout.Space();
         EditorGUILayout.HelpBox("씬 뷰에서 좌클릭 또는 드래그로 칸을 칠한다.", MessageType.None);
     }
 
-    private static void FillAll(GridMapData gridMapData, GridCellState state)
+    private static void FillAll(MapZone zone, GridCellState state)
     {
-        Undo.RecordObject(gridMapData, "그리드 전체 초기화");
+        var grid = zone.GridMapData;
+        Undo.RecordObject(zone, "그리드 전체 초기화");
 
-        for (int y = 0; y < gridMapData.Height; y++)
+        for (int y = 0; y < grid.Height; y++)
         {
-            for (int x = 0; x < gridMapData.Width; x++)
+            for (int x = 0; x < grid.Width; x++)
             {
-                gridMapData.SetCellState(x, y, state);
+                grid.SetCellState(x, y, state);
             }
         }
 
-        EditorUtility.SetDirty(gridMapData);
+        EditorUtility.SetDirty(zone);
         SceneView.RepaintAll();
     }
 }

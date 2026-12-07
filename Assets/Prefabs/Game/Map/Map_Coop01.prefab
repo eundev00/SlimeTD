@@ -984,7 +984,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 67773821976821391}
-  - component: {fileID: 4692988611126469325}
   - component: {fileID: 8929728973559895812}
   m_Layer: 0
   m_Name: Zone0
@@ -1008,20 +1007,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5609176034398416813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4692988611126469325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5702442560117730148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c27aeca0e7c04c0580546500fa4e816, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridMapReference
-  _gridMapData: {fileID: 11400000, guid: 6608f9cd6441ac24b980c985751cf75f, type: 2}
-  _showGizmos: 1
 --- !u!114 &8929728973559895812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1035,7 +1020,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapZone
   _slot: 0
-  _gridMapReference: {fileID: 4692988611126469325}
+  _grid:
+    _centerPosition: {x: 0, y: 0, z: -3}
+    _origin: {x: -3.5, y: 0, z: -5.5}
+    _width: 7
+    _height: 5
+    _cellStates: 0000000000000000020000000200000002000000000000000000000000000000000000000200000000000000020000000000000000000000000000000000000002000000000000000200000000000000000000000200000002000000020000000000000002000000020000000200000002000000000000000000000000000000000000000000000001000000
+    _cellStatesWidth: 7
+    _cellStatesHeight: 5
 --- !u!1 &5953555512565310804
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,7 +1071,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1987051661773733300}
-  - component: {fileID: 8403139333265908061}
   - component: {fileID: 3285732999746960923}
   m_Layer: 0
   m_Name: Zone1
@@ -1103,20 +1094,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5609176034398416813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8403139333265908061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6208229244838603865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c27aeca0e7c04c0580546500fa4e816, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridMapReference
-  _gridMapData: {fileID: 11400000, guid: b669f2340b3627241b872d96b396bb85, type: 2}
-  _showGizmos: 1
 --- !u!114 &3285732999746960923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1130,7 +1107,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapZone
   _slot: 1
-  _gridMapReference: {fileID: 8403139333265908061}
+  _grid:
+    _centerPosition: {x: 0, y: 0, z: 3}
+    _origin: {x: -3.5, y: 0, z: 0.5}
+    _width: 7
+    _height: 5
+    _cellStates: 0200000000000000000000000000000000000000000000000100000002000000020000000200000000000000020000000200000002000000000000000000000002000000000000000200000000000000000000000000000000000000020000000000000002000000000000000000000000000000000000000200000002000000020000000000000000000000
+    _cellStatesWidth: 7
+    _cellStatesHeight: 5
 --- !u!1 &7074246001171110110
 GameObject:
   m_ObjectHideFlags: 0

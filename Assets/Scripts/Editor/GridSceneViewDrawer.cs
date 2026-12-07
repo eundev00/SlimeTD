@@ -23,11 +23,13 @@ public static class GridSceneViewDrawer
 
     private static void OnSceneGUI(SceneView sceneView)
     {
-        GridMapData gridMapData = ResolveGridMapData();
-        if (gridMapData == null)
+        MapZone zone = ResolveZone();
+        if (zone == null)
         {
             return;
         }
+
+        GridMapData gridMapData = zone.GridMapData;
 
         if (Event.current.type == EventType.Repaint)
         {
@@ -35,35 +37,25 @@ public static class GridSceneViewDrawer
             DrawGridLines(gridMapData);
         }
 
-        DrawCenterHandle(gridMapData);
-        HandlePaintInput(gridMapData);
+        DrawCenterHandle(zone);
+        HandlePaintInput(zone);
     }
 
-    private static GridMapData ResolveGridMapData()
+    private static MapZone ResolveZone()
     {
         foreach (Object selected in Selection.objects)
         {
-            if (selected is GridMapData gridMapData)
-            {
-                return gridMapData;
-            }
-
             if (selected is GameObject gameObject)
             {
-                GridMapReference reference = gameObject.GetComponentInParent<GridMapReference>();
-                if (IsActive(reference))
+                MapZone zone = gameObject.GetComponentInParent<MapZone>();
+                if (zone != null && zone.gameObject.activeInHierarchy && zone.GridMapData != null)
                 {
-                    return reference.GridMapData;
+                    return zone;
                 }
             }
         }
 
         return null;
-    }
-
-    private static bool IsActive(GridMapReference reference)
-    {
-        return reference != null && reference.enabled && reference.gameObject.activeInHierarchy;
     }
 
     private static void DrawCells(GridMapData gridMapData)
@@ -114,8 +106,9 @@ public static class GridSceneViewDrawer
         Handles.color = previousColor;
     }
 
-    private static void DrawCenterHandle(GridMapData gridMapData)
+    private static void DrawCenterHandle(MapZone zone)
     {
+        GridMapData gridMapData = zone.GridMapData;
         EditorGUI.BeginChangeCheck();
         Vector3 moved = Handles.PositionHandle(gridMapData.CenterPosition, Quaternion.identity);
         if (!EditorGUI.EndChangeCheck())
@@ -123,9 +116,9 @@ public static class GridSceneViewDrawer
             return;
         }
 
-        Undo.RecordObject(gridMapData, "Move Grid Center");
+        Undo.RecordObject(zone, "Move Grid Center");
         gridMapData.SetCenterPosition(moved);
-        EditorUtility.SetDirty(gridMapData);
+        EditorUtility.SetDirty(zone);
         SceneView.RepaintAll();
     }
 
@@ -142,7 +135,7 @@ public static class GridSceneViewDrawer
         }
     }
 
-    private static void HandlePaintInput(GridMapData gridMapData)
+    private static void HandlePaintInput(MapZone zone)
     {
         Event current = Event.current;
 
@@ -163,7 +156,7 @@ public static class GridSceneViewDrawer
                 _lastPaintedX = int.MinValue;
                 _lastPaintedY = int.MinValue;
 
-                if (TryPaint(gridMapData, current.mousePosition))
+                if (TryPaint(zone, current.mousePosition))
                 {
                     current.Use();
                 }
@@ -175,7 +168,7 @@ public static class GridSceneViewDrawer
                     return;
                 }
 
-                TryPaint(gridMapData, current.mousePosition);
+                TryPaint(zone, current.mousePosition);
                 current.Use();
                 break;
 
@@ -193,8 +186,9 @@ public static class GridSceneViewDrawer
         }
     }
 
-    private static bool TryPaint(GridMapData gridMapData, Vector2 mousePosition)
+    private static bool TryPaint(MapZone zone, Vector2 mousePosition)
     {
+        GridMapData gridMapData = zone.GridMapData;
         if (!TryGetCoordinate(gridMapData, mousePosition, out int x, out int y))
         {
             return false;
@@ -214,9 +208,9 @@ public static class GridSceneViewDrawer
             return true;
         }
 
-        Undo.RecordObject(gridMapData, "Paint Grid Cell");
+        Undo.RecordObject(zone, "Paint Grid Cell");
         gridMapData.SetCellState(x, y, mode);
-        EditorUtility.SetDirty(gridMapData);
+        EditorUtility.SetDirty(zone);
         SceneView.RepaintAll();
         return true;
     }
