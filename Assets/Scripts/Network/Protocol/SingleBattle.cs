@@ -73,9 +73,8 @@ namespace SlimeTD.Protocol {
   }
   #region Messages
   /// <summary>
-  /// 싱글 전투. 클라이언트가 혼자 플레이하고(서버는 실시간으로 돌리지 않는다), 끝나면 전투 중 일어난 일을 보낸다.
-  /// 서버는 웨이브 시간표·소환·합성·골드를 다시 계산하고, 처치·도착 보고가 말이 되는지 확인한 뒤 서버 계산 결과로 기록·보상한다.
-  /// 공격과 상태 이상(감속·기절 등)은 계산하지 않는다. 놓친 슬라임은 arrivals 보고로 정한다.
+  /// 싱글 전투. 클라이언트가 같은 전투 코어(SlimeTD.Battle)로 혼자 플레이하고(서버는 실시간으로 돌리지 않는다), 끝나면 결과를 보낸다.
+  /// 서버는 전투를 다시 계산하지 않고 가벼운 확인만 한 뒤 클라이언트 결과(outcome, reached_wave)로 기록·보상한다 (2026-12-04).
   /// 보상 (StageRewards.csv): 클리어면 Clear 보상 전부, 실패면 Clear 보상 × (통과 구간 ÷ 전체 구간) × reward.failRate (버림).
   /// 통과 구간 = 도달 웨이브 ÷ reward.segmentWaves (버림), 전체 구간 = 최종 웨이브 ÷ reward.segmentWaves. 처음 클리어하면 FirstClear 보상도.
   /// 전투를 시작한다. 한 계정에 진행 중인 싱글 전투는 하나다. 새로 시작하면 이전 전투는 버린다 (쓴 에너지는 돌려주지 않는다).
@@ -1934,7 +1933,7 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 전투가 끝났을 때 클라이언트가 본 결과와 전투 중 일어난 일.
+  /// 전투가 끝났을 때 클라이언트가 본 결과.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SingleBattleFinishReq : pb::IMessage<SingleBattleFinishReq>
@@ -2019,7 +2018,7 @@ namespace SlimeTD.Protocol {
     public const int ReachedWaveFieldNumber = 3;
     private int reachedWave_;
     /// <summary>
-    /// 결과 화면에 보이는 도달 웨이브 (클리어 전 마지막 웨이브는 하나 아래로 친다)
+    /// 결과 화면에 보이는 도달 웨이브 (클리어 전 마지막 웨이브는 하나 아래로 친다). 0~최종 웨이브, 승리면 최종 웨이브
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2034,7 +2033,7 @@ namespace SlimeTD.Protocol {
     public const int LifeFieldNumber = 4;
     private int life_;
     /// <summary>
-    /// 끝났을 때 남은 라이프
+    /// 끝났을 때 남은 라이프 (기록용)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2049,7 +2048,7 @@ namespace SlimeTD.Protocol {
     public const int EndTickFieldNumber = 5;
     private int endTick_;
     /// <summary>
-    /// 승패가 정해진 틱
+    /// 승패가 정해진 틱. reached_wave까지 가는 가장 짧은 틱 이상이어야 한다
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2066,7 +2065,7 @@ namespace SlimeTD.Protocol {
         = pb::FieldCodec.ForMessage(50, global::SlimeTD.Protocol.SlimeArrival.Parser);
     private readonly pbc::RepeatedField<global::SlimeTD.Protocol.SlimeArrival> arrivals_ = new pbc::RepeatedField<global::SlimeTD.Protocol.SlimeArrival>();
     /// <summary>
-    /// 끝에 도착한 슬라임 전부 (도착한 틱과 함께). 서버는 이 목록으로 라이프·승패를 계산한다
+    /// 아래 목록(arrivals, summons, merges, kills, skill_golds)은 지금 서버가 쓰지 않는다 (재계산 검증을 다시 넣을 때 쓸 수 있어 남겨 둔다). 비워 보낸다
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2078,7 +2077,7 @@ namespace SlimeTD.Protocol {
     public const int GoldFieldNumber = 7;
     private int gold_;
     /// <summary>
-    /// 끝났을 때 남은 인게임 골드
+    /// 끝났을 때 남은 인게임 골드 (기록용)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2524,9 +2523,9 @@ namespace SlimeTD.Protocol {
     public const int ResultFieldNumber = 1;
     private global::SlimeTD.Protocol.ResultCode result_ = global::SlimeTD.Protocol.ResultCode.Ok;
     /// <summary>
-    /// 기록·보상은 항상 서버가 다시 계산한 결과(outcome, reached_wave)로 정한다.
-    /// 조작으로 보이는 차이(나올 수 없는 헌터, 시드와 다른 헌터, 없는 스킬, 처치 속도·발동 횟수 초과, 너무 빨리 끝남)가 있으면
-    /// RESULT_CODE_BATTLE_MISMATCH (기록·보상 없음). 그 밖의 차이(결과 값, 도착 시각 등)는 OK로 보상을 주고 mismatches에만 남긴다.
+    /// 기록·보상은 클라이언트 결과(outcome, reached_wave)로 정한다.
+    /// 도달 웨이브가 범위 밖, 끝난 틱이 그 웨이브까지 가는 최소 틱보다 작음, 실제 시간이 게임 시간보다 너무 짧음 중 하나라도 있으면
+    /// RESULT_CODE_BATTLE_MISMATCH (기록·보상 없음, 이유는 mismatches).
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2541,7 +2540,7 @@ namespace SlimeTD.Protocol {
     public const int OutcomeFieldNumber = 2;
     private global::SlimeTD.Protocol.BattleOutcome outcome_ = global::SlimeTD.Protocol.BattleOutcome.None;
     /// <summary>
-    /// 서버가 계산한 결과
+    /// 받은 결과 (요청 그대로)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2597,7 +2596,7 @@ namespace SlimeTD.Protocol {
         = pb::FieldCodec.ForMessage(50, global::SlimeTD.Protocol.BattleMismatch.Parser);
     private readonly pbc::RepeatedField<global::SlimeTD.Protocol.BattleMismatch> mismatches_ = new pbc::RepeatedField<global::SlimeTD.Protocol.BattleMismatch>();
     /// <summary>
-    /// 클라이언트 보고와 서버 계산이 다른 곳 (result가 OK여도 있을 수 있다. 개발 중 원인 찾기용)
+    /// 거절 이유 (RESULT_CODE_BATTLE_MISMATCH일 때만)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2611,7 +2610,7 @@ namespace SlimeTD.Protocol {
         = pb::FieldCodec.ForMessage(58, global::SlimeTD.Protocol.ItemStack.Parser);
     private readonly pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack> rewards_ = new pbc::RepeatedField<global::SlimeTD.Protocol.ItemStack>();
     /// <summary>
-    /// 이번에 받은 재화 보상 (검증 일치일 때만). 클리어 보상(또는 실패 보상)과 최초 클리어 보상을 합친 것
+    /// 이번에 받은 재화 보상 (OK일 때만). 클리어 보상(또는 실패 보상)과 최초 클리어 보상을 합친 것
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]

@@ -274,5 +274,13 @@ namespace SlimeTD.Battle
 
         /// <summary>이 공격의 광역 반지름 (고정 단위, 0이면 없음).</summary>
         internal long SplashRadius { get; set; }
+
+        /// <summary>
+        /// 한 번 공격에서 쏜 화살 중 몇 번째인지 (0부터). 쌍발 사격이면 0, 1, ... 화면 표시용이고 판정·피해와는 상관없다.
+        /// </summary>
+        public int ShotIndex { get; internal set; }
+
+        /// <summary>한 번 공격에서 쏜 화살 수 (한 발이면 1, 쌍발 사격이면 1 + 스킬 값). 화면 표시용.</summary>
+        public int ShotCount { get; internal set; } = 1;
     }
 }

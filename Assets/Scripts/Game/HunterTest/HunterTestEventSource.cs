@@ -301,7 +301,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
                     Damage = damage, Crit = crit, SkillId = skillId, Splash = splash, Piercing = piercing,
                 };
                 _shots.Add(shot);
-                _screen.FireProjectile(shot.Id, hunter.Id, target.Id, targetPosition.x, targetPosition.z, tick, shot.ArriveTick, piercing);
+                _screen.FireProjectile(shot.Id, hunter.Id, target.Id, targetPosition.x, targetPosition.z, tick, shot.ArriveTick, piercing, i, shots);
             }
         }
     }

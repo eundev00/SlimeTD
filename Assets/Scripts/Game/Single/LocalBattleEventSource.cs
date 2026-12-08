@@ -178,7 +178,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 var shot = FindProjectile(e.Value);
                 if (shot != null)
                     _screen.FireProjectile(shot.Id, shot.HunterId, shot.SlimeId, (float)Fixed.ToWorld(shot.TargetX), (float)Fixed.ToWorld(shot.TargetZ),
-                        e.Tick, shot.ArriveTick, shot.PierceLeft > 0);
+                        e.Tick, shot.ArriveTick, shot.PierceLeft > 0, shot.ShotIndex, shot.ShotCount);
                 break;
 
             case BattleEventType.ProjectileEnded:

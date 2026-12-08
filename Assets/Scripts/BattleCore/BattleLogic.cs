@@ -438,7 +438,7 @@ namespace SlimeTD.Battle
         }
 
         /// <summary>
-        /// 판매 (협동, 2026-12-01 사용자 결정): 헌터를 칸에서 없애고 등급별 판매 보상(일반 = 골드, 희귀 이상 = 젤리)을 그 자리에 준다.
+        /// 판매 (싱글·협동, 2026-12-01 사용자 결정): 헌터를 칸에서 없애고 등급별 판매 보상(일반 = 골드, 희귀 이상 = 젤리)을 그 자리에 준다.
         /// 소환 횟수(다음 소환 비용)는 그대로다. 진행 중이던 공격은 없어지고, 이미 날아가는 투사체는 그대로 맞힌다.
         /// </summary>
         private InputRejectReason Sell(PlayerSlotState side, int x, int y)
@@ -760,6 +760,8 @@ namespace SlimeTD.Battle
                     var shot = new ProjectileState(++_projectileCount, hunter, target.Id, State.Tick, State.Tick + flight, x, z, damage, crit)
                     {
                         SplashRadius = splash,
+                        ShotIndex = i,
+                        ShotCount = shots,
                     };
                     _projectiles.Add(shot);
                     _events.Add(new BattleEvent(BattleEventType.ProjectileFired, State.Tick, State.CurrentWave, target.Id, shot.Id, hunter.Id,
@@ -1087,6 +1089,24 @@ namespace SlimeTD.Battle
             var slime = new SlimeState(_spawnCount, entry.Slime!, entry.Wave, pathIndex, health, State.Tick);
             _slimes.Add(slime);
             _events.Add(new BattleEvent(BattleEventType.SlimeSpawned, State.Tick, entry.Wave, slime.Id, health));
+        }
+
+        /// <summary>
+        /// 도달 웨이브 wave까지 가는 데 걸리는 가장 짧은 틱 (웨이브 일정은 처치와 무관하게 미리 정해져 있다).
+        /// victory면 마지막 웨이브 스폰이 끝나는 틱 (그 전에는 이길 수 없다), 아니면 wave 이하에서 마지막으로 시작하는 웨이브의 시작 틱. 0웨이브면 0.
+        /// </summary>
+        public int MinTickToReach(int wave, bool victory)
+        {
+            int min = 0;
+            foreach (ScheduleEntry e in _schedule)
+            {
+                bool match = victory
+                    ? e.Kind == ScheduleKind.WaveSpawnFinished && e.Wave == _clearWave
+                    : e.Kind == ScheduleKind.WaveStart && e.Wave <= wave;
+                if (match)
+                    min = Math.Max(min, e.Tick);
+            }
+            return min;
         }
 
         /// <summary>웨이브 일정은 전투 상태와 무관하게 미리 정해진다 (마지막 웨이브 클리어 대기만 상태를 본다).</summary>

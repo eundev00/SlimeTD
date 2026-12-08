@@ -221,14 +221,15 @@ public class BattleScreenPresenter : IDisposable
             _pendingStatuses.Add((slimeId, hunterId, skillId, hitTick));
     }
 
-    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing)
+    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
+        int shotIndex, int shotCount)
     {
         if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
             return;
 
         // 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
         float? height = _slimes.TryGetValue(slimeId, out var target) ? target.Slime.BodyCenter.y : null;
-        var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing);
+        var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing, shotIndex, shotCount);
         if (projectile == null)
             return;
 

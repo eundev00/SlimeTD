@@ -305,13 +305,17 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // 전투 코어는 쏘는 순간 타겟을 다시 잡는다. 실제로 쏜 곳을 보고 쏜다
-    public Projectile FireProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
+    public Projectile FireProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying,
+        int shotIndex, int shotCount)
     {
         _awaitingShot = false;
-        SetAimPoint(new Vector3(targetX, transform.position.y, targetZ));
-        OnHitFrame();
+        if (shotIndex == 0)
+        {
+            SetAimPoint(new Vector3(targetX, transform.position.y, targetZ));
+            OnHitFrame();
+        }
 
-        return LaunchProjectile(projectileId, targetX, targetZ, targetHeight, fireTick, arriveTick, keepFlying);
+        return LaunchProjectile(projectileId, targetX, targetZ, targetHeight, fireTick, arriveTick, keepFlying, shotIndex, shotCount);
     }
 
     // 근접은 쏘는 이벤트가 없어 처음 맞은 슬라임으로 실제 타겟을 안다
@@ -354,10 +358,12 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         Vector3 from = _launcher.FirePoint.position;
         float distance = Vector2.Distance(new Vector2(from.x, from.z), new Vector2(_aimPoint.x, _aimPoint.z));
         int flightTicks = Mathf.Max(1, Mathf.CeilToInt(distance / projectileData.Speed * _clock.TicksPerSecond));
-        LaunchProjectile(0, _aimPoint.x, _aimPoint.z, null, _hitTick, _hitTick + flightTicks, false);
+        LaunchProjectile(0, _aimPoint.x, _aimPoint.z, null, _hitTick, _hitTick + flightTicks, false, 0, 1);
     }
 
-    private Projectile LaunchProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying)
+    // 쌍발은 발사 지점을 조준 방향의 좌우로 벌리고, 각자 같은 대상으로 날린다 (화면 표시만, 판정은 전투 코어)
+    private Projectile LaunchProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying,
+        int shotIndex, int shotCount)
     {
         if (_launcher == null || _launcher.ProjectilePrefab == null)
             return null;
@@ -369,6 +375,12 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         Vector3 from = _launcher.FirePoint.position;
         var target = new Vector3(targetX, targetHeight ?? from.y, targetZ);
+        if (shotCount > 1)
+        {
+            Vector3 aim = target - from;
+            Vector3 side = Vector3.Cross(Vector3.up, new Vector3(aim.x, 0f, aim.z)).normalized;
+            from += side * ((shotIndex - (shotCount - 1) * 0.5f) * _launcher.MultiShotSpacing);
+        }
         projectile.Fly(projectileId, from, target, _clock, fireTick, arriveTick, keepFlying);
         return projectile;
     }

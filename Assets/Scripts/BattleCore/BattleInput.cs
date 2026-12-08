@@ -16,7 +16,7 @@ namespace SlimeTD.Battle
         SlowSlime,
         /// <summary>(X, Y) 헌터가 SlimeId 슬라임을 기절시킨다 (시간은 그 헌터의 기절 스킬). 싱글: 클라이언트가 보고한다</summary>
         StunSlime,
-        /// <summary>(X, Y) 헌터를 판매한다 (등급별 판매 보상을 그 자리에 준다). 협동만</summary>
+        /// <summary>(X, Y) 헌터를 판매한다 (등급별 판매 보상을 그 자리에 준다). 싱글·협동</summary>
         Sell,
         /// <summary>개발 치트: HunterDataId 헌터를 (X, Y)에 비용 없이 소환한다. X가 0보다 작으면 첫 빈 칸 (아래 줄 왼쪽부터). 협동만</summary>
         CheatSummon,

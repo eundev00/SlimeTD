@@ -72,33 +72,34 @@ namespace SlimeTD.Protocol {
             "EhUKDXByb2plY3RpbGVfaWQYASABKAUSCQoBeBgCIAEoAhIJCgF6GAMgASgC",
             "Im0KEENvb3BIdW50ZXJBdHRhY2sSEQoJaHVudGVyX2lkGAEgASgFEhAKCHNs",
             "aW1lX2lkGAIgASgFEhAKCGhpdF90aWNrGAMgASgFEhAKCGNyaXRpY2FsGAQg",
-            "ASgIEhAKCHNraWxsX2lkGAUgASgFIqsBChJDb29wUHJvamVjdGlsZUZpcmUS",
+            "ASgIEhAKCHNraWxsX2lkGAUgASgFItMBChJDb29wUHJvamVjdGlsZUZpcmUS",
             "FQoNcHJvamVjdGlsZV9pZBgBIAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoI",
             "c2xpbWVfaWQYAyABKAUSEAoIdGFyZ2V0X3gYBCABKAISEAoIdGFyZ2V0X3oY",
             "BSABKAISEwoLYXJyaXZlX3RpY2sYBiABKAUSDgoGcGllcmNlGAcgASgFEhAK",
-            "CHNraWxsX2lkGAggASgFIp8BCg9Db29wU2xpbWVEYW1hZ2USEAoIc2xpbWVf",
-            "aWQYASABKAUSEQoJaHVudGVyX2lkGAIgASgFEgwKBHNsb3QYAyABKAUSDgoG",
-            "ZGFtYWdlGAQgASgFEhAKCGNyaXRpY2FsGAUgASgIEg4KBmhlYWx0aBgGIAEo",
-            "BRIVCg1wcm9qZWN0aWxlX2lkGAcgASgFEhAKCHNraWxsX2lkGAggASgFImoK",
-            "EENvb3BIdW50ZXJTdW1tb24SDAoEc2xvdBgBIAEoBRIRCglodW50ZXJfaWQY",
-            "AiABKAUSEAoIdG93ZXJfaWQYAyABKAUSDQoFbGV2ZWwYBCABKAUSCQoBeBgF",
-            "IAEoBRIJCgF5GAYgASgFIoUBCg9Db29wSHVudGVyTWVyZ2USDAoEc2xvdBgB",
-            "IAEoBRIRCglodW50ZXJfaWQYAiABKAUSEAoIdG93ZXJfaWQYAyABKAUSDQoF",
-            "bGV2ZWwYBCABKAUSCQoBeBgFIAEoBRIJCgF5GAYgASgFEhoKEnJlbW92ZWRf",
-            "aHVudGVyX2lkcxgHIAMoBSJQCg5Db29wR29sZENoYW5nZRIMCgRzbG90GAEg",
-            "ASgFEgwKBGdvbGQYAiABKAUSEwoLc3VtbW9uX2Nvc3QYAyABKAUSDQoFamVs",
-            "bHkYBCABKAUiMgoNQ29vcFdhdmVTdGFydBIMCgR3YXZlGAEgASgFEhMKC3Ns",
-            "aW1lX2NvdW50GAIgASgFImsKDkNvb3BTbGltZVNwYXduEhAKCHNsaW1lX2lk",
-            "GAEgASgFEhUKDXNsaW1lX2RhdGFfaWQYAiABKAUSEgoKcGF0aF9pbmRleBgD",
-            "IAEoBRIOCgZoZWFsdGgYBCABKAUSDAoEd2F2ZRgFIAEoBSIyChBDb29wU2xp",
-            "bWVBcnJpdmFsEhAKCHNsaW1lX2lkGAEgASgFEgwKBGxpZmUYAiABKAUi+gEK",
-            "EENvb3BCYXR0bGVFbmROdGYSEQoJYmF0dGxlX2lkGAEgASgDEicKB291dGNv",
-            "bWUYAiABKA4yFi5zbGltZXRkLkJhdHRsZU91dGNvbWUSFAoMcmVhY2hlZF93",
-            "YXZlGAMgASgFEhAKCGVuZF90aWNrGAQgASgFEhEKCWJlc3Rfd2F2ZRgFIAEo",
-            "BRISCgpuZXdfcmVjb3JkGAYgASgIEiMKB3Jld2FyZHMYByADKAsyEi5zbGlt",
-            "ZXRkLkl0ZW1TdGFjaxIhCgVpdGVtcxgIIAMoCzISLnNsaW1ldGQuSXRlbVN0",
-            "YWNrEhMKC2ZpcnN0X2NsZWFyGAkgASgIQhOqAhBTbGltZVRELlByb3RvY29s",
-            "YgZwcm90bzM="));
+            "CHNraWxsX2lkGAggASgFEhIKCnNob3RfaW5kZXgYCSABKAUSEgoKc2hvdF9j",
+            "b3VudBgKIAEoBSKfAQoPQ29vcFNsaW1lRGFtYWdlEhAKCHNsaW1lX2lkGAEg",
+            "ASgFEhEKCWh1bnRlcl9pZBgCIAEoBRIMCgRzbG90GAMgASgFEg4KBmRhbWFn",
+            "ZRgEIAEoBRIQCghjcml0aWNhbBgFIAEoCBIOCgZoZWFsdGgYBiABKAUSFQoN",
+            "cHJvamVjdGlsZV9pZBgHIAEoBRIQCghza2lsbF9pZBgIIAEoBSJqChBDb29w",
+            "SHVudGVyU3VtbW9uEgwKBHNsb3QYASABKAUSEQoJaHVudGVyX2lkGAIgASgF",
+            "EhAKCHRvd2VyX2lkGAMgASgFEg0KBWxldmVsGAQgASgFEgkKAXgYBSABKAUS",
+            "CQoBeRgGIAEoBSKFAQoPQ29vcEh1bnRlck1lcmdlEgwKBHNsb3QYASABKAUS",
+            "EQoJaHVudGVyX2lkGAIgASgFEhAKCHRvd2VyX2lkGAMgASgFEg0KBWxldmVs",
+            "GAQgASgFEgkKAXgYBSABKAUSCQoBeRgGIAEoBRIaChJyZW1vdmVkX2h1bnRl",
+            "cl9pZHMYByADKAUiUAoOQ29vcEdvbGRDaGFuZ2USDAoEc2xvdBgBIAEoBRIM",
+            "CgRnb2xkGAIgASgFEhMKC3N1bW1vbl9jb3N0GAMgASgFEg0KBWplbGx5GAQg",
+            "ASgFIjIKDUNvb3BXYXZlU3RhcnQSDAoEd2F2ZRgBIAEoBRITCgtzbGltZV9j",
+            "b3VudBgCIAEoBSJrCg5Db29wU2xpbWVTcGF3bhIQCghzbGltZV9pZBgBIAEo",
+            "BRIVCg1zbGltZV9kYXRhX2lkGAIgASgFEhIKCnBhdGhfaW5kZXgYAyABKAUS",
+            "DgoGaGVhbHRoGAQgASgFEgwKBHdhdmUYBSABKAUiMgoQQ29vcFNsaW1lQXJy",
+            "aXZhbBIQCghzbGltZV9pZBgBIAEoBRIMCgRsaWZlGAIgASgFIvoBChBDb29w",
+            "QmF0dGxlRW5kTnRmEhEKCWJhdHRsZV9pZBgBIAEoAxInCgdvdXRjb21lGAIg",
+            "ASgOMhYuc2xpbWV0ZC5CYXR0bGVPdXRjb21lEhQKDHJlYWNoZWRfd2F2ZRgD",
+            "IAEoBRIQCghlbmRfdGljaxgEIAEoBRIRCgliZXN0X3dhdmUYBSABKAUSEgoK",
+            "bmV3X3JlY29yZBgGIAEoCBIjCgdyZXdhcmRzGAcgAygLMhIuc2xpbWV0ZC5J",
+            "dGVtU3RhY2sSIQoFaXRlbXMYCCADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxIT",
+            "CgtmaXJzdF9jbGVhchgJIAEoCEITqgIQU2xpbWVURC5Qcm90b2NvbGIGcHJv",
+            "dG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.BattleReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -122,7 +123,7 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeMove), global::SlimeTD.Protocol.CoopSlimeMove.Parser, new[]{ "SlimeId", "Distance", "SpeedRatio", "StunEndTick" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopProjectileEnd), global::SlimeTD.Protocol.CoopProjectileEnd.Parser, new[]{ "ProjectileId", "X", "Z" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterAttack), global::SlimeTD.Protocol.CoopHunterAttack.Parser, new[]{ "HunterId", "SlimeId", "HitTick", "Critical", "SkillId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopProjectileFire), global::SlimeTD.Protocol.CoopProjectileFire.Parser, new[]{ "ProjectileId", "HunterId", "SlimeId", "TargetX", "TargetZ", "ArriveTick", "Pierce", "SkillId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopProjectileFire), global::SlimeTD.Protocol.CoopProjectileFire.Parser, new[]{ "ProjectileId", "HunterId", "SlimeId", "TargetX", "TargetZ", "ArriveTick", "Pierce", "SkillId", "ShotIndex", "ShotCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopSlimeDamage), global::SlimeTD.Protocol.CoopSlimeDamage.Parser, new[]{ "SlimeId", "HunterId", "Slot", "Damage", "Critical", "Health", "ProjectileId", "SkillId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterSummon), global::SlimeTD.Protocol.CoopHunterSummon.Parser, new[]{ "Slot", "HunterId", "TowerId", "Level", "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CoopHunterMerge), global::SlimeTD.Protocol.CoopHunterMerge.Parser, new[]{ "Slot", "HunterId", "TowerId", "Level", "X", "Y", "RemovedHunterIds" }, null, null, null, null),
@@ -5941,6 +5942,8 @@ namespace SlimeTD.Protocol {
       arriveTick_ = other.arriveTick_;
       pierce_ = other.pierce_;
       skillId_ = other.skillId_;
+      shotIndex_ = other.shotIndex_;
+      shotCount_ = other.shotCount_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6061,6 +6064,36 @@ namespace SlimeTD.Protocol {
       }
     }
 
+    /// <summary>Field number for the "shot_index" field.</summary>
+    public const int ShotIndexFieldNumber = 9;
+    private int shotIndex_;
+    /// <summary>
+    /// 같은 공격에서 쏜 화살 중 몇 번째인지 (0부터). 화면 표시용 (쌍발을 좌우로 벌려 그린다), 판정과 무관
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int ShotIndex {
+      get { return shotIndex_; }
+      set {
+        shotIndex_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "shot_count" field.</summary>
+    public const int ShotCountFieldNumber = 10;
+    private int shotCount_;
+    /// <summary>
+    /// 같은 공격에서 쏜 화살 수 (한 발이면 1)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int ShotCount {
+      get { return shotCount_; }
+      set {
+        shotCount_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6084,6 +6117,8 @@ namespace SlimeTD.Protocol {
       if (ArriveTick != other.ArriveTick) return false;
       if (Pierce != other.Pierce) return false;
       if (SkillId != other.SkillId) return false;
+      if (ShotIndex != other.ShotIndex) return false;
+      if (ShotCount != other.ShotCount) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6099,6 +6134,8 @@ namespace SlimeTD.Protocol {
       if (ArriveTick != 0) hash ^= ArriveTick.GetHashCode();
       if (Pierce != 0) hash ^= Pierce.GetHashCode();
       if (SkillId != 0) hash ^= SkillId.GetHashCode();
+      if (ShotIndex != 0) hash ^= ShotIndex.GetHashCode();
+      if (ShotCount != 0) hash ^= ShotCount.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6149,6 +6186,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(64);
         output.WriteInt32(SkillId);
       }
+      if (ShotIndex != 0) {
+        output.WriteRawTag(72);
+        output.WriteInt32(ShotIndex);
+      }
+      if (ShotCount != 0) {
+        output.WriteRawTag(80);
+        output.WriteInt32(ShotCount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6191,6 +6236,14 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(64);
         output.WriteInt32(SkillId);
       }
+      if (ShotIndex != 0) {
+        output.WriteRawTag(72);
+        output.WriteInt32(ShotIndex);
+      }
+      if (ShotCount != 0) {
+        output.WriteRawTag(80);
+        output.WriteInt32(ShotCount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -6224,6 +6277,12 @@ namespace SlimeTD.Protocol {
       }
       if (SkillId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(SkillId);
+      }
+      if (ShotIndex != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ShotIndex);
+      }
+      if (ShotCount != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ShotCount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6260,6 +6319,12 @@ namespace SlimeTD.Protocol {
       }
       if (other.SkillId != 0) {
         SkillId = other.SkillId;
+      }
+      if (other.ShotIndex != 0) {
+        ShotIndex = other.ShotIndex;
+      }
+      if (other.ShotCount != 0) {
+        ShotCount = other.ShotCount;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -6312,6 +6377,14 @@ namespace SlimeTD.Protocol {
             SkillId = input.ReadInt32();
             break;
           }
+          case 72: {
+            ShotIndex = input.ReadInt32();
+            break;
+          }
+          case 80: {
+            ShotCount = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -6361,6 +6434,14 @@ namespace SlimeTD.Protocol {
           }
           case 64: {
             SkillId = input.ReadInt32();
+            break;
+          }
+          case 72: {
+            ShotIndex = input.ReadInt32();
+            break;
+          }
+          case 80: {
+            ShotCount = input.ReadInt32();
             break;
           }
         }

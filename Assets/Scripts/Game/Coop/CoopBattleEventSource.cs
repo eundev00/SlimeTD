@@ -119,7 +119,8 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
             case CoopBattleEvent.KindOneofCase.ProjectileFire:
                 var fire = battleEvent.ProjectileFire;
-                _screen.FireProjectile(fire.ProjectileId, fire.HunterId, fire.SlimeId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0);
+                _screen.FireProjectile(fire.ProjectileId, fire.HunterId, fire.SlimeId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0,
+                    fire.ShotIndex, fire.ShotCount);
                 break;
 
             case CoopBattleEvent.KindOneofCase.SlimeDamage:
