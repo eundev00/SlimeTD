@@ -683,7 +683,7 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "Splash",
-                       "value":  "1.5"
+                       "value":  "1"
                    },
                    {
                        "skillId":  20301,
@@ -731,8 +731,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "Slow",
-                       "value":  "3%",
-                       "duration":  1
+                       "value":  "10%",
+                       "duration":  2
                    },
                    {
                        "skillId":  10503,
@@ -743,8 +743,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "Slow",
-                       "value":  "5%",
-                       "duration":  1
+                       "value":  "20%",
+                       "duration":  3
                    },
                    {
                        "skillId":  30101,
@@ -1038,7 +1038,7 @@
                           },
                           {
                               "key":  "slowMinSpeedRatio",
-                              "value":  "0.25"
+                              "value":  "0.6"
                           },
                           {
                               "key":  "bossSlowScale",

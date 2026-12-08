@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillVisual
   _skillId: 10502
   _skillName: "\uB048\uC801 \uC2AC\uB77C\uC784 I"
-  _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 1\uCD08 \uB3D9\uC548 3% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
+  _description: "\uACF5\uACA9\uD560 \uB54C 50% \uD655\uB960\uB85C \uC801\uC758 \uC774\uB3D9\uC18D\uB3C4\uB97C 2\uCD08 \uB3D9\uC548 10% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
   _vfx: {fileID: 0}
   _vfxAnchor: 0
   _animTrigger: 

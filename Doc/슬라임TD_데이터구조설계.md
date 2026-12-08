@@ -11,7 +11,7 @@ GameConfig (SO, 1개)
 ├─ summonBaseCost    : int = 50                 // 에셋 값 10. 소환 비용 = 기본 + 증가 × 소환 횟수
 ├─ summonCostIncrease: int = 10                 // 에셋 값 2
 ├─ summonGradeId     : int = 1                  // 소환 등급 (일반)
-├─ slowMinSpeedRatio : float = 0.25             // 감속 하한. 기본 속도의 25% 밑으로 내려가지 않는다
+├─ slowMinSpeedRatio : float = 0.6              // 감속 하한. 기본 속도의 60% 밑으로 내려가지 않는다 (감속 합계 최대 40%)
 └─ bossSlowScale     : float = 0.5              // 보스에게 걸리는 감속 비율 (절반)
 ```
 
