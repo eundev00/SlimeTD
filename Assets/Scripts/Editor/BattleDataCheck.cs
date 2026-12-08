@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using Cysharp.Threading.Tasks;
@@ -23,10 +24,11 @@ public static class BattleDataCheck
 
     public static bool Check()
     {
-        return CheckTables() & CheckMaps();
+        var mapKeys = new HashSet<string>();
+        return CheckTables(mapKeys) & CheckMaps(mapKeys);
     }
 
-    private static bool CheckTables()
+    private static bool CheckTables(HashSet<string> mapKeys)
     {
         try
         {
@@ -48,6 +50,7 @@ public static class BattleDataCheck
 
                 var waves = tables.LoadWavesAsync(stage).GetAwaiter().GetResult();
                 BattleDataLoader.BuildStage(tables, waves ?? throw new InvalidDataException($"{stage.CodeName} 웨이브 파일을 읽지 못했습니다"));
+                mapKeys.Add(stage.MapKey);
                 stages++;
             }
 
@@ -61,7 +64,7 @@ public static class BattleDataCheck
         }
     }
 
-    private static System.Collections.Generic.IEnumerable<StageData> AllStages(ITableService tables)
+    private static IEnumerable<StageData> AllStages(ITableService tables)
     {
         foreach (var stage in tables.SingleStages)
             yield return stage;
@@ -70,15 +73,20 @@ public static class BattleDataCheck
     }
 
     // 서버는 내보낸 맵 파일을 읽으므로 프리팹을 고치고 내보내지 않으면 클라이언트와 서버 경로가 달라진다
-    private static bool CheckMaps()
+    private static bool CheckMaps(HashSet<string> mapKeys)
     {
         bool ok = true;
         var watch = Stopwatch.StartNew();
         var maps = BattleMapExporter.BuildAll();
         watch.Stop();
 
+        var built = new HashSet<string>();
         foreach (var (mapKey, json) in maps)
         {
+            if (!mapKeys.Contains(mapKey))
+                continue;
+
+            built.Add(mapKey);
             string file = Path.Combine(BattleMapExporter.OutDir, mapKey + ".json");
             string saved = File.Exists(file) ? File.ReadAllText(file).Replace("\r\n", "\n") : null;
             if (saved != json)
@@ -88,7 +96,16 @@ public static class BattleDataCheck
             }
         }
 
-        Debug.Log($"[BattleDataCheck] 맵 확인: {maps.Count}개, 프리팹에서 만드는 데 {watch.Elapsed.TotalMilliseconds:F1}ms");
+        foreach (string mapKey in mapKeys)
+        {
+            if (built.Contains(mapKey))
+                continue;
+
+            Debug.LogError($"[BattleDataCheck] 스테이지가 쓰는 맵 {mapKey}의 프리팹이 없습니다");
+            ok = false;
+        }
+
+        Debug.Log($"[BattleDataCheck] 맵 확인: {built.Count}개, 프리팹에서 만드는 데 {watch.Elapsed.TotalMilliseconds:F1}ms");
         return ok;
     }
 }
