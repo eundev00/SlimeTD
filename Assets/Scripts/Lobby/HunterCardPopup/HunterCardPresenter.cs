@@ -4,9 +4,8 @@ using Cysharp.Threading.Tasks;
 using UniRx;
 using UnityEngine;
 using UnityEngine.U2D;
-using VContainer.Unity;
 
-public class HunterCardPresenter : IStartable, IDisposable
+public class HunterCardPresenter : IPopupPresenter
 {
     private enum SortKey
     {
@@ -51,7 +50,7 @@ public class HunterCardPresenter : IStartable, IDisposable
     private readonly IAccountService _accountService;
     private readonly IPopupService _popupService;
     private readonly IResourceLoadService _resourceLoadService;
-    private readonly HunterCardView _view;
+    private readonly HunterCardPopup _view;
     private readonly List<Entry> _entries = new List<Entry>();
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
@@ -62,7 +61,7 @@ public class HunterCardPresenter : IStartable, IDisposable
         IAccountService accountService,
         IPopupService popupService,
         IResourceLoadService resourceLoadService,
-        HunterCardView view)
+        HunterCardPopup view)
     {
         _accountService = accountService;
         _popupService = popupService;
@@ -70,12 +69,15 @@ public class HunterCardPresenter : IStartable, IDisposable
         _view = view;
     }
 
-    public void Start()
+    public void Initialize()
     {
-        StartAsync().Forget();
+        _view.BackClicked += HandleBackClicked;
+        // 팝업은 재사용되고 Presenter는 열 때마다 새로 생기므로 지난번 카드를 지우고 다시 만든다
+        _view.ClearCards();
+        InitializeAsync().Forget();
     }
 
-    private async UniTaskVoid StartAsync()
+    private async UniTaskVoid InitializeAsync()
     {
         var cardObject = await _resourceLoadService.LoadAsync<GameObject>(PrefabKeys.HunterCard);
         var thumbnailAtlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.ThumbnailAtlas);
@@ -136,14 +138,17 @@ public class HunterCardPresenter : IStartable, IDisposable
 
     public void Dispose()
     {
+        _view.BackClicked -= HandleBackClicked;
         _disposables.Dispose();
+    }
+
+    private void HandleBackClicked()
+    {
+        _view.RequestClose();
     }
 
     private async UniTaskVoid OpenDetailAsync(int towerId)
     {
-        if (_popupService.HasOpenPopup)
-            return;
-
         var popup = await _popupService.OpenAsync<HunterDetailPopup>(PrefabKeys.HunterDetailPopup);
         if (popup != null)
             popup.SetTowerId(towerId);

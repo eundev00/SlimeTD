@@ -38,6 +38,7 @@ public static class PrefabKeys
     public const string GroundTeamLight = "GroundTeamLight";
     public const string HunterCard = "HunterCard";
     public const string HunterCardGachaPopup = "HunterCardGachaPopup";
+    public const string HunterCardPopup = "HunterCardPopup";
     public const string HunterCardResultPopup = "HunterCardResultPopup";
     public const string HunterCardRevealPopup = "HunterCardRevealPopup";
     public const string HunterDetailPopup = "HunterDetailPopup";
@@ -48,6 +49,7 @@ public static class PrefabKeys
     public const string LeafPile01 = "LeafPile01";
     public const string LeafPile02 = "LeafPile02";
     public const string LeafPile03 = "LeafPile03";
+    public const string LobbyHeader = "LobbyHeader";
     public const string LobbyMain = "LobbyMain";
     public const string LobbyProfile = "LobbyProfile";
     public const string LobbyTab = "LobbyTab";
@@ -135,6 +137,7 @@ public static class PrefabKeys
         { GroundTeamLight, "Assets/Prefabs/Game/Ground/GroundTeamLight.prefab" },
         { HunterCard, "Assets/Prefabs/Lobby/LobbyMain/HunterCard.prefab" },
         { HunterCardGachaPopup, "Assets/Prefabs/Lobby/HunterCardGachaPopup.prefab" },
+        { HunterCardPopup, "Assets/Prefabs/Lobby/HunterCardPopup.prefab" },
         { HunterCardResultPopup, "Assets/Prefabs/Lobby/HunterCardResultPopup.prefab" },
         { HunterCardRevealPopup, "Assets/Prefabs/Lobby/HunterCardRevealPopup.prefab" },
         { HunterDetailPopup, "Assets/Prefabs/Lobby/HunterDetailPopup.prefab" },
@@ -145,6 +148,7 @@ public static class PrefabKeys
         { LeafPile01, "Assets/Prefabs/Game/Env/LeafPile01.prefab" },
         { LeafPile02, "Assets/Prefabs/Game/Env/LeafPile02.prefab" },
         { LeafPile03, "Assets/Prefabs/Game/Env/LeafPile03.prefab" },
+        { LobbyHeader, "Assets/Prefabs/Lobby/LobbyHeader.prefab" },
         { LobbyMain, "Assets/Prefabs/Lobby/LobbyMain/LobbyMain.prefab" },
         { LobbyProfile, "Assets/Prefabs/Lobby/LobbyProfile.prefab" },
         { LobbyTab, "Assets/Prefabs/Lobby/LobbyMain/LobbyTab.prefab" },

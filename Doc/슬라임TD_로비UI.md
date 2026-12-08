@@ -6,26 +6,25 @@
 
 ```
 LobbyScene
- └─ LobbyMain 프리팹 ── Header(LobbyHeader) + BottomButtons(상점·헌터·카드팩)
-     ├─ BattleTab (BattleView)   메인 화면. WaveScroll 자리에 WaveForest 프리팹이 들어간다
-     └─ HunterCardView           꺼져 있음 (헌터 전체 팝업으로 옮길 예정)
+ └─ LobbyMain 프리팹 ── Header(LobbyHeader 프리팹) + BottomButtons(상점·헌터·카드팩)
+     └─ BattleTab (BattleView)   메인 화면. WaveScroll 자리에 WaveForest 프리팹이 들어간다
 LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
  ├─ LobbyProfileView            프로필 닉네임
  ├─ BattleView + BattlePresenter (EntryPoint)            전투 시작 버튼 → 게임 씬 전환
  ├─ WaveScrollView + WaveScrollPresenter (EntryPoint)    최고 웨이브 → 웨이브 맵
- ├─ PopupService (EntryPoint)   로비 팝업
- └─ HunterCardView + HunterCardPresenter (EntryPoint)    헌터 카드 목록, 정렬, 상세 팝업 열기
+ └─ PopupService (EntryPoint)   로비 팝업 (HunterCardPopup 등)
 ```
 
 | 클래스 | 위치 | 역할 |
 |---|---|---|
-| `LobbyHeader` | `Scripts/Lobby` | 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
+| `LobbyHeader` | `Scripts/Lobby` | 프리팹 `LobbyHeader`(높이 150, 배경 없음)를 로비와 전체 팝업이 같이 쓴다. 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
 | `LobbyProfileView` | `Scripts/Lobby` | `LobbyProfile` 루트에 붙어 계정 닉네임(`IAccountService.Nickname`)을 표시한다. 닉네임 변경 화면은 예정 (`// TODO`) |
-| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점·헌터는 전체 팝업 예정 (`// TODO`), 카드팩은 `HunterCardGachaPopup`을 연다 |
+| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점은 전체 팝업 예정 (`// TODO`), 헌터는 `HunterCardPopup`, 카드팩은 `HunterCardGachaPopup`을 연다 |
 | `HunterCardGachaPopup` / `HunterCardGachaPresenter` | `Scripts/Lobby/HunterCardGachaPopup` | 헌터 카드팩 구매. 가격은 팩 티켓이고, 팝업 오른쪽 위 `CurrencyPackTicket` 칩에 보유 팩 티켓을 보여 준다 |
 | `WaveScrollView` / `WaveScrollPresenter` | `Scripts/Lobby/WaveScroll` | 웨이브 진행도 맵 (아래) |
-| `HunterCardView` / `HunterCardPresenter` / `HunterCard` / `SortButton` | `Scripts/Lobby/HunterView` | 헌터 탭. 카드는 레벨순/등급순 4단계 정렬 |
+| `HunterCardPopup` / `HunterCardPresenter` | `Scripts/Lobby/HunterCardPopup` | 헌터 전체 팝업 (아래). 카드는 레벨순/등급순 4단계 정렬 |
+| `HunterCard` / `SortButton` | `Scripts/Lobby/HunterView` | 헌터 카드 한 장, 정렬 버튼 |
 | `HunterDetailPopup` / `HunterDetailPresenter` | `Scripts/Lobby/HunterDetailPopup` | 헌터 상세 팝업. 레벨업/해금/MAX 버튼, 스킬 슬롯. 레벨업에 카드가 필요 없는 헌터(전설)는 카드 게이지를 숨긴다 |
 | `CurrencyView` / `CurrencyViewPresenter` | `Scripts/Common` | 재화 칩(프리팹 `CurrencyEnergy`, `CurrencyCoin`, `CurrencyDiamond`, `CurrencyPackTicket`. 칩 전체가 버튼이고 아이콘 오른쪽 아래에 초록 +). 에너지는 "현재/최대", 나머지는 수량. 값 구독과 클릭 이벤트 발행. `CurrencyType` 값은 프리팹에 정수로 저장되므로 바꾸지 않는다 |
 | `EnergyTimerView` | `Scripts/Common` | 에너지 칩 아래 테두리에 걸친 배지에 다음 1 회복까지 남은 시간. 서버 시계(`IGameServerConnection.ServerNowMs`, 응답 헤더 ts로 맞춤) 기준이고, 최대치 이상이면 숨긴다. 시간이 다 되면 `RefreshItemsAsync`로 서버 값을 다시 받는다 |
@@ -39,7 +38,17 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 썸네일은 `Assets/Art/UI/Thumbnail/Thumb_{코드명}.png` 한 장(128x128, 투명 PNG)이다. 캐릭터는 92%로 줄여 가운데 두고 진갈색(`#2A1D17`) 3px 아웃라인을 두른다. `ThumbnailAtlas`가 폴더 전체를 묶으므로 이름 규칙만 맞추면 따로 연결할 것이 없다
 - `LobbyProfile`: 프로필 사진(임시 `Art/UI/Common/Character/Sample_Cha01_1.png`), 레벨 뱃지와 경험치 바(연결할 값 없음), 닉네임 `TxtNickname`(UGUI `Text` + `Pretendard-SemiBold.otf`, 흰색 26 고정). 폭 420은 최대 10자 닉네임이 여백을 두고 들어가는 크기다
 - 프로필 이미지는 헌터 썸네일과 따로 `Assets/Art/UI/ProfileImage/ProfileImage_{ID}.png`(ID 2001~, 기본 2001, 256x256 정사각형 투명 PNG)로 둔다. 시트·서버 저장·선택 화면은 예정
-- `LobbyProfile`, `LobbyTab`, `Currency*`, `GradeBadge` 프리팹은 `PrefabKeys`에 등록돼 있다. 프리팹 경로를 옮기면 메뉴 `Tools > SlimeTD > Resource Keys > Create Prefab Keys`로 키를 다시 만든다
+- `LobbyHeader`, `LobbyProfile`, `LobbyTab`, `Currency*`, `GradeBadge` 프리팹은 `PrefabKeys`에 등록돼 있다. 프리팹 경로를 옮기면 메뉴 `Tools > SlimeTD > Resource Keys > Create Prefab Keys`로 키를 다시 만든다
+
+## 헌터 전체 팝업
+
+`HunterCardPopup`(`Assets/Prefabs/Lobby/HunterCardPopup.prefab`)은 하단 헌터 버튼으로 여는 전체 화면 팝업이다. 시안: `ComfyWork/mockups/hunter_tab/hunter_popup_final.png`.
+
+- 위에서부터: 헤더 띠(높이 150, `#E3CDAA`) 위에 `LobbyHeader` 프리팹, 본문 `#EBDEC0`, 정렬 버튼(`InfoRow`, 위 188), 카드 그리드(`ImgGridArea`, 좌우 52), 하단 바(높이 165, `#34405E`, 윗변 6px 검정 38%)
+- 하단 바 왼쪽 34에 뒤로 버튼(`Art/UI/Lobby/HunterCardPopup/Icon_BackArrow.png`, 82×108). 뒤로 버튼과 Esc(안드로이드 뒤로)로 닫는다
+- 팝업은 재사용되고 Presenter는 열 때마다 새로 생긴다. 열 때 카드를 지우고 다시 만든다
+- 카드를 누르면 `HunterDetailPopup`이 그 위에 쌓인다
+- 펫 영역과 탭 바는 없다
 
 ## 닉네임
 

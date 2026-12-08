@@ -60,7 +60,7 @@ public class BattlePresenter : IStartable, IDisposable
 
     private void HandleHunterClicked()
     {
-        // TODO: 헌터 전체 팝업
+        _popupService.OpenAsync<HunterCardPopup>(PrefabKeys.HunterCardPopup).Forget();
     }
 
     private void HandleHunterCardGachaClicked()
