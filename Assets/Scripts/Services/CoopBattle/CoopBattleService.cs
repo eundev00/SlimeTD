@@ -25,6 +25,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     public IReadOnlyList<CoopBattlePlayer> Players => _players;
     public int TicksPerSecond { get; private set; }
     public int StartSummonCost { get; private set; }
+    public bool IsTicking { get; private set; }
     public int LatestTick { get; private set; }
     public float LatestTickReceivedAt { get; private set; }
     public CoopBattleEndNtf End { get; private set; }
@@ -73,6 +74,25 @@ public class CoopBattleService : ICoopBattleService, IDisposable
             return UniTask.FromResult(true);
 
         return _startSource != null ? _startSource.Task : UniTask.FromResult(false);
+    }
+
+    public async UniTask<ResultCode> ReadyAsync()
+    {
+        if (!HasBattle)
+            return ResultCode.NotFound;
+
+        try
+        {
+            var res = await _connection.RequestAsync(MsgId.CoopBattleReadyReq, new CoopBattleReadyReq(), MsgId.CoopBattleReadyRes, CoopBattleReadyRes.Parser);
+            if (res.Result != ResultCode.Ok)
+                Debug.Log($"[CoopBattleService] 준비 실패: {res.Result}");
+            return res.Result;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[CoopBattleService] 준비 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
     }
 
     public bool TryPeekEvent(out CoopBattleEvent battleEvent)
@@ -186,6 +206,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         MySlot = ntf.MySlot;
         TicksPerSecond = ntf.TicksPerSecond;
         StartSummonCost = ntf.SummonCost;
+        IsTicking = false;
         LatestTick = 0;
         LatestTickReceivedAt = Time.realtimeSinceStartup;
         End = null;
@@ -200,6 +221,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         if (!HasBattle)
             return;
 
+        IsTicking = true;
         LatestTick = ntf.Tick;
         LatestTickReceivedAt = Time.realtimeSinceStartup;
 
@@ -225,6 +247,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     private void Clear()
     {
         HasBattle = false;
+        IsTicking = false;
         Stage = null;
         End = null;
         _battleId = 0;

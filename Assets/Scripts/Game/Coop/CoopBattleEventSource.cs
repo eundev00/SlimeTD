@@ -49,6 +49,8 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
         _running = true;
         _updateService.RegisterUpdatable(this);
+
+        _coopBattleService.ReadyAsync().Forget();
     }
 
     public void ManagedUpdate()

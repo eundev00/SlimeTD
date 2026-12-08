@@ -21,6 +21,10 @@ public class CoopBattleClock : IBattleClock
 
     public void Advance(float deltaTime)
     {
+        // 서버가 준비를 기다리며 틱 0에 있는 동안 앞서 나가지 않는다
+        if (!_service.IsTicking)
+            return;
+
         int ticksPerSecond = TicksPerSecond;
         float target = TargetTick(ticksPerSecond);
 

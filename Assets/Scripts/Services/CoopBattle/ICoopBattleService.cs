@@ -13,6 +13,9 @@ public interface ICoopBattleService
     int TicksPerSecond { get; }
     int StartSummonCost { get; }
 
+    // 서버는 모두 준비하거나 10초가 지날 때까지 틱 0에서 기다린다. 첫 이벤트 알림이 오면 true
+    bool IsTicking { get; }
+
     // 서버가 진행한 마지막 틱과 그 알림을 받은 시각 (Time.realtimeSinceStartup)
     int LatestTick { get; }
     float LatestTickReceivedAt { get; }
@@ -23,6 +26,9 @@ public interface ICoopBattleService
     // 매칭 요청. Ok면 시작 알림을 WaitStartAsync로 기다린다
     UniTask<ResultCode> MatchAsync(int stageId, bool withBot);
     UniTask<bool> WaitStartAsync();
+
+    // 전투 씬이 이벤트를 그릴 수 있게 되면 한 번 보낸다 (다시 하기로 씬을 다시 열 때도)
+    UniTask<ResultCode> ReadyAsync();
 
     // 받은 순서대로 꺼낸다. 게임 씬이 뜨기 전에 온 이벤트도 쌓여 있다
     bool TryPeekEvent(out CoopBattleEvent battleEvent);
