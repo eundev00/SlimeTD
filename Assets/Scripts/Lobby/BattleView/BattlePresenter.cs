@@ -1,14 +1,11 @@
 using System;
 using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
-using UniRx;
 using UnityEngine;
 using VContainer.Unity;
 
 public class BattlePresenter : IStartable, IDisposable
 {
-    private const int TenCardPack = 10;
-
     private readonly BattleView _view;
     private readonly ISceneLoader _sceneLoader;
     private readonly IPopupService _popupService;
@@ -17,7 +14,6 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly ITableService _tableService;
     private readonly LobbySettings _settings;
     private readonly ICoopBattleService _coopBattleService;
-    private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private int _energyCost;
 
@@ -38,46 +34,33 @@ public class BattlePresenter : IStartable, IDisposable
     {
         _view.StartClicked += HandleStartClicked;
         _view.DevTestClicked += HandleDevTestClicked;
+        _view.ShopClicked += HandleShopClicked;
+        _view.HunterClicked += HandleHunterClicked;
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
         _energyCost = _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
         _view.SetEnergyCost(_energyCost);
-        BindHunterCardGachaLight();
     }
 
     public void Dispose()
     {
-        _disposables.Dispose();
-
         if (_view == null)
             return;
 
         _view.StartClicked -= HandleStartClicked;
         _view.DevTestClicked -= HandleDevTestClicked;
+        _view.ShopClicked -= HandleShopClicked;
+        _view.HunterClicked -= HandleHunterClicked;
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
     }
 
-    // 10장 팩을 열 수 있는 티켓이 있으면 버튼 빛을 돌린다
-    private void BindHunterCardGachaLight()
+    private void HandleShopClicked()
     {
-        int price = -1;
-        foreach (var pack in _tableService.HunterCardGachaPacks)
-        {
-            if (pack.CardCount == TenCardPack)
-            {
-                price = pack.Price;
-                break;
-            }
-        }
+        // TODO: 상점 전체 팝업
+    }
 
-        if (price < 0)
-        {
-            Debug.Log($"[BattlePresenter] HunterCardGachaPacks 테이블에 {TenCardPack}장 팩이 없습니다");
-            return;
-        }
-
-        _accountService.PackTicket
-            .Subscribe(tickets => _view.SetHunterCardGachaLightSpinning(tickets >= price))
-            .AddTo(_disposables);
+    private void HandleHunterClicked()
+    {
+        // TODO: 헌터 전체 팝업
     }
 
     private void HandleHunterCardGachaClicked()

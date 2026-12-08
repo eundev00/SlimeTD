@@ -1,48 +1,34 @@
 using System;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BattleView : MonoBehaviour
 {
+    private const string ShopLabel = "상점";
+    private const string HunterLabel = "헌터";
+    private const string HunterCardGachaLabel = "카드팩";
+
     [NotNull][SerializeField] private RectTransform _waveScrollSlot;
     [NotNull][SerializeField] private Button _startButton;
     [NotNull][SerializeField] private Button _devTestButton;
-    [NotNull][SerializeField] private Button _hunterCardGachaButton;
-    [NotNull][SerializeField] private RectTransform _hunterCardGachaLight;
-    [Tooltip("10장 팩을 열 수 있을 때 빛이 한 바퀴 도는 시간(초)")]
-    [SerializeField] private float _hunterCardGachaLightTurnSeconds = 4f;
     [NotNull][SerializeField] private TMP_Text _energyCostText;
 
-    private Tween _hunterCardGachaLightSpin;
+    [Header("하단 버튼")]
+    [NotNull][SerializeField] private Button _shopButton;
+    [NotNull][SerializeField] private TMP_Text _shopLabel;
+    [NotNull][SerializeField] private Button _hunterButton;
+    [NotNull][SerializeField] private TMP_Text _hunterLabel;
+    [NotNull][SerializeField] private Button _hunterCardGachaButton;
+    [NotNull][SerializeField] private TMP_Text _hunterCardGachaLabel;
 
     public RectTransform WaveScrollSlot => _waveScrollSlot;
 
     public event Action StartClicked;
     public event Action DevTestClicked;
+    public event Action ShopClicked;
+    public event Action HunterClicked;
     public event Action HunterCardGachaClicked;
-
-    public void SetHunterCardGachaLightSpinning(bool spinning)
-    {
-        if (_hunterCardGachaLight == null || spinning == (_hunterCardGachaLightSpin != null))
-            return;
-
-        if (spinning)
-        {
-            _hunterCardGachaLightSpin = _hunterCardGachaLight
-                .DOLocalRotate(new Vector3(0f, 0f, -360f), _hunterCardGachaLightTurnSeconds, RotateMode.FastBeyond360)
-                .SetRelative()
-                .SetEase(Ease.Linear)
-                .SetLoops(-1, LoopType.Restart)
-                .SetLink(gameObject);
-            return;
-        }
-
-        _hunterCardGachaLightSpin.Kill();
-        _hunterCardGachaLightSpin = null;
-        _hunterCardGachaLight.localRotation = Quaternion.identity;
-    }
 
     public void SetEnergyCost(int cost)
     {
@@ -66,11 +52,9 @@ public class BattleView : MonoBehaviour
         }
 
         _startButton.onClick.AddListener(OnStartButtonClicked);
-
-        if (_hunterCardGachaButton == null)
-            Debug.Log("[BattleView] 헌터 카드 뽑기 버튼이 연결되지 않았다", this);
-        else
-            _hunterCardGachaButton.onClick.AddListener(OnHunterCardGachaButtonClicked);
+        BindBottomButton(_shopButton, _shopLabel, ShopLabel, OnShopButtonClicked);
+        BindBottomButton(_hunterButton, _hunterLabel, HunterLabel, OnHunterButtonClicked);
+        BindBottomButton(_hunterCardGachaButton, _hunterCardGachaLabel, HunterCardGachaLabel, OnHunterCardGachaButtonClicked);
 
         if (_devTestButton == null)
         {
@@ -83,15 +67,39 @@ public class BattleView : MonoBehaviour
 
     private void OnDestroy()
     {
-        _hunterCardGachaLightSpin?.Kill();
-        _hunterCardGachaLightSpin = null;
-
         if (_startButton != null)
             _startButton.onClick.RemoveListener(OnStartButtonClicked);
         if (_devTestButton != null)
             _devTestButton.onClick.RemoveListener(OnDevTestButtonClicked);
+        if (_shopButton != null)
+            _shopButton.onClick.RemoveListener(OnShopButtonClicked);
+        if (_hunterButton != null)
+            _hunterButton.onClick.RemoveListener(OnHunterButtonClicked);
         if (_hunterCardGachaButton != null)
             _hunterCardGachaButton.onClick.RemoveListener(OnHunterCardGachaButtonClicked);
+    }
+
+    private void BindBottomButton(Button button, TMP_Text label, string text, UnityEngine.Events.UnityAction onClick)
+    {
+        if (button == null)
+        {
+            Debug.Log($"[BattleView] 하단 {text} 버튼이 연결되지 않았다", this);
+            return;
+        }
+
+        button.onClick.AddListener(onClick);
+        if (label != null)
+            label.text = text;
+    }
+
+    private void OnShopButtonClicked()
+    {
+        ShopClicked?.Invoke();
+    }
+
+    private void OnHunterButtonClicked()
+    {
+        HunterClicked?.Invoke();
     }
 
     private void OnHunterCardGachaButtonClicked()

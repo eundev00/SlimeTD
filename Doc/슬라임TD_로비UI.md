@@ -6,9 +6,9 @@
 
 ```
 LobbyScene
- └─ LobbyMain 프리팹 ── TabBar(LobbyTabs) + Header(LobbyHeader)
-     ├─ BattleTab (BattleView)   WaveScroll 자리에 WaveForest 프리팹이 들어간다
-     └─ 헌터 탭 (HunterCardView)
+ └─ LobbyMain 프리팹 ── Header(LobbyHeader) + BottomButtons(상점·헌터·카드팩)
+     ├─ BattleTab (BattleView)   메인 화면. WaveScroll 자리에 WaveForest 프리팹이 들어간다
+     └─ HunterCardView           꺼져 있음 (헌터 전체 팝업으로 옮길 예정)
 LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
  ├─ LobbyProfileView            프로필 닉네임
@@ -20,10 +20,9 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 
 | 클래스 | 위치 | 역할 |
 |---|---|---|
-| `LobbyTabs` | `Scripts/Lobby` | 탭 버튼 ↔ 패널 전환. 잠긴 탭은 선택 불가 |
-| `LobbyHeader` | 〃 | 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
+| `LobbyHeader` | `Scripts/Lobby` | 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
 | `LobbyProfileView` | `Scripts/Lobby` | `LobbyProfile` 루트에 붙어 계정 닉네임(`IAccountService.Nickname`)을 표시한다. 닉네임 변경 화면은 예정 (`// TODO`) |
-| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 전투 탭. `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`) |
+| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점·헌터는 전체 팝업 예정 (`// TODO`), 카드팩은 `HunterCardGachaPopup`을 연다 |
 | `HunterCardGachaPopup` / `HunterCardGachaPresenter` | `Scripts/Lobby/HunterCardGachaPopup` | 헌터 카드팩 구매. 가격은 팩 티켓이고, 팝업 오른쪽 위 `CurrencyPackTicket` 칩에 보유 팩 티켓을 보여 준다 |
 | `WaveScrollView` / `WaveScrollPresenter` | `Scripts/Lobby/WaveScroll` | 웨이브 진행도 맵 (아래) |
 | `HunterCardView` / `HunterCardPresenter` / `HunterCard` / `SortButton` | `Scripts/Lobby/HunterView` | 헌터 탭. 카드는 레벨순/등급순 4단계 정렬 |
@@ -85,6 +84,15 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 바깥을 누르면 닫히되 그 터치를 막지 않는다 (닫기 버튼이면 팝업도 닫힌다). `SkillTooltip`이 열려 있는 동안만 Input System의 `<Pointer>/press`를 듣는다. 자기 슬롯 영역은 슬롯 버튼이 처리하므로 무시한다
 - 툴팁의 그래픽은 터치를 받지 않는다(raycastTarget 끔). 툴팁을 눌러도 닫히지 않고 아래 UI도 눌리지 않는다
 - 팝업이 닫히거나 다른 헌터로 바뀌면 `SkillSlotGroup.CloseTooltips()`로 닫는다
+
+## 하단 버튼
+
+탭이 아니라 일반 버튼 3개(상점 · 헌터 · 카드팩)다. 선택 상태 없이 늘 같은 모양이고, 전투 화면이 항상 메인이다. 탭 판 배경 없이 아이콘과 글자만 맵 위에 놓인다. 시안: 아티팩트 "슬라임TD 로비 하단 버튼".
+
+- `LobbyMain/BottomButtons`: 화면 아래 붙은 높이 208 영역, `HorizontalLayoutGroup` 가운데 정렬, 간격 70. 아이콘 폭이 달라서 버튼 폭을 보이는 아이콘 폭(130 / 124 / 115)으로 두어 보이는 틈을 70으로 맞춘다
+- 버튼마다 `Icon`(130×130 Native Size, 아랫선 y 78, `Shadow` 검정 45% (2, -6))과 `TxtLabel`(RoundWind ExtraBold Outline 36, 중심 y 54). 누르는 범위는 아이콘 `Raycast Padding`으로 약 200×200
+- 아이콘: `Art/UI/Lobby/BottomButton/Icon_Bottom{Shop,Hunter,CardPack}.png`. 버튼 글자는 `BattleView` 상수로 넣는다
+- 펫 버튼은 펫이 정해진 뒤 추가한다
 
 ## 웨이브 진행도 맵 (전투 탭)
 
