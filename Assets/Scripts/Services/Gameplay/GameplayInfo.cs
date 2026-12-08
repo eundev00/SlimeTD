@@ -21,7 +21,7 @@ public class GameplayInfo
         MaxLife = new ReactiveProperty<int>(startingLife);
         Gold = new ReactiveProperty<int>(startingGold);
         Jelly = new ReactiveProperty<int>(0);
-        CurrentWave = new ReactiveProperty<int>(0);
+        CurrentWave = new ReactiveProperty<int>(1);
         MaxWave = new ReactiveProperty<int>(0);
         ReachedWave = new ReactiveProperty<int>(0);
         PreviousBestWave = new ReactiveProperty<int>(0);
