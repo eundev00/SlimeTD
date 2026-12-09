@@ -59,6 +59,14 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 취소 응답이 NOT_FOUND면 이미 매칭된 것이라 창을 닫지 않고 매칭 완료 알림을 기다린다
 - 돋보기 연출은 `SearchIcon`의 애니메이터(`Assets/Animations/MatchingWait`, 1.2초 반복). 팝업 루트 애니메이터는 열고 닫을 때만 켜지므로 따로 둔다. 호는 `Ring.png`를 Filled Radial 360(0.25)으로 자른 것이다
 
+## 로딩 화면 (로비 → 인게임)
+
+`LoadingScreen`(`Assets/Prefabs/Common/LoadingScreen.prefab`)은 상주 씬 Bootstrap에 있어 씬이 바뀌어도 남는다. 지금은 검은 배경만 있고, 이미지가 나오면 `Background`의 이미지만 바꾼다.
+
+- 전역 `ILoadingScreenService`(`Show`/`Hide`)로 켜고 끈다. 캔버스 정렬 순서 1100 (접속 실패 화면 1000보다 위), 터치를 막는다
+- 로비 `BattlePresenter`가 싱글·협동 게임 씬으로 전환하기 직전에 켜고, `GameInitiator`가 맵·프리팹 로드와 전투 시작 준비를 마친 뒤 씬 전환까지 끝나고 맵이 가림막 뒤에서 한 프레임 그려진 뒤 끈다 (실패해도 끈다). 깜빡임을 막으려고 켠 뒤 최소 1초는 유지한다 (`LoadingScreenService.MinVisibleSeconds`)
+- 게임 → 로비, 결과 팝업 "다시 하기"에는 아직 쓰지 않는다
+
 ## 닉네임
 
 - 서버가 준다: `LoginRes.nickname`, `PlayerInfo.nickname`. 새 계정은 모두 기본 닉네임 "익명의헌터"(중복 허용)이고 첫 실행에 입력 화면은 없다. 협동 상대는 `CoopBattleMatchCompleteNtf.players[].nickname`(봇은 "테스트 봇")

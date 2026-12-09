@@ -6,6 +6,8 @@ public class SceneLoader : ISceneLoader
 {
     private bool _isTransitioning;
 
+    public bool IsTransitioning => _isTransitioning;
+
     public async UniTask LoadAdditiveAsync(string sceneName)
     {
         if (string.IsNullOrEmpty(sceneName))

@@ -20,6 +20,8 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.Register<CheatService>(Lifetime.Singleton).As<ICheatService>();
         builder.RegisterEntryPoint<BootstrapEntryPoint>();
         builder.RegisterComponentInHierarchy<ServerConnectErrorView>();
+        builder.RegisterComponentInHierarchy<LoadingScreenView>();
+        builder.Register<LoadingScreenService>(Lifetime.Singleton).As<ILoadingScreenService>();
 
         builder.RegisterComponentInHierarchy<UpdateSubscriptionService>()
                .As<IUpdateSubscriptionService>();

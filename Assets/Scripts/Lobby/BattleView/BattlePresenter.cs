@@ -14,12 +14,15 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly ITableService _tableService;
     private readonly LobbySettings _settings;
     private readonly ICoopBattleService _coopBattleService;
+    private readonly ILoadingScreenService _loadingScreen;
 
     private int _energyCost;
 
     public BattlePresenter(BattleView view, ISceneLoader sceneLoader, IPopupService popupService, ISingleBattleService singleBattleService,
-        IAccountService accountService, ITableService tableService, LobbySettings settings, ICoopBattleService coopBattleService)
+        IAccountService accountService, ITableService tableService, LobbySettings settings, ICoopBattleService coopBattleService,
+        ILoadingScreenService loadingScreen)
     {
+        _loadingScreen = loadingScreen;
         _coopBattleService = coopBattleService;
         _view = view;
         _sceneLoader = sceneLoader;
@@ -102,6 +105,7 @@ public class BattlePresenter : IStartable, IDisposable
             return;
         }
 
+        _loadingScreen.Show();
         _sceneLoader.TransitionAsync(SceneNames.Lobby, SceneNames.SingleGame).Forget();
     }
 
@@ -145,6 +149,7 @@ public class BattlePresenter : IStartable, IDisposable
             return;
         }
 
+        _loadingScreen.Show();
         _sceneLoader.TransitionAsync(SceneNames.Lobby, SceneNames.MultiGame).Forget();
     }
 }

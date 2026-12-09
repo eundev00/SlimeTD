@@ -22,10 +22,15 @@ public class GameInitiator : IAsyncStartable
     private readonly CoopBattleEventSource _coopBattleEventSource;
     private readonly LocalBattleEventSource _localBattleEventSource;
     private readonly IObjectResolver _resolver;
+    private readonly ISceneLoader _sceneLoader;
+    private readonly ILoadingScreenService _loadingScreen;
 
     public GameInitiator(IGameplayService gameplayService, ITableService tableService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
-        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver)
+        ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver,
+        ISceneLoader sceneLoader, ILoadingScreenService loadingScreen)
     {
+        _sceneLoader = sceneLoader;
+        _loadingScreen = loadingScreen;
         _resolver = resolver;
         _coopBattleService = coopBattleService;
         _coopBattleEventSource = coopBattleEventSource;
@@ -43,6 +48,27 @@ public class GameInitiator : IAsyncStartable
     }
 
     public async UniTask StartAsync(CancellationToken ct)
+    {
+        try
+        {
+            await InitializeAsync();
+        }
+        finally
+        {
+            HideLoadingScreenAsync().Forget();
+        }
+    }
+
+    // 로비를 내리기 전에 가림막을 걷으면 로비 화면이 잠깐 보인다.
+    // 맵의 첫 렌더링(셰이더 준비, 활성 씬 조명 적용)도 가림막 뒤에서 한 프레임 넘긴다
+    private async UniTaskVoid HideLoadingScreenAsync()
+    {
+        await UniTask.WaitWhile(() => _sceneLoader.IsTransitioning);
+        await UniTask.NextFrame();
+        _loadingScreen.Hide();
+    }
+
+    private async UniTask InitializeAsync()
     {
         bool coop = _coopBattleService.HasBattle;
         var battleStage = coop ? _coopBattleService.Stage : _singleBattleService.HasBattle ? _singleBattleService.Stage : null;
