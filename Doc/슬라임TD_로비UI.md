@@ -61,7 +61,7 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 
 ## 로딩 화면 (로비 → 인게임)
 
-`LoadingScreen`(`Assets/Prefabs/Common/LoadingScreen.prefab`)은 상주 씬 Bootstrap에 있어 씬이 바뀌어도 남는다. 검은 배경 가운데 로딩 아이콘, 오른쪽 아래 슬라임 3마리. 이미지는 `Assets/Art/UI/Loading` (아이콘은 Layer Lab `Loading_01_1~5` 복사본, 슬라임·그림자는 Comfy 125×125).
+`LoadingScreen`(`Assets/Prefabs/Common/LoadingScreen.prefab`)은 상주 씬 Bootstrap에 있어 씬이 바뀌어도 남는다. 배경은 `Loading_Bg_Navy.png`(칼·활 무늬, 원래 카드 결과 팝업 배경이었고 결과 팝업은 검은 배경으로 바꿨다. 민트 `Loading_Bg_Mint.png`와 비교 중), 가운데 로딩 아이콘, 오른쪽 아래 슬라임 3마리. 이미지는 `Assets/Art/UI/Loading` (아이콘은 Layer Lab `Loading_01_1~5` 복사본, 슬라임·그림자는 Comfy 125×125).
 
 - `Spinner`: 애니메이션 `LoadingSpinner`가 아이콘 이미지 1→5를 0.1초마다 바꾼다
 - `Slimes`: 애니메이션 `LoadingSlimeBounce`(1.2초 반복)가 슬라임을 0.2초 간격으로 차례로 튀긴다. `Body`는 위로 40 튀고 착지할 때 width/height로 눌렸다 돌아오며, `Shadow`는 제자리에서 width만 줄어든다
