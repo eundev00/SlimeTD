@@ -11,7 +11,6 @@ public class BattleView : MonoBehaviour
     private const string CoopLabel = "협동";
     private const string WorldLabel = "월드";
 
-    [NotNull][SerializeField] private RectTransform _waveScrollSlot;
     [NotNull][SerializeField] private Button _startButton;
     [NotNull][SerializeField] private TMP_Text _energyCostText;
 
@@ -28,8 +27,6 @@ public class BattleView : MonoBehaviour
     [NotNull][SerializeField] private TMP_Text _hunterLabel;
     [NotNull][SerializeField] private Button _hunterCardGachaButton;
     [NotNull][SerializeField] private TMP_Text _hunterCardGachaLabel;
-
-    public RectTransform WaveScrollSlot => _waveScrollSlot;
 
     public event Action StartClicked;
     public event Action CoopClicked;

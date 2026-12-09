@@ -108,7 +108,6 @@ public static class PrefabKeys
     public const string VfxStun = "VfxStun";
     public const string VfxSwordSlash = "VfxSwordSlash";
     public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
-    public const string WaveForest = "WaveForest";
 
     public static readonly Dictionary<string, string> PrefabPaths = new Dictionary<string, string>()
     {
@@ -218,7 +217,6 @@ public static class PrefabKeys
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
-        { WaveForest, "Assets/Prefabs/Lobby/LobbyMain/WaveForest.prefab" },
     };
 
     public static string GetPrefabPath(string key)

@@ -18,9 +18,6 @@ public class LobbyLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<BattleView>();
         builder.RegisterEntryPoint<BattlePresenter>();
 
-        builder.RegisterComponentInHierarchy<WaveScrollView>();
-        builder.RegisterEntryPoint<WaveScrollPresenter>();
-
         builder.RegisterInstance(_popupRoot);
         builder.RegisterEntryPoint<PopupService>();
 

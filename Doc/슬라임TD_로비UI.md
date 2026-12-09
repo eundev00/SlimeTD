@@ -6,13 +6,12 @@
 
 ```
 LobbyScene
- └─ LobbyMain 프리팹 ── Header(LobbyHeader 프리팹) + BottomButtons(상점·헌터·카드팩)
-     └─ BattleTab (BattleView)   메인 화면. WaveScroll 자리에 WaveForest 프리팹이 들어간다
+ └─ LobbyMain 프리팹 ── ImgBackground + Backdrop(구름·섬) + Header(LobbyHeader 프리팹) + BottomButtons(상점·헌터·카드팩)
+     └─ BattleTab (BattleView)   메인 화면
 LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
  ├─ LobbyProfileView            프로필 닉네임
  ├─ BattleView + BattlePresenter (EntryPoint)            전투 시작 버튼 → 게임 씬 전환
- ├─ WaveScrollView + WaveScrollPresenter (EntryPoint)    최고 웨이브 → 웨이브 맵
  └─ PopupService (EntryPoint)   로비 팝업 (HunterCardPopup 등)
 ```
 
@@ -20,9 +19,8 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 |---|---|---|
 | `LobbyHeader` | `Scripts/Lobby` | 프리팹 `LobbyHeader`(높이 150, 배경 없음)를 로비와 전체 팝업이 같이 쓴다. 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
 | `LobbyProfileView` | `Scripts/Lobby` | `LobbyProfile` 루트에 붙어 계정 닉네임(`IAccountService.Nickname`)을 표시한다. 닉네임 변경 화면은 예정 (`// TODO`) |
-| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). `WaveScrollSlot`과 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점은 전체 팝업 예정 (`// TODO`), 헌터는 `HunterCardPopup`, 카드팩은 `HunterCardGachaPopup`을 연다 |
+| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점은 전체 팝업 예정 (`// TODO`), 헌터는 `HunterCardPopup`, 카드팩은 `HunterCardGachaPopup`을 연다 |
 | `HunterCardGachaPopup` / `HunterCardGachaPresenter` | `Scripts/Lobby/HunterCardGachaPopup` | 헌터 카드팩 구매. 가격은 팩 티켓이고, 팝업 오른쪽 위 `CurrencyPackTicket` 칩에 보유 팩 티켓을 보여 준다 |
-| `WaveScrollView` / `WaveScrollPresenter` | `Scripts/Lobby/WaveScroll` | 웨이브 진행도 맵 (아래) |
 | `HunterCardPopup` / `HunterCardPresenter` | `Scripts/Lobby/HunterCardPopup` | 헌터 전체 팝업 (아래). 카드는 레벨순/등급순 4단계 정렬 |
 | `HunterCard` / `SortButton` | `Scripts/Lobby/HunterView` | 헌터 카드 한 장, 정렬 버튼 |
 | `HunterDetailPopup` / `HunterDetailPresenter` | `Scripts/Lobby/HunterDetailPopup` | 헌터 상세 팝업. 레벨업/해금/MAX 버튼, 스킬 슬롯. 레벨업에 카드가 필요 없는 헌터(전설)는 카드 게이지를 숨긴다 |
@@ -124,20 +122,18 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 아이콘: `Art/UI/Lobby/BottomButton/Icon_Bottom{Shop,Hunter,CardPack}.png`. 버튼 글자는 `BattleView` 상수로 넣는다
 - 펫 버튼은 펫이 정해진 뒤 추가한다
 
-## 웨이브 진행도 맵 (전투 탭)
+## 로비 메인 배경
 
-운빨 TD처럼 세로로 스크롤되는 진행도 맵이다. 좌우 버튼으로 맵을 고르지 않는다.
+스크롤 없는 한 화면이다. 시안: ComfyWork `guide/lobby_tab`의 로비 메인(파랑), 리소스는 `export/lobby_bg`에서 복사했다.
 
-- 10단위(10/20/30/40/50)로 숫자를 표시한다. 시작점(0)은 표시하지 않는다
-- 최고 웨이브 위치에 플레이어 마커와 태그를 놓는다. 기록이 0이면 "도전 시작!", 아니면 "최고 웨이브 N"
-- 맨 위에 깃발과 "웨이브 완료" 표시가 있고 스크롤은 거기서 끝난다. 최고 웨이브가 최대 웨이브(`StageData.FinalWave`)에 닿으면 켜진다
-- 난이도 시스템이 미정이라 "다음 난이도" 버튼은 없다
-- 로드 시 최고 웨이브가 화면 아래 40% 지점에 오도록 스크롤한다
-- 최대 웨이브는 `LobbyLifetimeScope._stage`(`StageData`)에서 읽는다. 뷰는 값을 넘겨받기만 한다
+- `LobbyMain/ImgBackground`: 파랑 세로 그라데이션 `Lobby_Bg_Blue` (가운데 `#4AB2F5`, 위아래 `#166ED6`). 화면 전체를 채운다
+- `LobbyMain/Backdrop`: 가운데 기준 1080×1920 영역. 구름 7개(`Cloud_01~07`) 다음 섬(`MapIsland`, 원본 840×805를 620×594로) 순서로 그린다. 위치는 시안 `layout.json`(왼쪽 위 기준)을 가운데 기준으로 옮긴 값이다. 그래픽은 터치를 받지 않는다
+- 그리는 순서: 배경 → 구름 → 섬 → UI
+- 아트: `Art/UI/Lobby/LobbyBg/` (`Lobby_Bg_Blue`, `Lobby_Cloud_01~07`, `Lobby_Map_Island`). 터콰이즈 배경 시안은 가져오지 않았다
 
-### 최고 웨이브 기록 규칙
+## 최고 웨이브 기록 규칙
 
-최고 웨이브는 서버가 기록한다. 싱글 전투가 끝나면 결과를 서버에 보내고, 서버가 가벼운 확인을 통과하면 기록한 뒤 `best_wave`를 돌려준다. 클라이언트는 그 값으로 `IAccountService.SetBestWave`를 부르고 웨이브 맵이 구독한다. 확인에 실패하면 기록하지 않는다 ([데이터 구조 설계](슬라임TD_데이터구조설계.md#싱글-전투-서버-검증)).
+최고 웨이브는 서버가 기록한다. 싱글 전투가 끝나면 결과를 서버에 보내고, 서버가 가벼운 확인을 통과하면 기록한 뒤 `best_wave`를 돌려준다. 클라이언트는 그 값으로 `IAccountService.SetBestWave`를 부른다 (로비에 표시하는 곳은 지금 없다). 확인에 실패하면 기록하지 않는다 ([데이터 구조 설계](슬라임TD_데이터구조설계.md#싱글-전투-서버-검증)).
 
 `GameplayService`가 결과 팝업과 서버에 보내는 도달 웨이브(`ReachedWave`)는 아래 규칙으로 정한다.
 
@@ -147,21 +143,9 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 | `WaveStarted` (마지막 웨이브) | 번호 − 1 |
 | `StageCleared` | 최대 웨이브 |
 
-웨이브가 겹쳐 웨이브별 클리어 이벤트가 없어서 "시작"을 도달로 본다. 마지막 웨이브는 클리어해야 최대치가 찍혀 완료 표시가 켜진다.
-
-## 웨이브 맵 프리팹 제작
-
-메뉴 `SlimeTD > Wave > Build Wave Map Forest`가 `WaveMapBuilder`로 `Assets/Prefabs/Lobby/LobbyMain/WaveForest.prefab`을 만든다. 실행할 때마다 소품 배치를 새로 뽑아 기존 프리팹을 덮어쓴다 (시드는 로그에 남는다).
-
-- 레이어 순서: `LayerGrass`(풀밭) → `LayerPath`(흙길) → `LayerProps`(소품). 풀밭은 중앙에서 화면 가장자리까지 채우고 흙길을 위에 얹는다
-- 흙길 이미지의 투명 여백을 계산해 실제 흙 폭이 `PathVisibleWidth`(460)가 되도록 배율을 잡는다. 세로 타일은 `TileOverlap`만큼 겹쳐 이음새를 숨긴다
-- 소품 배치: 나무/바위/작은바위는 좌우 구분 없이 Y 간격 450px 이상 띄운다. 가까우면 풀/꽃으로 바꾸고, 같은 소품 연속은 피한다. 웨이브 숫자 ±90px 안은 비우고, 일부는 확률적으로 건너뛴다
-- 콘텐츠 높이는 최대 웨이브 위치 + `TopMargin`(760). 상단 HUD에 완료 표시가 가리지 않게 하는 여백이다
-- 스프라이트 임포트 설정(Sprite, 알파 투명, 밉맵 끔, 최대 4096)을 빌더가 자동으로 맞춘다
-
-아트는 `Assets/Art/UI/Lobby/WaveMap/`에 있다 (`Path_Dirt`, `Bg_Grass_Left/Right`, `Prop_*`). 풀밭 이미지의 안쪽 가장자리에 진한 초록 외곽선이 있어 흙길과의 경계선이 된다. 깃발 아이콘은 Layer Lab 에셋(`Item_Flag_01_Finish`)이다.
+웨이브가 겹쳐 웨이브별 클리어 이벤트가 없어서 "시작"을 도달로 본다. 마지막 웨이브는 클리어해야 최대치가 찍힌다.
 
 ## 미구현 / 후속
 
 - 상점 (`CurrencyViewClickedEvent` 수신)
-- 난이도 시스템 (웨이브 맵 위쪽 확장 지점)
+- 난이도 시스템
