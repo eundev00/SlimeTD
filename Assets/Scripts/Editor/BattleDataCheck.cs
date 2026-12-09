@@ -55,13 +55,44 @@ public static class BattleDataCheck
             }
 
             Debug.Log($"[BattleDataCheck] 테이블 확인: 스테이지 {stages}개, 헌터 {rules.Hunters.Count}명");
-            return true;
+            return CheckSkillProjectiles(tables);
         }
         catch (Exception e)
         {
             Debug.LogError($"[BattleDataCheck] 테이블로 전투 데이터를 만들지 못했습니다: {e.Message}");
             return false;
         }
+    }
+
+    // 투사체로 가는지는 전투 코어가 Skills projectile로 정하고, 날아가는 모양은 스킬 연출 SO가 가진다
+    private static bool CheckSkillProjectiles(ITableService tables)
+    {
+        var visuals = new Dictionary<int, SkillVisual>();
+        foreach (string guid in AssetDatabase.FindAssets("t:SkillVisual"))
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<SkillVisual>(AssetDatabase.GUIDToAssetPath(guid));
+            if (visual != null)
+                visuals[visual.SkillId] = visual;
+        }
+
+        bool ok = true;
+        foreach (var skill in tables.Skills)
+        {
+            if (skill.Trigger != SkillTrigger.OnAttack)
+                continue;
+
+            visuals.TryGetValue(skill.SkillId, out var visual);
+            bool hasPrefab = visual != null && visual.Projectile != null;
+            if (skill.Projectile == hasPrefab)
+                continue;
+
+            Debug.LogError(skill.Projectile
+                ? $"[BattleDataCheck] 스킬 {skill.SkillId}: Skills projectile이 1인데 SkillVisual_{skill.SkillId}의 투사체가 비어 있습니다"
+                : $"[BattleDataCheck] 스킬 {skill.SkillId}: Skills projectile이 0인데 SkillVisual_{skill.SkillId}에 투사체가 있습니다");
+            ok = false;
+        }
+
+        return ok;
     }
 
     private static IEnumerable<StageData> AllStages(ITableService tables)

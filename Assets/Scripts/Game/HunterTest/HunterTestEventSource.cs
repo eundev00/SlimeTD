@@ -259,27 +259,15 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         if (target == null)
             return;
 
-        var effect = skill;
-        if (effect != null && (effect.EffectType == SkillEffectType.Stun || effect.EffectType == SkillEffectType.Slow))
-        {
-            ApplyStatus(target, effect, tick);
-            return;
-        }
-
         int damage = crit ? hunter.CritDamage : hunter.Damage;
-        if (effect?.EffectType == SkillEffectType.DamageMultiplier)
-            damage = (int)(hunter.Attack * effect.Amount / 100f);
-        float splash = effect?.EffectType == SkillEffectType.Splash ? effect.Amount : 0f;
-        int skillId = skill?.SkillId ?? 0;
+        if (skill?.EffectType == SkillEffectType.DamageMultiplier)
+            damage = (int)(hunter.Attack * skill.Amount / 100f);
 
         var projectile = _tableService.GetProjectile(hunter.Data.TowerId);
-        if (effect?.EffectType == SkillEffectType.Cross)
+        bool flies = skill != null ? skill.Projectile : hunter.Data.AttackType == TowerAttackType.Projectile;
+        if (!flies || projectile == null || projectile.Speed <= 0f)
         {
-            CrossHit(target, Mathf.RoundToInt(effect.Amount), hunter, damage, crit, skillId);
-        }
-        else if (hunter.Data.AttackType != TowerAttackType.Projectile || projectile == null || projectile.Speed <= 0f)
-        {
-            HitWithSplash(target, splash, hunter, 0, skillId, damage, crit);
+            ApplyHit(target, hunter, 0, skill, damage, crit, tick);
         }
         else
         {
@@ -291,17 +279,18 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             float speedPerTick = projectile.Speed / _clock.TicksPerSecond;
             int flight = Mathf.Max(1, Mathf.CeilToInt((distance - projectile.HitRadius) / speedPerTick));
             bool piercing = hunter.Pierce > 0;
-            int shots = 1 + (effect?.EffectType == SkillEffectType.MultiShot ? Mathf.RoundToInt(effect.Amount) : 0);
+            int shots = 1 + (skill?.EffectType == SkillEffectType.MultiShot ? Mathf.RoundToInt(skill.Amount) : 0);
             for (int i = 0; i < shots; i++)
             {
                 var shot = new Shot
                 {
                     Id = ++_projectileCount, Hunter = hunter, Target = target, ArriveTick = tick + flight,
                     EndTick = piercing ? tick + flight + SecondsToTicks(projectile.Lifetime) : tick + flight,
-                    Damage = damage, Crit = crit, SkillId = skillId, Splash = splash, Piercing = piercing,
+                    Damage = damage, Crit = crit, Skill = skill, Piercing = piercing,
                 };
                 _shots.Add(shot);
-                _screen.FireProjectile(shot.Id, hunter.Id, target.Id, targetPosition.x, targetPosition.z, tick, shot.ArriveTick, piercing, i, shots);
+                _screen.FireProjectile(shot.Id, hunter.Id, target.Id, targetPosition.x, targetPosition.z, tick, shot.ArriveTick, piercing, i, shots,
+                    skill?.SkillId ?? 0);
             }
         }
     }
@@ -315,7 +304,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             if (!shot.Arrived && tick >= shot.ArriveTick)
             {
                 shot.Arrived = true;
-                HitWithSplash(shot.Target, shot.Splash, shot.Hunter, shot.Id, shot.SkillId, shot.Damage, shot.Crit);
+                ApplyHit(shot.Target, shot.Hunter, shot.Id, shot.Skill, shot.Damage, shot.Crit, tick);
             }
 
             if (tick < shot.EndTick)
@@ -324,6 +313,27 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             if (shot.Piercing)
                 _screen.EndProjectile(shot.Id);
             _shots.RemoveAt(i);
+        }
+    }
+
+    private void ApplyHit(Dummy target, Hunter hunter, int projectileId, SkillData skill, int damage, bool crit, int tick)
+    {
+        int skillId = skill?.SkillId ?? 0;
+        switch (skill?.EffectType)
+        {
+            case SkillEffectType.Stun:
+            case SkillEffectType.Slow:
+                ApplyStatus(target, skill, tick);
+                break;
+            case SkillEffectType.Cross:
+                CrossHit(target, Mathf.RoundToInt(skill.Amount), hunter, projectileId, damage, crit, skillId);
+                break;
+            case SkillEffectType.Splash:
+                HitWithSplash(target, skill.Amount, hunter, projectileId, skillId, damage, crit);
+                break;
+            default:
+                HitWithSplash(target, 0f, hunter, projectileId, skillId, damage, crit);
+                break;
         }
     }
 
@@ -340,7 +350,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         }
     }
 
-    private void CrossHit(Dummy target, int range, Hunter hunter, int damage, bool crit, int skillId)
+    private void CrossHit(Dummy target, int range, Hunter hunter, int projectileId, int damage, bool crit, int skillId)
     {
         if (!TryGetPosition(target, out var center))
             return;
@@ -353,7 +363,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 
             float dx = Mathf.Abs(position.x - center.x), dz = Mathf.Abs(position.z - center.z);
             if (dummy == target || (dx <= CrossHalfWidth && dz <= reach) || (dz <= CrossHalfWidth && dx <= reach))
-                Damage(dummy, hunter, 0, skillId, damage, crit);
+                Damage(dummy, hunter, projectileId, skillId, damage, crit);
         }
     }
 
@@ -491,8 +501,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         public int EndTick;
         public int Damage;
         public bool Crit;
-        public int SkillId;
-        public float Splash;
+        public SkillData Skill;
         public bool Piercing;
         public bool Arrived;
     }

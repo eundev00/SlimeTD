@@ -17,6 +17,7 @@ $commonTables = 'Towers', 'Grades', 'LevelUpCosts', 'TowerProjectiles', 'Skills'
 $boolColumns = @{
     'Towers'       = 'enabled', 'startUnlocked', 'inGacha'
     'Slimes'       = 'instantGameOver'
+    'Skills'       = 'projectile'
     'SingleStages' = 'enabled'
     'CoopStages'   = 'enabled'
 }

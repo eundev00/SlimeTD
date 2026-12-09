@@ -710,7 +710,8 @@ namespace SlimeTD.Battle
         }
 
         /// <summary>
-        /// 타점: 타겟을 다시 잡고, 십자 스킬이면 투사체 없이 십자 범위에 바로, 근접·빔이면 바로 (광역이면 주변도), 투사체면 발사한다 (쌍발이면 여러 발).
+        /// 타점: 타겟을 다시 잡고, 투사체로 가는 공격이면 발사하고 (쌍발이면 여러 발) 아니면 바로 맞힌다.
+        /// 스킬이 발동한 공격은 스킬의 projectile, 아니면 헌터 공격 방식으로 정한다. 효과는 ApplyHit이 도착·타격 때 넣는다.
         /// </summary>
         private void ResolveHit(HunterState hunter)
         {
@@ -728,28 +729,15 @@ namespace SlimeTD.Battle
                 return;
             }
 
-            // 상태이상 스킬(기절·감속)은 공격하지 않고 타겟에 상태이상만 건다 (피해·투사체 없음)
-            if (skill != null && (skill.EffectType == SkillEffectType.Stun || skill.EffectType == SkillEffectType.Slow))
-            {
-                ApplyStatus(hunter, target, skill);
-                hunter.PendingSkill = null;
-                return;
-            }
-
             int damage = crit ? hunter.CritDamage : hunter.Damage;
             if (skill?.EffectType == SkillEffectType.DamageMultiplier)
                 damage = checked((int)(hunter.AttackFixed * Fixed.FromPercent(skill.Value) / Fixed.Unit / Fixed.Unit));
-            var info = new HitInfo(hunter, damage, crit, 0, skill?.Id ?? 0);
-            long splash = skill?.EffectType == SkillEffectType.Splash ? Fixed.FromWorld(skill.Value) : 0;
 
             ProjectileData? projectile = hunter.Data.Projectile;
-            if (skill?.EffectType == SkillEffectType.Cross)
+            bool flies = skill != null ? skill.Projectile : hunter.Data.AttackType == HunterAttackType.Projectile;
+            if (!flies || projectile == null)
             {
-                CrossHit(target, (int)Math.Round(skill.Value, MidpointRounding.AwayFromZero), info);
-            }
-            else if (hunter.Data.AttackType != HunterAttackType.Projectile || projectile == null)
-            {
-                HitWithSplash(target, info, splash);
+                ApplyHit(target, new HitInfo(hunter, damage, crit, 0, skill?.Id ?? 0), skill);
             }
             else
             {
@@ -759,7 +747,6 @@ namespace SlimeTD.Battle
                 {
                     var shot = new ProjectileState(++_projectileCount, hunter, target.Id, State.Tick, State.Tick + flight, x, z, damage, crit)
                     {
-                        SplashRadius = splash,
                         ShotIndex = i,
                         ShotCount = shots,
                     };
@@ -787,7 +774,7 @@ namespace SlimeTD.Battle
                 if (target != null)
                 {
                     p.HitSlimes.Add(target.Id);
-                    HitWithSplash(target, ProjectileHit(p), p.SplashRadius);
+                    ApplyHit(target, ProjectileHit(p), p.Skill);
                     if (p.PierceLeft > 0 && State.Tick < p.EndTick)
                     {
                         p.Piercing = true;
@@ -828,7 +815,7 @@ namespace SlimeTD.Battle
                     break;
                 p.PierceLeft--;
                 p.HitSlimes.Add(slime.Id);
-                HitWithSplash(slime, ProjectileHit(p), p.SplashRadius);
+                ApplyHit(slime, ProjectileHit(p), p.Skill);
             }
             return p.PierceLeft <= 0 && EndProjectile(p, x, z, true);
         }
@@ -864,6 +851,29 @@ namespace SlimeTD.Battle
             public bool Crit { get; }
             public int ProjectileId { get; }
             public int SkillId { get; }
+        }
+
+        /// <summary>
+        /// 타격·도착 때 스킬 효과를 넣는다: 상태이상 스킬(기절·감속)은 피해 없이 상태이상만, 십자는 십자 범위, 아니면 타겟 (광역이면 주변도).
+        /// </summary>
+        private void ApplyHit(SlimeState target, HitInfo info, SkillData? skill)
+        {
+            switch (skill?.EffectType)
+            {
+                case SkillEffectType.Stun:
+                case SkillEffectType.Slow:
+                    ApplyStatus(info.Hunter, target, skill!);
+                    break;
+                case SkillEffectType.Cross:
+                    CrossHit(target, (int)Math.Round(skill!.Value, MidpointRounding.AwayFromZero), info);
+                    break;
+                case SkillEffectType.Splash:
+                    HitWithSplash(target, info, Fixed.FromWorld(skill!.Value));
+                    break;
+                default:
+                    HitWithSplash(target, info, 0);
+                    break;
+            }
         }
 
         /// <summary>

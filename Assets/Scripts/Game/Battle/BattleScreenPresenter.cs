@@ -216,14 +216,23 @@ public class BattleScreenPresenter : IDisposable
         if (_hunters.TryGetValue(hunterId, out var attacker))
             attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
 
-        if (skillId != 0 && _tableService.SkillMap.TryGetValue(skillId, out var skill)
-            && (skill.EffectType == SkillEffectType.Stun || skill.EffectType == SkillEffectType.Slow))
+        if (IsStatusSkill(skillId, out var skill) && !skill.Projectile)
             _pendingStatuses.Add((slimeId, hunterId, skillId, hitTick));
     }
 
-    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
-        int shotIndex, int shotCount)
+    private bool IsStatusSkill(int skillId, out SkillData skill)
     {
+        skill = null;
+        return skillId != 0 && _tableService.SkillMap.TryGetValue(skillId, out skill)
+            && (skill.EffectType == SkillEffectType.Stun || skill.EffectType == SkillEffectType.Slow);
+    }
+
+    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
+        int shotIndex, int shotCount, int skillId)
+    {
+        if (shotIndex == 0 && IsStatusSkill(skillId, out _))
+            _pendingStatuses.Add((slimeId, hunterId, skillId, arriveTick));
+
         if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
             return;
 

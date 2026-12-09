@@ -85,7 +85,7 @@ public static class BattleDataLoader
             skills.Add(new CoreSkillData(
                 s.SkillId, s.TowerId, s.UnlockLevel, s.UpgradeOf,
                 (CoreSkillTrigger)(int)s.Trigger, ToDouble(s.Chance), ToDouble(s.Cooldown), (CoreSkillEffectType)(int)s.EffectType, value, s.IsPercent,
-                ToDouble(s.Duration), ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration)));
+                ToDouble(s.Duration), ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration), s.Projectile));
         }
 
         // 전용 모션 스킬의 타격 시점도 그 헌터의 공격 간격보다 짧아야 한다

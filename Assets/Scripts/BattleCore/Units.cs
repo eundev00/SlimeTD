@@ -209,7 +209,8 @@ namespace SlimeTD.Battle
         internal ProjectileState(int id, HunterState hunter, int slimeId, int fireTick, int arriveTick, long targetX, long targetZ, int damage, bool crit)
         {
             Hunter = hunter;
-            SkillId = hunter.PendingSkill?.Id ?? 0;
+            Skill = hunter.PendingSkill;
+            SkillId = Skill?.Id ?? 0;
             PierceLeft = hunter.PierceCount;
             EndTick = fireTick + (hunter.Data.Projectile?.LifetimeTicks ?? 1);
             Id = id;
@@ -260,6 +261,9 @@ namespace SlimeTD.Battle
         /// <summary>이 공격에서 발동한 스킬 (없으면 0).</summary>
         public int SkillId { get; }
 
+        /// <summary>이 공격에서 발동한 스킬. 도착할 때 이 스킬 효과가 들어간다.</summary>
+        internal SkillData? Skill { get; }
+
         /// <summary>남은 관통 수. 0이면 첫 타겟에서 끝난다.</summary>
         public int PierceLeft { get; internal set; }
 
@@ -271,9 +275,6 @@ namespace SlimeTD.Battle
 
         /// <summary>이 투사체가 이미 맞힌 슬라임 (관통에서 다시 맞히지 않는다).</summary>
         internal HashSet<int> HitSlimes { get; } = new HashSet<int>();
-
-        /// <summary>이 공격의 광역 반지름 (고정 단위, 0이면 없음).</summary>
-        internal long SplashRadius { get; set; }
 
         /// <summary>
         /// 한 번 공격에서 쏜 화살 중 몇 번째인지 (0부터). 쌍발 사격이면 0, 1, ... 화면 표시용이고 판정·피해와는 상관없다.

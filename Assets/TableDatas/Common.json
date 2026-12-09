@@ -557,7 +557,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "MultiShot",
-                       "value":  "1"
+                       "value":  "1",
+                       "projectile":  true
                    },
                    {
                        "skillId":  10103,
@@ -568,7 +569,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "MultiShot",
-                       "value":  "1"
+                       "value":  "1",
+                       "projectile":  true
                    },
                    {
                        "skillId":  10301,
@@ -598,7 +600,8 @@
                        "effectType":  "DamageMultiplier",
                        "value":  "300%",
                        "attackHitDelay":  0.83,
-                       "attackDuration":  1.33
+                       "attackDuration":  1.33,
+                       "projectile":  false
                    },
                    {
                        "skillId":  10401,
@@ -617,7 +620,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "GoldGain",
-                       "value":  "10"
+                       "value":  "10",
+                       "projectile":  false
                    },
                    {
                        "skillId":  10403,
@@ -628,7 +632,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "GoldGain",
-                       "value":  "10"
+                       "value":  "10",
+                       "projectile":  false
                    },
                    {
                        "skillId":  20401,
@@ -683,7 +688,8 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "effectType":  "Splash",
-                       "value":  "1"
+                       "value":  "1",
+                       "projectile":  true
                    },
                    {
                        "skillId":  20301,
@@ -732,7 +738,8 @@
                        "chance":  50,
                        "effectType":  "Slow",
                        "value":  "10%",
-                       "duration":  2
+                       "duration":  2,
+                       "projectile":  false
                    },
                    {
                        "skillId":  10503,
@@ -744,7 +751,8 @@
                        "chance":  50,
                        "effectType":  "Slow",
                        "value":  "20%",
-                       "duration":  3
+                       "duration":  3,
+                       "projectile":  false
                    },
                    {
                        "skillId":  30101,
@@ -764,7 +772,8 @@
                        "chance":  50,
                        "effectType":  "Stun",
                        "value":  "1",
-                       "duration":  1
+                       "duration":  1,
+                       "projectile":  false
                    },
                    {
                        "skillId":  30103,
@@ -775,7 +784,8 @@
                        "chance":  50,
                        "cooldown":  5,
                        "effectType":  "Cross",
-                       "value":  "1"
+                       "value":  "1",
+                       "projectile":  true
                    },
                    {
                        "skillId":  30104,
@@ -787,7 +797,8 @@
                        "chance":  50,
                        "effectType":  "Stun",
                        "value":  "1",
-                       "duration":  1
+                       "duration":  1,
+                       "projectile":  false
                    }
                ],
     "Slimes":  [

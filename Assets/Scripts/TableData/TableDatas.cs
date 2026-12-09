@@ -79,6 +79,9 @@ public class SkillData : TableData
     public float AttackHitDelay { get; private set; }
     public float AttackDuration { get; private set; }
 
+    // 발동한 공격이 투사체로 날아가 도착할 때 효과가 들어가는가 (OnAttack만)
+    public bool Projectile { get; private set; }
+
     public string IconName => $"SkillIcon_{SkillId}";
     public bool IsUpgrade => UpgradeOf != 0;
     public bool IsPercent => Value != null && Value.Trim().EndsWith("%");

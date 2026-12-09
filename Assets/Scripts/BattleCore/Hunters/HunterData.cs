@@ -162,13 +162,18 @@ namespace SlimeTD.Battle.Hunters
     {
         /// <param name="attackHitDelay">이 스킬이 발동한 공격의 타격 시점 초. 0이면 헌터 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
         /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 헌터 값.</param>
+        /// <param name="projectile">이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가 (OnAttack만).</param>
         public SkillData(int id, int hunterId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
-            SkillEffectType effectType, double value, bool isPercent, double duration, double attackHitDelay = 0, double attackDuration = 0)
+            SkillEffectType effectType, double value, bool isPercent, double duration, double attackHitDelay = 0, double attackDuration = 0,
+            bool projectile = false)
         {
             if (attackHitDelay < 0 || attackDuration < 0)
                 throw new ArgumentException($"스킬 {id}: attackHitDelay·attackDuration은 0 이상이어야 합니다");
+            if (projectile && trigger != SkillTrigger.OnAttack)
+                throw new ArgumentException($"스킬 {id}: projectile은 OnAttack 스킬만 쓸 수 있습니다");
             AttackHitDelay = attackHitDelay;
             AttackDuration = attackDuration;
+            Projectile = projectile;
             Id = id;
             HunterId = hunterId;
             UnlockLevel = unlockLevel;
@@ -210,6 +215,9 @@ namespace SlimeTD.Battle.Hunters
 
         /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 헌터 값.</summary>
         public double AttackDuration { get; }
+
+        /// <summary>이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가. false면 타격 순간 바로 들어간다.</summary>
+        public bool Projectile { get; }
     }
 
     /// <summary>소환 규칙 (GameConstants.csv). 비용 = BaseCost + CostIncrease × 지금까지 소환한 횟수 (합성은 세지 않는다).</summary>
@@ -256,6 +264,8 @@ namespace SlimeTD.Battle.Hunters
                 _hunters.Add(h.Id, h);
             foreach (SkillData s in skills)
             {
+                if (s.Projectile && (!_hunters.TryGetValue(s.HunterId, out HunterData? owner) || owner.Projectile == null))
+                    throw new ArgumentException($"스킬 {s.Id}: projectile이 1인데 헌터 {s.HunterId}의 투사체(TowerProjectiles)가 없습니다");
                 if (!_skillsByHunter.TryGetValue(s.HunterId, out List<SkillData>? list))
                     _skillsByHunter[s.HunterId] = list = new List<SkillData>();
                 list.Add(s);
