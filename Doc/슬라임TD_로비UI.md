@@ -61,7 +61,11 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 
 ## 로딩 화면 (로비 → 인게임)
 
-`LoadingScreen`(`Assets/Prefabs/Common/LoadingScreen.prefab`)은 상주 씬 Bootstrap에 있어 씬이 바뀌어도 남는다. 지금은 검은 배경만 있고, 이미지가 나오면 `Background`의 이미지만 바꾼다.
+`LoadingScreen`(`Assets/Prefabs/Common/LoadingScreen.prefab`)은 상주 씬 Bootstrap에 있어 씬이 바뀌어도 남는다. 검은 배경 가운데 로딩 아이콘, 오른쪽 아래 슬라임 3마리. 이미지는 `Assets/Art/UI/Loading` (아이콘은 Layer Lab `Loading_01_1~5` 복사본, 슬라임·그림자는 Comfy 125×125).
+
+- `Spinner`: 애니메이션 `LoadingSpinner`가 아이콘 이미지 1→5를 0.1초마다 바꾼다
+- `Slimes`: 애니메이션 `LoadingSlimeBounce`(1.2초 반복)가 슬라임을 0.2초 간격으로 차례로 튀긴다. `Body`는 위로 40 튀고 착지할 때 width/height로 눌렸다 돌아오며, `Shadow`는 제자리에서 width만 줄어든다
+- 두 애니메이터 모두 Unscaled Time (`Assets/Animations/LoadingScreen`)
 
 - 전역 `ILoadingScreenService`(`Show`/`Hide`)로 켜고 끈다. 캔버스 정렬 순서 1100 (접속 실패 화면 1000보다 위), 터치를 막는다
 - 로비 `BattlePresenter`가 싱글·협동 게임 씬으로 전환하기 직전에 켜고, `GameInitiator`가 맵·프리팹 로드와 전투 시작 준비를 마친 뒤 씬 전환까지 끝나고 맵이 가림막 뒤에서 한 프레임 그려진 뒤 끈다 (실패해도 끈다). 깜빡임을 막으려고 켠 뒤 최소 1초는 유지한다 (`LoadingScreenService.MinVisibleSeconds`)
