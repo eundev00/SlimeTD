@@ -25,7 +25,6 @@ BossSlimeData : SlimeDataBase    (kind = Boss)
 
 StageData (SO, 스테이지마다 하나: Assets/Datas/Stages/Stage_<codeName>.asset)
  ├─ _stageId, _codeName, _mode, _difficulty, _displayName, _enabled
- ├─ _startingLife, _startingGold
  ├─ _spawnInterval, _interWaveDelay, _normalHpGrowth
  └─ _waves : List<StageWave>          (1웨이브부터 순서대로)
 
@@ -72,7 +71,7 @@ StageWaveGroup ([Serializable])
 
 - 경로 끝 도달 시 `_lifeCost`만큼 라이프 차감. 라이프 0이면 게임오버
 - `_instantGameOver`가 켜진 보스는 도달 즉시 게임오버. 지금은 모든 보스가 꺼져 있고 `_lifeCost` 10을 차감한다
-- 시작 라이프와 시작 골드는 스테이지(`_startingLife`, `_startingGold`) 값이다
+- 시작 라이프와 시작 골드는 모든 스테이지가 같은 공통 값이다 (`GameConstants`의 `battle.startingLife`, `battle.startingGold`)
 
 ---
 

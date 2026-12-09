@@ -1090,6 +1090,14 @@
                           {
                               "key":  "nickname.changeDiamond",
                               "value":  "100"
+                          },
+                          {
+                              "key":  "battle.startingLife",
+                              "value":  "10"
+                          },
+                          {
+                              "key":  "battle.startingGold",
+                              "value":  "50"
                           }
                       ]
 }

@@ -119,15 +119,17 @@ public class GameInitiator : IAsyncStartable
     }
 
     // 클라이언트 테이블과 서버 데이터 값이 다르면 서버 검증 결과가 어긋난다
-    private static void WarnStageDifference(StageWaves waves, SlimeTD.Protocol.BattleStage server)
+    private void WarnStageDifference(StageWaves waves, SlimeTD.Protocol.BattleStage server)
     {
         var local = waves.Stage;
         int finalWave = waves.FinalWave;
+        int startingLife = _tableService.GameConstants.GetInt(GameConstantKeys.BattleStartingLife);
+        int startingGold = _tableService.GameConstants.GetInt(GameConstantKeys.BattleStartingGold);
         if (local.StageId != server.StageId || local.MapKey != server.MapKey || finalWave != server.FinalWave
-            || local.StartingLife != server.StartingLife || local.StartingGold != server.StartingGold
+            || startingLife != server.StartingLife || startingGold != server.StartingGold
             || !Mathf.Approximately(local.SpawnInterval, server.SpawnInterval) || !Mathf.Approximately(local.InterWaveDelay, server.InterWaveDelay))
         {
-            Debug.LogWarning($"[GameInitiator] 스테이지 값이 서버와 다릅니다. 클라 {local.StageId}/{local.MapKey}/웨이브 {finalWave}/라이프 {local.StartingLife}/골드 {local.StartingGold}/간격 {local.SpawnInterval}/대기 {local.InterWaveDelay}, " +
+            Debug.LogWarning($"[GameInitiator] 스테이지 값이 서버와 다릅니다. 클라 {local.StageId}/{local.MapKey}/웨이브 {finalWave}/라이프 {startingLife}/골드 {startingGold}/간격 {local.SpawnInterval}/대기 {local.InterWaveDelay}, " +
                 $"서버 {server.StageId}/{server.MapKey}/웨이브 {server.FinalWave}/라이프 {server.StartingLife}/골드 {server.StartingGold}/간격 {server.SpawnInterval}/대기 {server.InterWaveDelay}");
         }
     }

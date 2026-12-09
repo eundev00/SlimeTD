@@ -121,8 +121,6 @@ public abstract class StageData : TableData
     public string CodeName { get; protected set; }
     public string Name { get; protected set; }
     public bool Enabled { get; protected set; }
-    public int StartingLife { get; protected set; }
-    public int StartingGold { get; protected set; }
     public float SpawnInterval { get; protected set; }
     public float InterWaveDelay { get; protected set; }
     public float NormalHpGrowth { get; protected set; }
@@ -133,6 +131,9 @@ public abstract class StageData : TableData
 
 public class SingleStageData : StageData
 {
+    public string IconName { get; private set; }
+    public string BackgroundName { get; private set; }
+
     public override GameMode Mode => GameMode.Single;
 }
 

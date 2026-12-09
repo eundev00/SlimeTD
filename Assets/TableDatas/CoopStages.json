@@ -6,8 +6,6 @@
                            "difficulty":  "Normal",
                            "name":  "협동 보통",
                            "enabled":  true,
-                           "startingLife":  10,
-                           "startingGold":  50,
                            "spawnInterval":  0.8,
                            "interWaveDelay":  2,
                            "normalHpGrowth":  0.06,

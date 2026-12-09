@@ -133,7 +133,9 @@ public static class BattleDataLoader
             waves.Add(groups);
         }
 
-        return Wrap(where, () => new CoreStageData(stage.StageId, stage.StartingLife, stage.StartingGold,
+        var constants = tables.GameConstants;
+        return Wrap(where, () => new CoreStageData(stage.StageId,
+            constants.GetInt(GameConstantKeys.BattleStartingLife), constants.GetInt(GameConstantKeys.BattleStartingGold),
             ToDouble(stage.SpawnInterval), ToDouble(stage.InterWaveDelay), ToDouble(stage.NormalHpGrowth), waves));
     }
 

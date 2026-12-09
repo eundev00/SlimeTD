@@ -48,10 +48,12 @@ public class GameplayService : IGameplayService
         if (Waves == null)
             return false;
 
-        _info.MaxLife.Value = Stage.StartingLife;
-        _info.Life.SetValueAndForceNotify(Stage.StartingLife);
-        _info.Gold.SetValueAndForceNotify(Stage.StartingGold);
-        _info.SummonCost.SetValueAndForceNotify(_tableService.GameConstants.GetInt(GameConstantKeys.SummonBaseCost));
+        var constants = _tableService.GameConstants;
+        int startingLife = constants.GetInt(GameConstantKeys.BattleStartingLife);
+        _info.MaxLife.Value = startingLife;
+        _info.Life.SetValueAndForceNotify(startingLife);
+        _info.Gold.SetValueAndForceNotify(constants.GetInt(GameConstantKeys.BattleStartingGold));
+        _info.SummonCost.SetValueAndForceNotify(constants.GetInt(GameConstantKeys.SummonBaseCost));
         return true;
     }
 

@@ -3,14 +3,14 @@
                          {
                              "stageId":  21,
                              "codeName":  "SingleForest01",
-                             "name":  "숲 1",
+                             "name":  "굽이굽이 모래길",
                              "enabled":  true,
-                             "startingLife":  10,
-                             "startingGold":  50,
                              "spawnInterval":  0.8,
                              "interWaveDelay":  2,
                              "normalHpGrowth":  0.06,
-                             "mapKey":  "Map_Forest02"
+                             "mapKey":  "Map_Forest02",
+                             "iconName":  "StageIcon_SingleForest01",
+                             "backgroundName":  "StageBg_SingleForest01"
                          }
                      ]
 }

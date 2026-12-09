@@ -10,4 +10,6 @@ public static class GameConstantKeys
     public const string HunterAttackDuration = "hunter.attackDuration";
     public const string HunterSpawnAttackDelay = "hunter.spawnAttackDelay";
     public const string EnergyCostPerBattle = "energy.costPerBattle";
+    public const string BattleStartingLife = "battle.startingLife";
+    public const string BattleStartingGold = "battle.startingGold";
 }
