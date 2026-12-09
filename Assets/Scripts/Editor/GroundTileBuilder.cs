@@ -105,10 +105,11 @@ public static class GroundTileBuilder
             var top = SaveOrUpdate(CreateTopMaterial(original, texture, targetName + "_Top"), MaterialPath + targetName + "_Top.mat");
             var side = SaveOrUpdate(CreateSideMaterial(top, SampleBorderColor(texture), targetName + "_Side"), MaterialPath + targetName + "_Side.mat");
 
-            // 원래 콜라이더 상자(월드 기준)를 그대로 쓴다. 슬라임 높이는 이 면을 레이캐스트한다
+            // 정육면체로 만들되 윗면 높이는 원래 콜라이더 윗면에 맞춘다. 슬라임 높이는 이 면을 레이캐스트한다
             var bounds = GetWorldBounds(collider);
-            var center = bounds.center - source.transform.position;
-            var mesh = SaveOrUpdate(CreateTileMesh(center, bounds.size, targetName), MeshPath + targetName + ".asset");
+            var size = new Vector3(bounds.size.x, bounds.size.x, bounds.size.z);
+            var center = new Vector3(bounds.center.x, bounds.max.y - size.y * 0.5f, bounds.center.z) - source.transform.position;
+            var mesh = SaveOrUpdate(CreateTileMesh(center, size, targetName), MeshPath + targetName + ".asset");
 
             var root = new GameObject(targetName);
             var body = new GameObject("Tile");
@@ -119,11 +120,11 @@ public static class GroundTileBuilder
             body.AddComponent<MeshRenderer>().sharedMaterials = new[] { top, side };
             var box = body.AddComponent<BoxCollider>();
             box.center = center;
-            box.size = bounds.size;
+            box.size = size;
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath + targetName + ".prefab");
             Object.DestroyImmediate(root);
-            Debug.Log($"[GroundTileBuilder] {targetName}: 윗면 {texture.name}, 크기 {bounds.size}");
+            Debug.Log($"[GroundTileBuilder] {targetName}: 윗면 {texture.name}, 크기 {size}");
         }
         finally
         {
