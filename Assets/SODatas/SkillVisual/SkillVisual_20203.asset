@@ -20,4 +20,5 @@ MonoBehaviour:
   _animTrigger: 
   _hitVfx: {fileID: 164384, guid: 6a7d9d51353145fc98c8785744727f79, type: 3}
   _hitVfxAnchor: 2
+  _hitVfxTarget: 1
   _projectile: {fileID: 2717176595723297759, guid: 9d4a79e7c86e462388439e6b87da29f7, type: 3}

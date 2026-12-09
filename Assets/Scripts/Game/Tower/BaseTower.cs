@@ -46,6 +46,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private int _hitTick;
     private bool _awaitingShot;
     private bool _meleeHitConfirmed;
+    private int _pendingGold;
     private string _attackTrigger = DefaultAttackTrigger;
     private bool _vfxPending;
     private readonly List<SkillVisual> _procs = new List<SkillVisual>(1);
@@ -212,7 +213,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _aiming = true;
         _hitTime = Time.time + remaining;
         _hitTick = hitTick;
-        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null;
+        // 투사체 없는 스킬은 전투 코어가 바로 맞혀 발사 이벤트가 오지 않는다
+        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null && (skill == null || skill.Projectile);
         _meleeHitConfirmed = false;
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);
@@ -231,9 +233,16 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _animator.SetAttackSpeed(hitDelay / remaining);
         _animator.SetTrigger(_attackTrigger);
 
-        // 골드는 골드 변경 이벤트로 오고, 여기서는 누가 벌었는지만 보여 준다
-        if (skill != null)
-            PublishGoldGained(SumGoldGain(skill));
+        // 골드는 골드 변경 이벤트로 오고, 여기서는 누가 벌었는지만 타격 틱에 보여 준다
+        PublishPendingGold();
+        _pendingGold = skill != null ? SumGoldGain(skill) : 0;
+    }
+
+    private void PublishPendingGold()
+    {
+        int amount = _pendingGold;
+        _pendingGold = 0;
+        PublishGoldGained(amount);
     }
 
     private static int SumGoldGain(SkillData skill)
@@ -419,6 +428,9 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
             _target = null;
         if (_target != null)
             _aimPoint = _target.position;
+
+        if (_pendingGold > 0 && _clock.Tick >= _hitTick)
+            PublishPendingGold();
 
         // 이벤트는 그 틱이 되면 오므로, 타격 틱이 지나도 발사가 없으면 취소된 공격이다
         if (_awaitingShot && _clock.Tick >= _hitTick + 1)

@@ -16,6 +16,9 @@ public class BattleScreenPresenter : IDisposable
     private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
     private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
+    private readonly Dictionary<int, int> _projectileTargets = new Dictionary<int, int>();
+    // 투사체 없는 공격은 전투 코어가 노린 슬라임부터 같은 틱에 맞힌다
+    private readonly Dictionary<int, int> _instantTargetTicks = new Dictionary<int, int>();
     private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
     // 기절·감속 스킬은 피해 없이 상태이상만 걸어 SlimeDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
     private readonly List<(int SlimeId, int HunterId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
@@ -144,6 +147,8 @@ public class BattleScreenPresenter : IDisposable
 
     public void DamageSlime(int slimeId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
     {
+        bool isTarget = IsAttackTarget(slimeId, hunterId, projectileId);
+
         // 관통 투사체는 맞혀도 계속 날고 EndProjectile에서 사라진다
         if (projectileId != 0 && !_piercingProjectiles.Contains(projectileId))
             EndProjectile(projectileId);
@@ -156,7 +161,8 @@ public class BattleScreenPresenter : IDisposable
             if (projectileId == 0)
                 hunter.Tower.ConfirmMeleeHit(slime.Slime.transform.position);
 
-            if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
+            if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx)
+                && (visual.HitVfxTarget == HitVfxTarget.EachSlime || isTarget))
                 slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
         }
 
@@ -166,6 +172,18 @@ public class BattleScreenPresenter : IDisposable
             ReleaseHunterTargets(slime);
         }
         slime.ApplyDamage(damage, critical, health);
+    }
+
+    private bool IsAttackTarget(int slimeId, int hunterId, int projectileId)
+    {
+        if (projectileId != 0)
+            return _projectileTargets.TryGetValue(projectileId, out int targetId) && targetId == slimeId;
+
+        if (_instantTargetTicks.TryGetValue(hunterId, out int tick) && tick == _clock.Tick)
+            return false;
+
+        _instantTargetTicks[hunterId] = _clock.Tick;
+        return true;
     }
 
     public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell)
@@ -232,6 +250,7 @@ public class BattleScreenPresenter : IDisposable
     {
         if (shotIndex == 0 && IsStatusSkill(skillId, out _))
             _pendingStatuses.Add((slimeId, hunterId, skillId, arriveTick));
+        _projectileTargets[projectileId] = slimeId;
 
         if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
             return;
@@ -250,6 +269,7 @@ public class BattleScreenPresenter : IDisposable
     public void EndProjectile(int projectileId)
     {
         _piercingProjectiles.Remove(projectileId);
+        _projectileTargets.Remove(projectileId);
         if (!_projectiles.TryGetValue(projectileId, out var projectile))
             return;
 
@@ -286,6 +306,8 @@ public class BattleScreenPresenter : IDisposable
         _hunters.Clear();
         _projectiles.Clear();
         _piercingProjectiles.Clear();
+        _projectileTargets.Clear();
+        _instantTargetTicks.Clear();
         _pendingStatuses.Clear();
 
         foreach (var board in _teammateBoards.Values)
