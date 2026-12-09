@@ -36,7 +36,8 @@ public class BattlePresenter : IStartable, IDisposable
     public void Start()
     {
         _view.StartClicked += HandleStartClicked;
-        _view.DevTestClicked += HandleDevTestClicked;
+        _view.CoopClicked += HandleCoopClicked;
+        _view.WorldClicked += HandleWorldClicked;
         _view.ShopClicked += HandleShopClicked;
         _view.HunterClicked += HandleHunterClicked;
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
@@ -50,7 +51,8 @@ public class BattlePresenter : IStartable, IDisposable
             return;
 
         _view.StartClicked -= HandleStartClicked;
-        _view.DevTestClicked -= HandleDevTestClicked;
+        _view.CoopClicked -= HandleCoopClicked;
+        _view.WorldClicked -= HandleWorldClicked;
         _view.ShopClicked -= HandleShopClicked;
         _view.HunterClicked -= HandleHunterClicked;
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
@@ -115,8 +117,12 @@ public class BattlePresenter : IStartable, IDisposable
         Debug.Log($"[BattlePresenter] 에너지가 부족합니다: {_accountService.Energy.Value}/{_energyCost}");
     }
 
-    // TODO: 협동 M1 확인용. 협동 시작 버튼이 생기면 옮긴다
-    private void HandleDevTestClicked()
+    private void HandleWorldClicked()
+    {
+        // TODO: 월드
+    }
+
+    private void HandleCoopClicked()
     {
         if (_accountService.Energy.Value < _energyCost)
         {

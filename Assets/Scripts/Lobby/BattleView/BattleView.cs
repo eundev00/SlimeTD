@@ -8,11 +8,18 @@ public class BattleView : MonoBehaviour
     private const string ShopLabel = "상점";
     private const string HunterLabel = "헌터";
     private const string HunterCardGachaLabel = "카드팩";
+    private const string CoopLabel = "협동";
+    private const string WorldLabel = "월드";
 
     [NotNull][SerializeField] private RectTransform _waveScrollSlot;
     [NotNull][SerializeField] private Button _startButton;
-    [NotNull][SerializeField] private Button _devTestButton;
     [NotNull][SerializeField] private TMP_Text _energyCostText;
+
+    [Header("모드 버튼")]
+    [NotNull][SerializeField] private Button _coopButton;
+    [NotNull][SerializeField] private TMP_Text _coopLabel;
+    [NotNull][SerializeField] private Button _worldButton;
+    [NotNull][SerializeField] private TMP_Text _worldLabel;
 
     [Header("하단 버튼")]
     [NotNull][SerializeField] private Button _shopButton;
@@ -25,7 +32,8 @@ public class BattleView : MonoBehaviour
     public RectTransform WaveScrollSlot => _waveScrollSlot;
 
     public event Action StartClicked;
-    public event Action DevTestClicked;
+    public event Action CoopClicked;
+    public event Action WorldClicked;
     public event Action ShopClicked;
     public event Action HunterClicked;
     public event Action HunterCardGachaClicked;
@@ -39,8 +47,8 @@ public class BattleView : MonoBehaviour
     public void SetStartInteractable(bool interactable)
     {
         _startButton.interactable = interactable;
-        if (_devTestButton != null)
-            _devTestButton.interactable = interactable;
+        if (_coopButton != null)
+            _coopButton.interactable = interactable;
     }
 
     private void Start()
@@ -52,25 +60,21 @@ public class BattleView : MonoBehaviour
         }
 
         _startButton.onClick.AddListener(OnStartButtonClicked);
-        BindBottomButton(_shopButton, _shopLabel, ShopLabel, OnShopButtonClicked);
-        BindBottomButton(_hunterButton, _hunterLabel, HunterLabel, OnHunterButtonClicked);
-        BindBottomButton(_hunterCardGachaButton, _hunterCardGachaLabel, HunterCardGachaLabel, OnHunterCardGachaButtonClicked);
-
-        if (_devTestButton == null)
-        {
-            Debug.Log("[BattleView] 데브 테스트 버튼이 연결되지 않았다", this);
-            return;
-        }
-
-        _devTestButton.onClick.AddListener(OnDevTestButtonClicked);
+        BindButton(_shopButton, _shopLabel, ShopLabel, OnShopButtonClicked);
+        BindButton(_hunterButton, _hunterLabel, HunterLabel, OnHunterButtonClicked);
+        BindButton(_hunterCardGachaButton, _hunterCardGachaLabel, HunterCardGachaLabel, OnHunterCardGachaButtonClicked);
+        BindButton(_coopButton, _coopLabel, CoopLabel, OnCoopButtonClicked);
+        BindButton(_worldButton, _worldLabel, WorldLabel, OnWorldButtonClicked);
     }
 
     private void OnDestroy()
     {
         if (_startButton != null)
             _startButton.onClick.RemoveListener(OnStartButtonClicked);
-        if (_devTestButton != null)
-            _devTestButton.onClick.RemoveListener(OnDevTestButtonClicked);
+        if (_coopButton != null)
+            _coopButton.onClick.RemoveListener(OnCoopButtonClicked);
+        if (_worldButton != null)
+            _worldButton.onClick.RemoveListener(OnWorldButtonClicked);
         if (_shopButton != null)
             _shopButton.onClick.RemoveListener(OnShopButtonClicked);
         if (_hunterButton != null)
@@ -79,11 +83,11 @@ public class BattleView : MonoBehaviour
             _hunterCardGachaButton.onClick.RemoveListener(OnHunterCardGachaButtonClicked);
     }
 
-    private void BindBottomButton(Button button, TMP_Text label, string text, UnityEngine.Events.UnityAction onClick)
+    private void BindButton(Button button, TMP_Text label, string text, UnityEngine.Events.UnityAction onClick)
     {
         if (button == null)
         {
-            Debug.Log($"[BattleView] 하단 {text} 버튼이 연결되지 않았다", this);
+            Debug.Log($"[BattleView] {text} 버튼이 연결되지 않았다", this);
             return;
         }
 
@@ -112,8 +116,13 @@ public class BattleView : MonoBehaviour
         StartClicked?.Invoke();
     }
 
-    private void OnDevTestButtonClicked()
+    private void OnCoopButtonClicked()
     {
-        DevTestClicked?.Invoke();
+        CoopClicked?.Invoke();
+    }
+
+    private void OnWorldButtonClicked()
+    {
+        WorldClicked?.Invoke();
     }
 }
