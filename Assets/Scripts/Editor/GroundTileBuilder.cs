@@ -4,17 +4,15 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// 윗면이 평평한 바닥 타일(GroundTile*)과 그 타일로 바꾼 맵(Map_Forest02)을 만든다.
+// 윗면이 평평한 바닥 타일(GroundTile*)을 만든다.
 // 원래 타일(Ground*)의 콜라이더 크기·레이어와 윗면 머티리얼 설정을 가져오고, 윗면은 타일마다 한 장짜리 텍스처(T_{타일})를 통째로 쓴다.
-// 옆면은 윗면 테두리 색 단색이다. 원래 타일과 Map_Forest01은 건드리지 않는다
+// 옆면은 윗면 테두리 색 단색이다. 원래 타일은 건드리지 않는다
 public static class GroundTileBuilder
 {
     private const string TexturePath = "Assets/Art/Textures/Ground/";
     private const string MeshPath = "Assets/Art/Models/Ground/";
     private const string MaterialPath = "Assets/Art/Materials/Ground/";
     private const string PrefabPath = "Assets/Prefabs/Game/Ground/";
-    private const string SourceMap = "Assets/Prefabs/Game/Map/Map_Forest01.prefab";
-    private const string TargetMap = "Assets/Prefabs/Game/Map/Map_Forest02.prefab";
 
     private static readonly (string Source, string Target, string TopMaterial)[] Tiles =
     {
@@ -33,51 +31,6 @@ public static class GroundTileBuilder
             BuildTile(tile.Source, tile.Target, tile.TopMaterial);
 
         AssetDatabase.SaveAssets();
-    }
-
-    [MenuItem("SlimeTD/Map/Build Map Forest02")]
-    public static void BuildMap()
-    {
-        if (!AssetDatabase.CopyAsset(SourceMap, TargetMap) && AssetDatabase.LoadAssetAtPath<GameObject>(TargetMap) == null)
-        {
-            Debug.LogError($"[GroundTileBuilder] 맵을 복사하지 못했습니다: {SourceMap}");
-            return;
-        }
-
-        var root = PrefabUtility.LoadPrefabContents(TargetMap);
-        int replaced = 0;
-        foreach (var tile in Tiles)
-        {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath + tile.Source + ".prefab");
-            var target = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath + tile.Target + ".prefab");
-            if (target == null)
-            {
-                Debug.LogError($"[GroundTileBuilder] 타일 프리팹이 없습니다. Build Ground Tiles를 먼저 실행하세요: {tile.Target}");
-                PrefabUtility.UnloadPrefabContents(root);
-                return;
-            }
-
-            var instances = root.GetComponentsInChildren<Transform>(true)
-                .Where(t => PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject)
-                    && PrefabUtility.GetCorrespondingObjectFromSource(t.gameObject) == source)
-                .ToList();
-            foreach (var old in instances)
-            {
-                var created = (GameObject)PrefabUtility.InstantiatePrefab(target, old.parent);
-                created.name = old.name.Replace(tile.Source, tile.Target);
-                created.transform.SetLocalPositionAndRotation(old.localPosition, old.localRotation);
-                created.transform.localScale = old.localScale;
-                created.transform.SetSiblingIndex(old.GetSiblingIndex());
-                created.SetActive(old.gameObject.activeSelf);
-                Object.DestroyImmediate(old.gameObject);
-                replaced++;
-            }
-        }
-
-        PrefabUtility.SaveAsPrefabAsset(root, TargetMap);
-        PrefabUtility.UnloadPrefabContents(root);
-        ResourceKeysGenerator.CreatePrefabKeys();
-        Debug.Log($"[GroundTileBuilder] {TargetMap}: 타일 {replaced}개 교체");
     }
 
     private static void BuildTile(string sourceName, string targetName, string topMaterialName)

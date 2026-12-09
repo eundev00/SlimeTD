@@ -62,7 +62,6 @@ public static class PrefabKeys
     public const string LumberjackAxe = "LumberjackAxe";
     public const string Map_Coop01 = "Map_Coop01";
     public const string Map_Coop02 = "Map_Coop02";
-    public const string Map_Forest01 = "Map_Forest01";
     public const string Map_Forest02 = "Map_Forest02";
     public const string MatchingWaitPopup = "MatchingWaitPopup";
     public const string MessagePopup = "MessagePopup";
@@ -171,7 +170,6 @@ public static class PrefabKeys
         { LumberjackAxe, "Assets/Prefabs/Game/Characters/LumberjackAxe.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
         { Map_Coop02, "Assets/Prefabs/Game/Map/Map_Coop02.prefab" },
-        { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
         { Map_Forest02, "Assets/Prefabs/Game/Map/Map_Forest02.prefab" },
         { MatchingWaitPopup, "Assets/Prefabs/Common/MatchingWaitPopup.prefab" },
         { MessagePopup, "Assets/Prefabs/Common/MessagePopup.prefab" },
