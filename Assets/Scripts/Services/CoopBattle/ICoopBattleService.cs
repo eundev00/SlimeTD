@@ -23,9 +23,13 @@ public interface ICoopBattleService
     // 끝 알림을 받기 전이면 null
     CoopBattleEndNtf End { get; }
 
-    // 매칭 요청. Ok면 시작 알림을 WaitStartAsync로 기다린다
+    // 매칭 요청. Ok면 매칭 완료·실패·취소를 WaitStartAsync로 기다린다
     UniTask<ResultCode> MatchAsync(int stageId, bool withBot);
-    UniTask<bool> WaitStartAsync();
+    UniTask<CoopMatchOutcome> WaitStartAsync();
+    float MatchRequestedAt { get; }
+
+    // NOT_FOUND면 이미 매칭된 것이라 WaitStartAsync가 Started로 끝난다
+    UniTask<ResultCode> CancelMatchAsync();
 
     // 전투 씬이 이벤트를 그릴 수 있게 되면 한 번 보낸다 (다시 하기로 씬을 다시 열 때도)
     UniTask<ResultCode> ReadyAsync();

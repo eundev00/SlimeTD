@@ -111,7 +111,7 @@ public class BattlePresenter : IStartable, IDisposable
         Debug.Log($"[BattlePresenter] 에너지가 부족합니다: {_accountService.Energy.Value}/{_energyCost}");
     }
 
-    // TODO: 협동 M1 확인용. 상대 매칭 화면이 생기기 전까지 서버 봇과 바로 시작한다
+    // TODO: 협동 M1 확인용. 협동 시작 버튼이 생기면 옮긴다
     private void HandleDevTestClicked()
     {
         if (_accountService.Energy.Value < _energyCost)
@@ -120,10 +120,10 @@ public class BattlePresenter : IStartable, IDisposable
             return;
         }
 
-        StartCoopWithBotAsync().Forget();
+        StartCoopAsync().Forget();
     }
 
-    private async UniTaskVoid StartCoopWithBotAsync()
+    private async UniTaskVoid StartCoopAsync()
     {
         _view.SetStartInteractable(false);
 
@@ -134,13 +134,13 @@ public class BattlePresenter : IStartable, IDisposable
             return;
         }
 
-        var result = await _coopBattleService.MatchAsync(coopStage.StageId, true);
-        if (result != ResultCode.Ok || !await _coopBattleService.WaitStartAsync())
+        var outcome = await CoopMatchFlow.MatchAsync(_coopBattleService, _popupService, coopStage.StageId);
+        if (outcome != CoopMatchOutcome.Started)
         {
-            if (result == ResultCode.NotEnoughEnergy)
+            if (outcome == CoopMatchOutcome.NotEnoughEnergy)
                 ShowNotEnoughEnergy();
 
-            // TODO: 실패 안내 UI
+            // TODO: 실패 안내 UI (상대 없음)
             _view.SetStartInteractable(true);
             return;
         }

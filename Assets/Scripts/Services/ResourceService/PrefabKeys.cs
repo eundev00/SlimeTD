@@ -58,6 +58,7 @@ public static class PrefabKeys
     public const string Map_Coop01 = "Map_Coop01";
     public const string Map_Coop02 = "Map_Coop02";
     public const string Map_Forest01 = "Map_Forest01";
+    public const string MatchingWaitPopup = "MatchingWaitPopup";
     public const string MessagePopup = "MessagePopup";
     public const string Monolith = "Monolith";
     public const string MonolithBolt = "MonolithBolt";
@@ -157,6 +158,7 @@ public static class PrefabKeys
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
         { Map_Coop02, "Assets/Prefabs/Game/Map/Map_Coop02.prefab" },
         { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
+        { MatchingWaitPopup, "Assets/Prefabs/Common/MatchingWaitPopup.prefab" },
         { MessagePopup, "Assets/Prefabs/Common/MessagePopup.prefab" },
         { Monolith, "Assets/Prefabs/Game/Characters/Monolith.prefab" },
         { MonolithBolt, "Assets/Prefabs/Game/Characters/MonolithBolt.prefab" },

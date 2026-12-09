@@ -14,7 +14,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     private readonly List<CoopBattlePlayer> _players = new List<CoopBattlePlayer>();
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-    private UniTaskCompletionSource<bool> _startSource;
+    private UniTaskCompletionSource<CoopMatchOutcome> _startSource;
 
     public long BattleId => _battleId;
     private long _battleId;
@@ -29,13 +29,15 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     public int LatestTick { get; private set; }
     public float LatestTickReceivedAt { get; private set; }
     public CoopBattleEndNtf End { get; private set; }
+    public float MatchRequestedAt { get; private set; }
 
     public CoopBattleService(IGameServerConnection connection, IAccountService accountService)
     {
         _connection = connection;
         _accountService = accountService;
 
-        _connection.ObserveNotification(MsgId.CoopBattleStartNtf, CoopBattleStartNtf.Parser).Subscribe(OnStart).AddTo(_disposables);
+        _connection.ObserveNotification(MsgId.CoopBattleMatchCompleteNtf, CoopBattleMatchCompleteNtf.Parser).Subscribe(OnMatchComplete).AddTo(_disposables);
+        _connection.ObserveNotification(MsgId.CoopBattleMatchFailNtf, CoopBattleMatchFailNtf.Parser).Subscribe(OnMatchFail).AddTo(_disposables);
         _connection.ObserveNotification(MsgId.CoopBattleEventNtf, CoopBattleEventNtf.Parser).Subscribe(OnEvents).AddTo(_disposables);
         _connection.ObserveNotification(MsgId.CoopBattleEndNtf, CoopBattleEndNtf.Parser).Subscribe(OnEnd).AddTo(_disposables);
         _connection.IsConnected.Where(connected => !connected).Subscribe(_ => OnDisconnected()).AddTo(_disposables);
@@ -44,36 +46,65 @@ public class CoopBattleService : ICoopBattleService, IDisposable
     public async UniTask<ResultCode> MatchAsync(int stageId, bool withBot)
     {
         Clear();
-        _startSource = new UniTaskCompletionSource<bool>();
+        _startSource = new UniTaskCompletionSource<CoopMatchOutcome>();
+        MatchRequestedAt = Time.realtimeSinceStartup;
 
         try
         {
             var res = await _connection.RequestAsync(MsgId.CoopBattleMatchReq, new CoopBattleMatchReq { StageId = stageId, WithBot = withBot }, MsgId.CoopBattleMatchRes, CoopBattleMatchRes.Parser);
 
+            // 매칭 응답의 에너지는 쓰기 전 수량이다. 쓴 뒤 수량은 매칭 완료 알림으로 온다
             if (res.Result == ResultCode.Ok || res.Result == ResultCode.NotEnoughEnergy)
-            {
-                _accountService.ApplyItems(res.Items);
-                _accountService.SetEnergyRecoverAt(res.EnergyRecoverAtMs);
-            }
+                ApplyEnergy(res.Items, res.EnergyRecoverAtMs);
 
             if (res.Result != ResultCode.Ok)
+            {
                 Debug.Log($"[CoopBattleService] 매칭 실패: {res.Result}");
+                FinishWait(CoopMatchOutcome.Failed);
+            }
 
             return res.Result;
         }
         catch (Exception e)
         {
             Debug.Log($"[CoopBattleService] 매칭 요청 실패: {e.Message}");
+            FinishWait(CoopMatchOutcome.Failed);
             return ResultCode.ServerError;
         }
     }
 
-    public UniTask<bool> WaitStartAsync()
+    public UniTask<CoopMatchOutcome> WaitStartAsync()
     {
         if (HasBattle)
-            return UniTask.FromResult(true);
+            return UniTask.FromResult(CoopMatchOutcome.Started);
 
-        return _startSource != null ? _startSource.Task : UniTask.FromResult(false);
+        return _startSource != null ? _startSource.Task : UniTask.FromResult(CoopMatchOutcome.Failed);
+    }
+
+    public async UniTask<ResultCode> CancelMatchAsync()
+    {
+        if (HasBattle || _startSource == null)
+            return ResultCode.NotFound;
+
+        try
+        {
+            var res = await _connection.RequestAsync(MsgId.CoopBattleMatchCancelReq, new CoopBattleMatchCancelReq(), MsgId.CoopBattleMatchCancelRes, CoopBattleMatchCancelRes.Parser);
+
+            // NOT_FOUND면 이미 매칭된 것이라 매칭 완료 알림을 계속 기다린다
+            if (res.Result == ResultCode.Ok)
+            {
+                ApplyEnergy(res.Items, res.EnergyRecoverAtMs);
+                FinishWait(CoopMatchOutcome.Canceled);
+            }
+
+            Debug.Log($"[CoopBattleService] 매칭 취소: {res.Result}");
+            return res.Result;
+        }
+        catch (Exception e)
+        {
+            Debug.Log($"[CoopBattleService] 매칭 취소 요청 실패: {e.Message}");
+            return ResultCode.ServerError;
+        }
     }
 
     public async UniTask<ResultCode> ReadyAsync()
@@ -195,8 +226,10 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         }
     }
 
-    private void OnStart(CoopBattleStartNtf ntf)
+    private void OnMatchComplete(CoopBattleMatchCompleteNtf ntf)
     {
+        ApplyEnergy(ntf.Items, ntf.EnergyRecoverAtMs);
+
         _events.Clear();
         _players.Clear();
         _players.AddRange(ntf.Players);
@@ -213,7 +246,26 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         HasBattle = true;
 
         Debug.Log($"[CoopBattleService] 전투 시작: {_battleId}, 스테이지 {Stage.StageId} {Stage.CodeName}, 내 자리 {MySlot}");
-        _startSource?.TrySetResult(true);
+        FinishWait(CoopMatchOutcome.Started);
+    }
+
+    private void OnMatchFail(CoopBattleMatchFailNtf ntf)
+    {
+        ApplyEnergy(ntf.Items, ntf.EnergyRecoverAtMs);
+        Debug.Log($"[CoopBattleService] 매칭 실패 알림: {ntf.Result}");
+        FinishWait(ntf.Result == ResultCode.NotEnoughEnergy ? CoopMatchOutcome.NotEnoughEnergy : CoopMatchOutcome.NoOpponent);
+    }
+
+    private void ApplyEnergy(IEnumerable<ItemStack> items, long energyRecoverAtMs)
+    {
+        _accountService.ApplyItems(items);
+        _accountService.SetEnergyRecoverAt(energyRecoverAtMs);
+    }
+
+    private void FinishWait(CoopMatchOutcome outcome)
+    {
+        _startSource?.TrySetResult(outcome);
+        _startSource = null;
     }
 
     private void OnEvents(CoopBattleEventNtf ntf)
@@ -241,7 +293,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
 
     private void OnDisconnected()
     {
-        _startSource?.TrySetResult(false);
+        FinishWait(CoopMatchOutcome.Failed);
     }
 
     private void Clear()
@@ -253,8 +305,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         _battleId = 0;
         _events.Clear();
         _players.Clear();
-        _startSource?.TrySetResult(false);
-        _startSource = null;
+        FinishWait(CoopMatchOutcome.Failed);
     }
 
     public void Dispose()

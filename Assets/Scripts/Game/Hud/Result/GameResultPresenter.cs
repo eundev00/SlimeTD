@@ -15,11 +15,13 @@ public class GameResultPresenter : IPopupPresenter
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private readonly ICoopBattleService _coopBattleService;
+    private readonly IPopupService _popupService;
 
     public GameResultPresenter(GameResultPopup popup, ISceneLoader sceneLoader, IGameplayService gameplayService, IAccountService accountService,
-        ISingleBattleService singleBattleService, ITableService tableService, ICoopBattleService coopBattleService)
+        ISingleBattleService singleBattleService, ITableService tableService, ICoopBattleService coopBattleService, IPopupService popupService)
     {
         _coopBattleService = coopBattleService;
+        _popupService = popupService;
         _popup = popup;
         _sceneLoader = sceneLoader;
         _gameplayService = gameplayService;
@@ -30,6 +32,7 @@ public class GameResultPresenter : IPopupPresenter
 
     public void Initialize()
     {
+        IsCoopBattle = _popup.SceneName == SceneNames.MultiGame && _coopBattleService.BattleId != 0;
         var info = _gameplayService.Info;
 
         // 로비를 거치지 않은 에디터 테스트에서는 기록이 저장되지 않아 신기록을 표시하지 않는다. 계정의 최고 기록은 싱글 기록이라 협동은 서버 판정을 쓴다
@@ -109,20 +112,20 @@ public class GameResultPresenter : IPopupPresenter
 
     private bool IsServerBattle => _popup.SceneName == SceneNames.SingleGame && _accountService.IsInitialized;
 
-    private bool IsCoopBattle => _popup.SceneName == SceneNames.MultiGame && _coopBattleService.BattleId != 0;
+    // 다시 하기의 매칭 요청이 이전 전투 정보를 지우므로 열 때 정한다
+    private bool IsCoopBattle { get; set; }
 
-    // TODO: 협동 M1 확인용. 다시 하기도 서버 봇과 바로 시작한다
     private async UniTaskVoid RestartCoopAsync()
     {
         _popup.SetButtonsInteractable(false);
 
-        var result = await _coopBattleService.MatchAsync(_gameplayService.Stage.StageId, true);
-        if (result != ResultCode.Ok || !await _coopBattleService.WaitStartAsync())
+        var outcome = await CoopMatchFlow.MatchAsync(_coopBattleService, _popupService, _gameplayService.Stage.StageId);
+        if (outcome != CoopMatchOutcome.Started)
         {
-            if (result == ResultCode.NotEnoughEnergy)
+            if (outcome == CoopMatchOutcome.NotEnoughEnergy)
                 ShowNotEnoughEnergy();
 
-            // TODO: 실패 안내 UI
+            // TODO: 실패 안내 UI (상대 없음)
             _popup.SetButtonsInteractable(true);
             return;
         }

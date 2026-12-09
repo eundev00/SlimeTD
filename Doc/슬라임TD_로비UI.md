@@ -50,9 +50,18 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 카드를 누르면 `HunterDetailPopup`이 그 위에 쌓인다
 - 펫 영역과 탭 바는 없다
 
+## 매칭 대기 팝업
+
+`MatchingWaitPopup`(`Assets/Prefabs/Common/MatchingWaitPopup.prefab`, 스크립트 `Scripts/Lobby/MatchingWaitPopup`)은 협동 매칭을 기다리는 동안 로비나 게임 결과 팝업 위에 뜨는 작은 팝업이다. 시안: `ComfyWork/mockups/matching/matching_wait.png`.
+
+- 흐름은 `CoopMatchFlow.MatchAsync` 하나: 매칭 요청(`with_bot=false`) → Ok면 팝업 → 매칭 완료·실패·취소(`CoopMatchOutcome`) → 팝업 닫기. 로비 DEV 테스트 버튼과 결과 팝업 "다시 하기"가 같이 쓴다
+- 제목, 돋보기와 도는 호, "팀원을 찾고 있어요...", 경과 시간(매칭 요청부터, m:ss), 파란 취소 버튼. 뒤로 가기도 취소다
+- 취소 응답이 NOT_FOUND면 이미 매칭된 것이라 창을 닫지 않고 매칭 완료 알림을 기다린다
+- 돋보기 연출은 `SearchIcon`의 애니메이터(`Assets/Animations/MatchingWait`, 1.2초 반복). 팝업 루트 애니메이터는 열고 닫을 때만 켜지므로 따로 둔다. 호는 `Ring.png`를 Filled Radial 360(0.25)으로 자른 것이다
+
 ## 닉네임
 
-- 서버가 준다: `LoginRes.nickname`, `PlayerInfo.nickname`. 새 계정은 모두 기본 닉네임 "익명의헌터"(중복 허용)이고 첫 실행에 입력 화면은 없다. 협동 상대는 `CoopBattleStartNtf.players[].nickname`(봇은 "테스트 봇")
+- 서버가 준다: `LoginRes.nickname`, `PlayerInfo.nickname`. 새 계정은 모두 기본 닉네임 "익명의헌터"(중복 허용)이고 첫 실행에 입력 화면은 없다. 협동 상대는 `CoopBattleMatchCompleteNtf.players[].nickname`(봇은 "테스트 봇")
 - `IAccountService.Nickname`, `NicknameChangeCost`(다음 변경 비용 다이아, 0 = 첫 변경 무료), `ChangeNicknameAsync`(성공하면 닉네임·다이아·다음 비용 갱신)
 - 변경 규칙: 2~10자, 한글(완성형)·영문·숫자만, 다른 계정과 같으면 안 됨(대소문자 구분), "익명의헌터" 불가. `NicknameRule.IsValid`로 입력을 먼저 거르고 최종 판정은 서버다 (`NICKNAME_INVALID`, `NICKNAME_TAKEN`, `NOT_ENOUGH_ITEMS`)
 - **닉네임 글자는 TMP가 아니라 UGUI `Text`에 폰트 파일(`Assets/Fonts/Pretendard/Pretendard-SemiBold.otf`)을 직접 연결한다.** TMP 폰트는 게임에 쓰인 글자만 남겨 두어 유저가 지은 닉네임이 □로 깨진다. 폰트 파일을 연결한 `Text`는 글자를 실행 중에 그린다
