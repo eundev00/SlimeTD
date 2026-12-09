@@ -179,10 +179,11 @@ public class BattleScreenPresenter : IDisposable
         if (projectileId != 0)
             return _projectileTargets.TryGetValue(projectileId, out int targetId) && targetId == slimeId;
 
-        if (_instantTargetTicks.TryGetValue(hunterId, out int tick) && tick == _clock.Tick)
+        int now = Mathf.FloorToInt(_clock.Tick);
+        if (_instantTargetTicks.TryGetValue(hunterId, out int tick) && tick == now)
             return false;
 
-        _instantTargetTicks[hunterId] = _clock.Tick;
+        _instantTargetTicks[hunterId] = now;
         return true;
     }
 
