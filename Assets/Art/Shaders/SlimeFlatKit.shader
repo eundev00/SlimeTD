@@ -97,10 +97,6 @@ Shader "SlimeTD/SlimeFlatKit"
         [HideInInspector] _SlimeStencilComp("Slime Stencil Comp", Float) = 8
         [HideInInspector] _SlimeStencilPass("Slime Stencil Pass", Float) = 0
 
-        // 켜면 셀 셰이딩 대신 URP Lit과 같은 조명을 쓴다 (ithappy 에셋과 톤을 맞춘다)
-        [Toggle(SLIME_LIT_ON)] _LitEnabled("Lit Lighting", Int) = 0
-        _LitSmoothness("[SLIME_LIT_ON]Lit Smoothness", Range(0, 1)) = 0.38
-
         [Toggle(SLIME_CUBE_EDGE_ON)] _CubeEdgeEnabled("Cube Edge Lines", Int) = 0
         _CubeEdgeColor("Cube Edge Tint", Color) = (0.6, 0.55, 0.5, 1)
         _CubeEdgeWidth("Cube Edge Width", Range(0, 0.2)) = 0.04
@@ -150,7 +146,6 @@ Shader "SlimeTD/SlimeFlatKit"
             #pragma shader_feature_local_fragment _UNITYSHADOW_OCCLUSION
             #pragma shader_feature_local_fragment _BASEMAP_PREMULTIPLY
             #pragma shader_feature_local_fragment SLIME_CUBE_EDGE_ON
-            #pragma shader_feature_local_fragment SLIME_LIT_ON
 
             // -------------------------------------
             // Material Keywords
@@ -266,36 +261,9 @@ Shader "SlimeTD/SlimeFlatKit"
                 return lerp(color, color * _CubeEdgeColor.rgb, lineMask * _CubeEdgeColor.a);
             }
 
-            // FlatKit 표면 데이터는 텍스처만 담고 _BaseColor는 FlatKit 조명이 곱하므로 여기서 곱한다
-            half4 SlimeLitPassFragment(Varyings input)
-            {
-                UNITY_SETUP_INSTANCE_ID(input);
-                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-
-                SurfaceData surfaceData;
-                InitializeSimpleLitSurfaceData(input.uv, surfaceData);
-                surfaceData.albedo *= _BaseColor.rgb;
-            #if defined(DR_VERTEX_COLORS_ON)
-                surfaceData.albedo *= input.VertexColor.rgb;
-            #endif
-                surfaceData.smoothness = _LitSmoothness;
-
-                InputData inputData;
-                InitializeInputData_DR(input, surfaceData.normalTS, inputData);
-
-                half4 color = UniversalFragmentPBR(inputData, surfaceData);
-                color.rgb = MixFog(color.rgb, inputData.fogCoord);
-                color.a = OutputAlpha(color.a, IsSurfaceTypeTransparent(_Surface));
-                return color;
-            }
-
             half4 SlimeStylizedPassFragment(Varyings input) : SV_Target
             {
-            #if defined(SLIME_LIT_ON)
-                half4 color = SlimeLitPassFragment(input);
-            #else
                 half4 color = StylizedPassFragment(input);
-            #endif
             #if defined(SLIME_CUBE_EDGE_ON)
                 color.rgb = SlimeApplyCubeEdge(color.rgb, input.positionWS, input.normalWS.xyz);
             #endif
