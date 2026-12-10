@@ -13,6 +13,10 @@ public static class PrefabKeys
     public const string Boss_05 = "Boss_05";
     public const string BushRound = "BushRound";
     public const string BushTall = "BushTall";
+    public const string CastleTower02 = "CastleTower02";
+    public const string CastleWall01 = "CastleWall01";
+    public const string CastleWall03 = "CastleWall03";
+    public const string CastleWall04 = "CastleWall04";
     public const string CriticalDamageText = "CriticalDamageText";
     public const string Crossbow = "Crossbow";
     public const string CrossbowBolt = "CrossbowBolt";
@@ -23,6 +27,7 @@ public static class PrefabKeys
     public const string CurrencyEnergy = "CurrencyEnergy";
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
+    public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
     public const string GameToast = "GameToast";
@@ -72,10 +77,13 @@ public static class PrefabKeys
     public const string MonolithBolt = "MonolithBolt";
     public const string Mushroom01 = "Mushroom01";
     public const string Mushroom02 = "Mushroom02";
+    public const string ObstacleCrate = "ObstacleCrate";
     public const string Ranger = "Ranger";
     public const string RangerArrow = "RangerArrow";
     public const string RangerBow = "RangerBow";
     public const string RangerExplosiveArrow = "RangerExplosiveArrow";
+    public const string Road01 = "Road01";
+    public const string Rock29 = "Rock29";
     public const string RockCliff01 = "RockCliff01";
     public const string RockCliff02 = "RockCliff02";
     public const string RockSmall = "RockSmall";
@@ -87,6 +95,10 @@ public static class PrefabKeys
     public const string Slime_04 = "Slime_04";
     public const string Slime_05 = "Slime_05";
     public const string SortButton = "SortButton";
+    public const string StageIcon_SingleForest01 = "StageIcon_SingleForest01";
+    public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
+    public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
+    public const string StageIcon_SingleForest05 = "StageIcon_SingleForest05";
     public const string StoneFlat01 = "StoneFlat01";
     public const string StoneFlat02 = "StoneFlat02";
     public const string StoneGate = "StoneGate";
@@ -110,6 +122,8 @@ public static class PrefabKeys
     public const string VfxStun = "VfxStun";
     public const string VfxSwordSlash = "VfxSwordSlash";
     public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
+    public const string WorldMapPopup = "WorldMapPopup";
+    public const string WorldMapStageItem = "WorldMapStageItem";
 
     public static readonly Dictionary<string, string> PrefabPaths = new Dictionary<string, string>()
     {
@@ -124,6 +138,10 @@ public static class PrefabKeys
         { Boss_05, "Assets/Prefabs/Game/Slime/Boss_05.prefab" },
         { BushRound, "Assets/Prefabs/Game/Env/BushRound.prefab" },
         { BushTall, "Assets/Prefabs/Game/Env/BushTall.prefab" },
+        { CastleTower02, "Assets/Prefabs/Game/Env/CastleTower02.prefab" },
+        { CastleWall01, "Assets/Prefabs/Game/Env/CastleWall01.prefab" },
+        { CastleWall03, "Assets/Prefabs/Game/Env/CastleWall03.prefab" },
+        { CastleWall04, "Assets/Prefabs/Game/Env/CastleWall04.prefab" },
         { CriticalDamageText, "Assets/Prefabs/Game/UI/CriticalDamageText.prefab" },
         { Crossbow, "Assets/Prefabs/Game/Characters/Crossbow.prefab" },
         { CrossbowBolt, "Assets/Prefabs/Game/Characters/CrossbowBolt.prefab" },
@@ -134,6 +152,7 @@ public static class PrefabKeys
         { CurrencyEnergy, "Assets/Prefabs/Common/CurrencyEnergy.prefab" },
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
+        { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
         { GameToast, "Assets/Prefabs/Game/UI/Hud/GameToast.prefab" },
@@ -183,10 +202,13 @@ public static class PrefabKeys
         { MonolithBolt, "Assets/Prefabs/Game/Characters/MonolithBolt.prefab" },
         { Mushroom01, "Assets/Prefabs/Game/Env/Mushroom01.prefab" },
         { Mushroom02, "Assets/Prefabs/Game/Env/Mushroom02.prefab" },
+        { ObstacleCrate, "Assets/Prefabs/Game/Ground/ObstacleCrate.prefab" },
         { Ranger, "Assets/Prefabs/Game/Characters/Ranger.prefab" },
         { RangerArrow, "Assets/Prefabs/Game/Characters/RangerArrow.prefab" },
         { RangerBow, "Assets/Prefabs/Game/Characters/RangerBow.prefab" },
         { RangerExplosiveArrow, "Assets/Prefabs/Game/Characters/RangerExplosiveArrow.prefab" },
+        { Road01, "Assets/Prefabs/Game/Env/Road01.prefab" },
+        { Rock29, "Assets/Prefabs/Game/Env/Rock29.prefab" },
         { RockCliff01, "Assets/Prefabs/Game/Env/RockCliff01.prefab" },
         { RockCliff02, "Assets/Prefabs/Game/Env/RockCliff02.prefab" },
         { RockSmall, "Assets/Prefabs/Game/Env/RockSmall.prefab" },
@@ -198,6 +220,10 @@ public static class PrefabKeys
         { Slime_04, "Assets/Prefabs/Game/Slime/Slime_04.prefab" },
         { Slime_05, "Assets/Prefabs/Game/Slime/Slime_05.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
+        { StageIcon_SingleForest01, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest01.prefab" },
+        { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
+        { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
+        { StageIcon_SingleForest05, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest05.prefab" },
         { StoneFlat01, "Assets/Prefabs/Game/Env/StoneFlat01.prefab" },
         { StoneFlat02, "Assets/Prefabs/Game/Env/StoneFlat02.prefab" },
         { StoneGate, "Assets/Prefabs/Game/Env/StoneGate.prefab" },
@@ -221,6 +247,8 @@ public static class PrefabKeys
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
+        { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMapPopup.prefab" },
+        { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
     };
 
     public static string GetPrefabPath(string key)

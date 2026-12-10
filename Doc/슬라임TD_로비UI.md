@@ -8,11 +8,12 @@
 LobbyScene
  └─ LobbyMain 프리팹 ── ImgBackground + Backdrop(구름·섬) + Header(LobbyHeader 프리팹) + BottomButtons(상점·헌터·카드팩)
      └─ BattleTab (BattleView)   메인 화면
-LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
+LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
  ├─ LobbyHeader                 재화 칩 초기화
  ├─ LobbyProfileView            프로필 닉네임
  ├─ BattleView + BattlePresenter (EntryPoint)            전투 시작 버튼 → 게임 씬 전환
- └─ PopupService (EntryPoint)   로비 팝업 (HunterCardPopup 등)
+ ├─ StageSelectionService       고른 싱글 스테이지 (월드맵)
+ └─ PopupService (EntryPoint)   로비 팝업 (HunterCardPopup, WorldMapPopup 등)
 ```
 
 | 클래스 | 위치 | 역할 |
@@ -31,7 +32,7 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - `CurrencyView`은 클릭하면 `CurrencyViewClickedEvent(CurrencyType)`를 MessagePipe로 발행한다. 상점이 생기면 이 이벤트를 받아 연다 (`// TODO` 상태)
 - 헌터 카드는 `hunter.Data.Enabled`인 헌터만 만든다. 레벨/해금/그 헌터의 카드 수/코인이 바뀌면 카드를 갱신한다
 - 헌터 카드 수는 헌터별이다. 카드와 상세 팝업의 레벨업 게이지가 "그 헌터의 보유 카드 / 다음 레벨 필요 카드"를 보여 준다. 공용 카드 칩은 없다
-- 전투 시작: `BattleView`의 시작 버튼 → `BattlePresenter`가 버튼을 잠그고 `SceneNames.Game`으로 전환한다. 게임 → 로비 복귀는 `TopHudPresenter`와 `GameResultPresenter`가 한다. 게임1/테스트 씬으로 가는 DEV 버튼은 지금 연결되어 있지 않다
+- 전투 시작: `BattleView`의 시작 버튼 → `BattlePresenter`가 버튼을 잠그고 월드맵에서 고른 스테이지(`IStageSelectionService`)로 시작 요청을 보낸 뒤 `SceneNames.SingleGame`으로 전환한다. 게임 → 로비 복귀는 `TopHudPresenter`와 `GameResultPresenter`가 한다. 게임1/테스트 씬으로 가는 DEV 버튼은 지금 연결되어 있지 않다
 - 헌터 카드와 상세 팝업은 `ThumbnailAtlas`의 `Thumb_{codeName}` 스프라이트를 쓴다 (`TowerData.ThumbnailName`). 카드와 팝업이 같은 스프라이트를 쓴다. 잠긴 헌터는 어두운 실루엣으로 칠한다 (`_lockedThumbnailColor`)
 - 썸네일은 `Assets/Art/UI/Thumbnail/Thumb_{코드명}.png` 한 장(128x128, 투명 PNG)이다. 캐릭터는 92%로 줄여 가운데 두고 진갈색(`#2A1D17`) 3px 아웃라인을 두른다. `ThumbnailAtlas`가 폴더 전체를 묶으므로 이름 규칙만 맞추면 따로 연결할 것이 없다
 - `LobbyProfile`: 프로필 사진(임시 `Art/UI/Common/Character/Sample_Cha01_1.png`), 레벨 뱃지와 경험치 바(연결할 값 없음), 닉네임 `TxtNickname`(UGUI `Text` + `Pretendard-SemiBold.otf`, 흰색 26 고정). 폭 420은 최대 10자 닉네임이 여백을 두고 들어가는 크기다
@@ -47,6 +48,19 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 - 팝업은 재사용되고 Presenter는 열 때마다 새로 생긴다. 열 때 카드를 지우고 다시 만든다
 - 카드를 누르면 `HunterDetailPopup`이 그 위에 쌓인다
 - 펫 영역과 탭 바는 없다
+
+## 월드맵 (싱글 스테이지 선택)
+
+`WorldMapPopup`(`Assets/Prefabs/Lobby/WorldMapPopup.prefab`, 스크립트 `Scripts/Lobby/WorldMap`)은 월드 버튼으로 여는 전체 화면 팝업이다. 잠금은 없다.
+
+- 모양은 헌터 전체 팝업과 같다 (헤더 띠 150, 하단 바 165에 뒤로 버튼). 배경은 단색 파랑(`#166ED6`)으로 고정하고, 그 위 `ImgCloudLayer`(RawImage)가 구름을 끝없이 반복한다
+- 구름 레이어 `Art/UI/Lobby/WorldMap/WorldMap_CloudLayer.png`(1080×1920, 구름 `WorldMap_Cloud_01~04` 5개를 폭 60~130으로 75% 진하기로 배치, 위아래가 이어짐, Wrap Repeat)는 텍스처 1픽셀 = UI 1단위로 깔고, 리스트가 움직인 거리 × `_decorScrollRatio`(0.5)만큼 `uvRect`를 옮겨 리스트보다 느리게 움직인다
+- 고른 스테이지는 아이콘 뒤 후광(`Art/UI/Common/Effect/Glow_Circle_01_512.png`, 600×600, 노랑 40%)으로 표시한다 리스트는 헤더 아래부터 하단 바 위 40 여백까지다
+- 리스트는 SuperScrollView `LoopListView2`(`BottomToTop`)로 아이템 프리팹 하나(`Prefabs/Lobby/WorldMap/WorldMapStageItem`)를 재사용한다. 풀이 템플릿을 끄므로 템플릿은 팝업 안의 꺼진 인스턴스다. `InitListView`는 한 번만 부를 수 있어 다시 열 때는 `SetListItemCount`로 채운다
+- 스테이지는 `Enabled`인 싱글 스테이지를 `Order` 순으로, 맨 아래 1번부터 왼쪽 → 가운데 → 오른쪽 → 가운데 S자로 올라간다. 열 위치는 아이템 폭에서 노드 폭과 `_sideMargin`을 빼서 정하므로 아이콘이 화면 밖으로 잘리지 않는다
+- 아이템 높이 626 = 1080×1920에서 리스트 높이(1565) / 2.5. 기준 화면에 스테이지 2개 반이 보이고, 긴 화면은 더 보인다
+- 맵 아이콘은 스테이지마다 프리팹 `Prefabs/Lobby/WorldMap/StageIcon/{IconName}.prefab`(베이스 아이콘 `ImgBase` + 꾸미기 오브젝트)이다. 시트 `iconName`으로 로드해 아이템의 `IconRoot`에 붙인다. 새 스테이지는 같은 이름의 프리팹을 만들고 `Create Prefab Keys`를 다시 실행한다
+- 스테이지를 누르면 `IStageSelectionService.Select` 후 닫힌다. 처음 열면 고른 스테이지(기본은 `Order`가 가장 작은 스테이지)가 맨 아래에 보인다. 고른 스테이지는 저장하지 않는다 (`// TODO`)
 
 ## 매칭 대기 팝업
 
@@ -149,3 +163,4 @@ LobbyLifetimeScope  (_popupRoot, _waveTable을 인스펙터에서 받는다)
 
 - 상점 (`CurrencyViewClickedEvent` 수신)
 - 난이도 시스템
+- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (지금은 네 스테이지 모두 `StageIcon_SingleForest01.png`를 임시로 쓴다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장

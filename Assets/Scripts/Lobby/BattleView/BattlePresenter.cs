@@ -12,14 +12,14 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly ISingleBattleService _singleBattleService;
     private readonly IAccountService _accountService;
     private readonly ITableService _tableService;
-    private readonly LobbySettings _settings;
+    private readonly IStageSelectionService _stageSelection;
     private readonly ICoopBattleService _coopBattleService;
     private readonly ILoadingScreenService _loadingScreen;
 
     private int _energyCost;
 
     public BattlePresenter(BattleView view, ISceneLoader sceneLoader, IPopupService popupService, ISingleBattleService singleBattleService,
-        IAccountService accountService, ITableService tableService, LobbySettings settings, ICoopBattleService coopBattleService,
+        IAccountService accountService, ITableService tableService, IStageSelectionService stageSelection, ICoopBattleService coopBattleService,
         ILoadingScreenService loadingScreen)
     {
         _loadingScreen = loadingScreen;
@@ -30,7 +30,7 @@ public class BattlePresenter : IStartable, IDisposable
         _singleBattleService = singleBattleService;
         _accountService = accountService;
         _tableService = tableService;
-        _settings = settings;
+        _stageSelection = stageSelection;
     }
 
     public void Start()
@@ -89,9 +89,10 @@ public class BattlePresenter : IStartable, IDisposable
     {
         _view.SetStartInteractable(false);
 
-        if (!_tableService.TryGetStage(_settings.StageCode, out var stage))
+        string stageCode = _stageSelection.SelectedStageCode.Value;
+        if (!_tableService.TryGetStage(stageCode, out var stage))
         {
-            Debug.Log($"[BattlePresenter] 스테이지 테이블에 {_settings.StageCode}가 없습니다.");
+            Debug.Log($"[BattlePresenter] 스테이지 테이블에 {stageCode}가 없습니다.");
             _view.SetStartInteractable(true);
             return;
         }
@@ -119,7 +120,7 @@ public class BattlePresenter : IStartable, IDisposable
 
     private void HandleWorldClicked()
     {
-        // TODO: 월드
+        _popupService.OpenAsync<WorldMapPopup>(PrefabKeys.WorldMapPopup).Forget();
     }
 
     private void HandleCoopClicked()
