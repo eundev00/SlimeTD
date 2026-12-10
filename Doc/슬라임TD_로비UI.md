@@ -140,10 +140,10 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 스크롤 없는 한 화면이다. 시안: ComfyWork `guide/lobby_tab`의 로비 메인(파랑), 리소스는 `export/lobby_bg`에서 복사했다.
 
-- `LobbyMain/ImgBackground`: 파랑 세로 그라데이션 `Lobby_Bg_Blue` (가운데 `#4AB2F5`, 위아래 `#166ED6`). 화면 전체를 채운다
-- `LobbyMain/Backdrop`: 가운데 기준 1080×1920 영역. 구름 7개(`Cloud_01~07`) 다음 섬(`StageIconSlot`, 880×880, y 155) 순서로 그린다. 섬은 월드맵에서 고른 스테이지의 맵 아이콘 프리팹이다 (`BattlePresenter`가 `SelectedStageCode`를 구독해 바꾼다). 섬 바닥이 가운데 구름 윗부분에 오게 놓았다. 위치는 시안 `layout.json`(왼쪽 위 기준)을 가운데 기준으로 옮긴 값이다. 그래픽은 터치를 받지 않는다
-- 그리는 순서: 배경 → 구름 → 섬 → UI
-- 아트: `Art/UI/Lobby/LobbyBg/` (`Lobby_Bg_Blue`, `Lobby_Cloud_01~07`). 터콰이즈 배경 시안은 가져오지 않았다
+- `LobbyMain/ImgBackground`: 하늘색 세로 그라데이션 `Lobby_Bg_Sky` (위 `#80D6FF` → 가운데 `#92DCFF` → 3/4 `#A4E4FF` → 아래 `#C8F2FF`). 화면 전체를 채운다
+- `LobbyMain/Backdrop`: 가운데 기준 1080×1920 영역. 멈춘 작은 구름 4개(`Cloud_04~07`), 섬 뒤로 흐르는 연한 구름 2개(`CloudBack_01~02`, 알파 0.45, y 0·-150), 섬(`StageIconSlot`, 880×880, y 155), 섬 앞으로 흐르는 구름 1개(`CloudFront_01`, y -215) 순서로 그린다. 흐르는 구름은 `LobbyCloudDrift`가 왼쪽에서 오른쪽으로 옮기고(구름마다 속도, 초당 10~22) 오른쪽 밖으로 나가면 왼쪽 밖에서 다시 들어온다. 흐르는 구름은 섬 아래쪽 땅을 스치고, 앞 구름은 섬 바닥 끝만 살짝 덮는다. 섬은 월드맵에서 고른 스테이지의 맵 아이콘 프리팹이다 (`BattlePresenter`가 `SelectedStageCode`를 구독해 바꾼다). 위치는 시안 `layout.json`(왼쪽 위 기준)을 가운데 기준으로 옮긴 값이다. 그래픽은 터치를 받지 않는다
+- 그리는 순서: 배경 → 작은 구름 → 뒤 구름 → 섬 → 앞 구름 → UI
+- 아트: `Art/UI/Lobby/LobbyBg/` (`Lobby_Bg_Sky`, 작은 구름 `Lobby_CloudPuff_01~03`, 흐르는 구름 `Lobby_CloudBig_01`(뒤), `Lobby_CloudLong_01`(뒤), `Lobby_CloudLong_02`(앞). 모두 월드맵 구름과 같은 동그라미 뭉게구름 모양으로 새로 그렸고, 화면 크기보다 크게 그려 두고 줄여서 쓴다). 터콰이즈 배경 시안은 가져오지 않았다
 
 ## 최고 웨이브 기록 규칙
 
