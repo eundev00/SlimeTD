@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class WorldMapStageItem : MonoBehaviour
 {
     [NotNull][SerializeField] private RectTransform _node;
-    [NotNull][SerializeField] private Image _iconImage;
+    [NotNull][SerializeField] private StageIconSlot _iconSlot;
     [NotNull][SerializeField] private Button _button;
     [NotNull][SerializeField] private TMP_Text _numberText;
     [NotNull][SerializeField] private TMP_Text _nameText;
@@ -41,8 +41,7 @@ public class WorldMapStageItem : MonoBehaviour
         _numberText.text = entry.Number.ToString();
         _nameText.text = entry.Name;
         _selectedMark.SetActive(selected);
-        _iconImage.sprite = entry.Icon;
-        _iconImage.enabled = entry.Icon != null;
+        _iconSlot.Set(entry.IconPrefab);
 
         float width = ((RectTransform)transform).rect.width;
         float offset = Mathf.Max(0f, (width - _node.rect.width) * 0.5f - _sideMargin);

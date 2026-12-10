@@ -4,7 +4,6 @@ using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
 using UniRx;
 using UnityEngine;
-using UnityEngine.U2D;
 using VContainer.Unity;
 
 public class BattlePresenter : IStartable, IDisposable
@@ -50,7 +49,9 @@ public class BattlePresenter : IStartable, IDisposable
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
         _energyCost = _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
         _view.SetEnergyCost(_energyCost);
-        BindStageIconAsync().Forget();
+        _stageSelection.SelectedStageCode
+            .Subscribe(code => ShowStageIconAsync(code).Forget())
+            .AddTo(_disposables);
     }
 
     public void Dispose()
@@ -68,24 +69,24 @@ public class BattlePresenter : IStartable, IDisposable
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
     }
 
-    private async UniTaskVoid BindStageIconAsync()
+    private async UniTaskVoid ShowStageIconAsync(string codeName)
     {
-        _view.SetStageIcon(null);
-        var atlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.StageIconAtlas);
-        if (_disposed)
+        var stage = _stageSelection.Stages.FirstOrDefault(s => s.CodeName == codeName);
+        if (stage == null || string.IsNullOrEmpty(stage.IconName))
+        {
+            _view.SetStageIcon(null);
+            return;
+        }
+
+        var prefab = await _resourceLoadService.LoadAsync<GameObject>(stage.IconName);
+        // 로드하는 사이에 다른 스테이지를 골랐으면 늦게 온 아이콘은 버린다
+        if (_disposed || _stageSelection.SelectedStageCode.Value != codeName)
             return;
 
-        if (atlas == null)
-            Debug.Log($"[BattlePresenter] 맵 아이콘 아틀라스 로드 실패: {AtlasKeys.StageIconAtlas}");
+        if (prefab == null)
+            Debug.Log($"[BattlePresenter] 맵 아이콘 프리팹 로드 실패: {stage.IconName}");
 
-        var icons = new SpriteAtlasCache(atlas);
-        _stageSelection.SelectedStageCode
-            .Subscribe(code =>
-            {
-                var stage = _stageSelection.Stages.FirstOrDefault(s => s.CodeName == code);
-                _view.SetStageIcon(stage != null ? icons.GetSprite(stage.IconName) : null);
-            })
-            .AddTo(_disposables);
+        _view.SetStageIcon(prefab);
     }
 
     private void HandleShopClicked()

@@ -733,7 +733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleView
   _startButton: {fileID: 7917080950870663345}
   _energyCostText: {fileID: 6919879688545214932}
-  _stageIconImage: {fileID: 6668601218037002127}
+  _stageIconSlot: {fileID: 8504860763700501285}
   _coopButton: {fileID: 6159351102606838604}
   _coopLabel: {fileID: 7838708977732665433}
   _worldButton: {fileID: 5343301231157605794}
@@ -1834,10 +1834,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4699891018559828541}
-  - component: {fileID: 3473921557952655588}
-  - component: {fileID: 6668601218037002127}
+  - component: {fileID: 8504860763700501285}
   m_Layer: 0
-  m_Name: ImgStageIcon
+  m_Name: StageIconSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1862,44 +1861,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 155}
   m_SizeDelta: {x: 880, y: 880}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &3473921557952655588
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3850078772163797897}
-  m_CullTransparentMesh: 1
---- !u!114 &6668601218037002127
+--- !u!114 &8504860763700501285
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3850078772163797897}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 7dd899524f8878e419f3f4a317074ffe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_EditorClassIdentifier: Assembly-CSharp::StageIconSlot
 --- !u!1 &3926361100754447506
 GameObject:
   m_ObjectHideFlags: 0

@@ -59,7 +59,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 - 리스트는 SuperScrollView `LoopListView2`(`BottomToTop`)로 아이템 프리팹 하나(`Prefabs/Lobby/WorldMap/WorldMapStageItem`)를 재사용한다. 풀이 템플릿을 끄므로 템플릿은 팝업 안의 꺼진 인스턴스다. `InitListView`는 한 번만 부를 수 있어 다시 열 때는 `SetListItemCount`로 채운다
 - 스테이지는 `Enabled`인 싱글 스테이지를 `Order` 순으로, 맨 아래 1번부터 왼쪽 → 가운데 → 오른쪽 → 가운데 S자로 올라간다. 열 위치는 아이템 폭에서 노드 폭과 `_sideMargin`을 빼서 정하므로 아이콘이 화면 밖으로 잘리지 않는다
 - 아이템 높이 626 = 1080×1920에서 리스트 높이(1565) / 2.5. 기준 화면에 스테이지 2개 반이 보이고, 긴 화면은 더 보인다
-- 맵 아이콘은 이미지 `Art/UI/StageIcon/{IconName}.png`(시트 `iconName`, Sprite)다. 폴더를 `Art/Atlas/StageIconAtlas`가 묶고, `AtlasKeys.StageIconAtlas`를 로드해 `GetSprite(IconName)`으로 아이템의 `ImgIcon`과 로비 섬(`ImgStageIcon`)에 넣는다. 새 스테이지는 같은 이름의 이미지만 폴더에 넣으면 된다
+- 맵 아이콘은 스테이지마다 프리팹 `Prefabs/Lobby/WorldMap/StageIcon/{IconName}.prefab`(베이스 아이콘 `ImgBase` + 꾸미기 오브젝트)이다. 시트 `iconName`으로 로드해 `StageIconSlot`(월드맵 아이템의 `IconRoot`, 로비 섬 자리)에 붙인다. 슬롯은 프리팹 안쪽을 스케일 1로 두고 루트만 슬롯 크기에 맞춰 키운다 (월드맵 400 = ×1, 로비 880 = ×2.2). 새 스테이지는 같은 이름의 프리팹을 만들고 `Create Prefab Keys`를 다시 실행한다
 - 스테이지를 누르면 `IStageSelectionService.Select` 후 닫힌다. 처음 열면 고른 스테이지(기본은 `Order`가 가장 작은 스테이지)가 맨 아래에 보인다. 고른 스테이지는 저장하지 않는다 (`// TODO`)
 
 ## 매칭 대기 팝업
@@ -141,7 +141,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 스크롤 없는 한 화면이다. 시안: ComfyWork `guide/lobby_tab`의 로비 메인(파랑), 리소스는 `export/lobby_bg`에서 복사했다.
 
 - `LobbyMain/ImgBackground`: 파랑 세로 그라데이션 `Lobby_Bg_Blue` (가운데 `#4AB2F5`, 위아래 `#166ED6`). 화면 전체를 채운다
-- `LobbyMain/Backdrop`: 가운데 기준 1080×1920 영역. 구름 7개(`Cloud_01~07`) 다음 섬(`ImgStageIcon`, 880×880, 비율 유지) 순서로 그린다. 섬은 월드맵에서 고른 스테이지의 맵 아이콘이다 (`BattlePresenter`가 `SelectedStageCode`를 구독해 바꾼다). 위치는 시안 `layout.json`(왼쪽 위 기준)을 가운데 기준으로 옮긴 값이다. 그래픽은 터치를 받지 않는다
+- `LobbyMain/Backdrop`: 가운데 기준 1080×1920 영역. 구름 7개(`Cloud_01~07`) 다음 섬(`StageIconSlot`, 880×880, y 155) 순서로 그린다. 섬은 월드맵에서 고른 스테이지의 맵 아이콘 프리팹이다 (`BattlePresenter`가 `SelectedStageCode`를 구독해 바꾼다). 섬 바닥이 가운데 구름 윗부분에 오게 놓았다. 위치는 시안 `layout.json`(왼쪽 위 기준)을 가운데 기준으로 옮긴 값이다. 그래픽은 터치를 받지 않는다
 - 그리는 순서: 배경 → 구름 → 섬 → UI
 - 아트: `Art/UI/Lobby/LobbyBg/` (`Lobby_Bg_Blue`, `Lobby_Cloud_01~07`). 터콰이즈 배경 시안은 가져오지 않았다
 
@@ -163,4 +163,4 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 - 상점 (`CurrencyViewClickedEvent` 수신)
 - 난이도 시스템
-- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (지금은 `StageIcon_SingleForest03~05.png`가 01 이미지를 복사한 임시본이다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장
+- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (지금은 네 스테이지 모두 `StageIcon_SingleForest01.png`를 임시로 쓴다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장
