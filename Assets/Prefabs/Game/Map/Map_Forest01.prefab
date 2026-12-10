@@ -181,7 +181,7 @@ GameObject:
   - component: {fileID: 7412464723733876494}
   - component: {fileID: 1161897976138224987}
   m_Layer: 0
-  m_Name: Map_Forest05
+  m_Name: Map_Forest01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

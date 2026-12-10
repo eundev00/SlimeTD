@@ -58,8 +58,8 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 - 고른 스테이지는 아이콘 뒤 후광(`Art/UI/Common/Effect/Glow_Circle_01_512.png`, 600×600, 노랑 40%)으로 표시한다 리스트는 헤더 아래부터 하단 바 위 40 여백까지다
 - 리스트는 SuperScrollView `LoopListView2`(`BottomToTop`)로 아이템 프리팹 하나(`Prefabs/Lobby/WorldMap/WorldMapStageItem`)를 재사용한다. 풀이 템플릿을 끄므로 템플릿은 팝업 안의 꺼진 인스턴스다. `InitListView`는 한 번만 부를 수 있어 다시 열 때는 `SetListItemCount`로 채운다
 - 스테이지는 `Enabled`인 싱글 스테이지를 `Order` 순으로, 맨 아래 1번부터 왼쪽 → 가운데 → 오른쪽 → 가운데 S자로 올라간다. 열 위치는 아이템 폭에서 노드 폭과 `_sideMargin`을 빼서 정하므로 아이콘이 화면 밖으로 잘리지 않는다
-- 아이템 높이 626 = 1080×1920에서 리스트 높이(1565) / 2.5. 기준 화면에 스테이지 2개 반이 보이고, 긴 화면은 더 보인다
-- 맵 아이콘은 스테이지마다 프리팹 `Prefabs/Lobby/WorldMap/StageIcon/{IconName}.prefab`(베이스 아이콘 `ImgBase` + 꾸미기 오브젝트)이다. 시트 `iconName`으로 로드해 `StageIconSlot`(월드맵 아이템의 `IconRoot`, 로비 섬 자리)에 붙인다. 슬롯은 프리팹 안쪽을 스케일 1로 두고 루트만 슬롯 크기에 맞춰 키운다 (월드맵 400 = ×1, 로비 880 = ×2.2). 새 스테이지는 같은 이름의 프리팹을 만들고 `Create Prefab Keys`를 다시 실행한다
+- 아이템 높이 540 (1080×1920 리스트 높이 1565에 스테이지 약 3개). 긴 화면은 더 보인다
+- 맵 아이콘은 스테이지마다 프리팹 `Prefabs/Lobby/WorldMap/StageIcon/{IconName}.prefab`(베이스 아이콘 `ImgBase` + 꾸미기 오브젝트)이다. 시트 `iconName`으로 로드해 `StageIconSlot`(월드맵 아이템의 `IconRoot`, 로비 섬 자리)에 붙인다. 슬롯은 프리팹 안쪽을 스케일 1로 두고 루트만 슬롯 크기에 맞춰 키운다 (월드맵 520 = ×1.3, 로비 880 = ×2.2). 새 스테이지는 같은 이름의 프리팹을 만들고 `Create Prefab Keys`를 다시 실행한다
 - 스테이지를 누르면 `IStageSelectionService.Select` 후 닫힌다. 처음 열면 고른 스테이지(기본은 `Order`가 가장 작은 스테이지)가 맨 아래에 보인다. 고른 스테이지는 저장하지 않는다 (`// TODO`)
 
 ## 매칭 대기 팝업
@@ -163,4 +163,4 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 - 상점 (`CurrencyViewClickedEvent` 수신)
 - 난이도 시스템
-- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (지금은 네 스테이지 모두 `StageIcon_SingleForest01.png`를 임시로 쓴다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장
+- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (`SingleForest01`·`02`는 그림이 있고, `03`·`04`는 임시 그림 `StageIcon_Temp.png`를 쓴다. 그림이 오면 `StageIcon_{codeName}.png`로 넣고 그 프리팹의 `ImgBase`에 연결한다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장
