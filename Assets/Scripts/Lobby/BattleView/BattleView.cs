@@ -13,6 +13,7 @@ public class BattleView : MonoBehaviour
 
     [NotNull][SerializeField] private Button _startButton;
     [NotNull][SerializeField] private TMP_Text _energyCostText;
+    [NotNull][SerializeField] private Image _stageIconImage;
 
     [Header("모드 버튼")]
     [NotNull][SerializeField] private Button _coopButton;
@@ -39,6 +40,15 @@ public class BattleView : MonoBehaviour
     {
         if (_energyCostText != null)
             _energyCostText.text = cost.ToString();
+    }
+
+    public void SetStageIcon(Sprite icon)
+    {
+        if (_stageIconImage == null)
+            return;
+
+        _stageIconImage.sprite = icon;
+        _stageIconImage.enabled = icon != null;
     }
 
     public void SetStartInteractable(bool interactable)

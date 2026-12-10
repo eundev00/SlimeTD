@@ -95,10 +95,6 @@ public static class PrefabKeys
     public const string Slime_04 = "Slime_04";
     public const string Slime_05 = "Slime_05";
     public const string SortButton = "SortButton";
-    public const string StageIcon_SingleForest01 = "StageIcon_SingleForest01";
-    public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
-    public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
-    public const string StageIcon_SingleForest05 = "StageIcon_SingleForest05";
     public const string StoneFlat01 = "StoneFlat01";
     public const string StoneFlat02 = "StoneFlat02";
     public const string StoneGate = "StoneGate";
@@ -220,10 +216,6 @@ public static class PrefabKeys
         { Slime_04, "Assets/Prefabs/Game/Slime/Slime_04.prefab" },
         { Slime_05, "Assets/Prefabs/Game/Slime/Slime_05.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
-        { StageIcon_SingleForest01, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest01.prefab" },
-        { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
-        { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
-        { StageIcon_SingleForest05, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest05.prefab" },
         { StoneFlat01, "Assets/Prefabs/Game/Env/StoneFlat01.prefab" },
         { StoneFlat02, "Assets/Prefabs/Game/Env/StoneFlat02.prefab" },
         { StoneGate, "Assets/Prefabs/Game/Env/StoneGate.prefab" },

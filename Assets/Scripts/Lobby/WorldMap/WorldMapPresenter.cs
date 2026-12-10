@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.U2D;
 
 public class WorldMapPresenter : IPopupPresenter
 {
@@ -33,35 +34,20 @@ public class WorldMapPresenter : IPopupPresenter
 
     private async UniTaskVoid ShowAsync()
     {
-        var stages = _stageSelection.Stages;
-        var loads = new UniTask<GameObject>[stages.Count];
-        for (int i = 0; i < stages.Count; i++)
-            loads[i] = LoadIconAsync(stages[i]);
-
-        var icons = await UniTask.WhenAll(loads);
+        var atlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.StageIconAtlas);
         if (_disposed)
             return;
 
+        if (atlas == null)
+            Debug.Log($"[WorldMapPresenter] 맵 아이콘 아틀라스 로드 실패: {AtlasKeys.StageIconAtlas}");
+
+        var icons = new SpriteAtlasCache(atlas);
+        var stages = _stageSelection.Stages;
         var entries = new List<WorldMapStageEntry>(stages.Count);
         for (int i = 0; i < stages.Count; i++)
-            entries.Add(new WorldMapStageEntry(stages[i].CodeName, i + 1, stages[i].Name, icons[i]));
+            entries.Add(new WorldMapStageEntry(stages[i].CodeName, i + 1, stages[i].Name, icons.GetSprite(stages[i].IconName)));
 
         _view.Show(entries, _stageSelection.SelectedStageCode.Value);
-    }
-
-    private async UniTask<GameObject> LoadIconAsync(SingleStageData stage)
-    {
-        if (string.IsNullOrEmpty(stage.IconName))
-        {
-            Debug.Log($"[WorldMapPresenter] {stage.CodeName}의 맵 아이콘 이름이 비어 있습니다.");
-            return null;
-        }
-
-        var prefab = await _resourceLoadService.LoadAsync<GameObject>(stage.IconName);
-        if (prefab == null)
-            Debug.Log($"[WorldMapPresenter] 맵 아이콘 프리팹 로드 실패: {stage.IconName}");
-
-        return prefab;
     }
 
     private void HandleStageClicked(string codeName)

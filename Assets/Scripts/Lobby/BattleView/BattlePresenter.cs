@@ -1,7 +1,10 @@
 using System;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using SlimeTD.Protocol;
+using UniRx;
 using UnityEngine;
+using UnityEngine.U2D;
 using VContainer.Unity;
 
 public class BattlePresenter : IStartable, IDisposable
@@ -15,13 +18,17 @@ public class BattlePresenter : IStartable, IDisposable
     private readonly IStageSelectionService _stageSelection;
     private readonly ICoopBattleService _coopBattleService;
     private readonly ILoadingScreenService _loadingScreen;
+    private readonly IResourceLoadService _resourceLoadService;
+    private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private int _energyCost;
+    private bool _disposed;
 
     public BattlePresenter(BattleView view, ISceneLoader sceneLoader, IPopupService popupService, ISingleBattleService singleBattleService,
         IAccountService accountService, ITableService tableService, IStageSelectionService stageSelection, ICoopBattleService coopBattleService,
-        ILoadingScreenService loadingScreen)
+        ILoadingScreenService loadingScreen, IResourceLoadService resourceLoadService)
     {
+        _resourceLoadService = resourceLoadService;
         _loadingScreen = loadingScreen;
         _coopBattleService = coopBattleService;
         _view = view;
@@ -43,10 +50,13 @@ public class BattlePresenter : IStartable, IDisposable
         _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
         _energyCost = _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
         _view.SetEnergyCost(_energyCost);
+        BindStageIconAsync().Forget();
     }
 
     public void Dispose()
     {
+        _disposed = true;
+        _disposables.Dispose();
         if (_view == null)
             return;
 
@@ -56,6 +66,26 @@ public class BattlePresenter : IStartable, IDisposable
         _view.ShopClicked -= HandleShopClicked;
         _view.HunterClicked -= HandleHunterClicked;
         _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
+    }
+
+    private async UniTaskVoid BindStageIconAsync()
+    {
+        _view.SetStageIcon(null);
+        var atlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.StageIconAtlas);
+        if (_disposed)
+            return;
+
+        if (atlas == null)
+            Debug.Log($"[BattlePresenter] 맵 아이콘 아틀라스 로드 실패: {AtlasKeys.StageIconAtlas}");
+
+        var icons = new SpriteAtlasCache(atlas);
+        _stageSelection.SelectedStageCode
+            .Subscribe(code =>
+            {
+                var stage = _stageSelection.Stages.FirstOrDefault(s => s.CodeName == code);
+                _view.SetStageIcon(stage != null ? icons.GetSprite(stage.IconName) : null);
+            })
+            .AddTo(_disposables);
     }
 
     private void HandleShopClicked()
