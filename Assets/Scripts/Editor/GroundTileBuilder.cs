@@ -23,6 +23,8 @@ public static class GroundTileBuilder
         ("GroundGrassLight", "GroundTileStoneDark", "MAT_Plane_Grass_01_Toon"),
         ("GroundGrassLight", "GroundTileSnowLight", "MAT_Plane_Grass_01_Toon"),
         ("GroundGrassLight", "GroundTileSnowDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundGrassLight", "GroundTilePinkLight", "MAT_Plane_Grass_01_Toon"),
+        ("GroundGrassLight", "GroundTilePinkDark", "MAT_Plane_Grass_01_Toon"),
     };
 
     [MenuItem("SlimeTD/Map/Build Ground Tiles")]
