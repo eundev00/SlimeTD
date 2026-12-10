@@ -133,6 +133,7 @@ public class SingleStageData : StageData
 {
     public string IconName { get; private set; }
     public string BackgroundName { get; private set; }
+    public int Order { get; private set; }
 
     public override GameMode Mode => GameMode.Single;
 }
