@@ -93,6 +93,8 @@ half4 _CubeEdgeColor;
 half _CubeEdgeWidth;
 half _CubeEdgeHalfSize;
 
+half _LitSmoothness;
+
 #ifndef FLATKIT_TERRAIN
 CBUFFER_END
 #endif
