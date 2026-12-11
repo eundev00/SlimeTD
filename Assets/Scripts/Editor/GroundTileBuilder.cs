@@ -1,110 +1,70 @@
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// 윗면이 평평한 바닥 타일(GroundTile*)을 만든다.
-// 원래 타일(Ground*)의 콜라이더 크기·레이어와 윗면 머티리얼 설정을 가져오고, 윗면은 타일마다 한 장짜리 텍스처(T_{타일})를 통째로 쓴다.
-// 옆면은 윗면 테두리 색 단색이다. 원래 타일은 건드리지 않는다
+// 윗면이 평평한 바닥 타일(Ground*)을 만든다. 모든 타일이 공통 모델(Ground.asset)을 쓰고, 윗면 높이는 이 모델이 정한다 (슬라임 높이는 이 면을 레이캐스트한다).
+// 윗면은 타일마다 한 장짜리 텍스처(T_{타일})를 통째로 쓰고, 옆면은 윗면 테두리 색 단색이다
 public static class GroundTileBuilder
 {
     private const string TexturePath = "Assets/Art/Textures/Ground/";
-    private const string MeshPath = "Assets/Art/Models/Ground/";
     private const string MaterialPath = "Assets/Art/Materials/Ground/";
+    private const string BaseMaterialPath = "Assets/Art/Materials/Env/";
     private const string PrefabPath = "Assets/Prefabs/Game/Ground/";
+    private const string SharedMeshPath = "Assets/Art/Models/Ground/Ground.asset";
+    private const string GroundLayer = "Ground";
 
-    private static readonly (string Source, string Target, string TopMaterial)[] Tiles =
+    private static readonly (string Target, string BaseMaterial)[] Tiles =
     {
-        ("GroundGrassLight", "GroundTileGrassLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassDark", "GroundTileGrassDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundDirtPath", "GroundTileDirtPath", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtPath", "GroundTileSandstoneLight", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtPath", "GroundTileSandstoneMid", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtPath", "GroundTileSandstoneDark", "MAT_Plane_MUD_01_Toon"),
-        ("GroundGrassLight", "GroundTileStoneLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassLight", "GroundTileStoneDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassLight", "GroundTileSnowLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassLight", "GroundTileSnowDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassLight", "GroundTilePinkLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassLight", "GroundTilePinkDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundGrassLight", "MAT_Plane_Grass_01_Toon"),
+        ("GroundGrassDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundSand", "MAT_Plane_MUD_01_Toon"),
+        ("GroundDirtLight", "MAT_Plane_MUD_01_Toon"),
+        ("GroundDirtMid", "MAT_Plane_MUD_01_Toon"),
+        ("GroundDirtDark", "MAT_Plane_MUD_01_Toon"),
+        ("GroundStoneLight", "MAT_Plane_Grass_01_Toon"),
+        ("GroundStoneDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundSnowLight", "MAT_Plane_Grass_01_Toon"),
+        ("GroundSnowDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundPinkLight", "MAT_Plane_Grass_01_Toon"),
+        ("GroundPinkDark", "MAT_Plane_Grass_01_Toon"),
     };
 
     [MenuItem("SlimeTD/Map/Build Ground Tiles")]
     public static void BuildTiles()
     {
-        Directory.CreateDirectory(MeshPath);
-        Directory.CreateDirectory(MaterialPath);
-
         foreach (var tile in Tiles)
-            BuildTile(tile.Source, tile.Target, tile.TopMaterial);
+            BuildTile(tile.Target, tile.BaseMaterial);
 
         AssetDatabase.SaveAssets();
     }
 
-    private static void BuildTile(string sourceName, string targetName, string topMaterialName)
+    private static void BuildTile(string targetName, string baseMaterialName)
     {
-        var source = PrefabUtility.LoadPrefabContents(PrefabPath + sourceName + ".prefab");
-        try
+        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(SharedMeshPath);
+        var baseMaterial = AssetDatabase.LoadAssetAtPath<Material>(BaseMaterialPath + baseMaterialName + ".mat");
+        var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath + "T_" + targetName + ".png");
+        if (mesh == null || baseMaterial == null || texture == null)
         {
-            var collider = source.GetComponentInChildren<BoxCollider>(true);
-            var topRenderer = source.GetComponentsInChildren<MeshRenderer>(true)
-                .FirstOrDefault(r => r.sharedMaterials.Any(m => m != null && m.name == topMaterialName));
-            if (collider == null || topRenderer == null)
-            {
-                Debug.LogError($"[GroundTileBuilder] {sourceName}에 콜라이더나 윗면({topMaterialName})이 없습니다.");
-                return;
-            }
-
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath + "T_" + targetName + ".png");
-            if (texture == null)
-            {
-                Debug.LogError($"[GroundTileBuilder] 윗면 텍스처가 없습니다: {TexturePath}T_{targetName}.png");
-                return;
-            }
-
-            var original = topRenderer.sharedMaterials.First(m => m != null && m.name == topMaterialName);
-            var top = SaveOrUpdate(CreateTopMaterial(original, texture, targetName + "_Top"), MaterialPath + targetName + "_Top.mat");
-            var side = SaveOrUpdate(CreateSideMaterial(top, SampleBorderColor(texture), targetName + "_Side"), MaterialPath + targetName + "_Side.mat");
-
-            // 정육면체로 만들되 윗면 높이는 원래 콜라이더 윗면에 맞춘다. 슬라임 높이는 이 면을 레이캐스트한다
-            var bounds = GetWorldBounds(collider);
-            var size = new Vector3(bounds.size.x, bounds.size.x, bounds.size.z);
-            var center = new Vector3(bounds.center.x, bounds.max.y - size.y * 0.5f, bounds.center.z) - source.transform.position;
-            var mesh = SaveOrUpdate(CreateTileMesh(center, size, targetName), MeshPath + targetName + ".asset");
-
-            var root = new GameObject(targetName);
-            var body = new GameObject("Tile");
-            body.transform.SetParent(root.transform, false);
-            body.layer = collider.gameObject.layer;
-            GameObjectUtility.SetStaticEditorFlags(body, GameObjectUtility.GetStaticEditorFlags(collider.gameObject));
-            body.AddComponent<MeshFilter>().sharedMesh = mesh;
-            body.AddComponent<MeshRenderer>().sharedMaterials = new[] { top, side };
-            var box = body.AddComponent<BoxCollider>();
-            box.center = center;
-            box.size = size;
-
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath + targetName + ".prefab");
-            Object.DestroyImmediate(root);
-            Debug.Log($"[GroundTileBuilder] {targetName}: 윗면 {texture.name}, 크기 {size}");
+            Debug.LogError($"[GroundTileBuilder] {targetName}: 공통 모델({SharedMeshPath}), 기본 머티리얼({baseMaterialName}), 윗면 텍스처(T_{targetName}.png) 중 없는 것이 있습니다.");
+            return;
         }
-        finally
-        {
-            PrefabUtility.UnloadPrefabContents(source);
-        }
-    }
 
-    // 프리팹 편집 씬의 콜라이더는 물리에 등록되지 않아 Collider.bounds가 비어 있을 수 있다
-    private static Bounds GetWorldBounds(BoxCollider collider)
-    {
-        var t = collider.transform;
-        var bounds = new Bounds(t.TransformPoint(collider.center), Vector3.zero);
-        for (int i = 0; i < 8; i++)
-        {
-            var corner = new Vector3((i & 1) == 0 ? -0.5f : 0.5f, (i & 2) == 0 ? -0.5f : 0.5f, (i & 4) == 0 ? -0.5f : 0.5f);
-            bounds.Encapsulate(t.TransformPoint(collider.center + Vector3.Scale(corner, collider.size)));
-        }
-        return bounds;
+        var top = SaveOrUpdate(CreateTopMaterial(baseMaterial, texture, targetName + "_Top"), MaterialPath + targetName + "_Top.mat");
+        var side = SaveOrUpdate(CreateSideMaterial(top, SampleBorderColor(texture), targetName + "_Side"), MaterialPath + targetName + "_Side.mat");
+
+        var root = new GameObject(targetName);
+        var body = new GameObject("Tile");
+        body.transform.SetParent(root.transform, false);
+        body.layer = LayerMask.NameToLayer(GroundLayer);
+        body.AddComponent<MeshFilter>().sharedMesh = mesh;
+        body.AddComponent<MeshRenderer>().sharedMaterials = new[] { top, side };
+        var box = body.AddComponent<BoxCollider>();
+        box.center = mesh.bounds.center;
+        box.size = mesh.bounds.size;
+
+        PrefabUtility.SaveAsPrefabAsset(root, PrefabPath + targetName + ".prefab");
+        Object.DestroyImmediate(root);
+        Debug.Log($"[GroundTileBuilder] {targetName}: 윗면 {texture.name}");
     }
 
     private static Material CreateTopMaterial(Material original, Texture2D texture, string name)
@@ -150,47 +110,6 @@ public static class GroundTileBuilder
         var color = sum / Mathf.Max(1, count);
         color.a = 1f;
         return color;
-    }
-
-    // 서브메쉬 0 = 윗면(텍스처 한 장 전체), 1 = 옆면·밑면(단색)
-    private static Mesh CreateTileMesh(Vector3 center, Vector3 size, string name)
-    {
-        var vertices = new List<Vector3>();
-        var normals = new List<Vector3>();
-        var uvs = new List<Vector2>();
-        var top = new List<int>();
-        var sides = new List<int>();
-
-        void Face(Vector3 normal, Vector3 right, Vector3 up, List<int> target, bool mapUv)
-        {
-            int start = vertices.Count;
-            var corners = new[] { -right - up, right - up, right + up, -right + up };
-            var cornerUvs = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
-            for (int i = 0; i < 4; i++)
-            {
-                vertices.Add(center + Vector3.Scale(normal + corners[i], size * 0.5f));
-                normals.Add(normal);
-                uvs.Add(mapUv ? cornerUvs[i] : Vector2.zero);
-            }
-            target.AddRange(new[] { start, start + 2, start + 1, start, start + 3, start + 2 });
-        }
-
-        Face(Vector3.up, Vector3.right, Vector3.forward, top, true);
-        Face(Vector3.down, Vector3.right, Vector3.back, sides, false);
-        Face(Vector3.forward, Vector3.left, Vector3.up, sides, false);
-        Face(Vector3.back, Vector3.right, Vector3.up, sides, false);
-        Face(Vector3.right, Vector3.forward, Vector3.up, sides, false);
-        Face(Vector3.left, Vector3.back, Vector3.up, sides, false);
-
-        var mesh = new Mesh { name = name, subMeshCount = 2 };
-        mesh.SetVertices(vertices);
-        mesh.SetNormals(normals);
-        mesh.SetUVs(0, uvs);
-        mesh.SetTriangles(top, 0);
-        mesh.SetTriangles(sides, 1);
-        mesh.RecalculateBounds();
-        mesh.RecalculateTangents();
-        return mesh;
     }
 
     // 다시 만들어도 GUID가 바뀌지 않게 기존 에셋에 덮어쓴다
