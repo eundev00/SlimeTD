@@ -938,19 +938,109 @@
                              "amount":  10
                          },
                          {
-                             "stageId":  21,
+                             "stageId":  22,
                              "rewardType":  "Clear",
                              "itemId":  1000006,
                              "amount":  390
                          },
                          {
-                             "stageId":  21,
+                             "stageId":  22,
                              "rewardType":  "Clear",
                              "itemId":  1000001,
                              "amount":  700
                          },
                          {
-                             "stageId":  21,
+                             "stageId":  22,
+                             "rewardType":  "FirstClear",
+                             "itemId":  1000002,
+                             "amount":  10
+                         },
+                         {
+                             "stageId":  23,
+                             "rewardType":  "Clear",
+                             "itemId":  1000006,
+                             "amount":  390
+                         },
+                         {
+                             "stageId":  23,
+                             "rewardType":  "Clear",
+                             "itemId":  1000001,
+                             "amount":  700
+                         },
+                         {
+                             "stageId":  23,
+                             "rewardType":  "FirstClear",
+                             "itemId":  1000002,
+                             "amount":  10
+                         },
+                         {
+                             "stageId":  24,
+                             "rewardType":  "Clear",
+                             "itemId":  1000006,
+                             "amount":  390
+                         },
+                         {
+                             "stageId":  24,
+                             "rewardType":  "Clear",
+                             "itemId":  1000001,
+                             "amount":  700
+                         },
+                         {
+                             "stageId":  24,
+                             "rewardType":  "FirstClear",
+                             "itemId":  1000002,
+                             "amount":  10
+                         },
+                         {
+                             "stageId":  25,
+                             "rewardType":  "Clear",
+                             "itemId":  1000006,
+                             "amount":  390
+                         },
+                         {
+                             "stageId":  25,
+                             "rewardType":  "Clear",
+                             "itemId":  1000001,
+                             "amount":  700
+                         },
+                         {
+                             "stageId":  25,
+                             "rewardType":  "FirstClear",
+                             "itemId":  1000002,
+                             "amount":  10
+                         },
+                         {
+                             "stageId":  26,
+                             "rewardType":  "Clear",
+                             "itemId":  1000006,
+                             "amount":  390
+                         },
+                         {
+                             "stageId":  26,
+                             "rewardType":  "Clear",
+                             "itemId":  1000001,
+                             "amount":  700
+                         },
+                         {
+                             "stageId":  26,
+                             "rewardType":  "FirstClear",
+                             "itemId":  1000002,
+                             "amount":  10
+                         },
+                         {
+                             "stageId":  27,
+                             "rewardType":  "Clear",
+                             "itemId":  1000006,
+                             "amount":  390
+                         },
+                         {
+                             "stageId":  27,
+                             "rewardType":  "Clear",
+                             "itemId":  1000001,
+                             "amount":  700
+                         },
+                         {
+                             "stageId":  27,
                              "rewardType":  "FirstClear",
                              "itemId":  1000002,
                              "amount":  10

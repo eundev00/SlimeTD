@@ -1,19 +1,6 @@
 {
     "SingleStages":  [
                          {
-                             "stageId":  21,
-                             "codeName":  "SingleForest04",
-                             "name":  "모래 언덕",
-                             "enabled":  true,
-                             "spawnInterval":  0.8,
-                             "interWaveDelay":  2,
-                             "normalHpGrowth":  0.06,
-                             "mapKey":  "Map_Forest04",
-                             "iconName":  "StageIcon_SingleForest04",
-                             "backgroundName":  "StageBg_SingleForest04",
-                             "order":  4
-                         },
-                         {
                              "stageId":  22,
                              "codeName":  "SingleForest03",
                              "name":  "이끼 오솔길",
@@ -51,6 +38,45 @@
                              "iconName":  "StageIcon_SingleForest01",
                              "backgroundName":  "StageBg_SingleForest01",
                              "order":  1
+                         },
+                         {
+                             "stageId":  25,
+                             "codeName":  "SingleForest04",
+                             "name":  "반달 숲길",
+                             "enabled":  true,
+                             "spawnInterval":  0.8,
+                             "interWaveDelay":  2,
+                             "normalHpGrowth":  0.06,
+                             "mapKey":  "Map_Forest04",
+                             "iconName":  "StageIcon_SingleForest04",
+                             "backgroundName":  "StageBg_SingleForest04",
+                             "order":  4
+                         },
+                         {
+                             "stageId":  26,
+                             "codeName":  "SingleForest05",
+                             "name":  "숲속 연못",
+                             "enabled":  true,
+                             "spawnInterval":  0.8,
+                             "interWaveDelay":  2,
+                             "normalHpGrowth":  0.06,
+                             "mapKey":  "Map_Forest05",
+                             "iconName":  "StageIcon_SingleForest05",
+                             "backgroundName":  "StageBg_SingleForest05",
+                             "order":  5
+                         },
+                         {
+                             "stageId":  27,
+                             "codeName":  "SingleForest06",
+                             "name":  "굽이 숲길",
+                             "enabled":  true,
+                             "spawnInterval":  0.8,
+                             "interWaveDelay":  2,
+                             "normalHpGrowth":  0.06,
+                             "mapKey":  "Map_Forest06",
+                             "iconName":  "StageIcon_SingleForest06",
+                             "backgroundName":  "StageBg_SingleForest06",
+                             "order":  6
                          }
                      ]
 }

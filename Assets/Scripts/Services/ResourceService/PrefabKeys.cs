@@ -71,6 +71,10 @@ public static class PrefabKeys
     public const string Map_Forest02 = "Map_Forest02";
     public const string Map_Forest03 = "Map_Forest03";
     public const string Map_Forest04 = "Map_Forest04";
+    public const string Map_Forest05 = "Map_Forest05";
+    public const string Map_Forest06 = "Map_Forest06";
+    public const string Map_Temp = "Map_Temp";
+    public const string Map_Template01 = "Map_Template01";
     public const string MatchingWaitPopup = "MatchingWaitPopup";
     public const string MessagePopup = "MessagePopup";
     public const string Monolith = "Monolith";
@@ -99,6 +103,8 @@ public static class PrefabKeys
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
     public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
     public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
+    public const string StageIcon_SingleForest05 = "StageIcon_SingleForest05";
+    public const string StageIcon_SingleForest06 = "StageIcon_SingleForest06";
     public const string StoneFlat01 = "StoneFlat01";
     public const string StoneFlat02 = "StoneFlat02";
     public const string StoneGate = "StoneGate";
@@ -196,6 +202,10 @@ public static class PrefabKeys
         { Map_Forest02, "Assets/Prefabs/Game/Map/Map_Forest02.prefab" },
         { Map_Forest03, "Assets/Prefabs/Game/Map/Map_Forest03.prefab" },
         { Map_Forest04, "Assets/Prefabs/Game/Map/Map_Forest04.prefab" },
+        { Map_Forest05, "Assets/Prefabs/Game/Map/Map_Forest05.prefab" },
+        { Map_Forest06, "Assets/Prefabs/Game/Map/Map_Forest06.prefab" },
+        { Map_Temp, "Assets/Prefabs/Game/Map/Map_Temp.prefab" },
+        { Map_Template01, "Assets/Prefabs/Game/Map/Map_Template01.prefab" },
         { MatchingWaitPopup, "Assets/Prefabs/Common/MatchingWaitPopup.prefab" },
         { MessagePopup, "Assets/Prefabs/Common/MessagePopup.prefab" },
         { Monolith, "Assets/Prefabs/Game/Characters/Monolith.prefab" },
@@ -224,6 +234,8 @@ public static class PrefabKeys
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },
         { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
         { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
+        { StageIcon_SingleForest05, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest05.prefab" },
+        { StageIcon_SingleForest06, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest06.prefab" },
         { StoneFlat01, "Assets/Prefabs/Game/Env/StoneFlat01.prefab" },
         { StoneFlat02, "Assets/Prefabs/Game/Env/StoneFlat02.prefab" },
         { StoneGate, "Assets/Prefabs/Game/Env/StoneGate.prefab" },
