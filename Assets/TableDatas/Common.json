@@ -974,24 +974,6 @@
                              "amount":  10
                          },
                          {
-                             "stageId":  24,
-                             "rewardType":  "Clear",
-                             "itemId":  1000006,
-                             "amount":  390
-                         },
-                         {
-                             "stageId":  24,
-                             "rewardType":  "Clear",
-                             "itemId":  1000001,
-                             "amount":  700
-                         },
-                         {
-                             "stageId":  24,
-                             "rewardType":  "FirstClear",
-                             "itemId":  1000002,
-                             "amount":  10
-                         },
-                         {
                              "stageId":  25,
                              "rewardType":  "Clear",
                              "itemId":  1000006,
