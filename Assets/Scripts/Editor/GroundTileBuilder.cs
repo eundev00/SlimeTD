@@ -9,36 +9,37 @@ public static class GroundTileBuilder
     private const string TexturePath = "Assets/Art/Textures/Ground/";
     private const string MaterialPath = "Assets/Art/Materials/Ground/";
     private const string BaseMaterialPath = "Assets/Art/Materials/Env/";
-    private const string PrefabPath = "Assets/Prefabs/Game/Ground/Ground_Old/";
+    private const string PrefabPath = "Assets/Prefabs/Game/Ground/";
+    private const string OldPrefabPath = "Assets/Prefabs/Game/Ground/Ground_Old/";
     private const string SharedMeshPath = "Assets/Art/Models/Ground/Ground.asset";
     private const string GroundLayer = "Ground";
 
-    private static readonly (string Target, string BaseMaterial)[] Tiles =
+    private static readonly (string Target, string BaseMaterial, bool Old)[] Tiles =
     {
-        ("GroundGrassLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundGrassDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundSand", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtLight", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtMid", "MAT_Plane_MUD_01_Toon"),
-        ("GroundDirtDark", "MAT_Plane_MUD_01_Toon"),
-        ("GroundStoneLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundStoneDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundSnowLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundSnowDark", "MAT_Plane_Grass_01_Toon"),
-        ("GroundPinkLight", "MAT_Plane_Grass_01_Toon"),
-        ("GroundPinkDark", "MAT_Plane_Grass_01_Toon"),
+        ("GroundGrassLight", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundGrassDark", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundSand", "MAT_Plane_MUD_01_Toon", true),
+        ("GroundDirt1", "MAT_Plane_MUD_01_Toon", false),
+        ("GroundDirt2", "MAT_Plane_MUD_01_Toon", false),
+        ("GroundDirt3", "MAT_Plane_MUD_01_Toon", false),
+        ("GroundStoneLight", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundStoneDark", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundSnowLight", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundSnowDark", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundPinkLight", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundPinkDark", "MAT_Plane_Grass_01_Toon", true),
     };
 
     [MenuItem("SlimeTD/Map/Build Ground Tiles")]
     public static void BuildTiles()
     {
         foreach (var tile in Tiles)
-            BuildTile(tile.Target, tile.BaseMaterial);
+            BuildTile(tile.Target, tile.BaseMaterial, tile.Old ? OldPrefabPath : PrefabPath);
 
         AssetDatabase.SaveAssets();
     }
 
-    private static void BuildTile(string targetName, string baseMaterialName)
+    private static void BuildTile(string targetName, string baseMaterialName, string prefabPath)
     {
         var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(SharedMeshPath);
         var baseMaterial = AssetDatabase.LoadAssetAtPath<Material>(BaseMaterialPath + baseMaterialName + ".mat");
@@ -62,7 +63,7 @@ public static class GroundTileBuilder
         box.center = mesh.bounds.center;
         box.size = mesh.bounds.size;
 
-        PrefabUtility.SaveAsPrefabAsset(root, PrefabPath + targetName + ".prefab");
+        PrefabUtility.SaveAsPrefabAsset(root, prefabPath + targetName + ".prefab");
         Object.DestroyImmediate(root);
         Debug.Log($"[GroundTileBuilder] {targetName}: 윗면 {texture.name}");
     }

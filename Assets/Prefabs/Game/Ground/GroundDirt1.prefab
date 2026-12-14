@@ -123,7 +123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1048376866182731068}
   m_Layer: 0
-  m_Name: GroundDirtLight
+  m_Name: GroundDirt1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
