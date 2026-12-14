@@ -345,7 +345,7 @@ public static class PrefabKeys
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
-        { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMapPopup.prefab" },
+        { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
     };
 
