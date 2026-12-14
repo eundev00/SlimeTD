@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 2e2f6d4c6a1924085bbd1fd7a9b6af37
   m_SerializeEntries:
+  - m_GUID: 2a569fbb13e84e4ba7f2c00ef5c0f7bb
+    m_Address: Assets/TableDatas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 317287da18a424a3b97e080a1d7b4dbf
     m_Address: Assets/Prefabs
     m_ReadOnly: 0
@@ -32,12 +38,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - SkillVisual
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2a569fbb13e84e4ba7f2c00ef5c0f7bb
-    m_Address: Assets/TableDatas
-    m_ReadOnly: 0
-    m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0

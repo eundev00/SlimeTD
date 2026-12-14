@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad00ba7d6a164abd89f28a5f390dec1a, type: 3}
   m_Name: ServerConfig
   m_EditorClassIdentifier: Assembly-CSharp::ServerConfig
-  _tcpHost: 127.0.0.1
+  _tcpHost: 211.201.245.86
   _tcpPort: 30000

@@ -122,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3846496157166746155}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundBlockDirt
   m_TagString: Untagged
   m_Icon: {fileID: 0}

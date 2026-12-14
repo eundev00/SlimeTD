@@ -122,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4265968583095644942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundGrassDark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
