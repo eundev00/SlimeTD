@@ -13,9 +13,8 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.Register<SkillVisualService>(Lifetime.Singleton).As<ISkillVisualService>();
         builder.Register<TowerLevelService>(Lifetime.Singleton).As<ITowerLevelService>();
         builder.Register<GameServerConnection>(Lifetime.Singleton).As<IGameServerConnection>();
-        // 오프라인 테스트 브랜치: 서버에 접속하지 않고 실행마다 새 계정으로 시작한다
-        builder.Register<OfflineAccountService>(Lifetime.Singleton).As<IAccountService>();
-        builder.Register<OfflineSingleBattleService>(Lifetime.Singleton).As<ISingleBattleService>();
+        builder.Register<AccountService>(Lifetime.Singleton).As<IAccountService>();
+        builder.Register<SingleBattleService>(Lifetime.Singleton).As<ISingleBattleService>();
         builder.Register<CoopBattleService>(Lifetime.Singleton).As<ICoopBattleService>();
         builder.Register<CheatService>(Lifetime.Singleton).As<ICheatService>();
         builder.RegisterEntryPoint<BootstrapEntryPoint>();
