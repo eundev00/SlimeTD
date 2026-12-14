@@ -22,6 +22,7 @@ public class HunterCardRevealPopup : PopupBase
     [SerializeField] private float _rowGap = 40f;
     [SerializeField] private float _rowCurve = 12f;
     [SerializeField] private float _tiltPerColumn = 4f;
+    [SerializeField] private float _cardGap = 12f;
 
     [Header("한 장 배치")]
     [SerializeField] private Vector2 _singleCardSize = new Vector2(420f, 525f);
@@ -138,19 +139,51 @@ public class HunterCardRevealPopup : PopupBase
         float height = rows.Count * _multiCardSize.y + (rows.Count - 1) * _rowGap;
         float rowCenterY = height * 0.5f - _multiCardSize.y * 0.5f;
 
+        var positions = new List<Vector2>(count);
+        var angles = new List<float>(count);
         foreach (int n in rows)
         {
             for (int i = 0; i < n; i++)
             {
                 float t = i - (n - 1) * 0.5f;
-                var position = new Vector2(t * _columnStep, rowCenterY - t * t * _rowCurve);
-                result.Add(new CardLayout(position, _multiCardSize, -t * _tiltPerColumn));
+                positions.Add(new Vector2(t * _columnStep, rowCenterY - t * t * _rowCurve));
+                angles.Add(-t * _tiltPerColumn);
             }
 
             rowCenterY -= _multiCardSize.y + _rowGap;
         }
 
+        var size = _multiCardSize * FitScale(positions, angles);
+        for (int i = 0; i < positions.Count; i++)
+            result.Add(new CardLayout(positions[i], size, angles[i]));
+
         return result;
+    }
+
+    // 기울인 카드가 차지하는 사각형끼리 _cardGap 이상 떨어지도록 카드 크기 배율을 정한다 (자리는 그대로 두고 카드만 줄인다)
+    private float FitScale(List<Vector2> positions, List<float> angles)
+    {
+        var extents = new Vector2[angles.Count];
+        for (int i = 0; i < angles.Count; i++)
+        {
+            float rad = Mathf.Abs(angles[i]) * Mathf.Deg2Rad;
+            float cos = Mathf.Cos(rad), sin = Mathf.Sin(rad);
+            extents[i] = new Vector2(_multiCardSize.x * cos + _multiCardSize.y * sin, _multiCardSize.x * sin + _multiCardSize.y * cos) * 0.5f;
+        }
+
+        float scale = 1f;
+        for (int i = 0; i < positions.Count; i++)
+        {
+            for (int j = i + 1; j < positions.Count; j++)
+            {
+                var d = positions[i] - positions[j];
+                float fitX = (Mathf.Abs(d.x) - _cardGap) / (extents[i].x + extents[j].x);
+                float fitY = (Mathf.Abs(d.y) - _cardGap) / (extents[i].y + extents[j].y);
+                scale = Mathf.Min(scale, Mathf.Max(fitX, fitY));
+            }
+        }
+
+        return Mathf.Max(0f, scale);
     }
 
     private static List<int> GetRowCounts(int count)
