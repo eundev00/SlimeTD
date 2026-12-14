@@ -266,60 +266,6 @@ MonoBehaviour:
           z: 0
           w: 0
     - Position:
-        x: -1
-        y: 0
-        z: 1
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: -0.7071068
-          z: -0
-          w: 0.7071068
-    - Position:
-        x: -1.5
-        y: 0
-        z: 0.5
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: 1
-          z: 0
-          w: 0
-    - Position:
-        x: -2
-        y: 0
-        z: 0
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: -0.7071068
-          z: -0
-          w: 0.7071068
-    - Position:
         x: -2.5
         y: 0
         z: -0.5
@@ -356,42 +302,6 @@ MonoBehaviour:
           z: 0
           w: 0
     - Position:
-        x: -2
-        y: 0
-        z: -3
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: 0.7071068
-          z: 0
-          w: 0.7071068
-    - Position:
-        x: -1.5
-        y: 0
-        z: -3.5
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: 1
-          z: 0
-          w: 0
-    - Position:
         x: -1
         y: 0
         z: -4
@@ -413,42 +323,6 @@ MonoBehaviour:
         x: 1
         y: 0
         z: -4
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: 0.7071068
-          z: 0
-          w: 0.7071068
-    - Position:
-        x: 1.5
-        y: 0
-        z: -3.5
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.276
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.276
-      Rotation:
-        value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
-    - Position:
-        x: 2
-        y: 0
-        z: -3
       TangentIn:
         x: 0
         y: 0
@@ -536,20 +410,6 @@ MonoBehaviour:
           z: 0
           w: 0.7071068
     m_MetaData:
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
     - Mode: 4
       Tension: 0.5
     - Mode: 4
