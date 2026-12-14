@@ -129,7 +129,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
                 _activeVisuals.Add(visual);
         }
 
-        _stats.Initialize(data, level, _activeSkills);
+        _stats.Initialize(data, level, _activeSkills, _tableService);
         _skills = new TowerSkillController(_activeSkills, _skillVisualService);
         _skillVfx.Create(_activeVisuals, GetComponent<TowerVfxAnchors>(), transform);
 
@@ -245,9 +245,10 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         PublishGoldGained(amount);
     }
 
-    private static int SumGoldGain(SkillData skill)
+    private int SumGoldGain(SkillData skill)
     {
-        return skill.EffectType == SkillEffectType.GoldGain ? Mathf.RoundToInt(skill.Amount) : 0;
+        var effect = _tableService.GetSkillEffect(skill.SkillId, SkillEffectType.GoldGain);
+        return effect != null ? Mathf.RoundToInt(effect.Amount) : 0;
     }
 
     private void PublishGoldGained(int amount)

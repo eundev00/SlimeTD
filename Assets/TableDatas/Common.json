@@ -545,9 +545,7 @@
                        "name":  "묵직한 화살",
                        "towerId":  101,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "3%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10102,
@@ -556,8 +554,6 @@
                        "unlockLevel":  10,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "MultiShot",
-                       "value":  "1",
                        "projectile":  true
                    },
                    {
@@ -568,8 +564,6 @@
                        "upgradeOf":  10102,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "MultiShot",
-                       "value":  "1",
                        "projectile":  true
                    },
                    {
@@ -577,18 +571,14 @@
                        "name":  "재빠른 칼놀림",
                        "towerId":  103,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "AttackSpeed",
-                       "value":  "5%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10302,
                        "name":  "급소 노리기",
                        "towerId":  103,
                        "unlockLevel":  10,
-                       "trigger":  "Always",
-                       "effectType":  "CritChance",
-                       "value":  "5"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10303,
@@ -597,8 +587,6 @@
                        "unlockLevel":  15,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "DamageMultiplier",
-                       "value":  "300%",
                        "attackHitDelay":  0.83,
                        "attackDuration":  1.33,
                        "projectile":  false
@@ -608,19 +596,15 @@
                        "name":  "단단한 도끼날",
                        "towerId":  104,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "5%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10402,
                        "name":  "벌목 수익 I",
                        "towerId":  104,
                        "unlockLevel":  10,
-                       "trigger":  "OnAttack",
+                       "trigger":  "OnHit",
                        "chance":  50,
-                       "effectType":  "GoldGain",
-                       "value":  "10",
                        "projectile":  false
                    },
                    {
@@ -629,10 +613,8 @@
                        "towerId":  104,
                        "unlockLevel":  15,
                        "upgradeOf":  10402,
-                       "trigger":  "OnAttack",
+                       "trigger":  "OnHit",
                        "chance":  50,
-                       "effectType":  "GoldGain",
-                       "value":  "10",
                        "projectile":  false
                    },
                    {
@@ -640,45 +622,35 @@
                        "name":  "강화 볼트",
                        "towerId":  204,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "5%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20402,
                        "name":  "약점 조준",
                        "towerId":  204,
                        "unlockLevel":  10,
-                       "trigger":  "Always",
-                       "effectType":  "CritChance",
-                       "value":  "10"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20403,
                        "name":  "관통 볼트",
                        "towerId":  204,
                        "unlockLevel":  15,
-                       "trigger":  "Always",
-                       "effectType":  "Pierce",
-                       "value":  "1"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20201,
                        "name":  "숙련된 활솜씨",
                        "towerId":  202,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "10%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20202,
                        "name":  "속사",
                        "towerId":  202,
                        "unlockLevel":  10,
-                       "trigger":  "Always",
-                       "effectType":  "AttackSpeed",
-                       "value":  "10%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20203,
@@ -687,8 +659,6 @@
                        "unlockLevel":  15,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "Splash",
-                       "value":  "1",
                        "projectile":  true
                    },
                    {
@@ -696,9 +666,7 @@
                        "name":  "단련 I",
                        "towerId":  203,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "5%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20302,
@@ -706,9 +674,7 @@
                        "towerId":  203,
                        "unlockLevel":  10,
                        "upgradeOf":  20301,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "10%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  20303,
@@ -716,18 +682,14 @@
                        "towerId":  203,
                        "unlockLevel":  15,
                        "upgradeOf":  20302,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "20%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10501,
                        "name":  "신나는 던지기",
                        "towerId":  105,
                        "unlockLevel":  5,
-                       "trigger":  "Always",
-                       "effectType":  "AttackSpeed",
-                       "value":  "3%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  10502,
@@ -736,9 +698,6 @@
                        "unlockLevel":  10,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "Slow",
-                       "value":  "10%",
-                       "duration":  2,
                        "projectile":  true
                    },
                    {
@@ -749,9 +708,6 @@
                        "upgradeOf":  10502,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "Slow",
-                       "value":  "20%",
-                       "duration":  3,
                        "projectile":  true
                    },
                    {
@@ -759,9 +715,7 @@
                        "name":  "출력 강화",
                        "towerId":  301,
                        "unlockLevel":  3,
-                       "trigger":  "Always",
-                       "effectType":  "Attack",
-                       "value":  "5%"
+                       "trigger":  "Always"
                    },
                    {
                        "skillId":  30102,
@@ -770,9 +724,6 @@
                        "unlockLevel":  6,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "Stun",
-                       "value":  "1",
-                       "duration":  1,
                        "projectile":  true
                    },
                    {
@@ -783,8 +734,6 @@
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "cooldown":  5,
-                       "effectType":  "Cross",
-                       "value":  "1",
                        "projectile":  true
                    },
                    {
@@ -795,12 +744,140 @@
                        "upgradeOf":  30102,
                        "trigger":  "OnAttack",
                        "chance":  50,
-                       "effectType":  "Stun",
-                       "value":  "1",
-                       "duration":  1,
                        "projectile":  true
                    }
                ],
+    "SkillEffects":  [
+                         {
+                             "skillId":  10101,
+                             "effectType":  "Attack",
+                             "value":  "3%"
+                         },
+                         {
+                             "skillId":  10102,
+                             "effectType":  "MultiShot",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  10103,
+                             "effectType":  "MultiShot",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  10301,
+                             "effectType":  "AttackSpeed",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  10302,
+                             "effectType":  "CritChance",
+                             "value":  "5"
+                         },
+                         {
+                             "skillId":  10303,
+                             "effectType":  "DamageMultiplier",
+                             "value":  "300%"
+                         },
+                         {
+                             "skillId":  10401,
+                             "effectType":  "Attack",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  10402,
+                             "effectType":  "GoldGain",
+                             "value":  "10"
+                         },
+                         {
+                             "skillId":  10403,
+                             "effectType":  "GoldGain",
+                             "value":  "10"
+                         },
+                         {
+                             "skillId":  20401,
+                             "effectType":  "Attack",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  20402,
+                             "effectType":  "CritChance",
+                             "value":  "10"
+                         },
+                         {
+                             "skillId":  20403,
+                             "effectType":  "Pierce",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  20201,
+                             "effectType":  "Attack",
+                             "value":  "10%"
+                         },
+                         {
+                             "skillId":  20202,
+                             "effectType":  "AttackSpeed",
+                             "value":  "10%"
+                         },
+                         {
+                             "skillId":  20203,
+                             "effectType":  "Splash",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  20301,
+                             "effectType":  "Attack",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  20302,
+                             "effectType":  "Attack",
+                             "value":  "10%"
+                         },
+                         {
+                             "skillId":  20303,
+                             "effectType":  "Attack",
+                             "value":  "20%"
+                         },
+                         {
+                             "skillId":  10501,
+                             "effectType":  "AttackSpeed",
+                             "value":  "3%"
+                         },
+                         {
+                             "skillId":  10502,
+                             "effectType":  "Slow",
+                             "value":  "10%",
+                             "duration":  2
+                         },
+                         {
+                             "skillId":  10503,
+                             "effectType":  "Slow",
+                             "value":  "20%",
+                             "duration":  3
+                         },
+                         {
+                             "skillId":  30101,
+                             "effectType":  "Attack",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  30102,
+                             "effectType":  "Stun",
+                             "value":  "1",
+                             "duration":  1
+                         },
+                         {
+                             "skillId":  30103,
+                             "effectType":  "Cross",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  30104,
+                             "effectType":  "Stun",
+                             "value":  "1",
+                             "duration":  1
+                         }
+                     ],
     "Slimes":  [
                    {
                        "slimeId":  100001,

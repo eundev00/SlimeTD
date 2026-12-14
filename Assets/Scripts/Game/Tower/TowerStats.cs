@@ -15,15 +15,18 @@ public class TowerStats : IDisposable
 
     // TowerRangeIndicator가 _attackRange를 구독하므로 인스턴스를 교체하면 구독이 끊긴다.
     // 타워 레벨은 로비에서 정해지므로 인게임에서는 생성 시점의 값으로 확정한다.
-    public void Initialize(TowerData data, int level, IReadOnlyList<SkillData> skills)
+    public void Initialize(TowerData data, int level, IReadOnlyList<SkillData> skills, ITableService tables)
     {
         Level = level;
 
         float speedPercent = 0f;
         for (int i = 0; i < skills.Count; i++)
         {
-            if (skills[i].Trigger == SkillTrigger.Always && skills[i].EffectType == SkillEffectType.AttackSpeed)
-                speedPercent += skills[i].Amount;
+            if (skills[i].Trigger != SkillTrigger.Always)
+                continue;
+            var effect = tables.GetSkillEffect(skills[i].SkillId, SkillEffectType.AttackSpeed);
+            if (effect != null)
+                speedPercent += effect.Amount;
         }
 
         _attackRange.Value = data.AttackRange;

@@ -36,6 +36,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         _connection = connection;
         _accountService = accountService;
 
+        _connection.ObserveNotification(MsgId.CoopBattleMatchedNtf, CoopBattleMatchedNtf.Parser).Subscribe(OnMatched).AddTo(_disposables);
         _connection.ObserveNotification(MsgId.CoopBattleMatchCompleteNtf, CoopBattleMatchCompleteNtf.Parser).Subscribe(OnMatchComplete).AddTo(_disposables);
         _connection.ObserveNotification(MsgId.CoopBattleMatchFailNtf, CoopBattleMatchFailNtf.Parser).Subscribe(OnMatchFail).AddTo(_disposables);
         _connection.ObserveNotification(MsgId.CoopBattleEventNtf, CoopBattleEventNtf.Parser).Subscribe(OnEvents).AddTo(_disposables);
@@ -53,7 +54,7 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         {
             var res = await _connection.RequestAsync(MsgId.CoopBattleMatchReq, new CoopBattleMatchReq { StageId = stageId, WithBot = withBot }, MsgId.CoopBattleMatchRes, CoopBattleMatchRes.Parser);
 
-            // 매칭 응답의 에너지는 쓰기 전 수량이다. 쓴 뒤 수량은 매칭 완료 알림으로 온다
+            // 매칭 응답의 에너지는 쓰기 전 수량이다 (바로 매칭됐으면 쓴 뒤). 쓴 뒤 수량은 매칭됨 알림으로 온다
             if (res.Result == ResultCode.Ok || res.Result == ResultCode.NotEnoughEnergy)
                 ApplyEnergy(res.Items, res.EnergyRecoverAtMs);
 
@@ -226,10 +227,14 @@ public class CoopBattleService : ICoopBattleService, IDisposable
         }
     }
 
-    private void OnMatchComplete(CoopBattleMatchCompleteNtf ntf)
+    // TODO: 게임 서버 주소로 새로 접속해 CoopBattleEnterReq를 보낸다 (로비·게임 서버 분리)
+    private void OnMatched(CoopBattleMatchedNtf ntf)
     {
         ApplyEnergy(ntf.Items, ntf.EnergyRecoverAtMs);
+    }
 
+    private void OnMatchComplete(CoopBattleMatchCompleteNtf ntf)
+    {
         _events.Clear();
         _players.Clear();
         _players.AddRange(ntf.Players);

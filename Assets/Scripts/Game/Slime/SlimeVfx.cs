@@ -29,18 +29,24 @@ public class SlimeVfx : MonoBehaviour
         _drawOrder = drawOrder;
     }
 
-    public void PlayHit(SkillData skill, SkillVisual visual, GameObject prefab)
+    // status: 스킬의 상태 능력 (TableQueries.GetStatusEffect). null이면 한 번 재생하고 끝나는 피격 연출
+    public void PlayHit(SkillEffectData status, SkillVisual visual, GameObject prefab)
     {
-        if (skill == null || visual == null || prefab == null)
+        if (visual == null || prefab == null)
             return;
 
         var anchor = GetAnchor(visual.HitVfxAnchor);
-        if (!TryGetStatus(skill, out var status))
+        if (status == null)
         {
             _vfxPlayer?.Play(prefab, anchor.position, anchor.lossyScale.x);
             return;
         }
 
+        PlayStatus(status.EffectType, visual, prefab, anchor);
+    }
+
+    private void PlayStatus(SkillEffectType status, SkillVisual visual, GameObject prefab, Transform anchor)
+    {
         var instance = GetInstance(prefab, visual.HitVfxAnchor, anchor);
         if (_statuses.TryGetValue(status, out var current) && current != null && current != instance)
             current.SetActive(false);
@@ -72,12 +78,6 @@ public class SlimeVfx : MonoBehaviour
                 instance.SetActive(false);
         }
         _statuses.Clear();
-    }
-
-    private static bool TryGetStatus(SkillData skill, out SkillEffectType status)
-    {
-        status = skill.EffectType;
-        return skill.Duration > 0f;
     }
 
     private GameObject GetInstance(GameObject prefab, SlimeVfxAnchor anchorType, Transform anchor)

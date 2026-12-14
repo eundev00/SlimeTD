@@ -74,7 +74,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
         // 서버 전투가 아니면(에디터에서 게임 씬만 실행) 결과를 보내지 않으므로 아무 시드나 쓴다
         ulong seed = _singleBattleService.HasBattle ? _singleBattleService.Seed : unchecked((ulong)DateTime.UtcNow.Ticks);
-        _logic = new BattleLogic(battleStage, mapData, rules, HunterLevels(rules), seed) { SimulateAttacks = true };
+        _logic = new BattleLogic(battleStage, mapData, rules, HunterLevels(rules), seed);
 
         _clock.Reset();
         _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());

@@ -53,8 +53,6 @@ public enum SkillTrigger
     Always = 0,
     OnAttack = 1,
     OnHit = 2,
-    OnKill = 3,
-    EveryNthAttack = 4,
 }
 
 public enum SkillEffectType
@@ -71,6 +69,7 @@ public enum SkillEffectType
     Splash = 9,
     Stun = 10,
     Cross = 11,
+    DamageOverTime = 12,
 }
 
 public enum VfxAnchor

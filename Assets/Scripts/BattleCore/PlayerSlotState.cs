@@ -44,7 +44,7 @@ namespace SlimeTD.Battle
         internal BattleRandom? SummonRandom { get; }
         internal BattleRandom? MergeRandom { get; }
 
-        /// <summary>이 자리 헌터의 공격 판정(치명타) 난수. 서버가 공격을 계산할 때만 쓴다 (SimulateAttacks).</summary>
+        /// <summary>이 자리 헌터의 공격 판정(치명타) 난수.</summary>
         internal BattleRandom AttackRandom { get; }
 
         /// <summary>그 칸의 헌터. 없으면 null.</summary>

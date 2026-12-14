@@ -28,17 +28,15 @@ namespace SlimeTD.Protocol {
             "YWdlX2lkGAEgASgFEhEKCWNvZGVfbmFtZRgCIAEoCRIPCgdtYXBfa2V5GAMg",
             "ASgJEhIKCmZpbmFsX3dhdmUYBCABKAUSFQoNc3RhcnRpbmdfbGlmZRgFIAEo",
             "BRIVCg1zdGFydGluZ19nb2xkGAYgASgFEhYKDnNwYXduX2ludGVydmFsGAcg",
-            "ASgCEhgKEGludGVyX3dhdmVfZGVsYXkYCCABKAIiLgoMU2xpbWVBcnJpdmFs",
-            "EhAKCHNsaW1lX2lkGAEgASgFEgwKBHRpY2sYAiABKAUiPwoOQmF0dGxlTWlz",
-            "bWF0Y2gSDQoFZmllbGQYASABKAkSDgoGY2xpZW50GAIgASgJEg4KBnNlcnZl",
-            "chgDIAEoCSpfCg1CYXR0bGVPdXRjb21lEhcKE0JBVFRMRV9PVVRDT01FX05P",
-            "TkUQABIaChZCQVRUTEVfT1VUQ09NRV9WSUNUT1JZEAESGQoVQkFUVExFX09V",
-            "VENPTUVfREVGRUFUEAJCE6oCEFNsaW1lVEQuUHJvdG9jb2xiBnByb3RvMw=="));
+            "ASgCEhgKEGludGVyX3dhdmVfZGVsYXkYCCABKAIiPwoOQmF0dGxlTWlzbWF0",
+            "Y2gSDQoFZmllbGQYASABKAkSDgoGY2xpZW50GAIgASgJEg4KBnNlcnZlchgD",
+            "IAEoCSpfCg1CYXR0bGVPdXRjb21lEhcKE0JBVFRMRV9PVVRDT01FX05PTkUQ",
+            "ABIaChZCQVRUTEVfT1VUQ09NRV9WSUNUT1JZEAESGQoVQkFUVExFX09VVENP",
+            "TUVfREVGRUFUEAJCE6oCEFNsaW1lVEQuUHJvdG9jb2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::SlimeTD.Protocol.BattleOutcome), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.BattleStage), global::SlimeTD.Protocol.BattleStage.Parser, new[]{ "StageId", "CodeName", "MapKey", "FinalWave", "StartingLife", "StartingGold", "SpawnInterval", "InterWaveDelay" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.SlimeArrival), global::SlimeTD.Protocol.SlimeArrival.Parser, new[]{ "SlimeId", "Tick" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.BattleMismatch), global::SlimeTD.Protocol.BattleMismatch.Parser, new[]{ "Field", "Client", "Server" }, null, null, null, null)
           }));
     }
@@ -535,250 +533,6 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 슬라임 하나가 경로 끝에 도착한 시각.
-  /// </summary>
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class SlimeArrival : pb::IMessage<SlimeArrival>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<SlimeArrival> _parser = new pb::MessageParser<SlimeArrival>(() => new SlimeArrival());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<SlimeArrival> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.BattleReflection.Descriptor.MessageTypes[1]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SlimeArrival() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SlimeArrival(SlimeArrival other) : this() {
-      slimeId_ = other.slimeId_;
-      tick_ = other.tick_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SlimeArrival Clone() {
-      return new SlimeArrival(this);
-    }
-
-    /// <summary>Field number for the "slime_id" field.</summary>
-    public const int SlimeIdFieldNumber = 1;
-    private int slimeId_;
-    /// <summary>
-    /// 소환 순서 (1부터)
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int SlimeId {
-      get { return slimeId_; }
-      set {
-        slimeId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "tick" field.</summary>
-    public const int TickFieldNumber = 2;
-    private int tick_;
-    /// <summary>
-    /// 도착한 틱
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Tick {
-      get { return tick_; }
-      set {
-        tick_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as SlimeArrival);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(SlimeArrival other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (SlimeId != other.SlimeId) return false;
-      if (Tick != other.Tick) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (SlimeId != 0) hash ^= SlimeId.GetHashCode();
-      if (Tick != 0) hash ^= Tick.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (SlimeId != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(SlimeId);
-      }
-      if (Tick != 0) {
-        output.WriteRawTag(16);
-        output.WriteInt32(Tick);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (SlimeId != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(SlimeId);
-      }
-      if (Tick != 0) {
-        output.WriteRawTag(16);
-        output.WriteInt32(Tick);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (SlimeId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(SlimeId);
-      }
-      if (Tick != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Tick);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(SlimeArrival other) {
-      if (other == null) {
-        return;
-      }
-      if (other.SlimeId != 0) {
-        SlimeId = other.SlimeId;
-      }
-      if (other.Tick != 0) {
-        Tick = other.Tick;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            SlimeId = input.ReadInt32();
-            break;
-          }
-          case 16: {
-            Tick = input.ReadInt32();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            SlimeId = input.ReadInt32();
-            break;
-          }
-          case 16: {
-            Tick = input.ReadInt32();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  /// <summary>
   /// 클라이언트 결과와 서버 계산이 다른 곳 하나. 개발 중 원인을 찾는 데 쓴다.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
@@ -796,7 +550,7 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::SlimeTD.Protocol.BattleReflection.Descriptor.MessageTypes[2]; }
+      get { return global::SlimeTD.Protocol.BattleReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

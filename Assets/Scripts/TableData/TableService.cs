@@ -33,6 +33,7 @@ public class TableService : ITableService
     private readonly Func<string, UniTask<string>> _readFile;
     private readonly Dictionary<string, Action<JToken>> _loaders = new Dictionary<string, Action<JToken>>();
     private readonly Dictionary<int, IReadOnlyList<SkillData>> _skillsByTower = new Dictionary<int, IReadOnlyList<SkillData>>();
+    private readonly Dictionary<int, IReadOnlyList<SkillEffectData>> _effectsBySkill = new Dictionary<int, IReadOnlyList<SkillEffectData>>();
     private readonly Dictionary<(int GradeId, int Level), LevelUpCostData> _levelUpCostMap = new Dictionary<(int, int), LevelUpCostData>();
     private readonly Dictionary<int, StageData> _stageMap = new Dictionary<int, StageData>();
     private readonly Dictionary<string, StageData> _stageByCode = new Dictionary<string, StageData>();
@@ -50,6 +51,7 @@ public class TableService : ITableService
     public IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; private set; } = new Dictionary<int, TowerProjectileData>();
     public IReadOnlyList<SkillData> Skills { get; private set; } = Array.Empty<SkillData>();
     public IReadOnlyDictionary<int, SkillData> SkillMap { get; private set; } = new Dictionary<int, SkillData>();
+    public IReadOnlyList<SkillEffectData> SkillEffects { get; private set; } = Array.Empty<SkillEffectData>();
     public IReadOnlyList<SlimeData> Slimes { get; private set; } = Array.Empty<SlimeData>();
     public IReadOnlyDictionary<int, SlimeData> SlimeMap { get; private set; } = new Dictionary<int, SlimeData>();
     public IReadOnlyList<SingleStageData> SingleStages { get; private set; } = Array.Empty<SingleStageData>();
@@ -77,6 +79,7 @@ public class TableService : ITableService
         Register<LevelUpCostData>("LevelUpCosts", rows => { LevelUpCosts = rows; Fill(_levelUpCostMap, "LevelUpCosts", rows, x => (x.GradeId, x.Level)); });
         Register<TowerProjectileData>("TowerProjectiles", rows => { TowerProjectiles = rows; TowerProjectileMap = ToMap("TowerProjectiles", rows, x => x.TowerId); });
         Register<SkillData>("Skills", rows => { Skills = rows; SkillMap = ToMap("Skills", rows, x => x.SkillId); IndexSkills(rows); });
+        Register<SkillEffectData>("SkillEffects", rows => { SkillEffects = rows; IndexSkillEffects(rows); });
         Register<SlimeData>("Slimes", rows => { Slimes = rows; SlimeMap = ToMap("Slimes", rows, x => x.SlimeId); });
         Register<SingleStageData>("SingleStages", rows => { SingleStages = rows; IndexStages(rows); });
         Register<CoopStageData>("CoopStages", rows => { CoopStages = rows; IndexStages(rows); });
@@ -112,6 +115,11 @@ public class TableService : ITableService
     public IReadOnlyList<SkillData> GetSkills(int towerId)
     {
         return _skillsByTower.TryGetValue(towerId, out var skills) ? skills : Array.Empty<SkillData>();
+    }
+
+    public IReadOnlyList<SkillEffectData> GetSkillEffects(int skillId)
+    {
+        return _effectsBySkill.TryGetValue(skillId, out var effects) ? effects : Array.Empty<SkillEffectData>();
     }
 
     public bool TryGetStage(int stageId, out StageData stage)
@@ -237,6 +245,13 @@ public class TableService : ITableService
         _skillsByTower.Clear();
         foreach (var group in rows.GroupBy(x => x.TowerId))
             _skillsByTower[group.Key] = group.OrderBy(x => x.UnlockLevel).ThenBy(x => x.SkillId).ToList();
+    }
+
+    private void IndexSkillEffects(List<SkillEffectData> rows)
+    {
+        _effectsBySkill.Clear();
+        foreach (var group in rows.GroupBy(x => x.SkillId))
+            _effectsBySkill[group.Key] = group.ToList();
     }
 
     private void IndexStages(IEnumerable<StageData> rows)

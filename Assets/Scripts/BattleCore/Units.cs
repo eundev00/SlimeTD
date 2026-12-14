@@ -1,14 +1,18 @@
 using System;
 using System.Collections.Generic;
 using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
 {
     /// <summary>전투 중인 슬라임 하나.</summary>
     public sealed class SlimeState
     {
-        internal SlimeState(int id, SlimeData data, int wave, int pathIndex, int health, int spawnTick)
+        private readonly BattleState _battle;
+
+        internal SlimeState(int id, SlimeData data, int wave, int pathIndex, int health, int spawnTick, BattleState battle)
         {
+            _battle = battle;
             Id = id;
             Data = data;
             Wave = wave;
@@ -33,90 +37,61 @@ namespace SlimeTD.Battle
         /// <summary>경로 시작점에서 간 거리 (고정 단위).</summary>
         public long Distance { get; internal set; }
 
-        /// <summary>
-        /// HoldArrivals 모드에서 경로 끝에 처음 닿은 틱 (서버 이동 기준, 감속·기절이 없으면 가장 빠른 도착). 아직이면 0.
-        /// 끝에 닿은 슬라임은 도착 보고나 처치 보고가 올 때까지 그 자리에서 기다린다.
-        /// </summary>
-        public int ReachedEndTick { get; internal set; }
-
         /// <summary>지금 이동 속도 비율 (Fixed.Unit = 원래 속도). 감속이 없으면 Fixed.Unit.</summary>
         public long SpeedRatio { get; private set; } = Fixed.Unit;
 
-        /// <summary>남은 기절 틱. 0보다 크면 이동하지 않는다.</summary>
-        public int StunTicks { get; internal set; }
+        /// <summary>남은 기절 틱 (걸린 기절 중 가장 긴 것). 0보다 크면 이동하지 않는다.</summary>
+        public int StunTicks
+        {
+            get
+            {
+                int max = 0;
+                foreach (ActiveEffectState e in Effects)
+                {
+                    if (e.Rule.BlocksMovement && RemainingTicks(e) > max)
+                        max = RemainingTicks(e);
+                }
+                return max;
+            }
+        }
+
+        /// <summary>움직임을 막는 능력(기절)이 걸려 있다.</summary>
+        internal bool IsMovementBlocked
+        {
+            get
+            {
+                foreach (ActiveEffectState e in Effects)
+                {
+                    if (e.Rule.BlocksMovement)
+                        return true;
+                }
+                return false;
+            }
+        }
 
         /// <summary>이번 틱에 속도 비율이 바뀌었거나 기절이 걸렸다 (틱 끝에 SlimeMoveChanged로 알린다).</summary>
         internal bool MoveChanged { get; set; }
 
-        /// <summary>걸려 있는 감속 (헌터마다 하나). 클라이언트 SlimeSlow와 같은 규칙이다.</summary>
-        internal List<SlowEntry> Slows { get; } = new List<SlowEntry>();
+        /// <summary>걸려 있는 능력 (감속·기절·지속 피해), 건 순서대로. 스킬마다 능력 종류별로 하나다 (ActiveEffectState).</summary>
+        internal List<ActiveEffectState> Effects { get; } = new List<ActiveEffectState>();
 
-        /// <summary>같은 헌터(hunterId)가 다시 걸면 세기와 시간을 새로 하고, 다른 헌터면 따로 쌓는다.</summary>
-        internal void ApplySlow(int hunterId, long percent, int ticks, long minSpeedRatio)
-        {
-            int index = Slows.FindIndex(e => e.HunterId == hunterId);
-            if (index >= 0)
-                Slows[index] = new SlowEntry(hunterId, percent, ticks);
-            else
-                Slows.Add(new SlowEntry(hunterId, percent, ticks));
-            long before = SpeedRatio;
-            RecalculateSpeed(minSpeedRatio);
-            if (SpeedRatio != before)
-                MoveChanged = true;
-        }
+        internal ActiveEffectState? FindEffect(SkillEffectType type, int skillId)
+            => Effects.Find(e => e.Type == type && e.SkillId == skillId);
 
-        /// <summary>감속 시간을 1틱 줄이고 끝난 것을 뺀다. 기절 중에도 흐른다.</summary>
-        internal void TickSlows(long minSpeedRatio)
+        /// <summary>걸린 능력이 끝날 때까지 남은 틱.</summary>
+        internal int RemainingTicks(ActiveEffectState effect) => effect.EndTick - _battle.Tick;
+
+        /// <summary>속도 비율 = 걸린 능력마다 그 능력의 이동속도 비율을 곱한 값 (감속이면 1 - %), 최저 minSpeedRatio. 바뀌면 MoveChanged.</summary>
+        internal void RecalculateSpeed(long minSpeedRatio)
         {
             long before = SpeedRatio;
-            TickSlowsCore(minSpeedRatio);
-            if (SpeedRatio != before)
-                MoveChanged = true;
-        }
-
-        private void TickSlowsCore(long minSpeedRatio)
-        {
-            bool expired = false;
-            for (int i = Slows.Count - 1; i >= 0; i--)
-            {
-                SlowEntry e = Slows[i];
-                if (e.RemainingTicks <= 1)
-                {
-                    Slows.RemoveAt(i);
-                    expired = true;
-                }
-                else
-                {
-                    Slows[i] = new SlowEntry(e.HunterId, e.Percent, e.RemainingTicks - 1);
-                }
-            }
-            if (expired)
-                RecalculateSpeed(minSpeedRatio);
-        }
-
-        /// <summary>속도 비율 = 감속마다 (1 - %)를 곱한 값, 최저 minSpeedRatio.</summary>
-        private void RecalculateSpeed(long minSpeedRatio)
-        {
             long ratio = Fixed.Unit;
-            foreach (SlowEntry e in Slows)
-                ratio = ratio * (Fixed.Unit - Math.Min(Fixed.Unit, Math.Max(0, e.Percent))) / Fixed.Unit;
+            foreach (ActiveEffectState e in Effects)
+                ratio = ratio * e.Rule.SpeedRatio(e) / Fixed.Unit;
             SpeedRatio = Math.Max(minSpeedRatio, ratio);
+            if (SpeedRatio != before)
+                MoveChanged = true;
         }
-    }
-
-    /// <summary>슬라임에 걸린 감속 하나. Percent는 Fixed.Unit 기준 비율 (5% = 50,000).</summary>
-    internal readonly struct SlowEntry
-    {
-        public SlowEntry(int hunterId, long percent, int remainingTicks)
-        {
-            HunterId = hunterId;
-            Percent = percent;
-            RemainingTicks = remainingTicks;
-        }
-
-        public int HunterId { get; }
-        public long Percent { get; }
-        public int RemainingTicks { get; }
     }
 
     /// <summary>칸에 놓인 헌터 하나.</summary>
@@ -148,7 +123,7 @@ namespace SlimeTD.Battle
         public int Y { get; }
         public int SpawnTick { get; }
 
-        // --- 서버 공격 계산 (SimulateAttacks). Place에서 정한다 ---
+        // --- 공격 계산. Place에서 정한다 ---
 
         /// <summary>칸 중앙의 월드 위치 (고정 단위, 바닥 평면 x·z).</summary>
         public long WorldX { get; internal set; }
@@ -166,14 +141,14 @@ namespace SlimeTD.Battle
         /// <summary>투사체가 첫 타겟 뒤에 더 맞히는 수 (상시 Pierce 스킬 합).</summary>
         public int PierceCount { get; internal set; }
 
-        /// <summary>공격 때 굴리는 스킬: 해금 레벨 높은 것부터 (같으면 skillId 큰 것부터). 클라이언트 TowerSkillController와 같다.</summary>
-        internal List<SkillData> OnAttackSkills { get; } = new List<SkillData>();
+        /// <summary>
+        /// 이 헌터가 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
+        /// 스킬이 발동하지 않은 공격은 상태 능력이 있는 Always(패시브)를 이 목록에서 순서대로 본다 (순서는 SkillState.ListFor).
+        /// </summary>
+        internal List<SkillState> Skills { get; } = new List<SkillState>();
 
-        /// <summary>OnAttackSkills마다 다시 발동할 수 있는 틱 (쿨타임).</summary>
-        internal List<int> SkillReadyTicks { get; } = new List<int>();
-
-        /// <summary>진행 중인 공격에서 발동한 스킬. 없으면 null.</summary>
-        public SkillData? PendingSkill { get; internal set; }
+        /// <summary>상시 스킬이 바꾼 헌터 수치 (공격력·공격속도·치명타·관통의 증가분).</summary>
+        internal AttributeSet Attributes { get; } = new AttributeSet();
 
         /// <summary>치명타 피해.</summary>
         public int CritDamage { get; internal set; }
@@ -190,14 +165,8 @@ namespace SlimeTD.Battle
         /// <summary>다음 공격을 시작할 수 있는 틱.</summary>
         public int NextAttackTick { get; internal set; }
 
-        /// <summary>진행 중인 공격의 타점 틱. 공격 중이 아니면 0.</summary>
-        public int PendingHitTick { get; internal set; }
-
-        /// <summary>진행 중인 공격의 처음 타겟.</summary>
-        public int PendingTargetId { get; internal set; }
-
-        /// <summary>진행 중인 공격이 치명타인가 (공격 시작 때 정한다).</summary>
-        public bool PendingCrit { get; internal set; }
+        /// <summary>시작했고 아직 타점이 오지 않은 공격. 공격 중이 아니면 null.</summary>
+        internal AttackState? Attack { get; set; }
     }
 
     /// <summary>
@@ -206,11 +175,12 @@ namespace SlimeTD.Battle
     /// </summary>
     public sealed class ProjectileState
     {
-        internal ProjectileState(int id, HunterState hunter, int slimeId, int fireTick, int arriveTick, long targetX, long targetZ, int damage, bool crit)
+        internal ProjectileState(int id, AttackState attack, int slimeId, int fireTick, int arriveTick, long targetX, long targetZ)
         {
+            HunterState hunter = attack.Hunter;
+            Attack = attack;
             Hunter = hunter;
-            Skill = hunter.PendingSkill;
-            SkillId = Skill?.Id ?? 0;
+            SkillId = attack.SkillId;
             PierceLeft = hunter.PierceCount;
             EndTick = fireTick + (hunter.Data.Projectile?.LifetimeTicks ?? 1);
             Id = id;
@@ -221,8 +191,8 @@ namespace SlimeTD.Battle
             ArriveTick = arriveTick;
             TargetX = targetX;
             TargetZ = targetZ;
-            Damage = damage;
-            Crit = crit;
+            Damage = attack.Damage;
+            Crit = attack.Crit;
             StartX = hunter.WorldX;
             StartZ = hunter.WorldZ;
         }
@@ -258,11 +228,11 @@ namespace SlimeTD.Battle
         /// <summary>쏜 헌터 (감속·기절·광역 정보를 읽는다).</summary>
         internal HunterState Hunter { get; }
 
+        /// <summary>이 투사체를 쏜 공격 1회 (쌍발이면 여러 투사체가 같이 쓴다). 도착할 때 이 공격의 스킬 능력이 들어간다.</summary>
+        internal AttackState Attack { get; }
+
         /// <summary>이 공격에서 발동한 스킬 (없으면 0).</summary>
         public int SkillId { get; }
-
-        /// <summary>이 공격에서 발동한 스킬. 도착할 때 이 스킬 효과가 들어간다.</summary>
-        internal SkillData? Skill { get; }
 
         /// <summary>남은 관통 수. 0이면 첫 타겟에서 끝난다.</summary>
         public int PierceLeft { get; internal set; }

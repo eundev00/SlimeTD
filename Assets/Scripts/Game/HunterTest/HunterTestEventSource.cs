@@ -138,23 +138,26 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             if (skill.Trigger != SkillTrigger.Always)
                 continue;
 
-            switch (skill.EffectType)
+            foreach (var effect in _tableService.GetSkillEffects(skill.SkillId))
             {
-                case SkillEffectType.Attack:
-                    if (skill.IsPercent) attackPercent += skill.Amount; else attackFlat += skill.Amount;
-                    break;
-                case SkillEffectType.AttackSpeed:
-                    speedPercent += skill.Amount;
-                    break;
-                case SkillEffectType.CritChance:
-                    critChance += skill.Amount;
-                    break;
-                case SkillEffectType.CritBonus:
-                    critBonus += skill.Amount;
-                    break;
-                case SkillEffectType.Pierce:
-                    hunter.Pierce += Mathf.RoundToInt(skill.Amount);
-                    break;
+                switch (effect.EffectType)
+                {
+                    case SkillEffectType.Attack:
+                        if (effect.IsPercent) attackPercent += effect.Amount; else attackFlat += effect.Amount;
+                        break;
+                    case SkillEffectType.AttackSpeed:
+                        speedPercent += effect.Amount;
+                        break;
+                    case SkillEffectType.CritChance:
+                        critChance += effect.Amount;
+                        break;
+                    case SkillEffectType.CritBonus:
+                        critBonus += effect.Amount;
+                        break;
+                    case SkillEffectType.Pierce:
+                        hunter.Pierce += Mathf.RoundToInt(effect.Amount);
+                        break;
+                }
             }
         }
 
@@ -260,8 +263,9 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             return;
 
         int damage = crit ? hunter.CritDamage : hunter.Damage;
-        if (skill?.EffectType == SkillEffectType.DamageMultiplier)
-            damage = (int)(hunter.Attack * skill.Amount / 100f);
+        var multiplier = FindEffect(skill, SkillEffectType.DamageMultiplier);
+        if (multiplier != null)
+            damage = (int)(hunter.Attack * multiplier.Amount / 100f);
 
         var projectile = _tableService.GetProjectile(hunter.Data.TowerId);
         bool flies = skill != null ? skill.Projectile : hunter.Data.AttackType == TowerAttackType.Projectile;
@@ -279,7 +283,8 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             float speedPerTick = projectile.Speed / _clock.TicksPerSecond;
             int flight = Mathf.Max(1, Mathf.CeilToInt((distance - projectile.HitRadius) / speedPerTick));
             bool piercing = hunter.Pierce > 0;
-            int shots = 1 + (skill?.EffectType == SkillEffectType.MultiShot ? Mathf.RoundToInt(skill.Amount) : 0);
+            var multiShot = FindEffect(skill, SkillEffectType.MultiShot);
+            int shots = 1 + (multiShot != null ? Mathf.RoundToInt(multiShot.Amount) : 0);
             for (int i = 0; i < shots; i++)
             {
                 var shot = new Shot
@@ -319,22 +324,38 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private void ApplyHit(Dummy target, Hunter hunter, int projectileId, SkillData skill, int damage, bool crit, int tick)
     {
         int skillId = skill?.SkillId ?? 0;
-        switch (skill?.EffectType)
+
+        // 능력이 모두 상태(감속·기절)인 스킬은 피해 없이 상태만 건다
+        bool statusOnly = false;
+        if (skill != null)
         {
-            case SkillEffectType.Stun:
-            case SkillEffectType.Slow:
-                ApplyStatus(target, skill, tick);
-                break;
-            case SkillEffectType.Cross:
-                CrossHit(target, Mathf.RoundToInt(skill.Amount), hunter, projectileId, damage, crit, skillId);
-                break;
-            case SkillEffectType.Splash:
-                HitWithSplash(target, skill.Amount, hunter, projectileId, skillId, damage, crit);
-                break;
-            default:
-                HitWithSplash(target, 0f, hunter, projectileId, skillId, damage, crit);
-                break;
+            var effects = _tableService.GetSkillEffects(skillId);
+            statusOnly = effects.Count > 0;
+            foreach (var effect in effects)
+            {
+                if (effect.EffectType == SkillEffectType.Stun || effect.EffectType == SkillEffectType.Slow)
+                    ApplyStatus(target, effect, tick);
+                else
+                    statusOnly = false;
+            }
         }
+        if (statusOnly)
+            return;
+
+        var cross = FindEffect(skill, SkillEffectType.Cross);
+        if (cross != null)
+        {
+            CrossHit(target, Mathf.RoundToInt(cross.Amount), hunter, projectileId, damage, crit, skillId);
+            return;
+        }
+
+        var splash = FindEffect(skill, SkillEffectType.Splash);
+        HitWithSplash(target, splash != null ? splash.Amount : 0f, hunter, projectileId, skillId, damage, crit);
+    }
+
+    private SkillEffectData FindEffect(SkillData skill, SkillEffectType type)
+    {
+        return skill != null ? _tableService.GetSkillEffect(skill.SkillId, type) : null;
     }
 
     private void HitWithSplash(Dummy target, float radius, Hunter hunter, int projectileId, int skillId, int damage, bool crit)
@@ -376,7 +397,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         _screen.DamageSlime(dummy.Id, hunter.Id, projectileId, skillId, damage, crit, dummy.Health);
     }
 
-    private void ApplyStatus(Dummy target, SkillData effect, int tick)
+    private void ApplyStatus(Dummy target, SkillEffectData effect, int tick)
     {
         int ticks = SecondsToTicks(effect.Duration);
         if (effect.EffectType == SkillEffectType.Stun)

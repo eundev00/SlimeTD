@@ -10,6 +10,7 @@ using CoreStageData = SlimeTD.Battle.StageData;
 using CoreSkillData = SlimeTD.Battle.Hunters.SkillData;
 using CoreSkillTrigger = SlimeTD.Battle.Hunters.SkillTrigger;
 using CoreSkillEffectType = SlimeTD.Battle.Hunters.SkillEffectType;
+using CoreSkillEffectData = SlimeTD.Battle.Hunters.SkillEffectData;
 
 // 테이블(TableService)로 전투 코어 데이터를 만든다. 검사 규칙은 서버 SlimeTD.Server.Data.GameData와 같게 유지한다 (서버가 바뀌면 같이 고친다).
 // 맵은 클라이언트가 맵 프리팹에서 만든다 (BattleMapBuilder)
@@ -75,18 +76,33 @@ public static class BattleDataLoader
                 projectile, grade.SellCurrency, grade.SellAmount)));
         }
 
+        var effectsBySkill = new Dictionary<int, List<CoreSkillEffectData>>();
+        foreach (var e in tables.SkillEffects)
+        {
+            string valueText = e.Value?.Trim() ?? "";
+            if (!double.TryParse(valueText.TrimEnd('%'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double value))
+                throw new InvalidDataException($"SkillEffects {e.SkillId} [value] 숫자가 아닙니다: '{valueText}'");
+
+            var effect = Wrap($"SkillEffects {e.SkillId} {e.EffectType}", () => new CoreSkillEffectData(
+                (CoreSkillEffectType)(int)e.EffectType, value, e.IsPercent, ToDouble(e.Duration), ToDouble(e.Interval)));
+            if (!effectsBySkill.TryGetValue(e.SkillId, out var list))
+                effectsBySkill[e.SkillId] = list = new List<CoreSkillEffectData>();
+            list.Add(effect);
+        }
+
         var skills = new List<CoreSkillData>();
         foreach (var s in tables.Skills)
         {
-            string valueText = s.Value?.Trim() ?? "";
-            if (!double.TryParse(valueText.TrimEnd('%'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double value))
-                throw new InvalidDataException($"Skills {s.SkillId} [value] 숫자가 아닙니다: '{valueText}'");
+            if (!effectsBySkill.Remove(s.SkillId, out var effects))
+                throw new InvalidDataException($"Skills {s.SkillId}의 능력(SkillEffects)이 없습니다");
 
-            skills.Add(new CoreSkillData(
+            skills.Add(Wrap($"Skills {s.SkillId}", () => new CoreSkillData(
                 s.SkillId, s.TowerId, s.UnlockLevel, s.UpgradeOf,
-                (CoreSkillTrigger)(int)s.Trigger, ToDouble(s.Chance), ToDouble(s.Cooldown), (CoreSkillEffectType)(int)s.EffectType, value, s.IsPercent,
-                ToDouble(s.Duration), ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration), s.Projectile));
+                (CoreSkillTrigger)(int)s.Trigger, ToDouble(s.Chance), ToDouble(s.Cooldown), effects,
+                ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration), s.Projectile)));
         }
+        foreach (int orphan in effectsBySkill.Keys)
+            throw new InvalidDataException($"SkillEffects: Skills에 없는 skillId입니다: {orphan}");
 
         // 전용 모션 스킬의 타격 시점도 그 헌터의 공격 간격보다 짧아야 한다
         var huntersById = hunters.ToDictionary(h => h.Id);

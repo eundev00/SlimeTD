@@ -69,11 +69,6 @@ public class SkillData : TableData
     public SkillTrigger Trigger { get; private set; }
     public float Chance { get; private set; }
     public float Cooldown { get; private set; }
-    public SkillEffectType EffectType { get; private set; }
-
-    // 파일 그대로의 문자열. %가 붙으면 퍼센트
-    public string Value { get; private set; }
-    public float Duration { get; private set; }
 
     // 0이면 그 타워의 값
     public float AttackHitDelay { get; private set; }
@@ -84,6 +79,18 @@ public class SkillData : TableData
 
     public string IconName => $"SkillIcon_{SkillId}";
     public bool IsUpgrade => UpgradeOf != 0;
+}
+
+public class SkillEffectData : TableData
+{
+    public int SkillId { get; private set; }
+    public SkillEffectType EffectType { get; private set; }
+
+    // 파일 그대로의 문자열. %가 붙으면 퍼센트
+    public string Value { get; private set; }
+    public float Duration { get; private set; }
+    public float Interval { get; private set; }
+
     public bool IsPercent => Value != null && Value.Trim().EndsWith("%");
 
     public float Amount

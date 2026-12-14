@@ -120,18 +120,18 @@ TowerSkillData ([Serializable] 클래스. SkillCatalog 안에 들어 있다)
 ├─ towerId           : int                        // 귀속된 타워
 ├─ unlockLevel       : int = 1                    // 타워 레벨이 이 값 이상이면 활성
 ├─ upgradeOfId       : int                        // 0이면 일반 스킬. 값이 있으면 그 스킬을 대체하는 업그레이드
-├─ trigger           : Always / OnAttack / OnHit / OnKill / EveryNthAttack
-├─ nth               : int                        // EveryNthAttack일 때
+├─ trigger           : Always / OnAttack / OnHit
 ├─ chance            : float                      // %. 0이면 확률 판정 없음
 ├─ cooldown          : float                      // 초. 0이면 쿨타임 없음
-└─ effects           : SkillEffectEntry[]         // type, value, valueType, duration
+└─ effects           : SkillEffects 행 목록       // effectType, value, duration, interval
 ```
 
 | 시트 | 키 | 열 |
 |---|---|---|
-| `Skills.csv` | `skillId` | 식별 `name`, `description` / 대상 `towerId`, `unlockLevel`(기본 1), `upgradeOf`(대체할 스킬 ID, 비우면 없음) / 발동 `trigger`, `nth`, `chance`(%, 비우면 없음), `cooldown`(초, 비우면 없음) / 효과 `effectType`, `value`(`%`를 붙이면 퍼센트), `duration`(초, 비우면 상시) |
+| `Skills.csv` | `skillId` | 식별 `name` / 대상 `towerId`, `unlockLevel`(기본 1), `upgradeOf`(대체할 스킬 ID, 비우면 없음) / 발동 `trigger`, `chance`(%, 비우면 없음), `cooldown`(초, 비우면 없음) / 공격 `attackHitDelay`, `attackDuration`, `projectile` |
+| `SkillEffects.csv` | `skillId` (여러 줄) | 능력 `effectType`, `value`(`%`를 붙이면 퍼센트), `duration`(초, 비우면 상시), `interval`(지속 피해 간격 초) |
 
-- 스킬 하나에 효과는 한 개다. 효과가 둘인 스킬이 필요해지면 효과 열을 한 세트 더 추가한다
+- 스킬 하나에 능력이 여러 개일 수 있다 (`SkillEffects.csv`에 같은 `skillId`로 여러 줄). 클라이언트는 `ITableService.GetSkillEffects(skillId)`로 읽는다
 - 실행: `sheets-to-so` 스킬로 반영한다. 시트 전체로 `SkillCatalog`의 스킬 목록을 새로 채운다. `towerId`가 `Towers.csv`에 없는 행은 반영하지 않고 보고한다
 - 스킬 ID는 `타워ID×100+순번`이다 (궁수 10101~, 일병 10301~). 한 번 정한 ID는 바꾸지 않고, 추가는 그 타워의 다음 빈 번호를 쓴다
 - `effectType`: `CritChance` / `CritBonus` / `AttackSpeed` / `Attack` / `MultiShot` / `Pierce` / `Slow` / `GoldGain` / `DamageMultiplier` / `Splash`

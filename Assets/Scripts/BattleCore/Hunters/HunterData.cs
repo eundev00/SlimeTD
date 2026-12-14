@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle.Hunters
 {
@@ -20,34 +21,6 @@ namespace SlimeTD.Battle.Hunters
         Gold = 1,
         /// <summary>젤리 (강화 재화, 쓰는 곳은 추후)</summary>
         Jelly = 2,
-    }
-
-    /// <summary>Skills.csv trigger. 값은 클라이언트 SkillTrigger와 같다.</summary>
-    public enum SkillTrigger
-    {
-        Always = 0,
-        OnAttack = 1,
-        OnHit = 2,
-        OnKill = 3,
-        EveryNthAttack = 4,
-    }
-
-    /// <summary>Skills.csv effectType. 값은 클라이언트 SkillEffectType과 같다.</summary>
-    public enum SkillEffectType
-    {
-        CritChance = 0,
-        CritBonus = 1,
-        AttackSpeed = 2,
-        Attack = 3,
-        MultiShot = 4,
-        Pierce = 5,
-        Slow = 6,
-        GoldGain = 7,
-        DamageMultiplier = 8,
-        Splash = 9,
-        Stun = 10,
-        /// <summary>연쇄 타격: 맞은 대상과 앞뒤좌우 Value칸 안의 슬라임에 같은 피해 (십자 모양, 투사체 없이 즉시)</summary>
-        Cross = 11,
     }
 
     /// <summary>투사체 (TowerProjectiles.csv 한 줄). 거리는 월드 단위 (1 = 그리드 한 칸).</summary>
@@ -157,69 +130,6 @@ namespace SlimeTD.Battle.Hunters
         public int SellAmount { get; }
     }
 
-    /// <summary>Skills.csv 한 줄.</summary>
-    public sealed class SkillData
-    {
-        /// <param name="attackHitDelay">이 스킬이 발동한 공격의 타격 시점 초. 0이면 헌터 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
-        /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 헌터 값.</param>
-        /// <param name="projectile">이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가 (OnAttack만).</param>
-        public SkillData(int id, int hunterId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
-            SkillEffectType effectType, double value, bool isPercent, double duration, double attackHitDelay = 0, double attackDuration = 0,
-            bool projectile = false)
-        {
-            if (attackHitDelay < 0 || attackDuration < 0)
-                throw new ArgumentException($"스킬 {id}: attackHitDelay·attackDuration은 0 이상이어야 합니다");
-            if (projectile && trigger != SkillTrigger.OnAttack)
-                throw new ArgumentException($"스킬 {id}: projectile은 OnAttack 스킬만 쓸 수 있습니다");
-            AttackHitDelay = attackHitDelay;
-            AttackDuration = attackDuration;
-            Projectile = projectile;
-            Id = id;
-            HunterId = hunterId;
-            UnlockLevel = unlockLevel;
-            UpgradeOf = upgradeOf;
-            Trigger = trigger;
-            Chance = chance;
-            Cooldown = cooldown;
-            EffectType = effectType;
-            Value = value;
-            IsPercent = isPercent;
-            Duration = duration;
-        }
-
-        public int Id { get; }
-        public int HunterId { get; }
-        public int UnlockLevel { get; }
-
-        /// <summary>이 스킬이 대체하는 하위 스킬. 0이면 없다.</summary>
-        public int UpgradeOf { get; }
-
-        public SkillTrigger Trigger { get; }
-
-        /// <summary>발동 확률 %. 0이면 확률 없이 발동한다 (쿨다운만 본다).</summary>
-        public double Chance { get; }
-
-        /// <summary>초. 0이면 없다.</summary>
-        public double Cooldown { get; }
-
-        public SkillEffectType EffectType { get; }
-
-        /// <summary>시트 값. IsPercent면 % 값이다 ("3%" → 3).</summary>
-        public double Value { get; }
-
-        public bool IsPercent { get; }
-        public double Duration { get; }
-
-        /// <summary>이 스킬이 발동한 공격의 타격 시점 초. 0이면 헌터 값을 쓴다.</summary>
-        public double AttackHitDelay { get; }
-
-        /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 헌터 값.</summary>
-        public double AttackDuration { get; }
-
-        /// <summary>이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가. false면 타격 순간 바로 들어간다.</summary>
-        public bool Projectile { get; }
-    }
-
     /// <summary>소환 규칙 (GameConstants.csv). 비용 = BaseCost + CostIncrease × 지금까지 소환한 횟수 (합성은 세지 않는다).</summary>
     public sealed class SummonData
     {
@@ -285,32 +195,6 @@ namespace SlimeTD.Battle.Hunters
         public long BossSlowScale { get; }
 
         public IReadOnlyDictionary<int, HunterData> Hunters => _hunters;
-
-        /// <summary>
-        /// 그 레벨의 감속 스킬 (OnAttack + Slow, 상태이상이라 확률 발동만 있다) 중 가장 강한 것. 없으면 null. 싱글 보고 검증에 쓴다.
-        /// </summary>
-        public SkillData? SlowSkill(int hunterId, int level)
-        {
-            SkillData? best = null;
-            foreach (SkillData s in ActiveSkills(hunterId, level))
-            {
-                if (s.Trigger == SkillTrigger.OnAttack && s.EffectType == SkillEffectType.Slow && (best == null || s.Value > best.Value))
-                    best = s;
-            }
-            return best;
-        }
-
-        /// <summary>그 레벨의 기절 스킬 (OnAttack + Stun) 중 가장 긴 것. 없으면 null.</summary>
-        public SkillData? StunSkill(int hunterId, int level)
-        {
-            SkillData? best = null;
-            foreach (SkillData s in ActiveSkills(hunterId, level))
-            {
-                if (s.Trigger == SkillTrigger.OnAttack && s.EffectType == SkillEffectType.Stun && (best == null || s.Duration > best.Duration))
-                    best = s;
-            }
-            return best;
-        }
 
         public IReadOnlyList<SkillData> SkillsOf(int hunterId)
             => _skillsByHunter.TryGetValue(hunterId, out List<SkillData>? list) ? list : (IReadOnlyList<SkillData>)Array.Empty<SkillData>();

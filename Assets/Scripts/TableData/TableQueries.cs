@@ -54,6 +54,30 @@ public static class TableQueries
         return tables.ItemMap.TryGetValue(itemId, out var item) ? item.Name : null;
     }
 
+    // 없으면 null
+    public static SkillEffectData GetSkillEffect(this ITableService tables, int skillId, SkillEffectType type)
+    {
+        var effects = tables.GetSkillEffects(skillId);
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i].EffectType == type)
+                return effects[i];
+        }
+        return null;
+    }
+
+    // 슬라임에 지속 시간 동안 걸리는 능력 (감속, 기절 등). 없으면 null
+    public static SkillEffectData GetStatusEffect(this ITableService tables, int skillId)
+    {
+        var effects = tables.GetSkillEffects(skillId);
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i].Duration > 0f)
+                return effects[i];
+        }
+        return null;
+    }
+
     // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 HunterData.GetActiveSkills와 같다)
     public static void GetActiveSkills(this ITableService tables, int towerId, int level, List<SkillData> buffer)
     {

@@ -24,7 +24,7 @@ namespace SlimeTD.Protocol {
     static CommonReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cgxjb21tb24ucHJvdG8SB3NsaW1ldGQqxAsKBU1zZ0lkEg8KC01TR19JRF9O",
+            "Cgxjb21tb24ucHJvdG8SB3NsaW1ldGQqtg4KBU1zZ0lkEg8KC01TR19JRF9O",
             "T05FEAASHQoZTVNHX0lEX0NIRUFUX0FERF9JVEVNX1JFURBcEh0KGU1TR19J",
             "RF9DSEVBVF9BRERfSVRFTV9SRVMQXRIlCiFNU0dfSURfQ0hFQVRfU0VUX0hV",
             "TlRFUl9MRVZFTF9SRVEQXhIlCiFNU0dfSURfQ0hFQVRfU0VUX0hVTlRFUl9M",
@@ -52,25 +52,35 @@ namespace SlimeTD.Protocol {
             "URD8AxIhChxNU0dfSURfQ09PUF9CQVRUTEVfTUVSR0VfUkVTEP0DEiAKG01T",
             "R19JRF9DT09QX0JBVFRMRV9TRUxMX1JFURD+AxIgChtNU0dfSURfQ09PUF9C",
             "QVRUTEVfU0VMTF9SRVMQ/wMSIQocTVNHX0lEX0NPT1BfQkFUVExFX1JFQURZ",
-            "X1JFURCABBIhChxNU0dfSURfQ09PUF9CQVRUTEVfUkVBRFlfUkVTEIEEEioK",
-            "JU1TR19JRF9DT09QX0JBVFRMRV9NQVRDSF9DT01QTEVURV9OVEYQpgQSIQoc",
-            "TVNHX0lEX0NPT1BfQkFUVExFX0VWRU5UX05URhCnBBIfChpNU0dfSURfQ09P",
-            "UF9CQVRUTEVfRU5EX05URhCoBBImCiFNU0dfSURfQ09PUF9CQVRUTEVfTUFU",
-            "Q0hfRkFJTF9OVEYQqQQiBAhaEFoiBAhbEFsqEE1TR19JRF9DSEVBVF9SRVEq",
-            "EE1TR19JRF9DSEVBVF9SRVMqxAQKClJlc3VsdENvZGUSEgoOUkVTVUxUX0NP",
-            "REVfT0sQABIfChtSRVNVTFRfQ09ERV9JTlZBTElEX1JFUVVFU1QQARIdChlS",
-            "RVNVTFRfQ09ERV9OT1RfTE9HR0VEX0lOEAISHAoYUkVTVUxUX0NPREVfU0VS",
-            "VkVSX0VSUk9SEAMSGQoVUkVTVUxUX0NPREVfTk9UX0ZPVU5EEAQSHQoZUkVT",
-            "VUxUX0NPREVfSFVOVEVSX0xPQ0tFRBAFEhkKFVJFU1VMVF9DT0RFX01BWF9M",
-            "RVZFTBAGEiAKHFJFU1VMVF9DT0RFX05PVF9FTk9VR0hfSVRFTVMQBxIgChxS",
-            "RVNVTFRfQ09ERV9BTFJFQURZX1VOTE9DS0VEEAgSHwobUkVTVUxUX0NPREVf",
-            "Tk9UX1BVUkNIQVNBQkxFEAkSHQoZUkVTVUxUX0NPREVfTk9UX0FWQUlMQUJM",
-            "RRAKEh8KG1JFU1VMVF9DT0RFX0JBVFRMRV9NSVNNQVRDSBALEiEKHVJFU1VM",
-            "VF9DT0RFX05PVF9FTk9VR0hfRU5FUkdZEAwSHwobUkVTVUxUX0NPREVfTk9U",
-            "X0VOT1VHSF9HT0xEEA0SIgoeUkVTVUxUX0NPREVfQ0VMTF9OT1RfQVZBSUxB",
-            "QkxFEA4SIAocUkVTVUxUX0NPREVfTk9fTUVSR0VfUEFSVE5FUhAPEiAKHFJF",
-            "U1VMVF9DT0RFX05JQ0tOQU1FX0lOVkFMSUQQEBIeChpSRVNVTFRfQ09ERV9O",
-            "SUNLTkFNRV9UQUtFThARQhOqAhBTbGltZVRELlByb3RvY29sYgZwcm90bzM="));
+            "X1JFURCABBIhChxNU0dfSURfQ09PUF9CQVRUTEVfUkVBRFlfUkVTEIEEEiEK",
+            "HE1TR19JRF9DT09QX0JBVFRMRV9FTlRFUl9SRVEQggQSIQocTVNHX0lEX0NP",
+            "T1BfQkFUVExFX0VOVEVSX1JFUxCDBBIqCiVNU0dfSURfQ09PUF9CQVRUTEVf",
+            "TUFUQ0hfQ09NUExFVEVfTlRGEKYEEiEKHE1TR19JRF9DT09QX0JBVFRMRV9F",
+            "VkVOVF9OVEYQpwQSHwoaTVNHX0lEX0NPT1BfQkFUVExFX0VORF9OVEYQqAQS",
+            "JgohTVNHX0lEX0NPT1BfQkFUVExFX01BVENIX0ZBSUxfTlRGEKkEEiMKHk1T",
+            "R19JRF9DT09QX0JBVFRMRV9NQVRDSEVEX05URhCqBBIfChpNU0dfSURfU0VS",
+            "VkVSX1JFR0lTVEVSX1JFURCEBxIfChpNU0dfSURfU0VSVkVSX1JFR0lTVEVS",
+            "X1JFUxCFBxIiCh1NU0dfSURfU0VSVkVSX1JPT01fQ1JFQVRFX1JFURCGBxIi",
+            "Ch1NU0dfSURfU0VSVkVSX1JPT01fQ1JFQVRFX1JFUxCHBxIpCiRNU0dfSURf",
+            "U0VSVkVSX1NUQUdFX1JFU1VMVF9HUkFOVF9SRVEQiAcSKQokTVNHX0lEX1NF",
+            "UlZFUl9TVEFHRV9SRVNVTFRfR1JBTlRfUkVTEIkHEiUKIE1TR19JRF9TRVJW",
+            "RVJfQkFUVExFX1JFTEVBU0VfTlRGEIoHIgQIWhBaIgQIWxBbKhBNU0dfSURf",
+            "Q0hFQVRfUkVRKhBNU0dfSURfQ0hFQVRfUkVTKu0ECgpSZXN1bHRDb2RlEhIK",
+            "DlJFU1VMVF9DT0RFX09LEAASHwobUkVTVUxUX0NPREVfSU5WQUxJRF9SRVFV",
+            "RVNUEAESHQoZUkVTVUxUX0NPREVfTk9UX0xPR0dFRF9JThACEhwKGFJFU1VM",
+            "VF9DT0RFX1NFUlZFUl9FUlJPUhADEhkKFVJFU1VMVF9DT0RFX05PVF9GT1VO",
+            "RBAEEh0KGVJFU1VMVF9DT0RFX0hVTlRFUl9MT0NLRUQQBRIZChVSRVNVTFRf",
+            "Q09ERV9NQVhfTEVWRUwQBhIgChxSRVNVTFRfQ09ERV9OT1RfRU5PVUdIX0lU",
+            "RU1TEAcSIAocUkVTVUxUX0NPREVfQUxSRUFEWV9VTkxPQ0tFRBAIEh8KG1JF",
+            "U1VMVF9DT0RFX05PVF9QVVJDSEFTQUJMRRAJEh0KGVJFU1VMVF9DT0RFX05P",
+            "VF9BVkFJTEFCTEUQChIfChtSRVNVTFRfQ09ERV9CQVRUTEVfTUlTTUFUQ0gQ",
+            "CxIhCh1SRVNVTFRfQ09ERV9OT1RfRU5PVUdIX0VORVJHWRAMEh8KG1JFU1VM",
+            "VF9DT0RFX05PVF9FTk9VR0hfR09MRBANEiIKHlJFU1VMVF9DT0RFX0NFTExf",
+            "Tk9UX0FWQUlMQUJMRRAOEiAKHFJFU1VMVF9DT0RFX05PX01FUkdFX1BBUlRO",
+            "RVIQDxIgChxSRVNVTFRfQ09ERV9OSUNLTkFNRV9JTlZBTElEEBASHgoaUkVT",
+            "VUxUX0NPREVfTklDS05BTUVfVEFLRU4QERInCiNSRVNVTFRfQ09ERV9HQU1F",
+            "X1NFUlZFUl9VTkFWQUlMQUJMRRASQhOqAhBTbGltZVRELlByb3RvY29sYgZw",
+            "cm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::SlimeTD.Protocol.MsgId), typeof(global::SlimeTD.Protocol.ResultCode), }, null, null));
@@ -81,7 +91,8 @@ namespace SlimeTD.Protocol {
   #region Enums
   /// <summary>
   /// 와이어 헤더의 메시지 ID. 서버와 클라이언트가 같은 값을 쓴다. 한 번 정한 값은 바꾸지 않는다.
-  /// 1~99: 시스템 (90~99: 개발용 치트), 100~199: 계정, 200~299: 플레이어 데이터, 300~399: 헌터, 400~499: 싱글 전투, 500~599: 협동 전투
+  /// 1~99: 시스템 (90~99: 개발용 치트), 100~199: 계정, 200~299: 플레이어 데이터, 300~399: 헌터, 400~499: 싱글 전투, 500~599: 협동 전투,
+  /// 900~999: 서버끼리 (로비 서버 ↔ 게임 서버, server_link.proto. 클라이언트는 쓰지 않는다)
   /// </summary>
   public enum MsgId {
     [pbr::OriginalName("MSG_ID_NONE")] None = 0,
@@ -122,12 +133,55 @@ namespace SlimeTD.Protocol {
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_MERGE_RES")] CoopBattleMergeRes = 509,
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_SELL_REQ")] CoopBattleSellReq = 510,
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_SELL_RES")] CoopBattleSellRes = 511,
+    /// <summary>
+    /// 게임 서버로 보낸다
+    /// </summary>
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_READY_REQ")] CoopBattleReadyReq = 512,
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_READY_RES")] CoopBattleReadyRes = 513,
+    /// <summary>
+    /// 게임 서버로 보낸다 (게임 서버 연결의 첫 요청)
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_COOP_BATTLE_ENTER_REQ")] CoopBattleEnterReq = 514,
+    [pbr::OriginalName("MSG_ID_COOP_BATTLE_ENTER_RES")] CoopBattleEnterRes = 515,
+    /// <summary>
+    /// 게임 서버가 보낸다
+    /// </summary>
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_MATCH_COMPLETE_NTF")] CoopBattleMatchCompleteNtf = 550,
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_EVENT_NTF")] CoopBattleEventNtf = 551,
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_END_NTF")] CoopBattleEndNtf = 552,
+    /// <summary>
+    /// 로비 서버가 보낸다
+    /// </summary>
     [pbr::OriginalName("MSG_ID_COOP_BATTLE_MATCH_FAIL_NTF")] CoopBattleMatchFailNtf = 553,
+    /// <summary>
+    /// 로비 서버가 보낸다
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_COOP_BATTLE_MATCHED_NTF")] CoopBattleMatchedNtf = 554,
+    /// <summary>
+    /// 서버끼리 (server_link.proto). 게임 서버가 로비 서버에 클라이언트처럼 접속해 주고받는다
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_REGISTER_REQ")] ServerRegisterReq = 900,
+    [pbr::OriginalName("MSG_ID_SERVER_REGISTER_RES")] ServerRegisterRes = 901,
+    /// <summary>
+    /// 로비 → 게임
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_ROOM_CREATE_REQ")] ServerRoomCreateReq = 902,
+    /// <summary>
+    /// 게임 → 로비
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_ROOM_CREATE_RES")] ServerRoomCreateRes = 903,
+    /// <summary>
+    /// 게임 → 로비
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_STAGE_RESULT_GRANT_REQ")] ServerStageResultGrantReq = 904,
+    /// <summary>
+    /// 로비 → 게임
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_STAGE_RESULT_GRANT_RES")] ServerStageResultGrantRes = 905,
+    /// <summary>
+    /// 게임 → 로비
+    /// </summary>
+    [pbr::OriginalName("MSG_ID_SERVER_BATTLE_RELEASE_NTF")] ServerBattleReleaseNtf = 906,
   }
 
   /// <summary>
@@ -194,6 +248,10 @@ namespace SlimeTD.Protocol {
     /// 다른 계정이 쓰는 닉네임
     /// </summary>
     [pbr::OriginalName("RESULT_CODE_NICKNAME_TAKEN")] NicknameTaken = 17,
+    /// <summary>
+    /// 협동 전투를 맡을 게임 서버가 없거나 방을 만들지 못함 (협동 매칭)
+    /// </summary>
+    [pbr::OriginalName("RESULT_CODE_GAME_SERVER_UNAVAILABLE")] GameServerUnavailable = 18,
   }
 
   #endregion

@@ -139,9 +139,10 @@ public class BattleScreenPresenter : IDisposable
                 || !hunter.Tower.TryGetHitVfx(pending.SkillId, out var skill, out var visual, out var hitVfx))
                 continue;
 
-            bool applied = skill.EffectType == SkillEffectType.Stun ? stunEndTick > tick : speedRatio < 1f;
+            var status = _tableService.GetStatusEffect(skill.SkillId);
+            bool applied = status != null && (status.EffectType == SkillEffectType.Stun ? stunEndTick > tick : speedRatio < 1f);
             if (applied)
-                slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
+                slime.Slime.Vfx.PlayHit(status, visual, hitVfx);
         }
     }
 
@@ -163,7 +164,7 @@ public class BattleScreenPresenter : IDisposable
 
             if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx)
                 && (visual.HitVfxTarget == HitVfxTarget.EachSlime || isTarget))
-                slime.Slime.Vfx.PlayHit(skill, visual, hitVfx);
+                slime.Slime.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
         }
 
         if (health <= 0)
@@ -242,8 +243,11 @@ public class BattleScreenPresenter : IDisposable
     private bool IsStatusSkill(int skillId, out SkillData skill)
     {
         skill = null;
-        return skillId != 0 && _tableService.SkillMap.TryGetValue(skillId, out skill)
-            && (skill.EffectType == SkillEffectType.Stun || skill.EffectType == SkillEffectType.Slow);
+        if (skillId == 0 || !_tableService.SkillMap.TryGetValue(skillId, out skill))
+            return false;
+
+        var status = _tableService.GetStatusEffect(skillId);
+        return status != null && (status.EffectType == SkillEffectType.Stun || status.EffectType == SkillEffectType.Slow);
     }
 
     public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,

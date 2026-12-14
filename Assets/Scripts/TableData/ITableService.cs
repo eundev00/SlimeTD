@@ -14,6 +14,7 @@ public interface ITableService
     IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; }
     IReadOnlyList<SkillData> Skills { get; }
     IReadOnlyDictionary<int, SkillData> SkillMap { get; }
+    IReadOnlyList<SkillEffectData> SkillEffects { get; }
     IReadOnlyList<SlimeData> Slimes { get; }
     IReadOnlyDictionary<int, SlimeData> SlimeMap { get; }
     IReadOnlyList<SingleStageData> SingleStages { get; }
@@ -34,6 +35,9 @@ public interface ITableService
 
     // 해금 레벨 순, 같으면 스킬 ID 순
     IReadOnlyList<SkillData> GetSkills(int towerId);
+
+    // 시트 순서
+    IReadOnlyList<SkillEffectData> GetSkillEffects(int skillId);
 
     // 싱글·협동 스테이지를 함께 찾는다
     bool TryGetStage(int stageId, out StageData stage);
