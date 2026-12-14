@@ -16,6 +16,7 @@ public class LobbyCloudDrift : MonoBehaviour, IUpdatable
     }
 
     [SerializeField] private RectTransform _area;
+    [SerializeField] private Vector2 _direction = Vector2.right;
     [SerializeField] private Cloud[] _clouds;
 
     private IUpdateSubscriptionService _updateService;
@@ -44,19 +45,29 @@ public class LobbyCloudDrift : MonoBehaviour, IUpdatable
 
     public void ManagedUpdate()
     {
-        float halfArea = _area.rect.width * 0.5f;
+        var halfArea = _area.rect.size * 0.5f;
+        var direction = _direction.normalized;
         float dt = Time.deltaTime;
         foreach (var cloud in _clouds)
         {
             if (cloud.Rect == null)
                 continue;
 
-            float halfCloud = cloud.Rect.rect.width * 0.5f;
-            var pos = cloud.Rect.anchoredPosition;
-            pos.x += cloud.Speed * dt;
-            if (pos.x - halfCloud > halfArea)
-                pos.x = -halfArea - halfCloud;
+            var halfCloud = cloud.Rect.rect.size * 0.5f;
+            var pos = cloud.Rect.anchoredPosition + direction * (cloud.Speed * dt);
+            pos.x = Wrap(pos.x, direction.x, halfArea.x, halfCloud.x);
+            pos.y = Wrap(pos.y, direction.y, halfArea.y, halfCloud.y);
             cloud.Rect.anchoredPosition = pos;
         }
+    }
+
+    // 나가는 쪽 밖으로 완전히 벗어나면 반대쪽 밖에서 다시 들어온다
+    private static float Wrap(float pos, float direction, float halfArea, float halfCloud)
+    {
+        if (direction > 0f && pos - halfCloud > halfArea)
+            return -halfArea - halfCloud;
+        if (direction < 0f && pos + halfCloud < -halfArea)
+            return halfArea + halfCloud;
+        return pos;
     }
 }

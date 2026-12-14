@@ -53,8 +53,8 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 `WorldMapPopup`(`Assets/Prefabs/Lobby/WorldMapPopup.prefab`, 스크립트 `Scripts/Lobby/WorldMap`)은 월드 버튼으로 여는 전체 화면 팝업이다. 잠금은 없다.
 
-- 모양은 헌터 전체 팝업과 같다 (헤더 띠 150, 하단 바 165에 뒤로 버튼). 배경은 단색 파랑(`#166ED6`)으로 고정하고, 그 위 `ImgCloudLayer`(RawImage)가 구름을 끝없이 반복한다
-- 구름 레이어 `Art/UI/Lobby/WorldMap/WorldMap_CloudLayer.png`(1080×1920, 구름 `WorldMap_Cloud_01~04` 5개를 폭 60~130으로 75% 진하기로 배치, 위아래가 이어짐, Wrap Repeat)는 텍스처 1픽셀 = UI 1단위로 깔고, 리스트가 움직인 거리 × `_decorScrollRatio`(0.5)만큼 `uvRect`를 옮겨 리스트보다 느리게 움직인다
+- 모양은 헌터 전체 팝업과 같다 (헤더 띠 150, 하단 바 165에 뒤로 버튼). 배경은 로비와 같은 하늘 그라데이션(`Lobby_Bg_Sky`)이고, 리스트와 상관없이 고정이다
+- 배경 위 `Clouds`에 로비 작은 구름(`Lobby_CloudPuff_01~03`, 폭 90~120) 6개를 두고, `LobbyCloudDrift`(`_direction` 아래)가 위에서 아래로 옮긴다 (구름마다 속도, 초당 24~36). 화면 아래 밖으로 나가면 위 밖에서 다시 들어온다. 리스트 뒤에 그리고 터치를 받지 않는다
 - 고른 스테이지는 아이콘 뒤 후광(`Art/UI/Common/Effect/Glow_Circle_01_512.png`, 600×600, 노랑 40%)으로 표시한다 리스트는 헤더 아래부터 하단 바 위 40 여백까지다
 - 리스트는 SuperScrollView `LoopListView2`(`BottomToTop`)로 아이템 프리팹 하나(`Prefabs/Lobby/WorldMap/WorldMapStageItem`)를 재사용한다. 풀이 템플릿을 끄므로 템플릿은 팝업 안의 꺼진 인스턴스다. `InitListView`는 한 번만 부를 수 있어 다시 열 때는 `SetListItemCount`로 채운다
 - 스테이지는 `Enabled`인 싱글 스테이지를 `Order` 순으로, 맨 아래 1번부터 왼쪽 → 가운데 → 오른쪽 → 가운데 S자로 올라간다. 열 위치는 아이템 폭에서 노드 폭과 `_sideMargin`을 빼서 정하므로 아이콘이 화면 밖으로 잘리지 않는다

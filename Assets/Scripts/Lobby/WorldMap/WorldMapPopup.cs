@@ -11,12 +11,7 @@ public class WorldMapPopup : PopupBase
     private static readonly int[] Columns = { -1, 0, 1, 0 };
 
     [NotNull][SerializeField] private LoopListView2 _listView;
-    [NotNull][SerializeField] private ScrollRect _scrollRect;
     [NotNull][SerializeField] private Button _backButton;
-
-    [Header("장식")]
-    [NotNull][SerializeField] private RawImage _decorLayer;
-    [SerializeField] private float _decorScrollRatio = 0.5f;
 
     private readonly List<WorldMapStageEntry> _entries = new List<WorldMapStageEntry>();
     private string _selectedCode;
@@ -36,15 +31,12 @@ public class WorldMapPopup : PopupBase
         }
 
         _backButton.onClick.AddListener(OnBackClicked);
-        _scrollRect.onValueChanged.AddListener(OnScrolled);
     }
 
     private void OnDestroy()
     {
         if (_backButton != null)
             _backButton.onClick.RemoveListener(OnBackClicked);
-        if (_scrollRect != null)
-            _scrollRect.onValueChanged.RemoveListener(OnScrolled);
     }
 
     public void Show(IReadOnlyList<WorldMapStageEntry> entries, string selectedCode)
@@ -84,24 +76,6 @@ public class WorldMapPopup : PopupBase
 
         int selectedIndex = Mathf.Max(0, _entries.FindIndex(entry => entry.CodeName == _selectedCode));
         _listView.MovePanelToItemIndex(selectedIndex, 0f);
-        UpdateDecor();
-    }
-
-    private void OnScrolled(Vector2 _)
-    {
-        UpdateDecor();
-    }
-
-    // 텍스처 1픽셀 = UI 1단위로 깔고, 리스트가 움직인 만큼 비율을 곱해 UV를 옮긴다 (Wrap Repeat로 끝없이 이어진다)
-    private void UpdateDecor()
-    {
-        var texture = _decorLayer.texture;
-        if (texture == null)
-            return;
-
-        var size = _decorLayer.rectTransform.rect.size;
-        float offset = -_scrollRect.content.anchoredPosition.y * _decorScrollRatio;
-        _decorLayer.uvRect = new Rect(0f, offset / texture.height, size.x / texture.width, size.y / texture.height);
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
