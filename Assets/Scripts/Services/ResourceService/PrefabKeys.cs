@@ -43,6 +43,14 @@ public static class PrefabKeys
     public const string GradeBadge = "GradeBadge";
     public const string GrassPlant = "GrassPlant";
     public const string GrassTuft = "GrassTuft";
+    public const string GroundBlockCanopy1 = "GroundBlockCanopy1";
+    public const string GroundBlockCanopy2 = "GroundBlockCanopy2";
+    public const string GroundBlockDirt = "GroundBlockDirt";
+    public const string GroundBlockGrass = "GroundBlockGrass";
+    public const string GroundBlockStone1 = "GroundBlockStone1";
+    public const string GroundBlockStone2 = "GroundBlockStone2";
+    public const string GroundBlockStone3 = "GroundBlockStone3";
+    public const string GroundBlockStone3Half = "GroundBlockStone3Half";
     public const string GroundCloudDark = "GroundCloudDark";
     public const string GroundCloudLight = "GroundCloudLight";
     public const string GroundDirtDark = "GroundDirtDark";
@@ -133,6 +141,7 @@ public static class PrefabKeys
     public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
     public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
     public const string StageIcon_SingleForest05 = "StageIcon_SingleForest05";
+    public const string StageIcon_Temp = "StageIcon_Temp";
     public const string StoneFlat01 = "StoneFlat01";
     public const string StoneFlat02 = "StoneFlat02";
     public const string StoneGate = "StoneGate";
@@ -202,6 +211,14 @@ public static class PrefabKeys
         { GradeBadge, "Assets/Prefabs/Common/GradeBadge.prefab" },
         { GrassPlant, "Assets/Prefabs/Game/Env/GrassPlant.prefab" },
         { GrassTuft, "Assets/Prefabs/Game/Env/GrassTuft.prefab" },
+        { GroundBlockCanopy1, "Assets/Prefabs/Game/Ground/GroundBlockCanopy1.prefab" },
+        { GroundBlockCanopy2, "Assets/Prefabs/Game/Ground/GroundBlockCanopy2.prefab" },
+        { GroundBlockDirt, "Assets/Prefabs/Game/Ground/GroundBlockDirt.prefab" },
+        { GroundBlockGrass, "Assets/Prefabs/Game/Ground/GroundBlockGrass.prefab" },
+        { GroundBlockStone1, "Assets/Prefabs/Game/Ground/GroundBlockStone1.prefab" },
+        { GroundBlockStone2, "Assets/Prefabs/Game/Ground/GroundBlockStone2.prefab" },
+        { GroundBlockStone3, "Assets/Prefabs/Game/Ground/GroundBlockStone3.prefab" },
+        { GroundBlockStone3Half, "Assets/Prefabs/Game/Ground/GroundBlockStone3Half.prefab" },
         { GroundCloudDark, "Assets/Prefabs/Game/Ground/GroundCloudDark.prefab" },
         { GroundCloudLight, "Assets/Prefabs/Game/Ground/GroundCloudLight.prefab" },
         { GroundDirtDark, "Assets/Prefabs/Game/Ground/GroundDirtDark.prefab" },
@@ -251,19 +268,19 @@ public static class PrefabKeys
         { MonolithBolt, "Assets/Prefabs/Game/Characters/MonolithBolt.prefab" },
         { Mushroom01, "Assets/Prefabs/Game/Env/Mushroom01.prefab" },
         { Mushroom02, "Assets/Prefabs/Game/Env/Mushroom02.prefab" },
-        { ObstacleBox, "Assets/Prefabs/Game/Ground/ObstacleBox.prefab" },
-        { ObstacleCrate, "Assets/Prefabs/Game/Ground/ObstacleCrate.prefab" },
-        { ObstacleFence, "Assets/Prefabs/Game/Ground/ObstacleFence.prefab" },
-        { ObstacleFencePost, "Assets/Prefabs/Game/Ground/ObstacleFencePost.prefab" },
-        { ObstacleFenceRail, "Assets/Prefabs/Game/Ground/ObstacleFenceRail.prefab" },
-        { ObstacleHouse, "Assets/Prefabs/Game/Ground/ObstacleHouse.prefab" },
-        { ObstacleHouse02, "Assets/Prefabs/Game/Ground/ObstacleHouse02.prefab" },
-        { ObstacleHouse03, "Assets/Prefabs/Game/Ground/ObstacleHouse03.prefab" },
-        { ObstacleHouse04, "Assets/Prefabs/Game/Ground/ObstacleHouse04.prefab" },
-        { ObstacleHouse05, "Assets/Prefabs/Game/Ground/ObstacleHouse05.prefab" },
-        { ObstaclePotato, "Assets/Prefabs/Game/Ground/ObstaclePotato.prefab" },
-        { ObstacleTomato, "Assets/Prefabs/Game/Ground/ObstacleTomato.prefab" },
-        { ObstacleTreeStump, "Assets/Prefabs/Game/Ground/ObstacleTreeStump.prefab" },
+        { ObstacleBox, "Assets/Prefabs/Game/Env/Obstacle/ObstacleBox.prefab" },
+        { ObstacleCrate, "Assets/Prefabs/Game/Env/Obstacle/ObstacleCrate.prefab" },
+        { ObstacleFence, "Assets/Prefabs/Game/Env/Obstacle/ObstacleFence.prefab" },
+        { ObstacleFencePost, "Assets/Prefabs/Game/Env/Obstacle/ObstacleFencePost.prefab" },
+        { ObstacleFenceRail, "Assets/Prefabs/Game/Env/Obstacle/ObstacleFenceRail.prefab" },
+        { ObstacleHouse, "Assets/Prefabs/Game/Env/Obstacle/ObstacleHouse.prefab" },
+        { ObstacleHouse02, "Assets/Prefabs/Game/Env/Obstacle/ObstacleHouse02.prefab" },
+        { ObstacleHouse03, "Assets/Prefabs/Game/Env/Obstacle/ObstacleHouse03.prefab" },
+        { ObstacleHouse04, "Assets/Prefabs/Game/Env/Obstacle/ObstacleHouse04.prefab" },
+        { ObstacleHouse05, "Assets/Prefabs/Game/Env/Obstacle/ObstacleHouse05.prefab" },
+        { ObstaclePotato, "Assets/Prefabs/Game/Env/Obstacle/ObstaclePotato.prefab" },
+        { ObstacleTomato, "Assets/Prefabs/Game/Env/Obstacle/ObstacleTomato.prefab" },
+        { ObstacleTreeStump, "Assets/Prefabs/Game/Env/Obstacle/ObstacleTreeStump.prefab" },
         { PathStone01, "Assets/Prefabs/Game/Env/PathStone01.prefab" },
         { PathStone02, "Assets/Prefabs/Game/Env/PathStone02.prefab" },
         { PathStone03, "Assets/Prefabs/Game/Env/PathStone03.prefab" },
@@ -292,6 +309,7 @@ public static class PrefabKeys
         { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
         { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
         { StageIcon_SingleForest05, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest05.prefab" },
+        { StageIcon_Temp, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_Temp.prefab" },
         { StoneFlat01, "Assets/Prefabs/Game/Env/StoneFlat01.prefab" },
         { StoneFlat02, "Assets/Prefabs/Game/Env/StoneFlat02.prefab" },
         { StoneGate, "Assets/Prefabs/Game/Env/StoneGate.prefab" },
