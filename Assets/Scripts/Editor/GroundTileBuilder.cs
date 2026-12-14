@@ -9,7 +9,7 @@ public static class GroundTileBuilder
     private const string TexturePath = "Assets/Art/Textures/Ground/";
     private const string MaterialPath = "Assets/Art/Materials/Ground/";
     private const string BaseMaterialPath = "Assets/Art/Materials/Env/";
-    private const string PrefabPath = "Assets/Prefabs/Game/Ground/";
+    private const string PrefabPath = "Assets/Prefabs/Game/Ground/Ground_Old/";
     private const string SharedMeshPath = "Assets/Art/Models/Ground/Ground.asset";
     private const string GroundLayer = "Ground";
 

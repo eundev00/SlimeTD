@@ -45,6 +45,7 @@ public static class PrefabKeys
     public const string GrassTuft = "GrassTuft";
     public const string GroundBlockCanopy1 = "GroundBlockCanopy1";
     public const string GroundBlockCanopy2 = "GroundBlockCanopy2";
+    public const string GroundBlockCanopy3 = "GroundBlockCanopy3";
     public const string GroundBlockDirt = "GroundBlockDirt";
     public const string GroundBlockGrass = "GroundBlockGrass";
     public const string GroundBlockStone1 = "GroundBlockStone1";
@@ -58,9 +59,13 @@ public static class PrefabKeys
     public const string GroundDirtMid = "GroundDirtMid";
     public const string GroundGrassDark = "GroundGrassDark";
     public const string GroundGrassLight = "GroundGrassLight";
+    public const string GroundGreen1 = "GroundGreen1";
+    public const string GroundGreen2 = "GroundGreen2";
+    public const string GroundGreen3 = "GroundGreen3";
     public const string GroundPinkDark = "GroundPinkDark";
     public const string GroundPinkLight = "GroundPinkLight";
     public const string GroundSand = "GroundSand";
+    public const string GroundSand1 = "GroundSand1";
     public const string GroundSnowDark = "GroundSnowDark";
     public const string GroundSnowLight = "GroundSnowLight";
     public const string GroundStoneDark = "GroundStoneDark";
@@ -211,28 +216,33 @@ public static class PrefabKeys
         { GradeBadge, "Assets/Prefabs/Common/GradeBadge.prefab" },
         { GrassPlant, "Assets/Prefabs/Game/Env/GrassPlant.prefab" },
         { GrassTuft, "Assets/Prefabs/Game/Env/GrassTuft.prefab" },
-        { GroundBlockCanopy1, "Assets/Prefabs/Game/Ground/GroundBlockCanopy1.prefab" },
-        { GroundBlockCanopy2, "Assets/Prefabs/Game/Ground/GroundBlockCanopy2.prefab" },
-        { GroundBlockDirt, "Assets/Prefabs/Game/Ground/GroundBlockDirt.prefab" },
-        { GroundBlockGrass, "Assets/Prefabs/Game/Ground/GroundBlockGrass.prefab" },
-        { GroundBlockStone1, "Assets/Prefabs/Game/Ground/GroundBlockStone1.prefab" },
-        { GroundBlockStone2, "Assets/Prefabs/Game/Ground/GroundBlockStone2.prefab" },
-        { GroundBlockStone3, "Assets/Prefabs/Game/Ground/GroundBlockStone3.prefab" },
-        { GroundBlockStone3Half, "Assets/Prefabs/Game/Ground/GroundBlockStone3Half.prefab" },
-        { GroundCloudDark, "Assets/Prefabs/Game/Ground/GroundCloudDark.prefab" },
-        { GroundCloudLight, "Assets/Prefabs/Game/Ground/GroundCloudLight.prefab" },
-        { GroundDirtDark, "Assets/Prefabs/Game/Ground/GroundDirtDark.prefab" },
-        { GroundDirtLight, "Assets/Prefabs/Game/Ground/GroundDirtLight.prefab" },
-        { GroundDirtMid, "Assets/Prefabs/Game/Ground/GroundDirtMid.prefab" },
-        { GroundGrassDark, "Assets/Prefabs/Game/Ground/GroundGrassDark.prefab" },
-        { GroundGrassLight, "Assets/Prefabs/Game/Ground/GroundGrassLight.prefab" },
-        { GroundPinkDark, "Assets/Prefabs/Game/Ground/GroundPinkDark.prefab" },
-        { GroundPinkLight, "Assets/Prefabs/Game/Ground/GroundPinkLight.prefab" },
-        { GroundSand, "Assets/Prefabs/Game/Ground/GroundSand.prefab" },
-        { GroundSnowDark, "Assets/Prefabs/Game/Ground/GroundSnowDark.prefab" },
-        { GroundSnowLight, "Assets/Prefabs/Game/Ground/GroundSnowLight.prefab" },
-        { GroundStoneDark, "Assets/Prefabs/Game/Ground/GroundStoneDark.prefab" },
-        { GroundStoneLight, "Assets/Prefabs/Game/Ground/GroundStoneLight.prefab" },
+        { GroundBlockCanopy1, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockCanopy1.prefab" },
+        { GroundBlockCanopy2, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockCanopy2.prefab" },
+        { GroundBlockCanopy3, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockCanopy3.prefab" },
+        { GroundBlockDirt, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockDirt.prefab" },
+        { GroundBlockGrass, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockGrass.prefab" },
+        { GroundBlockStone1, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockStone1.prefab" },
+        { GroundBlockStone2, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockStone2.prefab" },
+        { GroundBlockStone3, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockStone3.prefab" },
+        { GroundBlockStone3Half, "Assets/Prefabs/Game/Ground/Ground_Old/GroundBlockStone3Half.prefab" },
+        { GroundCloudDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundCloudDark.prefab" },
+        { GroundCloudLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundCloudLight.prefab" },
+        { GroundDirtDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundDirtDark.prefab" },
+        { GroundDirtLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundDirtLight.prefab" },
+        { GroundDirtMid, "Assets/Prefabs/Game/Ground/Ground_Old/GroundDirtMid.prefab" },
+        { GroundGrassDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundGrassDark.prefab" },
+        { GroundGrassLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundGrassLight.prefab" },
+        { GroundGreen1, "Assets/Prefabs/Game/Ground/GroundGreen1.prefab" },
+        { GroundGreen2, "Assets/Prefabs/Game/Ground/GroundGreen2.prefab" },
+        { GroundGreen3, "Assets/Prefabs/Game/Ground/GroundGreen3.prefab" },
+        { GroundPinkDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundPinkDark.prefab" },
+        { GroundPinkLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundPinkLight.prefab" },
+        { GroundSand, "Assets/Prefabs/Game/Ground/Ground_Old/GroundSand.prefab" },
+        { GroundSand1, "Assets/Prefabs/Game/Ground/GroundSand1.prefab" },
+        { GroundSnowDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundSnowDark.prefab" },
+        { GroundSnowLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundSnowLight.prefab" },
+        { GroundStoneDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneDark.prefab" },
+        { GroundStoneLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneLight.prefab" },
         { HunterCard, "Assets/Prefabs/Lobby/LobbyMain/HunterCard.prefab" },
         { HunterCardGachaPopup, "Assets/Prefabs/Lobby/HunterCardGachaPopup.prefab" },
         { HunterCardPopup, "Assets/Prefabs/Lobby/HunterCardPopup.prefab" },
