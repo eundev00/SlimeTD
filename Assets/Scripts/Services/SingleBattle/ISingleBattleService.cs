@@ -6,6 +6,9 @@ public interface ISingleBattleService
     bool HasBattle { get; }
     BattleStage Stage { get; }
 
+    // 마지막으로 시작을 요청한 스테이지 (서버 전투가 없는 오프라인에도 있다). 다시 하기는 이전 씬을 내리며 Abandon한 뒤에 새 씬이 읽으므로 Abandon에서 지우지 않는다
+    int RequestedStageId { get; }
+
     // 서버가 준 전투 시드 (HasBattle일 때만)
     ulong Seed { get; }
 

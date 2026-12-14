@@ -72,7 +72,9 @@ public class GameInitiator : IAsyncStartable
     {
         bool coop = _coopBattleService.HasBattle;
         var battleStage = coop ? _coopBattleService.Stage : _singleBattleService.HasBattle ? _singleBattleService.Stage : null;
-        string stageCode = battleStage != null ? battleStage.CodeName : _sceneSettings.StageCode;
+        string stageCode = battleStage != null ? battleStage.CodeName
+            : !coop && _tableService.TryGetStage(_singleBattleService.RequestedStageId, out var requested) ? requested.CodeName
+            : _sceneSettings.StageCode;
         if (!await _gameplayService.InitializeAsync(stageCode))
             return;
         if (battleStage != null)

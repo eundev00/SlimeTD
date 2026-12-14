@@ -16,6 +16,7 @@ public class SingleBattleService : ISingleBattleService
 
     public bool HasBattle { get; private set; }
     public BattleStage Stage { get; private set; }
+    public int RequestedStageId { get; private set; }
     public ulong Seed { get; private set; }
     public IReadOnlyReactiveProperty<IReadOnlyList<ItemStack>> Rewards => _rewards;
 
@@ -29,6 +30,7 @@ public class SingleBattleService : ISingleBattleService
     {
         Clear();
         _rewards.Value = null;
+        RequestedStageId = stageId;
 
         try
         {
