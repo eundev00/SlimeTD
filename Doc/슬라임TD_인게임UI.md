@@ -54,9 +54,7 @@ CheatView                       협동 씬만. 치트 버튼과 패널
 
 ## 협동 맵 팀원 구역
 
-- 지도 위쪽(가운데 흙길 줄보다 위)이 팀원 구역이다. 잔디를 `GroundTeamLight`·`GroundTeamDark`(`Assets/Prefabs/Game/Ground/`)로 놓는다
-- 원래 잔디 텍스처(Box World `Plane_Grass_01`)를 밝기 88%로 만든 `Art/Textures/Ground/T_GrassTeam.png`와 재질 `GrassTeam_Toon`을 쓴다. 시안은 78%였지만 게임 화면에서 너무 진해 84·88·90·95%를 비교해 88%로 정했다
-- [ ] 시안의 "팀원 잔디를 거울처럼 뒤집어 턱이 내 쪽을 보게"는 보류
+- 지도 위쪽(가운데 흙길 줄보다 위)이 팀원 구역이다. 바닥은 내 구역과 같은 `GroundGrassLight`·`GroundGrassDark`(`Assets/Prefabs/Game/Ground/`)다 (전용 팀원 잔디 타일은 지웠다)
 
 ## 남은 것
 

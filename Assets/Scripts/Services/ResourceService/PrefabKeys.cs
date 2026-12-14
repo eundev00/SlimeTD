@@ -48,12 +48,8 @@ public static class PrefabKeys
     public const string GroundDirtDark = "GroundDirtDark";
     public const string GroundDirtLight = "GroundDirtLight";
     public const string GroundDirtMid = "GroundDirtMid";
-    public const string GroundDirtPath_Old = "GroundDirtPath_Old";
-    public const string GroundGrassBorder_Old = "GroundGrassBorder_Old";
     public const string GroundGrassDark = "GroundGrassDark";
-    public const string GroundGrassDark_Old = "GroundGrassDark_Old";
     public const string GroundGrassLight = "GroundGrassLight";
-    public const string GroundGrassLight_Old = "GroundGrassLight_Old";
     public const string GroundPinkDark = "GroundPinkDark";
     public const string GroundPinkLight = "GroundPinkLight";
     public const string GroundSand = "GroundSand";
@@ -61,8 +57,6 @@ public static class PrefabKeys
     public const string GroundSnowLight = "GroundSnowLight";
     public const string GroundStoneDark = "GroundStoneDark";
     public const string GroundStoneLight = "GroundStoneLight";
-    public const string GroundTeamDark_Old = "GroundTeamDark_Old";
-    public const string GroundTeamLight_Old = "GroundTeamLight_Old";
     public const string HunterCard = "HunterCard";
     public const string HunterCardGachaPopup = "HunterCardGachaPopup";
     public const string HunterCardPopup = "HunterCardPopup";
@@ -84,7 +78,6 @@ public static class PrefabKeys
     public const string Lumberjack = "Lumberjack";
     public const string LumberjackAxe = "LumberjackAxe";
     public const string Map_Coop01 = "Map_Coop01";
-    public const string Map_Coop02 = "Map_Coop02";
     public const string Map_Forest01 = "Map_Forest01";
     public const string Map_Forest02 = "Map_Forest02";
     public const string Map_Forest03 = "Map_Forest03";
@@ -214,12 +207,8 @@ public static class PrefabKeys
         { GroundDirtDark, "Assets/Prefabs/Game/Ground/GroundDirtDark.prefab" },
         { GroundDirtLight, "Assets/Prefabs/Game/Ground/GroundDirtLight.prefab" },
         { GroundDirtMid, "Assets/Prefabs/Game/Ground/GroundDirtMid.prefab" },
-        { GroundDirtPath_Old, "Assets/Prefabs/Game/Ground/GroundDirtPath_Old.prefab" },
-        { GroundGrassBorder_Old, "Assets/Prefabs/Game/Ground/GroundGrassBorder_Old.prefab" },
         { GroundGrassDark, "Assets/Prefabs/Game/Ground/GroundGrassDark.prefab" },
-        { GroundGrassDark_Old, "Assets/Prefabs/Game/Ground/GroundGrassDark_Old.prefab" },
         { GroundGrassLight, "Assets/Prefabs/Game/Ground/GroundGrassLight.prefab" },
-        { GroundGrassLight_Old, "Assets/Prefabs/Game/Ground/GroundGrassLight_Old.prefab" },
         { GroundPinkDark, "Assets/Prefabs/Game/Ground/GroundPinkDark.prefab" },
         { GroundPinkLight, "Assets/Prefabs/Game/Ground/GroundPinkLight.prefab" },
         { GroundSand, "Assets/Prefabs/Game/Ground/GroundSand.prefab" },
@@ -227,8 +216,6 @@ public static class PrefabKeys
         { GroundSnowLight, "Assets/Prefabs/Game/Ground/GroundSnowLight.prefab" },
         { GroundStoneDark, "Assets/Prefabs/Game/Ground/GroundStoneDark.prefab" },
         { GroundStoneLight, "Assets/Prefabs/Game/Ground/GroundStoneLight.prefab" },
-        { GroundTeamDark_Old, "Assets/Prefabs/Game/Ground/GroundTeamDark_Old.prefab" },
-        { GroundTeamLight_Old, "Assets/Prefabs/Game/Ground/GroundTeamLight_Old.prefab" },
         { HunterCard, "Assets/Prefabs/Lobby/LobbyMain/HunterCard.prefab" },
         { HunterCardGachaPopup, "Assets/Prefabs/Lobby/HunterCardGachaPopup.prefab" },
         { HunterCardPopup, "Assets/Prefabs/Lobby/HunterCardPopup.prefab" },
@@ -250,7 +237,6 @@ public static class PrefabKeys
         { Lumberjack, "Assets/Prefabs/Game/Characters/Lumberjack.prefab" },
         { LumberjackAxe, "Assets/Prefabs/Game/Characters/LumberjackAxe.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
-        { Map_Coop02, "Assets/Prefabs/Game/Map/Map_Coop02.prefab" },
         { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
         { Map_Forest02, "Assets/Prefabs/Game/Map/Map_Forest02.prefab" },
         { Map_Forest03, "Assets/Prefabs/Game/Map/Map_Forest03.prefab" },
