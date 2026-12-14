@@ -8,6 +8,7 @@ public class SlimeDrawOrder : IDisposable
     private static readonly int StencilRefId = Shader.PropertyToID("_SlimeStencilRef");
     private static readonly int StencilCompId = Shader.PropertyToID("_SlimeStencilComp");
     private static readonly int StencilPassId = Shader.PropertyToID("_SlimeStencilPass");
+    private static readonly int DrawBoxClipId = Shader.PropertyToID("_SlimeDrawBoxClip");
 
     private readonly Renderer[] _renderers;
     private readonly Material[] _materials;
@@ -33,6 +34,7 @@ public class SlimeDrawOrder : IDisposable
                 material.renderQueue = (int)RenderQueue.Transparent + queueOffset;
                 material.SetFloat(StencilCompId, (float)CompareFunction.GreaterEqual);
                 material.SetFloat(StencilPassId, (float)StencilOp.Replace);
+                material.SetFloat(DrawBoxClipId, 1f);
                 materials.Add(material);
             }
         }

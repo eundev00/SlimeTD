@@ -92,10 +92,13 @@ half4 _DetailMapColor;
 half4 _CubeEdgeColor;
 half _CubeEdgeWidth;
 half _CubeEdgeHalfSize;
+half _SlimeDrawBoxClip;
 
 #ifndef FLATKIT_TERRAIN
 CBUFFER_END
 #endif
+
+#include "SlimeDrawBox.hlsl"
 
 #ifdef UNITY_DOTS_INSTANCING_ENABLED
     UNITY_DOTS_INSTANCING_START(MaterialPropertyMetadata)
