@@ -35,6 +35,7 @@ public static class PrefabKeys
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
     public const string Druid = "Druid";
+    public const string DruidStaff = "DruidStaff";
     public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
@@ -92,6 +93,7 @@ public static class PrefabKeys
     public const string Lumberjack = "Lumberjack";
     public const string LumberjackAxe = "LumberjackAxe";
     public const string Mage = "Mage";
+    public const string MageStaff = "MageStaff";
     public const string Map_Coop01 = "Map_Coop01";
     public const string Map_Forest01 = "Map_Forest01";
     public const string Map_Forest02 = "Map_Forest02";
@@ -210,6 +212,7 @@ public static class PrefabKeys
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
         { Druid, "Assets/Prefabs/Game/Characters/Druid.prefab" },
+        { DruidStaff, "Assets/Prefabs/Game/Characters/DruidStaff.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
@@ -267,6 +270,7 @@ public static class PrefabKeys
         { Lumberjack, "Assets/Prefabs/Game/Characters/Lumberjack.prefab" },
         { LumberjackAxe, "Assets/Prefabs/Game/Characters/LumberjackAxe.prefab" },
         { Mage, "Assets/Prefabs/Game/Characters/Mage.prefab" },
+        { MageStaff, "Assets/Prefabs/Game/Characters/MageStaff.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
         { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
         { Map_Forest02, "Assets/Prefabs/Game/Map/Map_Forest02.prefab" },
