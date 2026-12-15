@@ -491,17 +491,8 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
     private void ApplySelection()
     {
-        if (_rangeIndicator == null)
-            return;
-
-        if (_isSelected.Value)
-        {
-            _rangeIndicator.Show();
-        }
-        else
-        {
-            _rangeIndicator.Hide();
-        }
+        if (_rangeIndicator != null)
+            _rangeIndicator.SetVisible(_isSelected.Value);
     }
 
 #if UNITY_EDITOR

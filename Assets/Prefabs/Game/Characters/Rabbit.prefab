@@ -225,9 +225,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerRangeIndicator
   _rangeParticle: {fileID: 7618386825085409335}
-  _defaultColor: {r: 0.345, g: 0.858, b: 0.271, a: 1}
-  _validColor: {r: 0.25, g: 0.6, b: 1, a: 1}
-  _invalidColor: {r: 1, g: 0.3, b: 0.25, a: 1}
 --- !u!65 &2797752141087945761
 BoxCollider:
   m_ObjectHideFlags: 0
