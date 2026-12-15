@@ -133,6 +133,8 @@ public static class PrefabKeys
     public const string PathStone03 = "PathStone03";
     public const string PathStone04 = "PathStone04";
     public const string PathStone05 = "PathStone05";
+    public const string Rabbit = "Rabbit";
+    public const string RabbitCarrot = "RabbitCarrot";
     public const string Ranger = "Ranger";
     public const string RangerArrow = "RangerArrow";
     public const string RangerBow = "RangerBow";
@@ -318,6 +320,8 @@ public static class PrefabKeys
         { PathStone03, "Assets/Prefabs/Game/Env/PathStone03.prefab" },
         { PathStone04, "Assets/Prefabs/Game/Env/PathStone04.prefab" },
         { PathStone05, "Assets/Prefabs/Game/Env/PathStone05.prefab" },
+        { Rabbit, "Assets/Prefabs/Game/Characters/Rabbit.prefab" },
+        { RabbitCarrot, "Assets/Prefabs/Game/Characters/RabbitCarrot.prefab" },
         { Ranger, "Assets/Prefabs/Game/Characters/Ranger.prefab" },
         { RangerArrow, "Assets/Prefabs/Game/Characters/RangerArrow.prefab" },
         { RangerBow, "Assets/Prefabs/Game/Characters/RangerBow.prefab" },
