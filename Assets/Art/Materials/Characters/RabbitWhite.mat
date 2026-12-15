@@ -175,7 +175,7 @@ Material:
     - _ShadowEdgeSize: 0.2
     - _ShadowEdgeSizeExtra: 0.05
     - _SlimeDepthBucket: 0
-    - _SlimeDrawBoxClip: 0
+    - _SlimeVisibleBoxClip: 0
     - _SlimeStencilComp: 8
     - _SlimeStencilPass: 0
     - _SlimeStencilRef: 0
