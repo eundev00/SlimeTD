@@ -45,6 +45,7 @@ public static class PrefabKeys
     public const string GoodSlime = "GoodSlime";
     public const string GoodSlimeBall = "GoodSlimeBall";
     public const string GoodSlimeBubble = "GoodSlimeBubble";
+    public const string GoodSlimeOil = "GoodSlimeOil";
     public const string GradeBadge = "GradeBadge";
     public const string GrassPlant = "GrassPlant";
     public const string GrassTallGreen = "GrassTallGreen";
@@ -229,6 +230,7 @@ public static class PrefabKeys
         { GoodSlime, "Assets/Prefabs/Game/Characters/GoodSlime.prefab" },
         { GoodSlimeBall, "Assets/Prefabs/Game/Characters/GoodSlimeBall.prefab" },
         { GoodSlimeBubble, "Assets/Prefabs/Game/Characters/GoodSlimeBubble.prefab" },
+        { GoodSlimeOil, "Assets/Prefabs/Game/Characters/GoodSlimeOil.prefab" },
         { GradeBadge, "Assets/Prefabs/Common/GradeBadge.prefab" },
         { GrassPlant, "Assets/Prefabs/Game/Env/GrassPlant.prefab" },
         { GrassTallGreen, "Assets/Prefabs/Game/Env/GrassTallGreen.prefab" },

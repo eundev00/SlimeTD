@@ -22,4 +22,4 @@ MonoBehaviour:
   _hitVfx: {fileID: 0}
   _hitVfxAnchor: 0
   _hitVfxTarget: 0
-  _projectile: {fileID: 1905436362935654, guid: fdb88f92160012443a8e0a910b98f555, type: 3}
+  _projectile: {fileID: 112666, guid: f5982dc00ac1daf4f993b7bedcc10c2a, type: 3}
