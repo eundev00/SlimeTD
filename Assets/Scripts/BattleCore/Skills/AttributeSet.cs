@@ -3,7 +3,7 @@ using System;
 namespace SlimeTD.Battle.Skills
 {
     /// <summary>
-    /// 능력이 바꾸는 수치. 헌터 수치(0~4)와 공격 1회의 수치(5~8)가 있다. 슬라임 수치(이동속도)는 걸린 능력을 합치는 5단계에 넣는다.
+    /// 능력이 바꾸는 수치. 헌터 수치(0~4, 9)와 공격 1회의 수치(5~8)가 있다. 슬라임 수치(이동속도)는 걸린 능력을 합치는 5단계에 넣는다.
     /// 수치가 늘면 값 하나와 그 수치를 읽는 계산 한 줄을 추가한다.
     /// </summary>
     public enum AttributeType
@@ -22,6 +22,9 @@ namespace SlimeTD.Battle.Skills
         Splash = 7,
         /// <summary>이 공격: 십자 범위 (칸)</summary>
         Cross = 8,
+
+        /// <summary>헌터: 타겟을 고를 때 사거리 안의 보스를 먼저 고른다 (바꾼 능력이 있으면 켜진다. 값은 쓰지 않는다)</summary>
+        BossPriority = 9,
     }
 
     /// <summary>

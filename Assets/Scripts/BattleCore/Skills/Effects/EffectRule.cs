@@ -111,6 +111,7 @@ namespace SlimeTD.Battle.Skills
             new StunRule(),
             new DamageOverTimeRule(),
             new GoldGainRule(),
+            new BossPriorityRule(),
         });
 
         /// <summary>등록된 규칙 전부 (능력 종류 번호 순서).</summary>

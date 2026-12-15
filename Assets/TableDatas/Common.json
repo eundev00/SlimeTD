@@ -129,6 +129,40 @@
                        "inGacha":  true,
                        "attackHitDelay":  0.27,
                        "attackDuration":  0.7
+                   },
+                   {
+                       "towerId":  401,
+                       "codeName":  "Mage",
+                       "name":  "엠버",
+                       "gradeId":  4,
+                       "attackType":  "Projectile",
+                       "enabled":  true,
+                       "attackRange":  2.5,
+                       "attackInterval":  2,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.27,
+                       "attackDuration":  0.7
+                   },
+                   {
+                       "towerId":  402,
+                       "codeName":  "Druid",
+                       "name":  "케르누",
+                       "gradeId":  4,
+                       "attackType":  "Projectile",
+                       "enabled":  true,
+                       "attackRange":  2.5,
+                       "attackInterval":  2,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.27,
+                       "attackDuration":  0.7
                    }
                ],
     "Grades":  [
@@ -537,6 +571,18 @@
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
+                             },
+                             {
+                                 "towerId":  401,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  402,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
                              }
                          ],
     "Skills":  [
@@ -692,8 +738,8 @@
                        "trigger":  "Always"
                    },
                    {
-                       "skillId":  10502,
-                       "name":  "끈적 슬라임 I",
+                       "skillId":  10504,
+                       "name":  "단일 강타",
                        "towerId":  105,
                        "unlockLevel":  10,
                        "trigger":  "OnAttack",
@@ -701,27 +747,17 @@
                        "projectile":  true
                    },
                    {
-                       "skillId":  10503,
-                       "name":  "끈적 슬라임 II",
-                       "towerId":  105,
-                       "unlockLevel":  15,
-                       "upgradeOf":  10502,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
                        "skillId":  30101,
-                       "name":  "출력 강화",
+                       "name":  "공격력 강화",
                        "towerId":  301,
-                       "unlockLevel":  3,
+                       "unlockLevel":  5,
                        "trigger":  "Always"
                    },
                    {
                        "skillId":  30102,
-                       "name":  "기절 I",
+                       "name":  "기절",
                        "towerId":  301,
-                       "unlockLevel":  6,
+                       "unlockLevel":  10,
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "projectile":  true
@@ -730,20 +766,61 @@
                        "skillId":  30103,
                        "name":  "연쇄 타격",
                        "towerId":  301,
-                       "unlockLevel":  10,
+                       "unlockLevel":  15,
                        "trigger":  "OnAttack",
                        "chance":  50,
                        "cooldown":  5,
                        "projectile":  true
                    },
                    {
-                       "skillId":  30104,
-                       "name":  "기절 II",
-                       "towerId":  301,
-                       "unlockLevel":  15,
-                       "upgradeOf":  30102,
+                       "skillId":  40101,
+                       "name":  "불꽃 마력",
+                       "towerId":  401,
+                       "unlockLevel":  5,
+                       "trigger":  "Always"
+                   },
+                   {
+                       "skillId":  40102,
+                       "name":  "화염구",
+                       "towerId":  401,
+                       "unlockLevel":  10,
                        "trigger":  "OnAttack",
-                       "chance":  50,
+                       "chance":  10,
+                       "projectile":  true
+                   },
+                   {
+                       "skillId":  40103,
+                       "name":  "메테오",
+                       "towerId":  401,
+                       "unlockLevel":  15,
+                       "trigger":  "OnAttack",
+                       "cooldown":  10,
+                       "projectile":  false
+                   },
+                   {
+                       "skillId":  40201,
+                       "name":  "이속 저하 I",
+                       "towerId":  402,
+                       "unlockLevel":  5,
+                       "trigger":  "OnAttack",
+                       "chance":  10,
+                       "projectile":  true
+                   },
+                   {
+                       "skillId":  40202,
+                       "name":  "보스 우선 공격",
+                       "towerId":  402,
+                       "unlockLevel":  10,
+                       "trigger":  "Always"
+                   },
+                   {
+                       "skillId":  40203,
+                       "name":  "이속 저하 II",
+                       "towerId":  402,
+                       "unlockLevel":  15,
+                       "upgradeOf":  40201,
+                       "trigger":  "OnAttack",
+                       "chance":  10,
                        "projectile":  true
                    }
                ],
@@ -844,16 +921,9 @@
                              "value":  "3%"
                          },
                          {
-                             "skillId":  10502,
-                             "effectType":  "Slow",
-                             "value":  "10%",
-                             "duration":  2
-                         },
-                         {
-                             "skillId":  10503,
-                             "effectType":  "Slow",
-                             "value":  "20%",
-                             "duration":  3
+                             "skillId":  10504,
+                             "effectType":  "DamageMultiplier",
+                             "value":  "300%"
                          },
                          {
                              "skillId":  30101,
@@ -872,10 +942,41 @@
                              "value":  "1"
                          },
                          {
-                             "skillId":  30104,
-                             "effectType":  "Stun",
-                             "value":  "1",
-                             "duration":  1
+                             "skillId":  40101,
+                             "effectType":  "Attack",
+                             "value":  "5%"
+                         },
+                         {
+                             "skillId":  40102,
+                             "effectType":  "DamageMultiplier",
+                             "value":  "200%"
+                         },
+                         {
+                             "skillId":  40103,
+                             "effectType":  "Splash",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  40103,
+                             "effectType":  "DamageMultiplier",
+                             "value":  "150%"
+                         },
+                         {
+                             "skillId":  40201,
+                             "effectType":  "Slow",
+                             "value":  "15%",
+                             "duration":  2
+                         },
+                         {
+                             "skillId":  40202,
+                             "effectType":  "BossPriority",
+                             "value":  "1"
+                         },
+                         {
+                             "skillId":  40203,
+                             "effectType":  "Slow",
+                             "value":  "20%",
+                             "duration":  3
                          }
                      ],
     "Slimes":  [

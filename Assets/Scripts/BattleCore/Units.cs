@@ -141,6 +141,9 @@ namespace SlimeTD.Battle
         /// <summary>투사체가 첫 타겟 뒤에 더 맞히는 수 (상시 Pierce 스킬 합).</summary>
         public int PierceCount { get; internal set; }
 
+        /// <summary>타겟을 고를 때 사거리 안의 보스를 먼저 고른다 (상시 BossPriority 스킬).</summary>
+        public bool TargetsBossFirst { get; internal set; }
+
         /// <summary>
         /// 이 헌터가 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
         /// 스킬이 발동하지 않은 공격은 상태 능력이 있는 Always(패시브)를 이 목록에서 순서대로 본다 (순서는 SkillState.ListFor).

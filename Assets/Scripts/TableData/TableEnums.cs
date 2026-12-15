@@ -70,6 +70,7 @@ public enum SkillEffectType
     Stun = 10,
     Cross = 11,
     DamageOverTime = 12,
+    BossPriority = 13,
 }
 
 public enum VfxAnchor

@@ -49,6 +49,7 @@ namespace SlimeTD.Battle
             hunter.CritDamage = checked((int)(attack * (Hundred + Fixed.FromWorld(data.CritBonus + attributes.Flat(AttributeType.CritBonus))) / Hundred / Fixed.Unit));
             hunter.CritChance = (int)Math.Min(CritChanceScale, Math.Max(0, Fixed.FromWorld(data.CritChance + attributes.Flat(AttributeType.CritChance))));
             hunter.PierceCount = (int)attributes.Flat(AttributeType.Pierce);
+            hunter.TargetsBossFirst = attributes.Has(AttributeType.BossPriority);
             hunter.AttackSpeed = Math.Max(Fixed.Unit / 100, Fixed.Unit + Fixed.FromPercent(attributes.Percent(AttributeType.AttackSpeed)));
             hunter.Range = Fixed.FromWorld(data.AttackRange);
             hunter.IntervalTicks = Math.Max(1, ScaledTicks(hunter, data.AttackInterval));
@@ -261,11 +262,17 @@ namespace SlimeTD.Battle
             return (flight, x, z);
         }
 
-        /// <summary>사거리 안 타겟: preferredId 슬라임이 사거리 안이면 그것, 아니면 가장 가까운 슬라임 (같으면 먼저 나온 것). 없으면 null.</summary>
+        /// <summary>
+        /// 사거리 안 타겟: preferredId 슬라임이 사거리 안이면 그것, 아니면 가장 가까운 슬라임 (같으면 먼저 나온 것). 없으면 null.
+        /// 보스를 먼저 고르는 헌터(TargetsBossFirst)는 사거리 안에 보스가 있으면 보스들 가운데서 같은 규칙으로 고른다.
+        /// 공격을 시작할 때마다 새로 고르므로 (preferredId = 0), 보스가 사거리에 들어오면 다음 공격부터 보스를 노린다.
+        /// 이미 시작한 공격은 타점에 원래 타겟이 사거리 안에 있으면 그대로 맞힌다.
+        /// </summary>
         private SlimeState? FindTarget(HunterState hunter, int preferredId)
         {
             SlimeState? best = null;
             long bestDistance = long.MaxValue;
+            bool bestIsBoss = false;
             foreach (SlimeState slime in _slimes)
             {
                 (long x, long _, long z) = _paths[slime.PathIndex].PositionAt(slime.Distance);
@@ -276,10 +283,12 @@ namespace SlimeTD.Battle
                     continue;
                 if (slime.Id == preferredId)
                     return slime;
-                if (distance < bestDistance)
+                bool boss = hunter.TargetsBossFirst && slime.Data.Kind == SlimeKind.Boss;
+                if (boss == bestIsBoss ? distance < bestDistance : boss)
                 {
                     best = slime;
                     bestDistance = distance;
+                    bestIsBoss = boss;
                 }
             }
             return best;

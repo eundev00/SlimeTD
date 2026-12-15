@@ -33,6 +33,8 @@ namespace SlimeTD.Battle.Hunters
         Cross = 11,
         /// <summary>지속 피해: Interval초마다 Value 피해를 Duration초 동안 (상태 능력)</summary>
         DamageOverTime = 12,
+        /// <summary>보스 우선 공격: 사거리 안에 보스가 있으면 보스를 타겟으로 고른다 (상시, 값은 쓰지 않는다)</summary>
+        BossPriority = 13,
     }
 
     /// <summary>
