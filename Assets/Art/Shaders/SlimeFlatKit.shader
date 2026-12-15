@@ -96,8 +96,8 @@ Shader "SlimeTD/SlimeFlatKit"
         [HideInInspector] _SlimeStencilRef("Slime Stencil Ref", Float) = 0
         [HideInInspector] _SlimeStencilComp("Slime Stencil Comp", Float) = 8
         [HideInInspector] _SlimeStencilPass("Slime Stencil Pass", Float) = 0
-        // 1이면 맵의 SlimeDrawBox 밖에서는 그리지 않는다 (슬라임만 켠다)
-        [HideInInspector] _SlimeDrawBoxClip("Slime Draw Box Clip", Float) = 0
+        // 1이면 맵의 SlimeVisibleBox 밖에서는 그리지 않는다 (슬라임만 켠다)
+        [HideInInspector] _SlimeVisibleBoxClip("Slime Visible Box Clip", Float) = 0
 
         [Toggle(SLIME_CUBE_EDGE_ON)] _CubeEdgeEnabled("Cube Edge Lines", Int) = 0
         _CubeEdgeColor("Cube Edge Tint", Color) = (0.6, 0.55, 0.5, 1)
@@ -265,7 +265,7 @@ Shader "SlimeTD/SlimeFlatKit"
 
             half4 SlimeStylizedPassFragment(Varyings input) : SV_Target
             {
-                SlimeDrawBoxClip(input.positionWS, _SlimeDrawBoxClip);
+                SlimeVisibleBoxClip(input.positionWS, _SlimeVisibleBoxClip);
 
                 half4 color = StylizedPassFragment(input);
             #if defined(SLIME_CUBE_EDGE_ON)

@@ -9,7 +9,7 @@ Shader "SlimeTD/SlimeFace"
         [HideInInspector] _SlimeStencilRef("Slime Stencil Ref", Float) = 0
         [HideInInspector] _SlimeStencilComp("Slime Stencil Comp", Float) = 8
         [HideInInspector] _SlimeStencilPass("Slime Stencil Pass", Float) = 0
-        [HideInInspector] _SlimeDrawBoxClip("Slime Draw Box Clip", Float) = 0
+        [HideInInspector] _SlimeVisibleBoxClip("Slime Visible Box Clip", Float) = 0
     }
 
     SubShader
@@ -42,7 +42,7 @@ Shader "SlimeTD/SlimeFace"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "SlimeDrawBox.hlsl"
+            #include "SlimeVisibleBox.hlsl"
 
             struct Attributes
             {
@@ -65,7 +65,7 @@ Shader "SlimeTD/SlimeFace"
                 float4 _BaseColor;
                 float _Cutoff;
                 float _Cull;
-                float _SlimeDrawBoxClip;
+                float _SlimeVisibleBoxClip;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -79,7 +79,7 @@ Shader "SlimeTD/SlimeFace"
 
             half4 frag(Varyings IN) : SV_Target
             {
-                SlimeDrawBoxClip(IN.positionWS, _SlimeDrawBoxClip);
+                SlimeVisibleBoxClip(IN.positionWS, _SlimeVisibleBoxClip);
                 half4 c = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
                 clip(c.a - _Cutoff);
                 return c;
