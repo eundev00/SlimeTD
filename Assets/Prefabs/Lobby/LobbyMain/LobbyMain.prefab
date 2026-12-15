@@ -1835,6 +1835,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4699891018559828541}
   - component: {fileID: 8504860763700501285}
+  - component: {fileID: 4138313102895216386}
   m_Layer: 0
   m_Name: StageIconSlot
   m_TagString: Untagged
@@ -1873,6 +1874,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dd899524f8878e419f3f4a317074ffe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageIconSlot
+--- !u!114 &4138313102895216386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3850078772163797897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f838546258222d43911eb05f921b617, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BobMotion
+  _distance: 8
+  _halfCycleSeconds: 3
 --- !u!1 &3926361100754447506
 GameObject:
   m_ObjectHideFlags: 0
@@ -1930,6 +1945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCloudDrift
   _area: {fileID: 8581948878519450907}
+  _direction: {x: 1, y: 0}
   _clouds:
   - _rect: {fileID: 7818964110199556965}
     _speed: 14
