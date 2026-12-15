@@ -35,13 +35,16 @@ public static class PrefabKeys
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
     public const string Druid = "Druid";
+    public const string DruidEnergyBolt = "DruidEnergyBolt";
     public const string DruidStaff = "DruidStaff";
+    public const string DruidStormBolt = "DruidStormBolt";
     public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
     public const string GameToast = "GameToast";
     public const string GoodSlime = "GoodSlime";
     public const string GoodSlimeBall = "GoodSlimeBall";
+    public const string GoodSlimeBubble = "GoodSlimeBubble";
     public const string GradeBadge = "GradeBadge";
     public const string GrassPlant = "GrassPlant";
     public const string GrassTallGreen = "GrassTallGreen";
@@ -93,6 +96,8 @@ public static class PrefabKeys
     public const string Lumberjack = "Lumberjack";
     public const string LumberjackAxe = "LumberjackAxe";
     public const string Mage = "Mage";
+    public const string MageFireball = "MageFireball";
+    public const string MageNovaBolt = "MageNovaBolt";
     public const string MageStaff = "MageStaff";
     public const string Map_Coop01 = "Map_Coop01";
     public const string Map_Forest01 = "Map_Forest01";
@@ -167,6 +172,7 @@ public static class PrefabKeys
     public const string VfxFireTorchGreen = "VfxFireTorchGreen";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
     public const string VfxKnightSlash = "VfxKnightSlash";
+    public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
     public const string VfxSlimeDeath = "VfxSlimeDeath";
     public const string VfxSlow = "VfxSlow";
@@ -213,13 +219,16 @@ public static class PrefabKeys
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
         { Druid, "Assets/Prefabs/Game/Characters/Druid.prefab" },
+        { DruidEnergyBolt, "Assets/Prefabs/Game/Characters/DruidEnergyBolt.prefab" },
         { DruidStaff, "Assets/Prefabs/Game/Characters/DruidStaff.prefab" },
+        { DruidStormBolt, "Assets/Prefabs/Game/Characters/DruidStormBolt.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
         { GameToast, "Assets/Prefabs/Game/UI/Hud/GameToast.prefab" },
         { GoodSlime, "Assets/Prefabs/Game/Characters/GoodSlime.prefab" },
         { GoodSlimeBall, "Assets/Prefabs/Game/Characters/GoodSlimeBall.prefab" },
+        { GoodSlimeBubble, "Assets/Prefabs/Game/Characters/GoodSlimeBubble.prefab" },
         { GradeBadge, "Assets/Prefabs/Common/GradeBadge.prefab" },
         { GrassPlant, "Assets/Prefabs/Game/Env/GrassPlant.prefab" },
         { GrassTallGreen, "Assets/Prefabs/Game/Env/GrassTallGreen.prefab" },
@@ -271,6 +280,8 @@ public static class PrefabKeys
         { Lumberjack, "Assets/Prefabs/Game/Characters/Lumberjack.prefab" },
         { LumberjackAxe, "Assets/Prefabs/Game/Characters/LumberjackAxe.prefab" },
         { Mage, "Assets/Prefabs/Game/Characters/Mage.prefab" },
+        { MageFireball, "Assets/Prefabs/Game/Characters/MageFireball.prefab" },
+        { MageNovaBolt, "Assets/Prefabs/Game/Characters/MageNovaBolt.prefab" },
         { MageStaff, "Assets/Prefabs/Game/Characters/MageStaff.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
         { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
@@ -345,6 +356,7 @@ public static class PrefabKeys
         { VfxFireTorchGreen, "Assets/Prefabs/Game/Vfx/VfxFireTorchGreen.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
+        { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
         { VfxSlimeDeath, "Assets/Prefabs/Game/Vfx/VfxSlimeDeath.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },

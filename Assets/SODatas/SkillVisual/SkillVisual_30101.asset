@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: SkillVisual_30101
   m_EditorClassIdentifier: Assembly-CSharp::SkillVisual
   _skillId: 30101
-  _skillName: "\uCD9C\uB825 \uAC15\uD654"
+  _skillName: "\uACF5\uACA9\uB825 \uAC15\uD654"
   _description: "\uACF5\uACA9\uB825\uC774 5% \uC99D\uAC00\uD55C\uB2E4"
   _vfx: {fileID: 0}
   _vfxAnchor: 0
   _animTrigger: 
   _hitVfx: {fileID: 0}
   _hitVfxAnchor: 0
+  _hitVfxTarget: 0
   _projectile: {fileID: 0}

@@ -5412,8 +5412,6 @@ MonoBehaviour:
   _rangeIndicator: {fileID: 8065454138854580065}
   _animator: {fileID: 2417934597168692462}
   _animationEventListener: {fileID: 2506271201289383869}
-  _liftTarget: {fileID: 8111513627731699361}
-  _liftHeight: 0.35
 --- !u!114 &8065454138854580065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5455,7 +5453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
   _firePoint: {fileID: 4327900518619580288}
-  _projectilePrefab: {fileID: 2717176595723297759, guid: bc2ca114e437e424387881b7f39da19b, type: 3}
+  _projectilePrefab: {fileID: 1905436362935654, guid: fdb88f92160012443a8e0a910b98f555, type: 3}
   _heldProjectile: {fileID: 0}
   _multiShotSpacing: 0.4
 --- !u!65 &924277118899551560

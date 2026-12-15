@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
   _firePoint: {fileID: 8505293555995282661}
-  _projectilePrefab: {fileID: 2717176595723297759, guid: 6ce103a3c1f974b9586882c7ff946232, type: 3}
+  _projectilePrefab: {fileID: 1792821222445216, guid: 6852a30293d23534ea755193178f7904, type: 3}
   _heldProjectile: {fileID: 0}
   _multiShotSpacing: 0.4
 --- !u!114 &613357904063341106
