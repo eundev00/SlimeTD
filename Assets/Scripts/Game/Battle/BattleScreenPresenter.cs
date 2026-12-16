@@ -11,9 +11,9 @@ public class BattleScreenPresenter : IDisposable
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
     private readonly Dictionary<int, EventSlimeBehaviour> _slimes = new Dictionary<int, EventSlimeBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
-    private readonly Dictionary<BaseSlime, EventSlimeBehaviour> _behaviours = new Dictionary<BaseSlime, EventSlimeBehaviour>();
+    private readonly Dictionary<EnemyUnit, EventSlimeBehaviour> _behaviours = new Dictionary<EnemyUnit, EventSlimeBehaviour>();
 
-    private readonly Dictionary<int, (int Slot, Vector2Int Cell, BaseTower Tower)> _hunters = new Dictionary<int, (int, Vector2Int, BaseTower)>();
+    private readonly Dictionary<int, (int Slot, Vector2Int Cell, TowerUnit Tower)> _hunters = new Dictionary<int, (int, Vector2Int, TowerUnit)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
     private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
     private readonly Dictionary<int, int> _projectileTargets = new Dictionary<int, int>();
@@ -196,7 +196,7 @@ public class BattleScreenPresenter : IDisposable
             return;
         }
 
-        BaseTower tower = null;
+        TowerUnit tower = null;
         bool placed = slot == _mySlot
             ? _myZone.PlaceHunter(towerData, cell, level, out tower)
             : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(towerData, cell, level, out tower);
@@ -207,13 +207,13 @@ public class BattleScreenPresenter : IDisposable
 
     public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);
 
-    public bool TryGetHunterTower(int hunterId, out BaseTower tower)
+    public bool TryGetHunterTower(int hunterId, out TowerUnit tower)
     {
         tower = _hunters.TryGetValue(hunterId, out var hunter) ? hunter.Tower : null;
         return tower != null;
     }
 
-    public bool TryGetSlime(int slimeId, out BaseSlime slime)
+    public bool TryGetSlime(int slimeId, out EnemyUnit slime)
     {
         slime = _slimes.TryGetValue(slimeId, out var behaviour) ? behaviour.Slime : null;
         return slime != null;

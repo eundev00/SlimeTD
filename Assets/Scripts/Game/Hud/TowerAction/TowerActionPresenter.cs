@@ -73,7 +73,7 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
     {
         _selected = tower;
 
-        if (_gameEnded || tower is not BaseTower selectedTower || selectedTower == null)
+        if (_gameEnded || tower is not TowerUnit selectedTower || selectedTower == null)
         {
             _selected = null;
             _view.Hide();
@@ -142,7 +142,7 @@ public class TowerActionPresenter : IStartable, ILateUpdatable, IDisposable
 
     private string DescribeSelected()
     {
-        return _selected is BaseTower tower && tower != null && tower.Data != null
+        return _selected is TowerUnit tower && tower != null && tower.Data != null
             ? $"{tower.Data.CodeName} (SpawnId {tower.SpawnId})"
             : "선택된 헌터 없음";
     }

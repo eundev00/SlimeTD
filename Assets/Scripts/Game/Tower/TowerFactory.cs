@@ -17,7 +17,7 @@ public static class TowerFactory
         instance.transform.position = position;
         instance.transform.rotation = FaceCamera(position);
 
-        var tower = instance.GetComponent<BaseTower>();
+        var tower = instance.GetComponent<TowerUnit>();
         if (tower != null)
         {
             tower.Initialize(towerData, level);

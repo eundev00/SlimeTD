@@ -18,7 +18,7 @@ public class WaveSpawner : MonoBehaviour
     private ISlimePrefabProvider _slimePrefabProvider;
     private IGroundHeightSampler _groundHeightSampler;
     private SlimePath[] _slimePaths;
-    private readonly Dictionary<GameObject, BaseSlime> _slimes = new Dictionary<GameObject, BaseSlime>();
+    private readonly Dictionary<GameObject, EnemyUnit> _slimes = new Dictionary<GameObject, EnemyUnit>();
 
     [Inject]
     public void Construct(
@@ -148,7 +148,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 동작을 붙여야 움직인다
-    public BaseSlime SpawnSlime(EnemyData slimeData, int health, int pathIndex)
+    public EnemyUnit SpawnSlime(EnemyData slimeData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {
@@ -169,10 +169,10 @@ public class WaveSpawner : MonoBehaviour
         // 풀 인스턴스는 재사용되므로 컴포넌트는 처음 나올 때 한 번만 찾는다
         if (!_slimes.TryGetValue(obj, out var slime))
         {
-            slime = obj.GetComponent<BaseSlime>();
+            slime = obj.GetComponent<EnemyUnit>();
             if (slime == null)
             {
-                Debug.Log("[WaveSpawner] 슬라임 프리팹에 BaseSlime 컴포넌트가 없습니다.", obj);
+                Debug.Log("[WaveSpawner] 슬라임 프리팹에 EnemyUnit 컴포넌트가 없습니다.", obj);
                 _poolService.Release(obj);
                 return null;
             }

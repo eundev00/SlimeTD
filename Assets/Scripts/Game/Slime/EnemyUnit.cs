@@ -5,7 +5,7 @@ using UniRx;
 using UnityEngine;
 using VContainer;
 
-public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
+public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
 {
     public const float TicksPerSecond = 30f;
 
@@ -55,7 +55,7 @@ public class BaseSlime : MonoBehaviour, IPoolItem, IUpdatable
     {
         if (_damageTextAnchor == null)
         {
-            Debug.Log("[BaseSlime] _damageTextAnchor가 연결되지 않아 슬라임 위치에 데미지 텍스트를 띄웁니다.", this);
+            Debug.Log("[EnemyUnit] _damageTextAnchor가 연결되지 않아 슬라임 위치에 데미지 텍스트를 띄웁니다.", this);
             _damageTextAnchor = transform;
         }
 

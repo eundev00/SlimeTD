@@ -81,7 +81,7 @@ TowerData (SO, 종류당 1개)
 
 ```
 
-공격 판정(타겟, 간격, 치명타, 스킬 발동, 피해)은 전투 코어가 하고 타워는 공격 이벤트로 모션만 재생한다. 공격 애니메이션은 모든 타워가 Animator의 `Attack` 트리거 하나를 쓰고, 발동한 스킬에 `animTrigger`가 있으면 그 트리거를 쓴다. 이벤트의 타격 틱에 클립의 `OnAttackHit`이 오도록 남은 시간으로 모션 속도를 정한다(`BaseTower.PlayServerAttack`). 투사체는 이벤트의 발사·도착 틱에 맞춰 직선으로 날고 피해는 피해 이벤트로 받는다. 타워 프리팹의 Animator Controller에 `Attack` Trigger 파라미터가 없으면 조용히 무시되고 애니메이션이 재생되지 않는다.
+공격 판정(타겟, 간격, 치명타, 스킬 발동, 피해)은 전투 코어가 하고 타워는 공격 이벤트로 모션만 재생한다. 공격 애니메이션은 모든 타워가 Animator의 `Attack` 트리거 하나를 쓰고, 발동한 스킬에 `animTrigger`가 있으면 그 트리거를 쓴다. 이벤트의 타격 틱에 클립의 `OnAttackHit`이 오도록 남은 시간으로 모션 속도를 정한다(`TowerUnit.PlayServerAttack`). 투사체는 이벤트의 발사·도착 틱에 맞춰 직선으로 날고 피해는 피해 이벤트로 받는다. 타워 프리팹의 Animator Controller에 `Attack` Trigger 파라미터가 없으면 조용히 무시되고 애니메이션이 재생되지 않는다.
 
 ## 시트 → SO 임포트
  숫자의 원천은 CSV다. 1줄은 영문 키이고 열 설명은 데이터 저장소 `Sheets/README.md`에 있다. 위치는 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets\`다 (클라이언트 프로젝트 안에 복사본을 두지 않는다).
@@ -102,7 +102,7 @@ TowerData (SO, 종류당 1개)
 
 공격 1회마다 `OnAttack` 스킬의 확률과 쿨타임을 한 번만 판정하고(전투 코어), 발동한 스킬은 공격 이벤트의 스킬 ID로 온다. **데미지 스킬(`MultiShot`, `DamageMultiplier`, `Splash`)이 발동한 공격은 치명타 판정을 하지 않고**, 그 공격의 모든 화살이 같은 데미지를 가진다. 광역(`Splash`)은 맞은 대상 중심 반경 안의 다른 슬라임에게 같은 피해를 준다. 골드 획득(`GoldGain`)은 데미지와 무관해 치명타 규칙에 영향이 없으며, 공격을 시작할 때 발동이 정해지면 타격 결과와 상관없이 바로 지급한다. 쿨타임은 발동했을 때부터 틱 기준으로 흐르고 공격속도와 무관하다. 그 밖의 트리거와 효과는 아직 없다. 기존 [타워 스킬 설계](슬라임TD_타워스킬설계.md)의 스킬 목록은 참고용이다.
 
-**정의와 런타임을 나눈다.** `SkillCatalog`의 데이터는 읽기 전용이고, 타워가 만들어질 때(`BaseTower.Initialize`) 레벨에 맞는 활성 스킬을 구해 `TowerStats`(상시 스탯 합산)와 `TowerSkillController`(공격 시 확률 판정)에 넘긴다.
+**정의와 런타임을 나눈다.** `SkillCatalog`의 데이터는 읽기 전용이고, 타워가 만들어질 때(`TowerUnit.Initialize`) 레벨에 맞는 활성 스킬을 구해 `TowerStats`(상시 스탯 합산)와 `TowerSkillController`(공격 시 확률 판정)에 넘긴다.
 
 ```
 SkillCatalog (SO, 1개. Assets/Datas/SkillCatalog.asset)

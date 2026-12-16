@@ -494,7 +494,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         public int Id;
         public Vector2Int Cell;
         public TowerData Data;
-        public BaseTower Tower;
+        public TowerUnit Tower;
         public readonly List<SkillData> OnAttackSkills = new List<SkillData>();
         public readonly List<int> SkillReadyTicks = new List<int>();
         public float Attack;

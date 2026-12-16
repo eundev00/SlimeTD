@@ -6,7 +6,7 @@ using UniRx;
 using UnityEngine;
 using VContainer;
 
-public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
+public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 {
     private const float RotationLerpSpeed = 10f;
     private const string DefaultAttackTrigger = "Attack";
@@ -86,7 +86,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private void Awake()
     {
         if (_animator == null)
-            Debug.Log("[BaseTower] TowerAnimator가 없습니다.", this);
+            Debug.Log("[TowerUnit] TowerAnimator가 없습니다.", this);
 
         _launcher = GetComponent<ProjectileLauncher>();
         _stats = new TowerStats();
@@ -152,7 +152,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         if (_data == null)
         {
-            Debug.Log("[BaseTower] TowerData가 없습니다.", this);
+            Debug.Log("[TowerUnit] TowerData가 없습니다.", this);
             return;
         }
 
@@ -292,7 +292,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
                 return _activeSkills[i];
         }
 
-        Debug.Log($"[BaseTower] 이 헌터의 활성 스킬이 아닙니다: {skillId}", this);
+        Debug.Log($"[TowerUnit] 이 헌터의 활성 스킬이 아닙니다: {skillId}", this);
         return null;
     }
 

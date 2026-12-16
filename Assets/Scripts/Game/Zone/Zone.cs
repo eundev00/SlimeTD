@@ -81,7 +81,7 @@ public class Zone : MonoBehaviour
         return new TowerPlacer(_resolver, _groundHeightSampler, _prefabProvider, cells, _spawnRoot, _clock);
     }
 
-    public bool PlaceHunter(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
+    public bool PlaceHunter(TowerData towerData, Vector2Int cell, int level, out TowerUnit tower)
     {
         tower = null;
         return _placer != null && _placer.TryPlace(towerData, cell, level, out tower);
@@ -158,7 +158,7 @@ public class Zone : MonoBehaviour
     // 보상과 헌터 제거는 전투 이벤트로 받는다
     public bool CanSell(ITowerInteractionHandler source)
     {
-        return _input != null && _input.SellEnabled && source is BaseTower tower && tower != null && tower.Data != null && _tableService.GetGrade(tower.Data.GradeId)?.SellItemId > 0;
+        return _input != null && _input.SellEnabled && source is TowerUnit tower && tower != null && tower.Data != null && _tableService.GetGrade(tower.Data.GradeId)?.SellItemId > 0;
     }
 
     public bool TrySell(ITowerInteractionHandler source)

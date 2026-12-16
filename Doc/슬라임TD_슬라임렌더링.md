@@ -16,7 +16,7 @@
 
 셰이더에서 슬라임마다 clip z를 조금씩 뒤로 미는 방식이었다. 민 거리보다 실제 앞뒤 차이가 크면 순서가 뒤집혔고, 같은 카메라의 다른 물체(타워 등)와의 앞뒤까지 바뀌었고, 간격 값을 맞춰야 했다. 스텐실은 이 셋이 없어 교체했다.
 
-슬라임이 땅에 묻혀 보이던 문제는 렌더링이 아니라 배치 높이 문제였다 (스플라인 높이가 땅 표면보다 낮았다). 지금은 타워처럼 경로의 땅 표면을 레이캐스트로 찾아 그 높이에 세운다 (`WaveSpawner`가 경로마다 한 번 찾아 `BaseSlime.Initialize`에 넘긴다).
+슬라임이 땅에 묻혀 보이던 문제는 렌더링이 아니라 배치 높이 문제였다 (스플라인 높이가 땅 표면보다 낮았다). 지금은 타워처럼 경로의 땅 표면을 레이캐스트로 찾아 그 높이에 세운다 (`WaveSpawner`가 경로마다 한 번 찾아 `EnemyUnit.Initialize`에 넘긴다).
 
 ---
 
@@ -77,14 +77,14 @@ Stencil { Ref [_SlimeStencilRef]  Comp [_SlimeStencilComp]  Pass [_SlimeStencilP
 ### 값 전달 경로
 
 ```
-BaseSlime.Initialize()
+EnemyUnit.Initialize()
   └ SlimeDrawOrderService.Add(drawOrder, renderGroup)
       └ SlimeDrawOrder.Set(sortingOrder, stencilRef)
           ├ 모든 렌더러 sortingOrder
           └ 머티리얼 인스턴스 _SlimeStencilRef
 ```
 
-`SlimeDrawOrder`는 슬라임 하나의 렌더러와 머티리얼 인스턴스를 들고 값만 넣는다. `BaseSlime`이 `Awake`에서 만들고, 풀 반환·파괴 때 서비스에서 빼며, 파괴 때 머티리얼 인스턴스를 지운다.
+`SlimeDrawOrder`는 슬라임 하나의 렌더러와 머티리얼 인스턴스를 들고 값만 넣는다. `EnemyUnit`이 `Awake`에서 만들고, 풀 반환·파괴 때 서비스에서 빼며, 파괴 때 머티리얼 인스턴스를 지운다.
 
 ### 머티리얼 인스턴스와 큐
 

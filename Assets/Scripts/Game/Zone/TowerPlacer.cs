@@ -28,7 +28,7 @@ public class TowerPlacer : IDisposable
         _clock = clock;
     }
 
-    public bool TryPlace(TowerData towerData, Vector2Int cell, int level, out BaseTower tower)
+    public bool TryPlace(TowerData towerData, Vector2Int cell, int level, out TowerUnit tower)
     {
         tower = null;
 
@@ -42,7 +42,7 @@ public class TowerPlacer : IDisposable
         var position = _groundHeightSampler.SnapToGround(GridUtility.GridToWorld(cell.x, cell.y, gridMapData));
         var instance = TowerFactory.Create(_resolver, prefab, towerData, GetHolder(), _spawnRoot, position, level);
 
-        tower = instance.GetComponent<BaseTower>();
+        tower = instance.GetComponent<TowerUnit>();
         if (tower == null)
         {
             Debug.Log("[TowerPlacer] 타워 프리팹에 BaseTower가 없습니다.", instance);

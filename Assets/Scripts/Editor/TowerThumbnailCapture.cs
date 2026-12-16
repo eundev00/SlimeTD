@@ -38,7 +38,7 @@ public static class TowerThumbnailCapture
     {
         var paths = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Game/Characters" })
             .Select(AssetDatabase.GUIDToAssetPath)
-            .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<BaseTower>() != null)
+            .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<TowerUnit>() != null)
             .ToList();
 
         foreach (string path in paths)

@@ -33,7 +33,7 @@ public class TowerMergeFinder
         if (_towerCells == null || source == null)
             return false;
 
-        if (source is not BaseTower sourceTower || sourceTower == null)
+        if (source is not TowerUnit sourceTower || sourceTower == null)
             return false;
 
         if (sourceTower.Data == null)
@@ -58,7 +58,7 @@ public class TowerMergeFinder
                 if (!_towerCells.TryGetTower(cell, out var candidate))
                     continue;
 
-                if (candidate is not BaseTower candidateTower || candidateTower == null)
+                if (candidate is not TowerUnit candidateTower || candidateTower == null)
                     continue;
 
                 if (candidateTower.Data == null || candidateTower.Data.TowerId != sourceTower.Data.TowerId)

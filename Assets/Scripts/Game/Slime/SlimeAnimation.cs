@@ -6,7 +6,7 @@ public class SlimeAnimation : MonoBehaviour, IPoolItem
     [NotNull][SerializeField] private Animator _animator;
     [NotNull][SerializeField] private Animator _faceAnimator;
 
-    private BaseSlime _slime;
+    private EnemyUnit _slime;
     private CompositeDisposable _disposables;
 
     private static readonly int IdleStateHash = Animator.StringToHash("Idle");
@@ -15,10 +15,10 @@ public class SlimeAnimation : MonoBehaviour, IPoolItem
 
     private void Awake()
     {
-        _slime = GetComponent<BaseSlime>();
+        _slime = GetComponent<EnemyUnit>();
         if (_slime == null)
         {
-            Debug.Log("[SlimeAnimation] BaseSlime 컴포넌트가 없습니다.", this);
+            Debug.Log("[SlimeAnimation] EnemyUnit 컴포넌트가 없습니다.", this);
             return;
         }
 
