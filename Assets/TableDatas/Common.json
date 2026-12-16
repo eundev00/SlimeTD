@@ -1,7 +1,7 @@
 {
     "Towers":  [
                    {
-                       "towerId":  106,
+                       "towerId":  101,
                        "codeName":  "WaterSlime",
                        "name":  "물방울 슬라임",
                        "gradeId":  1,
@@ -17,7 +17,7 @@
                        "attackDuration":  0.55
                    },
                    {
-                       "towerId":  107,
+                       "towerId":  102,
                        "codeName":  "SproutSlime",
                        "name":  "새싹 슬라임",
                        "gradeId":  1,
@@ -33,9 +33,9 @@
                        "attackDuration":  0.55
                    },
                    {
-                       "towerId":  108,
-                       "codeName":  "PebbleSlime",
-                       "name":  "조약돌 슬라임",
+                       "towerId":  103,
+                       "codeName":  "FireSlime",
+                       "name":  "불꽃 슬라임",
                        "gradeId":  1,
                        "enabled":  true,
                        "attackRange":  2,
@@ -427,19 +427,19 @@
                      ],
     "TowerProjectiles":  [
                              {
-                                 "towerId":  106,
+                                 "towerId":  101,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
                              },
                              {
-                                 "towerId":  107,
+                                 "towerId":  102,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
                              },
                              {
-                                 "towerId":  108,
+                                 "towerId":  103,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
@@ -454,7 +454,7 @@
     "Enemies":  [
                     {
                         "enemyId":  100001,
-                        "codeName":  "Slime_01",
+                        "codeName":  "Skeleton_01",
                         "kind":  "Normal",
                         "baseHealth":  50,
                         "baseSpeed":  1,
