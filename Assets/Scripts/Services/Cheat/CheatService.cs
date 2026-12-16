@@ -56,9 +56,9 @@ public class CheatService : ICheatService
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CheatSummonHunterReq,
-                new CheatSummonHunterReq { TowerId = towerId, X = x, Y = y, Level = level },
-                MsgId.CheatSummonHunterRes, CheatSummonHunterRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.CheatSummonTowerReq,
+                new CheatSummonTowerReq { TowerDataId = towerId, X = x, Y = y, Level = level },
+                MsgId.CheatSummonTowerRes, CheatSummonTowerRes.Parser);
             if (res.Result != ResultCode.Ok)
                 Debug.Log($"[CheatService] 소환 치트 실패: {towerId} ({x}, {y}), {res.Result}");
 

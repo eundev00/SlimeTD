@@ -68,7 +68,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         for (int i = 0; i < count; i++)
         {
             int id = i + 1;
-            _screen.SpawnSlime(id, data.SlimeId, _settings.DummyHealth, 0, 0);
+            _screen.SpawnSlime(id, data.EnemyId, _settings.DummyHealth, 0, 0);
             if (!_screen.TryGetSlime(id, out var slime))
                 continue;
 
@@ -79,13 +79,13 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         }
     }
 
-    private SlimeData FindNormalSlime(StageWaves waves)
+    private EnemyData FindNormalSlime(StageWaves waves)
     {
         for (int wave = 1; wave <= waves.FinalWave; wave++)
         {
             foreach (var group in waves.GetWave(wave))
             {
-                if (_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) && !slime.IsBoss)
+                if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) && !slime.IsBoss)
                     return slime;
             }
         }
@@ -171,9 +171,9 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         hunter.CritChance = data.CritChance + critChance;
         hunter.AttackSpeed = Mathf.Max(0.01f, 1f + speedPercent / 100f);
         hunter.IntervalTicks = Mathf.Max(1, ScaledTicks(hunter, data.AttackInterval));
-        float hitDelay = data.AttackHitDelay > 0f ? data.AttackHitDelay : constants.GetFloat(GameConstantKeys.HunterAttackHitDelay);
+        float hitDelay = data.AttackHitDelay > 0f ? data.AttackHitDelay : constants.GetFloat(GameConstantKeys.TowerAttackHitDelay);
         hunter.HitDelayTicks = Mathf.Min(hunter.IntervalTicks - 1, ScaledTicks(hunter, hitDelay));
-        hunter.NextAttackTick = _tick + SecondsToTicks(constants.GetFloat(GameConstantKeys.HunterSpawnAttackDelay));
+        hunter.NextAttackTick = _tick + SecondsToTicks(constants.GetFloat(GameConstantKeys.TowerSpawnAttackDelay));
     }
 
     private int ScaledTicks(Hunter hunter, float seconds) => Mathf.RoundToInt(seconds * _clock.TicksPerSecond / hunter.AttackSpeed);
@@ -268,8 +268,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             damage = (int)(hunter.Attack * multiplier.Amount / 100f);
 
         var projectile = _tableService.GetProjectile(hunter.Data.TowerId);
-        bool flies = skill != null ? skill.Projectile : hunter.Data.AttackType == TowerAttackType.Projectile;
-        if (!flies || projectile == null || projectile.Speed <= 0f)
+        if (projectile == null || projectile.Speed <= 0f)
         {
             ApplyHit(target, hunter, 0, skill, damage, crit, tick);
         }

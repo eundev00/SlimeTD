@@ -1,16 +1,16 @@
 using System;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 
 namespace SlimeTD.Battle.Skills
 {
     /// <summary>
-    /// 보스 우선 공격: 헌터가 타겟을 고를 때 사거리 안에 보스가 있으면 보스를 고른다 (보스가 여럿이면 그 안에서 원래 규칙).
-    /// 헌터 수치(AttributeType.BossPriority)를 켜기만 하고, 고르는 일은 타겟 찾기(BattleLogic.FindTarget)가 한다.
+    /// 보스 우선 공격: 타워가 타겟을 고를 때 사거리 안에 보스가 있으면 보스를 고른다 (보스가 여럿이면 그 안에서 원래 규칙).
+    /// 타워 수치(AttributeType.BossPriority)를 켜기만 하고, 고르는 일은 타겟 찾기(BattleLogic.FindTarget)가 한다.
     /// 시트 값은 쓰지 않는다 (1을 넣는다). 퍼센트로 적으면 오류다.
     /// </summary>
     public sealed class BossPriorityRule : EffectRule
     {
-        public BossPriorityRule() : base(SkillEffectType.BossPriority, EffectKind.Modifier, EffectTarget.Hunter)
+        public BossPriorityRule() : base(SkillEffectType.BossPriority, EffectKind.Modifier, EffectTarget.Tower)
         {
         }
 

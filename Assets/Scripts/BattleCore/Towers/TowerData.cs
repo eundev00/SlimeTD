@@ -2,15 +2,8 @@ using System;
 using System.Collections.Generic;
 using SlimeTD.Battle.Skills;
 
-namespace SlimeTD.Battle.Hunters
+namespace SlimeTD.Battle.Towers
 {
-    /// <summary>Towers.csv attackType. 값은 클라이언트 TowerAttackType과 같다.</summary>
-    public enum HunterAttackType
-    {
-        Melee = 0,
-        Projectile = 1,
-        Beam = 2,
-    }
 
     /// <summary>전투 안 재화 (Items.csv scope=Battle). 판매 보상 종류에 쓴다.</summary>
     public enum BattleCurrency
@@ -56,27 +49,27 @@ namespace SlimeTD.Battle.Hunters
         public int LifetimeTicks { get; }
     }
 
-    /// <summary>헌터 종류 하나 (Towers.csv 한 줄 + 그 등급의 Grades.csv 공격력). Id는 시트의 towerId다.</summary>
-    public sealed class HunterData
+    /// <summary>타워 종류 하나 (Towers.csv 한 줄 + 그 등급의 Grades.csv 공격력). Id는 시트의 towerId다.</summary>
+    public sealed class TowerData
     {
-        /// <param name="attackHitDelay">공격 시작부터 타격(투사체는 발사)까지 초 (공격속도 1 기준). 시트에서 비우면 기본값을 넣어 준다.</param>
+        /// <param name="attackHitDelay">공격 시작부터 투사체 발사까지 초 (공격속도 1 기준). 시트에서 비우면 기본값을 넣어 준다.</param>
         /// <param name="attackDuration">공격 모션 길이 초 (연출용, 서버 판정에 쓰지 않는다).</param>
-        /// <param name="projectile">투사체 공격(AttackType = Projectile)이면 필수.</param>
-        public HunterData(int id, string codeName, int gradeId, bool enabled, HunterAttackType attackType,
+        /// <param name="projectile">투사체 (TowerProjectiles.csv). 모든 공격은 투사체로 날아가므로 꼭 있어야 한다.</param>
+        public TowerData(int id, string codeName, int gradeId, bool enabled,
             double attackRange, double attackInterval, double critChance, double critBonus, double baseAttack, double attackGrowthRate,
-            double attackHitDelay = 0, double attackDuration = 0, ProjectileData? projectile = null,
+            ProjectileData projectile, double attackHitDelay = 0, double attackDuration = 0,
             BattleCurrency sellCurrency = BattleCurrency.None, int sellAmount = 0)
         {
             if (sellCurrency != BattleCurrency.None && sellAmount <= 0)
-                throw new ArgumentException($"헌터 {id}: 판매 보상 수량은 1 이상이어야 합니다 ({sellAmount})");
+                throw new ArgumentException($"타워 {id}: 판매 보상 수량은 1 이상이어야 합니다 ({sellAmount})");
             SellCurrency = sellCurrency;
             SellAmount = sellCurrency == BattleCurrency.None ? 0 : sellAmount;
             if (attackInterval <= 0)
-                throw new ArgumentException($"헌터 {id}: attackInterval은 0보다 커야 합니다");
+                throw new ArgumentException($"타워 {id}: attackInterval은 0보다 커야 합니다");
             if (attackHitDelay < 0 || attackHitDelay >= attackInterval)
-                throw new ArgumentException($"헌터 {id}: attackHitDelay({attackHitDelay})는 0 이상이고 attackInterval({attackInterval})보다 짧아야 합니다");
-            if (attackType == HunterAttackType.Projectile && projectile == null)
-                throw new ArgumentException($"헌터 {id}: 투사체 공격인데 TowerProjectiles 행이 없습니다");
+                throw new ArgumentException($"타워 {id}: attackHitDelay({attackHitDelay})는 0 이상이고 attackInterval({attackInterval})보다 짧아야 합니다");
+            if (projectile == null)
+                throw new ArgumentException($"타워 {id}: TowerProjectiles 행이 없습니다 (모든 타워에 있어야 합니다)");
             AttackHitDelay = attackHitDelay;
             AttackDuration = attackDuration;
             Projectile = projectile;
@@ -84,7 +77,6 @@ namespace SlimeTD.Battle.Hunters
             CodeName = codeName;
             GradeId = gradeId;
             Enabled = enabled;
-            AttackType = attackType;
             AttackRange = attackRange;
             AttackInterval = attackInterval;
             CritChance = critChance;
@@ -97,7 +89,6 @@ namespace SlimeTD.Battle.Hunters
         public string CodeName { get; }
         public int GradeId { get; }
         public bool Enabled { get; }
-        public HunterAttackType AttackType { get; }
         public double AttackRange { get; }
 
         /// <summary>공격 간격(초, 공격속도 1 기준): 공격 시작부터 다음 공격 시작까지. 공격 모션은 이 안에 들어간다 (2026-11-27, 그전에는 모션이 끝난 뒤 쿨다운).</summary>
@@ -115,14 +106,14 @@ namespace SlimeTD.Battle.Hunters
         /// <summary>레벨당 공격력 증가 % (Grades.csv attackGrowthRate).</summary>
         public double AttackGrowthRate { get; }
 
-        /// <summary>공격 시작부터 타격(투사체는 발사)까지 초 (공격속도 1 기준). AttackInterval보다 짧다.</summary>
+        /// <summary>공격 시작부터 투사체 발사까지 초 (공격속도 1 기준). AttackInterval보다 짧다.</summary>
         public double AttackHitDelay { get; }
 
         /// <summary>공격 모션 길이 초 (연출용).</summary>
         public double AttackDuration { get; }
 
-        /// <summary>투사체 공격이면 투사체 데이터, 근접·빔이면 null.</summary>
-        public ProjectileData? Projectile { get; }
+        /// <summary>이 타워가 쏘는 투사체. 모든 공격이 이 값으로 날아간다 (모양은 클라이언트가 정한다).</summary>
+        public ProjectileData Projectile { get; }
 
         /// <summary>판매 보상 재화 (등급별, Grades.csv sellItemId). None이면 판매할 수 없다.</summary>
         public BattleCurrency SellCurrency { get; }
@@ -149,16 +140,16 @@ namespace SlimeTD.Battle.Hunters
         public int CostAt(int summonCount) => BaseCost + CostIncrease * summonCount;
     }
 
-    /// <summary>헌터 관련 기획 데이터 전체.</summary>
-    public sealed class HunterRulesData
+    /// <summary>타워 관련 기획 데이터 전체.</summary>
+    public sealed class TowerRulesData
     {
-        private readonly Dictionary<int, HunterData> _hunters = new Dictionary<int, HunterData>();
-        private readonly Dictionary<int, List<SkillData>> _skillsByHunter = new Dictionary<int, List<SkillData>>();
+        private readonly Dictionary<int, TowerData> _towers = new Dictionary<int, TowerData>();
+        private readonly Dictionary<int, List<SkillData>> _skillsByTower = new Dictionary<int, List<SkillData>>();
 
         /// <param name="slowMinSpeedRatio">감속이 여러 개 겹쳐도 이 비율 아래로는 느려지지 않는다 (GameConstants slowMinSpeedRatio, 0~1).</param>
         /// <param name="bossSlowScale">보스에게는 감속 %에 이 값을 곱한다 (GameConstants bossSlowScale).</param>
-        /// <param name="spawnAttackDelay">소환·합성으로 헌터가 생긴 뒤 첫 공격을 시작할 수 있을 때까지 초 (GameConstants hunter.spawnAttackDelay, 모든 헌터 같음).</param>
-        public HunterRulesData(IEnumerable<HunterData> hunters, IEnumerable<SkillData> skills, SummonData summon,
+        /// <param name="spawnAttackDelay">소환·합성으로 타워가 생긴 뒤 첫 공격을 시작할 수 있을 때까지 초 (GameConstants tower.spawnAttackDelay, 모든 타워 같음).</param>
+        public TowerRulesData(IEnumerable<TowerData> towers, IEnumerable<SkillData> skills, SummonData summon,
             double slowMinSpeedRatio = 0.25, double bossSlowScale = 0.5, double spawnAttackDelay = 0)
         {
             if (spawnAttackDelay < 0)
@@ -170,14 +161,12 @@ namespace SlimeTD.Battle.Hunters
                 throw new ArgumentOutOfRangeException(nameof(bossSlowScale), bossSlowScale, "0 이상이어야 합니다");
             SlowMinSpeedRatio = Fixed.FromRatio(slowMinSpeedRatio);
             BossSlowScale = Fixed.FromRatio(bossSlowScale);
-            foreach (HunterData h in hunters)
-                _hunters.Add(h.Id, h);
+            foreach (TowerData h in towers)
+                _towers.Add(h.Id, h);
             foreach (SkillData s in skills)
             {
-                if (s.Projectile && (!_hunters.TryGetValue(s.HunterId, out HunterData? owner) || owner.Projectile == null))
-                    throw new ArgumentException($"스킬 {s.Id}: projectile이 1인데 헌터 {s.HunterId}의 투사체(TowerProjectiles)가 없습니다");
-                if (!_skillsByHunter.TryGetValue(s.HunterId, out List<SkillData>? list))
-                    _skillsByHunter[s.HunterId] = list = new List<SkillData>();
+                if (!_skillsByTower.TryGetValue(s.TowerId, out List<SkillData>? list))
+                    _skillsByTower[s.TowerId] = list = new List<SkillData>();
                 list.Add(s);
             }
             Summon = summon;
@@ -194,19 +183,19 @@ namespace SlimeTD.Battle.Hunters
         /// <summary>보스 감속 배율 (Fixed.Unit = 1배).</summary>
         public long BossSlowScale { get; }
 
-        public IReadOnlyDictionary<int, HunterData> Hunters => _hunters;
+        public IReadOnlyDictionary<int, TowerData> Towers => _towers;
 
-        public IReadOnlyList<SkillData> SkillsOf(int hunterId)
-            => _skillsByHunter.TryGetValue(hunterId, out List<SkillData>? list) ? list : (IReadOnlyList<SkillData>)Array.Empty<SkillData>();
+        public IReadOnlyList<SkillData> SkillsOf(int towerId)
+            => _skillsByTower.TryGetValue(towerId, out List<SkillData>? list) ? list : (IReadOnlyList<SkillData>)Array.Empty<SkillData>();
 
         /// <summary>
         /// 그 레벨에서 쓰는 스킬 (클라이언트 SkillCatalog.GetActiveSkills와 같다): unlockLevel ≤ 레벨이고, 열린 상위 스킬(upgradeOf가 이 스킬)이 없는 것.
         /// (unlockLevel, skillId) 순서다.
         /// </summary>
-        public List<SkillData> ActiveSkills(int hunterId, int level)
+        public List<SkillData> ActiveSkills(int towerId, int level)
         {
             var unlocked = new List<SkillData>();
-            foreach (SkillData s in SkillsOf(hunterId))
+            foreach (SkillData s in SkillsOf(towerId))
             {
                 if (s.UnlockLevel <= level)
                     unlocked.Add(s);

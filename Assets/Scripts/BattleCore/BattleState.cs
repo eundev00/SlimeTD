@@ -3,7 +3,7 @@ namespace SlimeTD.Battle
     public enum BattleResult
     {
         Playing,
-        /// <summary>마지막 웨이브까지 다 나오고 슬라임이 모두 처리됐다 (스테이지 클리어)</summary>
+        /// <summary>마지막 웨이브까지 다 나오고 적이 모두 처리됐다 (스테이지 클리어)</summary>
         Victory,
         /// <summary>라이프가 0이 됐다 (게임 오버)</summary>
         Defeat,

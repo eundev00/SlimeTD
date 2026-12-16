@@ -32,7 +32,7 @@ namespace SlimeTD.Battle.Maps
     }
 
     /// <summary>
-    /// 플레이어 한 명이 헌터를 놓는 구역의 그리드. 클라이언트 GridMapData와 같은 규칙이다.
+    /// 플레이어 한 명이 타워를 놓는 구역의 그리드. 클라이언트 GridMapData와 같은 규칙이다.
     /// 칸 크기 1, 원점 = 중심 - (가로/2, 0, 세로/2), 칸 (x, y)의 중심 = 원점 + (x + 0.5, 0, y + 0.5). y가 월드 z 방향이다.
     /// </summary>
     public sealed class ZoneData
@@ -74,7 +74,7 @@ namespace SlimeTD.Battle.Maps
     }
 
     /// <summary>
-    /// 슬라임이 처음 점에서 마지막 점까지 직선으로 잇는 꺾은선을 따라 이동한다.
+    /// 적이 처음 점에서 마지막 점까지 직선으로 잇는 꺾은선을 따라 이동한다.
     /// 클라이언트 스플라인을 0.05 간격으로 샘플링한 점이며, 전투 코어에서는 이 꺾은선이 경로의 정답이다.
     /// </summary>
     public sealed class PathData
@@ -130,7 +130,7 @@ namespace SlimeTD.Battle.Maps
         public string MapKey { get; }
         public IReadOnlyList<ZoneData> Zones { get; }
 
-        /// <summary>목록 순서가 슬라임 배정 순서다. 클라이언트는 입구가 여럿이면 소환할 때마다 이 순서로 번갈아 보낸다.</summary>
+        /// <summary>목록 순서가 적 배정 순서다. 클라이언트는 입구가 여럿이면 소환할 때마다 이 순서로 번갈아 보낸다.</summary>
         public IReadOnlyList<PathData> Paths { get; }
 
         public ZoneData? GetZone(int slot)

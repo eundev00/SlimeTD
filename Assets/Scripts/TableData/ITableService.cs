@@ -15,18 +15,18 @@ public interface ITableService
     IReadOnlyList<SkillData> Skills { get; }
     IReadOnlyDictionary<int, SkillData> SkillMap { get; }
     IReadOnlyList<SkillEffectData> SkillEffects { get; }
-    IReadOnlyList<SlimeData> Slimes { get; }
-    IReadOnlyDictionary<int, SlimeData> SlimeMap { get; }
+    IReadOnlyList<EnemyData> Enemies { get; }
+    IReadOnlyDictionary<int, EnemyData> EnemyMap { get; }
     IReadOnlyList<SingleStageData> SingleStages { get; }
     IReadOnlyList<CoopStageData> CoopStages { get; }
     IReadOnlyList<StageRewardData> StageRewards { get; }
     IReadOnlyList<ItemData> Items { get; }
     IReadOnlyDictionary<int, ItemData> ItemMap { get; }
     IReadOnlyList<NewAccountData> NewAccount { get; }
-    IReadOnlyList<HunterCardGachaPackData> HunterCardGachaPacks { get; }
-    IReadOnlyDictionary<int, HunterCardGachaPackData> HunterCardGachaPackMap { get; }
+    IReadOnlyList<TowerCardGachaPackData> TowerCardGachaPacks { get; }
+    IReadOnlyDictionary<int, TowerCardGachaPackData> TowerCardGachaPackMap { get; }
     KeyValueTable GameConstants { get; }
-    KeyValueTable HunterCardGachaSettings { get; }
+    KeyValueTable TowerCardGachaSettings { get; }
 
     // 실패하면 false (로그를 남긴다)
     UniTask<bool> LoadAsync();

@@ -106,8 +106,8 @@ public class AccountService : IAccountService, IDisposable
     {
         ClearHunters();
 
-        var serverHunters = new Dictionary<int, Hunter>();
-        foreach (var hunter in player.Hunters)
+        var serverHunters = new Dictionary<int, Tower>();
+        foreach (var hunter in player.Towers)
             serverHunters[hunter.TowerId] = hunter;
 
         foreach (var tower in _tableService.Towers)
@@ -205,13 +205,13 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
-    public void ApplyHunters(IEnumerable<Hunter> hunters)
+    public void ApplyHunters(IEnumerable<Tower> hunters)
     {
         foreach (var hunter in hunters)
             ApplyHunter(hunter);
     }
 
-    private void ApplyHunter(Hunter record)
+    private void ApplyHunter(Tower record)
     {
         if (record == null || !_huntersById.TryGetValue(record.TowerId, out var hunter))
             return;
@@ -245,11 +245,11 @@ public class AccountService : IAccountService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.HunterPurchaseReq, new HunterPurchaseReq { TowerId = towerId }, MsgId.HunterPurchaseRes, HunterPurchaseRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.TowerPurchaseReq, new TowerPurchaseReq { TowerId = towerId }, MsgId.TowerPurchaseRes, TowerPurchaseRes.Parser);
             if (res.Result == ResultCode.Ok)
             {
                 ApplyItems(res.Items);
-                ApplyHunter(res.Hunter);
+                ApplyHunter(res.Tower);
             }
 
             return res.Result;
@@ -268,11 +268,11 @@ public class AccountService : IAccountService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.HunterLevelUpReq, new HunterLevelUpReq { TowerId = towerId }, MsgId.HunterLevelUpRes, HunterLevelUpRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.TowerLevelUpReq, new TowerLevelUpReq { TowerId = towerId }, MsgId.TowerLevelUpRes, TowerLevelUpRes.Parser);
             if (res.Result == ResultCode.Ok)
             {
                 ApplyItems(res.Items);
-                ApplyHunter(res.Hunter);
+                ApplyHunter(res.Tower);
             }
 
             return res.Result;
@@ -393,12 +393,12 @@ public class AccountService : IAccountService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.HunterCardGachaDrawReq, new HunterCardGachaDrawReq { PackId = packId }, MsgId.HunterCardGachaDrawRes, HunterCardGachaDrawRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.TowerCardGachaDrawReq, new TowerCardGachaDrawReq { PackId = packId }, MsgId.TowerCardGachaDrawRes, TowerCardGachaDrawRes.Parser);
             if (res.Result != ResultCode.Ok)
                 return (res.Result, null);
 
             ApplyItems(res.Items);
-            foreach (var hunter in res.Hunters)
+            foreach (var hunter in res.Towers)
                 ApplyHunter(hunter);
 
             var cards = new List<HunterCardGachaCard>(res.Cards.Count);

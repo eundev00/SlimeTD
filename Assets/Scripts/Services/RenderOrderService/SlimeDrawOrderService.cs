@@ -13,12 +13,12 @@ public class SlimeDrawOrderService : ISlimeDrawOrderService
     private readonly List<SlimeDrawOrder> _normals = new List<SlimeDrawOrder>();
     private int _nextRank;
 
-    public void Add(SlimeDrawOrder drawOrder, SlimeRenderGroup group)
+    public void Add(SlimeDrawOrder drawOrder, EnemyRenderGroup group)
     {
         if (drawOrder == null)
             return;
 
-        if (group == SlimeRenderGroup.Boss)
+        if (group == EnemyRenderGroup.Boss)
         {
             drawOrder.Set(BossSortingOrder, BossStencilRef);
             return;

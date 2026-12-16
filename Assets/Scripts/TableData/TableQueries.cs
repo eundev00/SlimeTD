@@ -14,7 +14,7 @@ public static class TableQueries
         return grade.BaseAttack * (1f + grade.AttackGrowthRate / 100f * steps);
     }
 
-    // 투사체 행이 없는 헌터(근접, 빔)는 null
+    // 행이 없으면 null
     public static TowerProjectileData GetProjectile(this ITableService tables, int towerId)
     {
         return tables.TowerProjectileMap.TryGetValue(towerId, out var projectile) ? projectile : null;
@@ -78,7 +78,7 @@ public static class TableQueries
         return null;
     }
 
-    // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 HunterData.GetActiveSkills와 같다)
+    // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 TowerRulesData.ActiveSkills와 같다)
     public static void GetActiveSkills(this ITableService tables, int towerId, int level, List<SkillData> buffer)
     {
         buffer.Clear();

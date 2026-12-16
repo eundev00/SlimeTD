@@ -12,7 +12,7 @@ public class SkillVisual : ScriptableObject
     [SerializeField] private VfxAnchor _vfxAnchor;
     [SerializeField] private string _animTrigger;
     [SerializeField] private GameObject _hitVfx;
-    [SerializeField] private SlimeVfxAnchor _hitVfxAnchor;
+    [SerializeField] private EnemyVfxAnchor _hitVfxAnchor;
     [SerializeField] private HitVfxTarget _hitVfxTarget;
     [SerializeField] private GameObject _projectile;
 
@@ -23,7 +23,7 @@ public class SkillVisual : ScriptableObject
     public VfxAnchor VfxAnchor => _vfxAnchor;
     public string AnimTrigger => _animTrigger;
     public GameObject HitVfx => _hitVfx;
-    public SlimeVfxAnchor HitVfxAnchor => _hitVfxAnchor;
+    public EnemyVfxAnchor HitVfxAnchor => _hitVfxAnchor;
 
     // 범위 공격에서 맞은 슬라임마다 띄울지, 노린 슬라임에만 한 번 띄울지
     public HitVfxTarget HitVfxTarget => _hitVfxTarget;

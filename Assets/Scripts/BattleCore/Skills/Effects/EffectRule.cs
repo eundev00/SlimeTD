@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 
 namespace SlimeTD.Battle.Skills
 {
     /// <summary>능력이 일하는 방식 (docs/skill-system-design.md 4.2).</summary>
     public enum EffectKind
     {
-        /// <summary>대상의 수치를 바꾼다 (공격력, 이 공격의 발수, 슬라임 이동속도 ...)</summary>
+        /// <summary>대상의 수치를 바꾼다 (공격력, 이 공격의 발수, 적 이동속도 ...)</summary>
         Modifier,
         /// <summary>걸린 동안 대상의 행동을 막는다 (기절)</summary>
         Status,
@@ -20,13 +20,13 @@ namespace SlimeTD.Battle.Skills
     /// <summary>능력이 들어가는 대상.</summary>
     public enum EffectTarget
     {
-        /// <summary>스킬을 가진 헌터 자신</summary>
-        Hunter,
+        /// <summary>스킬을 가진 타워 자신</summary>
+        Tower,
         /// <summary>이 공격 한 번</summary>
         Attack,
-        /// <summary>맞은 슬라임</summary>
-        Slime,
-        /// <summary>헌터의 주인 자리</summary>
+        /// <summary>맞은 적</summary>
+        Enemy,
+        /// <summary>타워의 주인 자리</summary>
         Slot,
     }
 
@@ -47,8 +47,8 @@ namespace SlimeTD.Battle.Skills
         public EffectKind Kind { get; }
         public EffectTarget Target { get; }
 
-        /// <summary>슬라임에 걸려 시간 동안 남는 능력 (감속·기절·지속 피해). 시트에 duration이 있어야 한다.</summary>
-        public bool Lasts => Target == EffectTarget.Slime;
+        /// <summary>적에 걸려 시간 동안 남는 능력 (감속·기절·지속 피해). 시트에 duration이 있어야 한다.</summary>
+        public bool Lasts => Target == EffectTarget.Enemy;
 
         /// <summary>시트 한 줄(SkillEffects.csv)이 이 능력의 규칙에 맞는지 본다. 맞지 않으면 ArgumentException.</summary>
         public virtual void Validate(double value, bool isPercent, double duration, double interval)
@@ -61,14 +61,14 @@ namespace SlimeTD.Battle.Skills
                 throw new ArgumentException($"{Type}: interval은 주기 능력(DamageOverTime)만 씁니다");
         }
 
-        // --- 걸린 능력 (ActiveEffectState). 슬라임에 걸려 남는 능력(Lasts)만 구현한다 ---
+        // --- 걸린 능력 (ActiveEffectState). 적에 걸려 남는 능력(Lasts)만 구현한다 ---
 
         /// <summary>
         /// 걸거나 다시 걸 때 세기와 끝나는 틱을 정한다 (처음 걸린 것이면 created). 갱신 방식(시간 초기화 / 긴 쪽)이 능력마다 다르다.
         /// </summary>
         /// <param name="ticks">시트 duration을 틱으로 바꾼 값 (1 이상).</param>
         /// <param name="now">지금 전투 틱.</param>
-        internal virtual void Refresh(ActiveEffectState active, SkillEffectData effect, SlimeState slime, HunterRulesData rules, int ticks, int now, bool created)
+        internal virtual void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, TowerRulesData rules, int ticks, int now, bool created)
             => throw new InvalidOperationException($"{Type}: 걸려서 남는 능력이 아닙니다");
 
         /// <summary>걸린 동안 대상이 움직이지 못하는가 (기절).</summary>
@@ -83,7 +83,7 @@ namespace SlimeTD.Battle.Skills
         // --- 즉시 능력 (EffectKind.Instant) ---
 
         /// <summary>발동한 순간 한 번 일한다. 알림(EffectApplied.Amount)에 실을 값을 돌려준다 (골드 +N). 즉시 능력만 구현한다.</summary>
-        internal virtual int Execute(BattleLogic battle, HunterState hunter, SkillEffectData effect)
+        internal virtual int Execute(BattleLogic battle, TowerState tower, SkillEffectData effect)
             => throw new InvalidOperationException($"{Type}: 즉시 능력이 아닙니다");
 
         /// <summary>대상의 수치 묶음에 이 능력의 변경분을 더한다. 수치 묶음으로 들어가는 능력만 구현한다.</summary>
@@ -98,11 +98,11 @@ namespace SlimeTD.Battle.Skills
     {
         private static readonly EffectRule[] Table = Build(new EffectRule[]
         {
-            new ModifierRule(SkillEffectType.Attack, EffectTarget.Hunter, AttributeType.Attack, ModifierUnit.AsWritten),
-            new ModifierRule(SkillEffectType.AttackSpeed, EffectTarget.Hunter, AttributeType.AttackSpeed, ModifierUnit.Percent),
-            new ModifierRule(SkillEffectType.CritChance, EffectTarget.Hunter, AttributeType.CritChance, ModifierUnit.Flat),
-            new ModifierRule(SkillEffectType.CritBonus, EffectTarget.Hunter, AttributeType.CritBonus, ModifierUnit.Flat),
-            new ModifierRule(SkillEffectType.Pierce, EffectTarget.Hunter, AttributeType.Pierce, ModifierUnit.Whole),
+            new ModifierRule(SkillEffectType.Attack, EffectTarget.Tower, AttributeType.Attack, ModifierUnit.AsWritten),
+            new ModifierRule(SkillEffectType.AttackSpeed, EffectTarget.Tower, AttributeType.AttackSpeed, ModifierUnit.Percent),
+            new ModifierRule(SkillEffectType.CritChance, EffectTarget.Tower, AttributeType.CritChance, ModifierUnit.Flat),
+            new ModifierRule(SkillEffectType.CritBonus, EffectTarget.Tower, AttributeType.CritBonus, ModifierUnit.Flat),
+            new ModifierRule(SkillEffectType.Pierce, EffectTarget.Tower, AttributeType.Pierce, ModifierUnit.Whole),
             new ModifierRule(SkillEffectType.MultiShot, EffectTarget.Attack, AttributeType.MultiShot, ModifierUnit.Whole),
             new ModifierRule(SkillEffectType.DamageMultiplier, EffectTarget.Attack, AttributeType.DamageMultiplier, ModifierUnit.Flat),
             new ModifierRule(SkillEffectType.Splash, EffectTarget.Attack, AttributeType.Splash, ModifierUnit.Flat),

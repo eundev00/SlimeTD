@@ -1,17 +1,17 @@
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
 {
     /// <summary>
-    /// 공격 1회. 공격을 시작할 때 만들고, 타점에서 수치를 확정한다. 근접 타격, 투사체(쌍발이면 여러 발), 관통·광역·십자로 여러 번 맞혀도
+    /// 공격 1회. 공격을 시작할 때 만들고, 타점(발사)에서 수치를 확정한다. 투사체(쌍발이면 여러 발), 관통·광역·십자로 여러 번 맞혀도
     /// 모두 이 객체 하나를 같이 쓴다: 발동한 스킬, 치명타 여부, 확정된 수치, 공격 1회에 한 번만 하는 일이 여기 있다.
     /// </summary>
     public sealed class AttackState
     {
-        internal AttackState(HunterState hunter, SkillData? skill, bool crit, int targetId, int hitTick)
+        internal AttackState(TowerState tower, SkillData? skill, bool crit, int targetId, int hitTick)
         {
-            Hunter = hunter;
+            Tower = tower;
             Skill = skill;
             Crit = crit;
             TargetId = targetId;
@@ -27,8 +27,8 @@ namespace SlimeTD.Battle
             }
         }
 
-        /// <summary>공격한 헌터 (합성·판매로 없어져도 이미 쏜 투사체는 날아간다).</summary>
-        public HunterState Hunter { get; }
+        /// <summary>공격한 타워 (합성·판매로 없어져도 이미 쏜 투사체는 날아간다).</summary>
+        public TowerState Tower { get; }
 
         /// <summary>이 공격에서 발동한 공격 시(OnAttack) 스킬. 없으면 null.</summary>
         public SkillData? Skill { get; }
@@ -39,7 +39,7 @@ namespace SlimeTD.Battle
         /// <summary>치명타인가 (공격 시작 때 정한다. 스킬이 발동하면 치명타는 없다).</summary>
         public bool Crit { get; }
 
-        /// <summary>공격을 시작할 때 잡은 타겟. 타점에 사거리 안에 있으면 이 슬라임을 맞힌다.</summary>
+        /// <summary>공격을 시작할 때 잡은 타겟. 타점에 사거리 안에 있으면 이 적을 맞힌다.</summary>
         public int TargetId { get; }
 
         /// <summary>타점 틱.</summary>
@@ -54,7 +54,7 @@ namespace SlimeTD.Battle
         /// <summary>쏜 투사체 수 (투사체 공격이 아니면 1). 타점에서 정한다.</summary>
         public int ShotCount { get; internal set; } = 1;
 
-        /// <summary>맞은 슬라임이 대상이 아닌 능력(주인 자리: 골드)을 이미 적용했다. 그런 능력은 공격 1회에 한 번, 처음 맞힐 때 적용한다.</summary>
+        /// <summary>맞은 적이 대상이 아닌 능력(주인 자리: 골드)을 이미 적용했다. 그런 능력은 공격 1회에 한 번, 처음 맞힐 때 적용한다.</summary>
         internal bool OnceApplied { get; set; }
     }
 }

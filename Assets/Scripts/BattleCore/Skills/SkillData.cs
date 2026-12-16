@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using SlimeTD.Battle.Skills;
 
-// 스킬 시트 정의. 클라이언트가 쓰는 공개 이름이라 네임스페이스는 Hunters 그대로 둔다 (파일만 옮겼다)
-namespace SlimeTD.Battle.Hunters
+// 스킬 시트 정의. 클라이언트가 쓰는 공개 이름이라 네임스페이스는 Towers 그대로 둔다 (파일만 옮겼다)
+namespace SlimeTD.Battle.Towers
 {
     /// <summary>
     /// Skills.csv trigger. 값은 클라이언트 SkillTrigger와 같다. 구현된 시점만 둔다: 늘릴 때는 SkillTriggerRules의 표에 한 줄을 같이 추가한다.
@@ -29,7 +29,7 @@ namespace SlimeTD.Battle.Hunters
         DamageMultiplier = 8,
         Splash = 9,
         Stun = 10,
-        /// <summary>연쇄 타격: 맞은 대상과 앞뒤좌우 Value칸 안의 슬라임에 같은 피해 (십자 모양, 투사체 없이 즉시)</summary>
+        /// <summary>연쇄 타격: 맞은 대상과 앞뒤좌우 Value칸 안의 적에 같은 피해 (십자 모양)</summary>
         Cross = 11,
         /// <summary>지속 피해: Interval초마다 Value 피해를 Duration초 동안 (상태 능력)</summary>
         DamageOverTime = 12,
@@ -39,7 +39,7 @@ namespace SlimeTD.Battle.Hunters
 
     /// <summary>
     /// 스킬의 능력 하나 (SkillEffects.csv 한 줄). 스킬이 발동하면 대상에게 하는 일이다 (GAS의 GameplayEffect).
-    /// Slow, Stun, DamageOverTime은 상태 능력이다: 맞은 슬라임에 상태를 건다.
+    /// Slow, Stun, DamageOverTime은 상태 능력이다: 맞은 적에 상태를 건다.
     /// </summary>
     public sealed class SkillEffectData
     {
@@ -67,7 +67,7 @@ namespace SlimeTD.Battle.Hunters
         /// <summary>DamageOverTime 피해 간격 초. 다른 종류는 0.</summary>
         public double Interval { get; }
 
-        /// <summary>상태 능력 (감속·기절·지속 피해): 맞은 슬라임에 상태를 건다.</summary>
+        /// <summary>상태 능력 (감속·기절·지속 피해): 맞은 적에 상태를 건다.</summary>
         public bool IsStatus => IsStatusType(Type);
 
         public static bool IsStatusType(SkillEffectType type) => EffectRules.Of(type).Lasts;
@@ -79,16 +79,13 @@ namespace SlimeTD.Battle.Hunters
         private readonly List<SkillEffectData> _effects;
 
         /// <param name="effects">능력. 하나 이상, 같은 종류는 한 번만, Cross와 Splash는 같이 쓸 수 없다.</param>
-        /// <param name="attackHitDelay">이 스킬이 발동한 공격의 타격 시점 초. 0이면 헌터 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
-        /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 헌터 값.</param>
-        /// <param name="projectile">이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가 (OnAttack만).</param>
-        public SkillData(int id, int hunterId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
-            IEnumerable<SkillEffectData> effects, double attackHitDelay = 0, double attackDuration = 0, bool projectile = false)
+        /// <param name="attackHitDelay">이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 타워 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
+        /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 타워 값.</param>
+        public SkillData(int id, int towerId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
+            IEnumerable<SkillEffectData> effects, double attackHitDelay = 0, double attackDuration = 0)
         {
             if (attackHitDelay < 0 || attackDuration < 0)
                 throw new ArgumentException($"스킬 {id}: attackHitDelay·attackDuration은 0 이상이어야 합니다");
-            if (projectile && trigger != SkillTrigger.OnAttack)
-                throw new ArgumentException($"스킬 {id}: projectile은 OnAttack 스킬만 쓸 수 있습니다");
             _effects = new List<SkillEffectData>(effects);
             if (_effects.Count == 0)
                 throw new ArgumentException($"스킬 {id}: 능력(SkillEffects)이 하나 이상 있어야 합니다");
@@ -112,9 +109,8 @@ namespace SlimeTD.Battle.Hunters
             HasStatus = _effects.Exists(e => e.IsStatus);
             AttackHitDelay = attackHitDelay;
             AttackDuration = attackDuration;
-            Projectile = projectile;
             Id = id;
-            HunterId = hunterId;
+            TowerId = towerId;
             UnlockLevel = unlockLevel;
             UpgradeOf = upgradeOf;
             Trigger = trigger;
@@ -123,7 +119,7 @@ namespace SlimeTD.Battle.Hunters
         }
 
         public int Id { get; }
-        public int HunterId { get; }
+        public int TowerId { get; }
         public int UnlockLevel { get; }
 
         /// <summary>이 스킬이 대체하는 하위 스킬. 0이면 없다.</summary>
@@ -149,13 +145,10 @@ namespace SlimeTD.Battle.Hunters
         /// <summary>상태 능력이 하나 이상 있다.</summary>
         public bool HasStatus { get; }
 
-        /// <summary>이 스킬이 발동한 공격의 타격 시점 초. 0이면 헌터 값을 쓴다.</summary>
+        /// <summary>이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 타워 값을 쓴다.</summary>
         public double AttackHitDelay { get; }
 
-        /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 헌터 값.</summary>
+        /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 타워 값.</summary>
         public double AttackDuration { get; }
-
-        /// <summary>이 스킬이 발동한 공격이 헌터 투사체로 날아가 도착할 때 효과가 들어가는가. false면 타격 순간 바로 들어간다.</summary>
-        public bool Projectile { get; }
     }
 }

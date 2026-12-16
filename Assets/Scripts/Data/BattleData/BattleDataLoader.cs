@@ -3,20 +3,21 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SlimeTD.Battle;
-using SlimeTD.Battle.Hunters;
-using CoreSlimeData = SlimeTD.Battle.SlimeData;
-using CoreSlimeKind = SlimeTD.Battle.SlimeKind;
+using SlimeTD.Battle.Towers;
+using CoreEnemyData = SlimeTD.Battle.EnemyData;
+using CoreEnemyKind = SlimeTD.Battle.EnemyKind;
 using CoreStageData = SlimeTD.Battle.StageData;
-using CoreSkillData = SlimeTD.Battle.Hunters.SkillData;
-using CoreSkillTrigger = SlimeTD.Battle.Hunters.SkillTrigger;
-using CoreSkillEffectType = SlimeTD.Battle.Hunters.SkillEffectType;
-using CoreSkillEffectData = SlimeTD.Battle.Hunters.SkillEffectData;
+using CoreTowerData = SlimeTD.Battle.Towers.TowerData;
+using CoreSkillData = SlimeTD.Battle.Towers.SkillData;
+using CoreSkillTrigger = SlimeTD.Battle.Towers.SkillTrigger;
+using CoreSkillEffectType = SlimeTD.Battle.Towers.SkillEffectType;
+using CoreSkillEffectData = SlimeTD.Battle.Towers.SkillEffectData;
 
 // 테이블(TableService)로 전투 코어 데이터를 만든다. 검사 규칙은 서버 SlimeTD.Server.Data.GameData와 같게 유지한다 (서버가 바뀌면 같이 고친다).
 // 맵은 클라이언트가 맵 프리팹에서 만든다 (BattleMapBuilder)
 public static class BattleDataLoader
 {
-    public static HunterRulesData BuildHunterRules(ITableService tables)
+    public static TowerRulesData BuildTowerRules(ITableService tables)
     {
         // 판매 보상 재화: Items codeName Gold·Jelly (전투 안 재화)
         var battleCurrencies = new Dictionary<int, BattleCurrency>();
@@ -48,8 +49,8 @@ public static class BattleDataLoader
         var constants = tables.GameConstants;
 
         // 공격 시점 기본값: Towers·Skills에서 비운 칸이 쓴다
-        double defaultHitDelay = ToDouble(constants.GetFloat(GameConstantKeys.HunterAttackHitDelay));
-        double defaultDuration = ToDouble(constants.GetFloat(GameConstantKeys.HunterAttackDuration));
+        double defaultHitDelay = ToDouble(constants.GetFloat(GameConstantKeys.TowerAttackHitDelay));
+        double defaultDuration = ToDouble(constants.GetFloat(GameConstantKeys.TowerAttackDuration));
 
         var projectiles = new Dictionary<int, ProjectileData>();
         foreach (var p in tables.TowerProjectiles)
@@ -59,21 +60,23 @@ public static class BattleDataLoader
                 throw new InvalidDataException($"TowerProjectiles towerId가 중복됩니다: {p.TowerId}");
         }
 
-        var hunters = new List<HunterData>();
-        foreach (var tower in tables.Towers)
+        var towers = new List<CoreTowerData>();
+        foreach (var row in tables.Towers)
         {
-            if (!grades.TryGetValue(tower.GradeId, out var grade))
-                throw new InvalidDataException($"Towers {tower.TowerId} Grades에 없는 gradeId입니다: {tower.GradeId}");
+            if (!grades.TryGetValue(row.GradeId, out var grade))
+                throw new InvalidDataException($"Towers {row.TowerId} Grades에 없는 gradeId입니다: {row.GradeId}");
 
-            var attackType = (HunterAttackType)(int)tower.AttackType;
-            projectiles.TryGetValue(tower.TowerId, out ProjectileData projectile);
-            hunters.Add(Wrap($"Towers {tower.TowerId}", () => new HunterData(
-                tower.TowerId, tower.CodeName, tower.GradeId, tower.Enabled, attackType,
-                ToDouble(tower.AttackRange), ToDouble(tower.AttackInterval), ToDouble(tower.CritChance), ToDouble(tower.CritBonus),
-                grade.BaseAttack, grade.Growth,
-                tower.AttackHitDelay > 0 ? ToDouble(tower.AttackHitDelay) : defaultHitDelay,
-                tower.AttackDuration > 0 ? ToDouble(tower.AttackDuration) : defaultDuration,
-                projectile, grade.SellCurrency, grade.SellAmount)));
+            // 모든 공격은 투사체다: 타워마다 TowerProjectiles 행이 꼭 있어야 한다
+            if (!projectiles.TryGetValue(row.TowerId, out ProjectileData projectile))
+                throw new InvalidDataException($"Towers {row.TowerId}의 TowerProjectiles 행이 없습니다");
+
+            towers.Add(Wrap($"Towers {row.TowerId}", () => new CoreTowerData(
+                row.TowerId, row.CodeName, row.GradeId, row.Enabled,
+                ToDouble(row.AttackRange), ToDouble(row.AttackInterval), ToDouble(row.CritChance), ToDouble(row.CritBonus),
+                grade.BaseAttack, grade.Growth, projectile,
+                row.AttackHitDelay > 0 ? ToDouble(row.AttackHitDelay) : defaultHitDelay,
+                row.AttackDuration > 0 ? ToDouble(row.AttackDuration) : defaultDuration,
+                grade.SellCurrency, grade.SellAmount)));
         }
 
         var effectsBySkill = new Dictionary<int, List<CoreSkillEffectData>>();
@@ -99,24 +102,24 @@ public static class BattleDataLoader
             skills.Add(Wrap($"Skills {s.SkillId}", () => new CoreSkillData(
                 s.SkillId, s.TowerId, s.UnlockLevel, s.UpgradeOf,
                 (CoreSkillTrigger)(int)s.Trigger, ToDouble(s.Chance), ToDouble(s.Cooldown), effects,
-                ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration), s.Projectile)));
+                ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration))));
         }
         foreach (int orphan in effectsBySkill.Keys)
             throw new InvalidDataException($"SkillEffects: Skills에 없는 skillId입니다: {orphan}");
 
-        // 전용 모션 스킬의 타격 시점도 그 헌터의 공격 간격보다 짧아야 한다
-        var huntersById = hunters.ToDictionary(h => h.Id);
+        // 전용 모션 스킬의 타격 시점도 그 타워의 공격 간격보다 짧아야 한다
+        var towersById = towers.ToDictionary(t => t.Id);
         foreach (var s in skills)
         {
-            if (s.AttackHitDelay > 0 && huntersById.TryGetValue(s.HunterId, out HunterData owner) && s.AttackHitDelay >= owner.AttackInterval)
-                throw new InvalidDataException($"Skills {s.Id}: attackHitDelay({s.AttackHitDelay})가 헌터 {owner.Id}의 attackInterval({owner.AttackInterval})보다 짧아야 합니다");
+            if (s.AttackHitDelay > 0 && towersById.TryGetValue(s.TowerId, out CoreTowerData owner) && s.AttackHitDelay >= owner.AttackInterval)
+                throw new InvalidDataException($"Skills {s.Id}: attackHitDelay({s.AttackHitDelay})가 타워 {owner.Id}의 attackInterval({owner.AttackInterval})보다 짧아야 합니다");
         }
 
         var summon = new SummonData(constants.GetInt(GameConstantKeys.SummonBaseCost), constants.GetInt(GameConstantKeys.SummonCostIncrease), constants.GetInt(GameConstantKeys.SummonGradeId));
 
-        return Wrap("GameConstants [slowMinSpeedRatio, bossSlowScale, hunter.spawnAttackDelay]",
-            () => new HunterRulesData(hunters, skills, summon, ToDouble(constants.GetFloat(GameConstantKeys.SlowMinSpeedRatio)),
-                ToDouble(constants.GetFloat(GameConstantKeys.BossSlowScale)), ToDouble(constants.GetFloat(GameConstantKeys.HunterSpawnAttackDelay))));
+        return Wrap("GameConstants [slowMinSpeedRatio, bossSlowScale, tower.spawnAttackDelay]",
+            () => new TowerRulesData(towers, skills, summon, ToDouble(constants.GetFloat(GameConstantKeys.SlowMinSpeedRatio)),
+                ToDouble(constants.GetFloat(GameConstantKeys.BossSlowScale)), ToDouble(constants.GetFloat(GameConstantKeys.TowerSpawnAttackDelay))));
     }
 
     // wave는 1부터 빠짐없이 이어져야 하고, 웨이브 안에서는 order 순서다
@@ -128,7 +131,7 @@ public static class BattleDataLoader
         if (rows.Count == 0)
             throw new InvalidDataException($"{where} 웨이브가 없습니다");
 
-        var slimes = new Dictionary<int, CoreSlimeData>();
+        var enemies = new Dictionary<int, CoreEnemyData>();
         var waves = new List<IReadOnlyList<WaveGroupData>>();
         foreach (var byWave in rows.GroupBy(x => x.Wave).OrderBy(g => g.Key))
         {
@@ -143,8 +146,8 @@ public static class BattleDataLoader
                 if (i > 0 && row.Order == ordered[i - 1].Order)
                     throw new InvalidDataException($"{where} 웨이브 {byWave.Key}의 order {row.Order}가 중복됩니다");
 
-                var slime = GetSlime(tables, slimes, row.SlimeId, where);
-                groups.Add(Wrap($"{where} 웨이브 {row.Wave}", () => new WaveGroupData(slime, row.Count, ToDouble(row.Delay))));
+                var enemy = GetEnemy(tables, enemies, row.EnemyId, where);
+                groups.Add(Wrap($"{where} 웨이브 {row.Wave}", () => new WaveGroupData(enemy, row.Count, ToDouble(row.Delay))));
             }
             waves.Add(groups);
         }
@@ -155,19 +158,19 @@ public static class BattleDataLoader
             ToDouble(stage.SpawnInterval), ToDouble(stage.InterWaveDelay), ToDouble(stage.NormalHpGrowth), waves));
     }
 
-    private static CoreSlimeData GetSlime(ITableService tables, Dictionary<int, CoreSlimeData> cache, int slimeId, string where)
+    private static CoreEnemyData GetEnemy(ITableService tables, Dictionary<int, CoreEnemyData> cache, int enemyId, string where)
     {
-        if (cache.TryGetValue(slimeId, out var cached))
+        if (cache.TryGetValue(enemyId, out var cached))
             return cached;
 
-        if (!tables.SlimeMap.TryGetValue(slimeId, out var row))
-            throw new InvalidDataException($"{where} Slimes에 없는 slimeId입니다: {slimeId}");
+        if (!tables.EnemyMap.TryGetValue(enemyId, out var row))
+            throw new InvalidDataException($"{where} Enemies에 없는 enemyId입니다: {enemyId}");
 
-        var kind = row.Kind == SlimeKind.Boss ? CoreSlimeKind.Boss : CoreSlimeKind.Normal;
-        var slime = Wrap($"Slimes {slimeId}", () => new CoreSlimeData(
-            row.SlimeId, kind, row.BaseHealth, ToDouble(row.BaseSpeed), row.LifeCost, row.GoldReward, row.InstantGameOver, ToDouble(row.Radius)));
-        cache.Add(slimeId, slime);
-        return slime;
+        var kind = row.Kind == EnemyKind.Boss ? CoreEnemyKind.Boss : CoreEnemyKind.Normal;
+        var enemy = Wrap($"Enemies {enemyId}", () => new CoreEnemyData(
+            row.EnemyId, kind, row.BaseHealth, ToDouble(row.BaseSpeed), row.LifeCost, row.GoldReward, row.InstantGameOver, ToDouble(row.Radius)));
+        cache.Add(enemyId, enemy);
+        return enemy;
     }
 
     // 테이블 값은 float이다. 서버는 CSV 글자를 double로 읽으므로 float을 십진수로 되돌려 같은 double을 만든다 (0.8f -> 0.8)

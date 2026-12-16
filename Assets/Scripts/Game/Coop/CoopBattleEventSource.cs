@@ -78,29 +78,29 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
         {
             case CoopBattleEvent.KindOneofCase.WaveStart:
                 var wave = battleEvent.WaveStart;
-                _screen.StartWave(wave.Wave, wave.SlimeCount);
+                _screen.StartWave(wave.Wave, wave.EnemyCount);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.SlimeSpawn:
-                var spawn = battleEvent.SlimeSpawn;
-                _screen.SpawnSlime(spawn.SlimeId, spawn.SlimeDataId, spawn.Health, spawn.PathIndex, tick);
+            case CoopBattleEvent.KindOneofCase.EnemySpawn:
+                var spawn = battleEvent.EnemySpawn;
+                _screen.SpawnSlime(spawn.EnemyId, spawn.EnemyDataId, spawn.Health, spawn.PathIndex, tick);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.SlimeArrival:
-                var arrival = battleEvent.SlimeArrival;
-                _screen.SlimeArrived(arrival.SlimeId, arrival.Life);
+            case CoopBattleEvent.KindOneofCase.EnemyArrival:
+                var arrival = battleEvent.EnemyArrival;
+                _screen.SlimeArrived(arrival.EnemyId, arrival.Life);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.HunterSummon:
-                var summon = battleEvent.HunterSummon;
-                _screen.PlaceHunter(summon.Slot, summon.HunterId, summon.TowerId, summon.Level, new Vector2Int(summon.X, summon.Y));
+            case CoopBattleEvent.KindOneofCase.TowerSummon:
+                var summon = battleEvent.TowerSummon;
+                _screen.PlaceHunter(summon.Slot, summon.TowerId, summon.TowerDataId, summon.Level, new Vector2Int(summon.X, summon.Y));
                 break;
 
-            case CoopBattleEvent.KindOneofCase.HunterMerge:
-                var merge = battleEvent.HunterMerge;
-                foreach (int removedId in merge.RemovedHunterIds)
+            case CoopBattleEvent.KindOneofCase.TowerMerge:
+                var merge = battleEvent.TowerMerge;
+                foreach (int removedId in merge.RemovedTowerIds)
                     _screen.RemoveHunter(removedId);
-                _screen.PlaceHunter(merge.Slot, merge.HunterId, merge.TowerId, merge.Level, new Vector2Int(merge.X, merge.Y));
+                _screen.PlaceHunter(merge.Slot, merge.TowerId, merge.TowerDataId, merge.Level, new Vector2Int(merge.X, merge.Y));
                 break;
 
             case CoopBattleEvent.KindOneofCase.GoldChange:
@@ -108,31 +108,31 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 _screen.SetGold(gold.Slot, gold.Gold, gold.SummonCost, gold.Jelly);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.HunterSell:
-                var sell = battleEvent.HunterSell;
-                Debug.Log($"[CoopBattleEventSource] 판매 이벤트 hunter_sell: slot {sell.Slot}, hunterId {sell.HunterId}, 보상 {sell.ItemId}×{sell.Amount}, 화면에 있음 {_screen.HasHunter(sell.HunterId)}");
-                _screen.RemoveHunter(sell.HunterId);
+            case CoopBattleEvent.KindOneofCase.TowerSell:
+                var sell = battleEvent.TowerSell;
+                Debug.Log($"[CoopBattleEventSource] 판매 이벤트 tower_sell: slot {sell.Slot}, towerId {sell.TowerId}, 보상 {sell.ItemId}×{sell.Amount}, 화면에 있음 {_screen.HasHunter(sell.TowerId)}");
+                _screen.RemoveHunter(sell.TowerId);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.HunterAttack:
-                var attack = battleEvent.HunterAttack;
-                _screen.HunterAttack(attack.HunterId, attack.SlimeId, attack.HitTick, attack.SkillId);
+            case CoopBattleEvent.KindOneofCase.TowerAttack:
+                var attack = battleEvent.TowerAttack;
+                _screen.HunterAttack(attack.TowerId, attack.EnemyId, attack.HitTick, attack.SkillId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileFire:
                 var fire = battleEvent.ProjectileFire;
-                _screen.FireProjectile(fire.ProjectileId, fire.HunterId, fire.SlimeId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0,
+                _screen.FireProjectile(fire.ProjectileId, fire.TowerId, fire.EnemyId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0,
                     fire.ShotIndex, fire.ShotCount, fire.SkillId);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.SlimeDamage:
-                var damage = battleEvent.SlimeDamage;
-                _screen.DamageSlime(damage.SlimeId, damage.HunterId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
+            case CoopBattleEvent.KindOneofCase.EnemyDamage:
+                var damage = battleEvent.EnemyDamage;
+                _screen.DamageSlime(damage.EnemyId, damage.TowerId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.SlimeMove:
-                var move = battleEvent.SlimeMove;
-                _screen.MoveSlime(move.SlimeId, tick, move.Distance, move.SpeedRatio, move.StunEndTick);
+            case CoopBattleEvent.KindOneofCase.EnemyMove:
+                var move = battleEvent.EnemyMove;
+                _screen.MoveSlime(move.EnemyId, tick, move.Distance, move.SpeedRatio, move.StunEndTick);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileEnd:

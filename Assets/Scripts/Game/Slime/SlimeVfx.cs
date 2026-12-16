@@ -12,7 +12,7 @@ public class SlimeVfx : MonoBehaviour
     [NotNull][SerializeField] private GameObject _deathVfx;
 
     // 슬라임은 풀에서 재사용되므로 상태이상 연출은 (프리팹, 앵커)마다 한 번만 만들어 두고 켜고 끈다
-    private readonly Dictionary<(GameObject, SlimeVfxAnchor), GameObject> _instances = new Dictionary<(GameObject, SlimeVfxAnchor), GameObject>();
+    private readonly Dictionary<(GameObject, EnemyVfxAnchor), GameObject> _instances = new Dictionary<(GameObject, EnemyVfxAnchor), GameObject>();
     private readonly Dictionary<SkillEffectType, GameObject> _statuses = new Dictionary<SkillEffectType, GameObject>();
 
     private IVfxPlayer _vfxPlayer;
@@ -80,7 +80,7 @@ public class SlimeVfx : MonoBehaviour
         _statuses.Clear();
     }
 
-    private GameObject GetInstance(GameObject prefab, SlimeVfxAnchor anchorType, Transform anchor)
+    private GameObject GetInstance(GameObject prefab, EnemyVfxAnchor anchorType, Transform anchor)
     {
         var key = (prefab, anchorType);
         if (_instances.TryGetValue(key, out var instance) && instance != null)
@@ -93,13 +93,13 @@ public class SlimeVfx : MonoBehaviour
         return instance;
     }
 
-    private Transform GetAnchor(SlimeVfxAnchor anchor)
+    private Transform GetAnchor(EnemyVfxAnchor anchor)
     {
         switch (anchor)
         {
-            case SlimeVfxAnchor.Center:
+            case EnemyVfxAnchor.Center:
                 return _center;
-            case SlimeVfxAnchor.Bottom:
+            case EnemyVfxAnchor.Bottom:
                 return _bottom;
             default:
                 return _top;

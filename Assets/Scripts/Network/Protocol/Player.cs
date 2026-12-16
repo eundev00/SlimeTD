@@ -27,28 +27,28 @@ namespace SlimeTD.Protocol {
             "CgxwbGF5ZXIucHJvdG8SB3NsaW1ldGQaDGNvbW1vbi5wcm90byISChBHZXRQ",
             "bGF5ZXJJbmZvUmVxIlwKEEdldFBsYXllckluZm9SZXMSIwoGcmVzdWx0GAEg",
             "ASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlEiMKBnBsYXllchgCIAEoCzITLnNs",
-            "aW1ldGQuUGxheWVySW5mbyLGAgoKUGxheWVySW5mbxISCgphY2NvdW50X2lk",
+            "aW1ldGQuUGxheWVySW5mbyLDAgoKUGxheWVySW5mbxISCgphY2NvdW50X2lk",
             "GAEgASgDEiEKBWl0ZW1zGAIgAygLMhIuc2xpbWV0ZC5JdGVtU3RhY2sSJAoG",
-            "c3RhZ2VzGAMgAygLMhQuc2xpbWV0ZC5TdGFnZVJlY29yZBIgCgdodW50ZXJz",
-            "GAUgAygLMg8uc2xpbWV0ZC5IdW50ZXISHAoUZW5lcmd5X3JlY292ZXJfYXRf",
-            "bXMYCCABKAMSEgoKZW5lcmd5X21heBgJIAEoBRIQCghuaWNrbmFtZRgLIAEo",
-            "CRIcChRuaWNrbmFtZV9jaGFuZ2VfY29zdBgMIAEoA0oECAQQBUoECAYQB0oE",
-            "CAcQCEoECAoQC1IWaHVudGVyX2NhcmRfZ2FjaGFfcGl0eVIKdXNlcl9sZXZl",
-            "bFIRdXNlcl9sZXZlbF91cF9leHBSCHVzZXJfZXhwIiwKCUl0ZW1TdGFjaxIP",
-            "CgdpdGVtX2lkGAEgASgFEg4KBmFtb3VudBgCIAEoAyJDCgtTdGFnZVJlY29y",
-            "ZBIQCghzdGFnZV9pZBgBIAEoBRIRCgliZXN0X3dhdmUYAiABKAUSDwoHY2xl",
-            "YXJlZBgDIAEoCCJKCgZIdW50ZXISEAoIdG93ZXJfaWQYASABKAUSDQoFbGV2",
-            "ZWwYAiABKAUSEAoIdW5sb2NrZWQYAyABKAgSDQoFY2FyZHMYBCABKAVCE6oC",
-            "EFNsaW1lVEQuUHJvdG9jb2xiBnByb3RvMw=="));
+            "c3RhZ2VzGAMgAygLMhQuc2xpbWV0ZC5TdGFnZVJlY29yZBIeCgZ0b3dlcnMY",
+            "BSADKAsyDi5zbGltZXRkLlRvd2VyEhwKFGVuZXJneV9yZWNvdmVyX2F0X21z",
+            "GAggASgDEhIKCmVuZXJneV9tYXgYCSABKAUSEAoIbmlja25hbWUYCyABKAkS",
+            "HAoUbmlja25hbWVfY2hhbmdlX2Nvc3QYDCABKANKBAgEEAVKBAgGEAdKBAgH",
+            "EAhKBAgKEAtSFXRvd2VyX2NhcmRfZ2FjaGFfcGl0eVIKdXNlcl9sZXZlbFIR",
+            "dXNlcl9sZXZlbF91cF9leHBSCHVzZXJfZXhwIiwKCUl0ZW1TdGFjaxIPCgdp",
+            "dGVtX2lkGAEgASgFEg4KBmFtb3VudBgCIAEoAyJDCgtTdGFnZVJlY29yZBIQ",
+            "CghzdGFnZV9pZBgBIAEoBRIRCgliZXN0X3dhdmUYAiABKAUSDwoHY2xlYXJl",
+            "ZBgDIAEoCCJJCgVUb3dlchIQCgh0b3dlcl9pZBgBIAEoBRINCgVsZXZlbBgC",
+            "IAEoBRIQCgh1bmxvY2tlZBgDIAEoCBINCgVjYXJkcxgEIAEoBUITqgIQU2xp",
+            "bWVURC5Qcm90b2NvbGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GetPlayerInfoReq), global::SlimeTD.Protocol.GetPlayerInfoReq.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GetPlayerInfoRes), global::SlimeTD.Protocol.GetPlayerInfoRes.Parser, new[]{ "Result", "Player" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.PlayerInfo), global::SlimeTD.Protocol.PlayerInfo.Parser, new[]{ "AccountId", "Items", "Stages", "Hunters", "EnergyRecoverAtMs", "EnergyMax", "Nickname", "NicknameChangeCost" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.PlayerInfo), global::SlimeTD.Protocol.PlayerInfo.Parser, new[]{ "AccountId", "Items", "Stages", "Towers", "EnergyRecoverAtMs", "EnergyMax", "Nickname", "NicknameChangeCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.ItemStack), global::SlimeTD.Protocol.ItemStack.Parser, new[]{ "ItemId", "Amount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.StageRecord), global::SlimeTD.Protocol.StageRecord.Parser, new[]{ "StageId", "BestWave", "Cleared" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.Hunter), global::SlimeTD.Protocol.Hunter.Parser, new[]{ "TowerId", "Level", "Unlocked", "Cards" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.Tower), global::SlimeTD.Protocol.Tower.Parser, new[]{ "TowerId", "Level", "Unlocked", "Cards" }, null, null, null, null)
           }));
     }
     #endregion
@@ -501,7 +501,7 @@ namespace SlimeTD.Protocol {
       accountId_ = other.accountId_;
       items_ = other.items_.Clone();
       stages_ = other.stages_.Clone();
-      hunters_ = other.hunters_.Clone();
+      towers_ = other.towers_.Clone();
       energyRecoverAtMs_ = other.energyRecoverAtMs_;
       energyMax_ = other.energyMax_;
       nickname_ = other.nickname_;
@@ -555,15 +555,15 @@ namespace SlimeTD.Protocol {
       get { return stages_; }
     }
 
-    /// <summary>Field number for the "hunters" field.</summary>
-    public const int HuntersFieldNumber = 5;
-    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.Hunter> _repeated_hunters_codec
-        = pb::FieldCodec.ForMessage(42, global::SlimeTD.Protocol.Hunter.Parser);
-    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.Hunter> hunters_ = new pbc::RepeatedField<global::SlimeTD.Protocol.Hunter>();
+    /// <summary>Field number for the "towers" field.</summary>
+    public const int TowersFieldNumber = 5;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.Tower> _repeated_towers_codec
+        = pb::FieldCodec.ForMessage(42, global::SlimeTD.Protocol.Tower.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.Tower> towers_ = new pbc::RepeatedField<global::SlimeTD.Protocol.Tower>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::SlimeTD.Protocol.Hunter> Hunters {
-      get { return hunters_; }
+    public pbc::RepeatedField<global::SlimeTD.Protocol.Tower> Towers {
+      get { return towers_; }
     }
 
     /// <summary>Field number for the "energy_recover_at_ms" field.</summary>
@@ -644,7 +644,7 @@ namespace SlimeTD.Protocol {
       if (AccountId != other.AccountId) return false;
       if(!items_.Equals(other.items_)) return false;
       if(!stages_.Equals(other.stages_)) return false;
-      if(!hunters_.Equals(other.hunters_)) return false;
+      if(!towers_.Equals(other.towers_)) return false;
       if (EnergyRecoverAtMs != other.EnergyRecoverAtMs) return false;
       if (EnergyMax != other.EnergyMax) return false;
       if (Nickname != other.Nickname) return false;
@@ -659,7 +659,7 @@ namespace SlimeTD.Protocol {
       if (AccountId != 0L) hash ^= AccountId.GetHashCode();
       hash ^= items_.GetHashCode();
       hash ^= stages_.GetHashCode();
-      hash ^= hunters_.GetHashCode();
+      hash ^= towers_.GetHashCode();
       if (EnergyRecoverAtMs != 0L) hash ^= EnergyRecoverAtMs.GetHashCode();
       if (EnergyMax != 0) hash ^= EnergyMax.GetHashCode();
       if (Nickname.Length != 0) hash ^= Nickname.GetHashCode();
@@ -688,7 +688,7 @@ namespace SlimeTD.Protocol {
       }
       items_.WriteTo(output, _repeated_items_codec);
       stages_.WriteTo(output, _repeated_stages_codec);
-      hunters_.WriteTo(output, _repeated_hunters_codec);
+      towers_.WriteTo(output, _repeated_towers_codec);
       if (EnergyRecoverAtMs != 0L) {
         output.WriteRawTag(64);
         output.WriteInt64(EnergyRecoverAtMs);
@@ -721,7 +721,7 @@ namespace SlimeTD.Protocol {
       }
       items_.WriteTo(ref output, _repeated_items_codec);
       stages_.WriteTo(ref output, _repeated_stages_codec);
-      hunters_.WriteTo(ref output, _repeated_hunters_codec);
+      towers_.WriteTo(ref output, _repeated_towers_codec);
       if (EnergyRecoverAtMs != 0L) {
         output.WriteRawTag(64);
         output.WriteInt64(EnergyRecoverAtMs);
@@ -753,7 +753,7 @@ namespace SlimeTD.Protocol {
       }
       size += items_.CalculateSize(_repeated_items_codec);
       size += stages_.CalculateSize(_repeated_stages_codec);
-      size += hunters_.CalculateSize(_repeated_hunters_codec);
+      size += towers_.CalculateSize(_repeated_towers_codec);
       if (EnergyRecoverAtMs != 0L) {
         size += 1 + pb::CodedOutputStream.ComputeInt64Size(EnergyRecoverAtMs);
       }
@@ -783,7 +783,7 @@ namespace SlimeTD.Protocol {
       }
       items_.Add(other.items_);
       stages_.Add(other.stages_);
-      hunters_.Add(other.hunters_);
+      towers_.Add(other.towers_);
       if (other.EnergyRecoverAtMs != 0L) {
         EnergyRecoverAtMs = other.EnergyRecoverAtMs;
       }
@@ -828,7 +828,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 42: {
-            hunters_.AddEntriesFrom(input, _repeated_hunters_codec);
+            towers_.AddEntriesFrom(input, _repeated_towers_codec);
             break;
           }
           case 64: {
@@ -879,7 +879,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 42: {
-            hunters_.AddEntriesFrom(ref input, _repeated_hunters_codec);
+            towers_.AddEntriesFrom(ref input, _repeated_towers_codec);
             break;
           }
           case 64: {
@@ -1419,16 +1419,16 @@ namespace SlimeTD.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Hunter : pb::IMessage<Hunter>
+  public sealed partial class Tower : pb::IMessage<Tower>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<Hunter> _parser = new pb::MessageParser<Hunter>(() => new Hunter());
+    private static readonly pb::MessageParser<Tower> _parser = new pb::MessageParser<Tower>(() => new Tower());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Hunter> Parser { get { return _parser; } }
+    public static pb::MessageParser<Tower> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1444,7 +1444,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Hunter() {
+    public Tower() {
       OnConstruction();
     }
 
@@ -1452,7 +1452,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Hunter(Hunter other) : this() {
+    public Tower(Tower other) : this() {
       towerId_ = other.towerId_;
       level_ = other.level_;
       unlocked_ = other.unlocked_;
@@ -1462,8 +1462,8 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Hunter Clone() {
-      return new Hunter(this);
+    public Tower Clone() {
+      return new Tower(this);
     }
 
     /// <summary>Field number for the "tower_id" field.</summary>
@@ -1520,12 +1520,12 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as Hunter);
+      return Equals(other as Tower);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Hunter other) {
+    public bool Equals(Tower other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -1637,7 +1637,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Hunter other) {
+    public void MergeFrom(Tower other) {
       if (other == null) {
         return;
       }

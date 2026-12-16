@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SlimeTD.Battle.Maps
 {
-    /// <summary>경로를 고정 단위로 바꾼 것. 슬라임 위치는 시작점부터 간 거리(Distance) 하나로 나타낸다.</summary>
+    /// <summary>경로를 고정 단위로 바꾼 것. 적 위치는 시작점부터 간 거리(Distance) 하나로 나타낸다.</summary>
     public sealed class BattlePath
     {
         private readonly long[] _x;
@@ -37,7 +37,7 @@ namespace SlimeTD.Battle.Maps
 
         public int Entrance { get; }
 
-        /// <summary>전체 길이 (고정 단위). 슬라임의 Distance가 이 값 이상이면 끝에 도착한 것이다.</summary>
+        /// <summary>전체 길이 (고정 단위). 적의 Distance가 이 값 이상이면 끝에 도착한 것이다.</summary>
         public long Length { get; }
 
         /// <summary>시작점에서 distance만큼 간 위치 (고정 단위). 범위 밖이면 양 끝으로 자른다.</summary>

@@ -1,5 +1,5 @@
 using System;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 
 namespace SlimeTD.Battle.Skills
 {
@@ -22,14 +22,14 @@ namespace SlimeTD.Battle.Skills
     {
         private const TriggerTargetUse Open = TriggerTargetUse.Open, Closed = TriggerTargetUse.Closed, Impossible = TriggerTargetUse.Impossible;
 
-        // 줄 = SkillTrigger 번호, 칸 = EffectTarget 번호 (헌터, 이 공격, 맞은 슬라임, 주인 자리)
+        // 줄 = SkillTrigger 번호, 칸 = EffectTarget 번호 (타워, 이 공격, 맞은 적, 주인 자리)
         private static readonly TriggerTargetUse[][] Table =
         {
-            // Always: 헌터 수치는 헌터가 생길 때부터 계속, 슬라임 대상은 스킬이 발동하지 않은 공격이 맞힌 슬라임마다 (패시브)
+            // Always: 타워 수치는 타워가 생길 때부터 계속, 적 대상은 스킬이 발동하지 않은 공격이 맞힌 적마다 (패시브)
             new[] { Open, Closed, Open, Impossible },
-            // OnAttack: 이 공격의 수치, 이 공격이 맞힌 슬라임마다, 주인 자리는 처음 맞힐 때 한 번. 헌터 수치는 지속 버프가 생길 때 연다
+            // OnAttack: 이 공격의 수치, 이 공격이 맞힌 적마다, 주인 자리는 처음 맞힐 때 한 번. 타워 수치는 지속 버프가 생길 때 연다
             new[] { Closed, Open, Open, Open },
-            // OnHit: 그 슬라임, 주인 자리는 발동할 때마다. 공격은 이미 맞았으므로 바꿀 수 없다
+            // OnHit: 그 적, 주인 자리는 발동할 때마다. 공격은 이미 맞았으므로 바꿀 수 없다
             new[] { Closed, Impossible, Open, Open },
         };
 

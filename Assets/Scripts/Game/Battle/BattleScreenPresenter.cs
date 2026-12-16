@@ -21,7 +21,7 @@ public class BattleScreenPresenter : IDisposable
     private readonly Dictionary<int, int> _instantTargetTicks = new Dictionary<int, int>();
     private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
     // 기절·감속 스킬은 피해 없이 상태이상만 걸어 SlimeDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
-    private readonly List<(int SlimeId, int HunterId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
+    private readonly List<(int EnemyId, int TowerId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
 
     private WaveSpawner _spawner;
     private Zone _myZone;
@@ -70,9 +70,9 @@ public class BattleScreenPresenter : IDisposable
 
     public void SpawnSlime(int slimeId, int slimeDataId, int health, int pathIndex, int tick)
     {
-        if (!_tableService.SlimeMap.TryGetValue(slimeDataId, out var data))
+        if (!_tableService.EnemyMap.TryGetValue(slimeDataId, out var data))
         {
-            Debug.Log($"[BattleScreenPresenter] Slimes 테이블에 없는 슬라임입니다: {slimeDataId}");
+            Debug.Log($"[BattleScreenPresenter] Enemies 테이블에 없는 적입니다: {slimeDataId}");
             return;
         }
 
@@ -131,11 +131,11 @@ public class BattleScreenPresenter : IDisposable
                 continue;
             }
 
-            if (pending.SlimeId != slimeId || pending.HitTick != tick)
+            if (pending.EnemyId != slimeId || pending.HitTick != tick)
                 continue;
 
             _pendingStatuses.RemoveAt(i);
-            if (!_hunters.TryGetValue(pending.HunterId, out var hunter) || hunter.Tower == null
+            if (!_hunters.TryGetValue(pending.TowerId, out var hunter) || hunter.Tower == null
                 || !hunter.Tower.TryGetHitVfx(pending.SkillId, out var skill, out var visual, out var hitVfx))
                 continue;
 
@@ -235,9 +235,6 @@ public class BattleScreenPresenter : IDisposable
     {
         if (_hunters.TryGetValue(hunterId, out var attacker))
             attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
-
-        if (IsStatusSkill(skillId, out var skill) && !skill.Projectile)
-            _pendingStatuses.Add((slimeId, hunterId, skillId, hitTick));
     }
 
     private bool IsStatusSkill(int skillId, out SkillData skill)

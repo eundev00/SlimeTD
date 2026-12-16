@@ -52,18 +52,18 @@ public class TableService : ITableService
     public IReadOnlyList<SkillData> Skills { get; private set; } = Array.Empty<SkillData>();
     public IReadOnlyDictionary<int, SkillData> SkillMap { get; private set; } = new Dictionary<int, SkillData>();
     public IReadOnlyList<SkillEffectData> SkillEffects { get; private set; } = Array.Empty<SkillEffectData>();
-    public IReadOnlyList<SlimeData> Slimes { get; private set; } = Array.Empty<SlimeData>();
-    public IReadOnlyDictionary<int, SlimeData> SlimeMap { get; private set; } = new Dictionary<int, SlimeData>();
+    public IReadOnlyList<EnemyData> Enemies { get; private set; } = Array.Empty<EnemyData>();
+    public IReadOnlyDictionary<int, EnemyData> EnemyMap { get; private set; } = new Dictionary<int, EnemyData>();
     public IReadOnlyList<SingleStageData> SingleStages { get; private set; } = Array.Empty<SingleStageData>();
     public IReadOnlyList<CoopStageData> CoopStages { get; private set; } = Array.Empty<CoopStageData>();
     public IReadOnlyList<StageRewardData> StageRewards { get; private set; } = Array.Empty<StageRewardData>();
     public IReadOnlyList<ItemData> Items { get; private set; } = Array.Empty<ItemData>();
     public IReadOnlyDictionary<int, ItemData> ItemMap { get; private set; } = new Dictionary<int, ItemData>();
     public IReadOnlyList<NewAccountData> NewAccount { get; private set; } = Array.Empty<NewAccountData>();
-    public IReadOnlyList<HunterCardGachaPackData> HunterCardGachaPacks { get; private set; } = Array.Empty<HunterCardGachaPackData>();
-    public IReadOnlyDictionary<int, HunterCardGachaPackData> HunterCardGachaPackMap { get; private set; } = new Dictionary<int, HunterCardGachaPackData>();
+    public IReadOnlyList<TowerCardGachaPackData> TowerCardGachaPacks { get; private set; } = Array.Empty<TowerCardGachaPackData>();
+    public IReadOnlyDictionary<int, TowerCardGachaPackData> TowerCardGachaPackMap { get; private set; } = new Dictionary<int, TowerCardGachaPackData>();
     public KeyValueTable GameConstants { get; private set; } = new KeyValueTable("GameConstants", null);
-    public KeyValueTable HunterCardGachaSettings { get; private set; } = new KeyValueTable("HunterCardGachaSettings", null);
+    public KeyValueTable TowerCardGachaSettings { get; private set; } = new KeyValueTable("TowerCardGachaSettings", null);
 
     [Inject]
     public TableService() : this(ReadAddressableAsync)
@@ -80,15 +80,15 @@ public class TableService : ITableService
         Register<TowerProjectileData>("TowerProjectiles", rows => { TowerProjectiles = rows; TowerProjectileMap = ToMap("TowerProjectiles", rows, x => x.TowerId); });
         Register<SkillData>("Skills", rows => { Skills = rows; SkillMap = ToMap("Skills", rows, x => x.SkillId); IndexSkills(rows); });
         Register<SkillEffectData>("SkillEffects", rows => { SkillEffects = rows; IndexSkillEffects(rows); });
-        Register<SlimeData>("Slimes", rows => { Slimes = rows; SlimeMap = ToMap("Slimes", rows, x => x.SlimeId); });
+        Register<EnemyData>("Enemies", rows => { Enemies = rows; EnemyMap = ToMap("Enemies", rows, x => x.EnemyId); });
         Register<SingleStageData>("SingleStages", rows => { SingleStages = rows; IndexStages(rows); });
         Register<CoopStageData>("CoopStages", rows => { CoopStages = rows; IndexStages(rows); });
         Register<StageRewardData>("StageRewards", rows => StageRewards = rows);
         Register<ItemData>("Items", rows => { Items = rows; ItemMap = ToMap("Items", rows, x => x.ItemId); Fill(_itemIdByCode, "Items", rows, x => x.CodeName, x => x.ItemId); });
         Register<NewAccountData>("NewAccount", rows => NewAccount = rows);
-        Register<HunterCardGachaPackData>("HunterCardGachaPacks", rows => { HunterCardGachaPacks = rows; HunterCardGachaPackMap = ToMap("HunterCardGachaPacks", rows, x => x.PackId); });
+        Register<TowerCardGachaPackData>("TowerCardGachaPacks", rows => { TowerCardGachaPacks = rows; TowerCardGachaPackMap = ToMap("TowerCardGachaPacks", rows, x => x.PackId); });
         Register<KeyValueData>("GameConstants", rows => GameConstants = new KeyValueTable("GameConstants", rows));
-        Register<KeyValueData>("HunterCardGachaSettings", rows => HunterCardGachaSettings = new KeyValueTable("HunterCardGachaSettings", rows));
+        Register<KeyValueData>("TowerCardGachaSettings", rows => TowerCardGachaSettings = new KeyValueTable("TowerCardGachaSettings", rows));
     }
 
     public async UniTask<bool> LoadAsync()

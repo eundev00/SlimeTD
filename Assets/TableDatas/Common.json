@@ -1,58 +1,10 @@
 {
     "Towers":  [
                    {
-                       "towerId":  101,
-                       "codeName":  "Archer",
-                       "name":  "궁수",
+                       "towerId":  106,
+                       "codeName":  "WaterSlime",
+                       "name":  "물방울 슬라임",
                        "gradeId":  1,
-                       "attackType":  "Projectile",
-                       "enabled":  true,
-                       "attackRange":  2,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true,
-                       "attackHitDelay":  1.12,
-                       "attackDuration":  2.42
-                   },
-                   {
-                       "towerId":  103,
-                       "codeName":  "Swordsman",
-                       "name":  "일병",
-                       "gradeId":  1,
-                       "attackType":  "Melee",
-                       "enabled":  true,
-                       "attackRange":  1,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true
-                   },
-                   {
-                       "towerId":  104,
-                       "codeName":  "Lumberjack",
-                       "name":  "나무꾼",
-                       "gradeId":  1,
-                       "attackType":  "Melee",
-                       "enabled":  true,
-                       "attackRange":  1,
-                       "attackInterval":  2.5,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true
-                   },
-                   {
-                       "towerId":  105,
-                       "codeName":  "GoodSlime",
-                       "name":  "착한 슬라임",
-                       "gradeId":  1,
-                       "attackType":  "Projectile",
                        "enabled":  true,
                        "attackRange":  2,
                        "attackInterval":  1.5,
@@ -65,104 +17,36 @@
                        "attackDuration":  0.55
                    },
                    {
-                       "towerId":  202,
-                       "codeName":  "Ranger",
-                       "name":  "레인저",
-                       "gradeId":  2,
-                       "attackType":  "Projectile",
+                       "towerId":  107,
+                       "codeName":  "SproutSlime",
+                       "name":  "새싹 슬라임",
+                       "gradeId":  1,
                        "enabled":  true,
                        "attackRange":  2,
-                       "attackInterval":  2,
+                       "attackInterval":  1.5,
                        "critChance":  10,
                        "critBonus":  100,
                        "startUnlocked":  true,
                        "unlockDiamondPrice":  0,
                        "inGacha":  true,
-                       "attackHitDelay":  1.12,
-                       "attackDuration":  2.42
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
                    },
                    {
-                       "towerId":  203,
-                       "codeName":  "Knight",
-                       "name":  "기사",
-                       "gradeId":  2,
-                       "attackType":  "Melee",
-                       "enabled":  true,
-                       "attackRange":  1,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true
-                   },
-                   {
-                       "towerId":  204,
-                       "codeName":  "Crossbow",
-                       "name":  "석궁병",
-                       "gradeId":  2,
-                       "attackType":  "Projectile",
+                       "towerId":  108,
+                       "codeName":  "PebbleSlime",
+                       "name":  "조약돌 슬라임",
+                       "gradeId":  1,
                        "enabled":  true,
                        "attackRange":  2,
-                       "attackInterval":  2.5,
+                       "attackInterval":  1.5,
                        "critChance":  10,
                        "critBonus":  100,
                        "startUnlocked":  true,
                        "unlockDiamondPrice":  0,
                        "inGacha":  true,
-                       "attackHitDelay":  0.3,
-                       "attackDuration":  1
-                   },
-                   {
-                       "towerId":  301,
-                       "codeName":  "Monolith",
-                       "name":  "모노리스",
-                       "gradeId":  3,
-                       "attackType":  "Projectile",
-                       "enabled":  true,
-                       "attackRange":  2.5,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true,
-                       "attackHitDelay":  0.27,
-                       "attackDuration":  0.7
-                   },
-                   {
-                       "towerId":  401,
-                       "codeName":  "Mage",
-                       "name":  "엠버",
-                       "gradeId":  4,
-                       "attackType":  "Projectile",
-                       "enabled":  true,
-                       "attackRange":  2.5,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true,
-                       "attackHitDelay":  0.27,
-                       "attackDuration":  0.7
-                   },
-                   {
-                       "towerId":  402,
-                       "codeName":  "Druid",
-                       "name":  "케르누",
-                       "gradeId":  4,
-                       "attackType":  "Projectile",
-                       "enabled":  true,
-                       "attackRange":  2.5,
-                       "attackInterval":  2,
-                       "critChance":  10,
-                       "critBonus":  100,
-                       "startUnlocked":  true,
-                       "unlockDiamondPrice":  0,
-                       "inGacha":  true,
-                       "attackHitDelay":  0.27,
-                       "attackDuration":  0.7
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
                    }
                ],
     "Grades":  [
@@ -180,7 +64,7 @@
                        "name":  "희귀",
                        "baseAttack":  1,
                        "attackGrowthRate":  5,
-                       "gachaWeight":  22,
+                       "gachaWeight":  0,
                        "sellItemId":  1000003,
                        "sellAmount":  1
                    },
@@ -189,7 +73,7 @@
                        "name":  "영웅",
                        "baseAttack":  1,
                        "attackGrowthRate":  5,
-                       "gachaWeight":  7,
+                       "gachaWeight":  0,
                        "sellItemId":  1000003,
                        "sellAmount":  3
                    },
@@ -543,559 +427,43 @@
                      ],
     "TowerProjectiles":  [
                              {
-                                 "towerId":  101,
+                                 "towerId":  106,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
                              },
                              {
-                                 "towerId":  105,
+                                 "towerId":  107,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
                              },
                              {
-                                 "towerId":  202,
-                                 "speed":  5,
-                                 "hitRadius":  0.1,
-                                 "lifetime":  3
-                             },
-                             {
-                                 "towerId":  204,
-                                 "speed":  5,
-                                 "hitRadius":  0.1,
-                                 "lifetime":  3
-                             },
-                             {
-                                 "towerId":  301,
-                                 "speed":  5,
-                                 "hitRadius":  0.1,
-                                 "lifetime":  3
-                             },
-                             {
-                                 "towerId":  401,
-                                 "speed":  5,
-                                 "hitRadius":  0.1,
-                                 "lifetime":  3
-                             },
-                             {
-                                 "towerId":  402,
+                                 "towerId":  108,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
                              }
                          ],
     "Skills":  [
-                   {
-                       "skillId":  10101,
-                       "name":  "묵직한 화살",
-                       "towerId":  101,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10102,
-                       "name":  "쌍발 사격 I",
-                       "towerId":  101,
-                       "unlockLevel":  10,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  10103,
-                       "name":  "쌍발 사격 II",
-                       "towerId":  101,
-                       "unlockLevel":  15,
-                       "upgradeOf":  10102,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  10301,
-                       "name":  "재빠른 칼놀림",
-                       "towerId":  103,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10302,
-                       "name":  "급소 노리기",
-                       "towerId":  103,
-                       "unlockLevel":  10,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10303,
-                       "name":  "분쇄 일격",
-                       "towerId":  103,
-                       "unlockLevel":  15,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "attackHitDelay":  0.83,
-                       "attackDuration":  1.33,
-                       "projectile":  false
-                   },
-                   {
-                       "skillId":  10401,
-                       "name":  "단단한 도끼날",
-                       "towerId":  104,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10402,
-                       "name":  "벌목 수익 I",
-                       "towerId":  104,
-                       "unlockLevel":  10,
-                       "trigger":  "OnHit",
-                       "chance":  50,
-                       "projectile":  false
-                   },
-                   {
-                       "skillId":  10403,
-                       "name":  "벌목 수익 II",
-                       "towerId":  104,
-                       "unlockLevel":  15,
-                       "upgradeOf":  10402,
-                       "trigger":  "OnHit",
-                       "chance":  50,
-                       "projectile":  false
-                   },
-                   {
-                       "skillId":  20401,
-                       "name":  "강화 볼트",
-                       "towerId":  204,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20402,
-                       "name":  "약점 조준",
-                       "towerId":  204,
-                       "unlockLevel":  10,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20403,
-                       "name":  "관통 볼트",
-                       "towerId":  204,
-                       "unlockLevel":  15,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20201,
-                       "name":  "숙련된 활솜씨",
-                       "towerId":  202,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20202,
-                       "name":  "속사",
-                       "towerId":  202,
-                       "unlockLevel":  10,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20203,
-                       "name":  "폭발 화살",
-                       "towerId":  202,
-                       "unlockLevel":  15,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  20301,
-                       "name":  "단련 I",
-                       "towerId":  203,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20302,
-                       "name":  "단련 II",
-                       "towerId":  203,
-                       "unlockLevel":  10,
-                       "upgradeOf":  20301,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  20303,
-                       "name":  "단련 III",
-                       "towerId":  203,
-                       "unlockLevel":  15,
-                       "upgradeOf":  20302,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10501,
-                       "name":  "신나는 던지기",
-                       "towerId":  105,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  10504,
-                       "name":  "단일 강타",
-                       "towerId":  105,
-                       "unlockLevel":  10,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  30101,
-                       "name":  "공격력 강화",
-                       "towerId":  301,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  30102,
-                       "name":  "기절",
-                       "towerId":  301,
-                       "unlockLevel":  10,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  30103,
-                       "name":  "연쇄 타격",
-                       "towerId":  301,
-                       "unlockLevel":  15,
-                       "trigger":  "OnAttack",
-                       "chance":  50,
-                       "cooldown":  5,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  40101,
-                       "name":  "불꽃 마력",
-                       "towerId":  401,
-                       "unlockLevel":  5,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  40102,
-                       "name":  "화염구",
-                       "towerId":  401,
-                       "unlockLevel":  10,
-                       "trigger":  "OnAttack",
-                       "chance":  10,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  40103,
-                       "name":  "메테오",
-                       "towerId":  401,
-                       "unlockLevel":  15,
-                       "trigger":  "OnAttack",
-                       "cooldown":  10,
-                       "projectile":  false
-                   },
-                   {
-                       "skillId":  40201,
-                       "name":  "이속 저하 I",
-                       "towerId":  402,
-                       "unlockLevel":  5,
-                       "trigger":  "OnAttack",
-                       "chance":  10,
-                       "projectile":  true
-                   },
-                   {
-                       "skillId":  40202,
-                       "name":  "보스 우선 공격",
-                       "towerId":  402,
-                       "unlockLevel":  10,
-                       "trigger":  "Always"
-                   },
-                   {
-                       "skillId":  40203,
-                       "name":  "이속 저하 II",
-                       "towerId":  402,
-                       "unlockLevel":  15,
-                       "upgradeOf":  40201,
-                       "trigger":  "OnAttack",
-                       "chance":  10,
-                       "projectile":  true
-                   }
+
                ],
     "SkillEffects":  [
-                         {
-                             "skillId":  10101,
-                             "effectType":  "Attack",
-                             "value":  "3%"
-                         },
-                         {
-                             "skillId":  10102,
-                             "effectType":  "MultiShot",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  10103,
-                             "effectType":  "MultiShot",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  10301,
-                             "effectType":  "AttackSpeed",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  10302,
-                             "effectType":  "CritChance",
-                             "value":  "5"
-                         },
-                         {
-                             "skillId":  10303,
-                             "effectType":  "DamageMultiplier",
-                             "value":  "300%"
-                         },
-                         {
-                             "skillId":  10401,
-                             "effectType":  "Attack",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  10402,
-                             "effectType":  "GoldGain",
-                             "value":  "10"
-                         },
-                         {
-                             "skillId":  10403,
-                             "effectType":  "GoldGain",
-                             "value":  "10"
-                         },
-                         {
-                             "skillId":  20401,
-                             "effectType":  "Attack",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  20402,
-                             "effectType":  "CritChance",
-                             "value":  "10"
-                         },
-                         {
-                             "skillId":  20403,
-                             "effectType":  "Pierce",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  20201,
-                             "effectType":  "Attack",
-                             "value":  "10%"
-                         },
-                         {
-                             "skillId":  20202,
-                             "effectType":  "AttackSpeed",
-                             "value":  "10%"
-                         },
-                         {
-                             "skillId":  20203,
-                             "effectType":  "Splash",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  20301,
-                             "effectType":  "Attack",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  20302,
-                             "effectType":  "Attack",
-                             "value":  "10%"
-                         },
-                         {
-                             "skillId":  20303,
-                             "effectType":  "Attack",
-                             "value":  "20%"
-                         },
-                         {
-                             "skillId":  10501,
-                             "effectType":  "AttackSpeed",
-                             "value":  "3%"
-                         },
-                         {
-                             "skillId":  10504,
-                             "effectType":  "DamageMultiplier",
-                             "value":  "300%"
-                         },
-                         {
-                             "skillId":  30101,
-                             "effectType":  "Attack",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  30102,
-                             "effectType":  "Stun",
-                             "value":  "1",
-                             "duration":  1
-                         },
-                         {
-                             "skillId":  30103,
-                             "effectType":  "Cross",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  40101,
-                             "effectType":  "Attack",
-                             "value":  "5%"
-                         },
-                         {
-                             "skillId":  40102,
-                             "effectType":  "DamageMultiplier",
-                             "value":  "200%"
-                         },
-                         {
-                             "skillId":  40103,
-                             "effectType":  "Splash",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  40103,
-                             "effectType":  "DamageMultiplier",
-                             "value":  "150%"
-                         },
-                         {
-                             "skillId":  40201,
-                             "effectType":  "Slow",
-                             "value":  "15%",
-                             "duration":  2
-                         },
-                         {
-                             "skillId":  40202,
-                             "effectType":  "BossPriority",
-                             "value":  "1"
-                         },
-                         {
-                             "skillId":  40203,
-                             "effectType":  "Slow",
-                             "value":  "20%",
-                             "duration":  3
-                         }
+
                      ],
-    "Slimes":  [
-                   {
-                       "slimeId":  100001,
-                       "codeName":  "Slime_01",
-                       "kind":  "Normal",
-                       "baseHealth":  50,
-                       "baseSpeed":  1,
-                       "lifeCost":  1,
-                       "goldReward":  1,
-                       "renderGroup":  "Normal",
-                       "radius":  0.3
-                   },
-                   {
-                       "slimeId":  100002,
-                       "codeName":  "Slime_02",
-                       "kind":  "Normal",
-                       "baseHealth":  120,
-                       "baseSpeed":  1,
-                       "lifeCost":  1,
-                       "goldReward":  1,
-                       "renderGroup":  "Normal",
-                       "radius":  0.3
-                   },
-                   {
-                       "slimeId":  100003,
-                       "codeName":  "Slime_03",
-                       "kind":  "Normal",
-                       "baseHealth":  140,
-                       "baseSpeed":  1,
-                       "lifeCost":  1,
-                       "goldReward":  1,
-                       "renderGroup":  "Normal",
-                       "radius":  0.3
-                   },
-                   {
-                       "slimeId":  100004,
-                       "codeName":  "Slime_04",
-                       "kind":  "Normal",
-                       "baseHealth":  160,
-                       "baseSpeed":  1,
-                       "lifeCost":  1,
-                       "goldReward":  1,
-                       "renderGroup":  "Normal",
-                       "radius":  0.3
-                   },
-                   {
-                       "slimeId":  100005,
-                       "codeName":  "Slime_05",
-                       "kind":  "Normal",
-                       "baseHealth":  180,
-                       "baseSpeed":  1,
-                       "lifeCost":  1,
-                       "goldReward":  1,
-                       "renderGroup":  "Normal",
-                       "radius":  0.3
-                   },
-                   {
-                       "slimeId":  100101,
-                       "codeName":  "Boss_01",
-                       "kind":  "Boss",
-                       "baseHealth":  5000,
-                       "baseSpeed":  0.7,
-                       "lifeCost":  10,
-                       "goldReward":  100,
-                       "instantGameOver":  false,
-                       "renderGroup":  "Boss",
-                       "radius":  0.4
-                   },
-                   {
-                       "slimeId":  100102,
-                       "codeName":  "Boss_02",
-                       "kind":  "Boss",
-                       "baseHealth":  14000,
-                       "baseSpeed":  0.7,
-                       "lifeCost":  10,
-                       "goldReward":  100,
-                       "instantGameOver":  false,
-                       "renderGroup":  "Boss",
-                       "radius":  0.5
-                   },
-                   {
-                       "slimeId":  100103,
-                       "codeName":  "Boss_03",
-                       "kind":  "Boss",
-                       "baseHealth":  38000,
-                       "baseSpeed":  0.6,
-                       "lifeCost":  10,
-                       "goldReward":  100,
-                       "instantGameOver":  false,
-                       "renderGroup":  "Boss",
-                       "radius":  0.5
-                   },
-                   {
-                       "slimeId":  100104,
-                       "codeName":  "Boss_04",
-                       "kind":  "Boss",
-                       "baseHealth":  93000,
-                       "baseSpeed":  0.6,
-                       "lifeCost":  10,
-                       "goldReward":  100,
-                       "instantGameOver":  false,
-                       "renderGroup":  "Boss",
-                       "radius":  0.4
-                   },
-                   {
-                       "slimeId":  100105,
-                       "codeName":  "Boss_05",
-                       "kind":  "Boss",
-                       "baseHealth":  219000,
-                       "baseSpeed":  0.6,
-                       "lifeCost":  10,
-                       "goldReward":  100,
-                       "instantGameOver":  false,
-                       "renderGroup":  "Boss",
-                       "radius":  0.5
-                   }
-               ],
+    "Enemies":  [
+                    {
+                        "enemyId":  100001,
+                        "codeName":  "Slime_01",
+                        "kind":  "Normal",
+                        "baseHealth":  50,
+                        "baseSpeed":  1,
+                        "lifeCost":  1,
+                        "goldReward":  1,
+                        "renderGroup":  "Normal",
+                        "radius":  0.3
+                    }
+                ],
     "StageRewards":  [
                          {
                              "stageId":  11,
@@ -1192,26 +560,26 @@
                            "amount":  30
                        }
                    ],
-    "HunterCardGachaPacks":  [
-                                 {
-                                     "packId":  1001,
-                                     "cardCount":  1,
-                                     "price":  10,
-                                     "guaranteeGradeId":  0
-                                 },
-                                 {
-                                     "packId":  1002,
-                                     "cardCount":  10,
-                                     "price":  100,
-                                     "guaranteeGradeId":  2
-                                 }
-                             ],
-    "HunterCardGachaSettings":  [
-                                    {
-                                        "key":  "maxLevelRefundCoin",
-                                        "value":  "10"
-                                    }
-                                ],
+    "TowerCardGachaPacks":  [
+                                {
+                                    "packId":  1001,
+                                    "cardCount":  1,
+                                    "price":  10,
+                                    "guaranteeGradeId":  0
+                                },
+                                {
+                                    "packId":  1002,
+                                    "cardCount":  10,
+                                    "price":  100,
+                                    "guaranteeGradeId":  0
+                                }
+                            ],
+    "TowerCardGachaSettings":  [
+                                   {
+                                       "key":  "maxLevelRefundCoin",
+                                       "value":  "10"
+                                   }
+                               ],
     "GameConstants":  [
                           {
                               "key":  "summonBaseCost",
@@ -1254,15 +622,15 @@
                               "value":  "10"
                           },
                           {
-                              "key":  "hunter.attackHitDelay",
+                              "key":  "tower.attackHitDelay",
                               "value":  "0.63"
                           },
                           {
-                              "key":  "hunter.attackDuration",
+                              "key":  "tower.attackDuration",
                               "value":  "1"
                           },
                           {
-                              "key":  "hunter.spawnAttackDelay",
+                              "key":  "tower.spawnAttackDelay",
                               "value":  "1"
                           },
                           {

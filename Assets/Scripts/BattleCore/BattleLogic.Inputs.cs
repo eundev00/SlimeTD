@@ -1,29 +1,29 @@
 using System;
 using System.Collections.Generic;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 using SlimeTD.Battle.Maps;
 using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
 {
-    /// <summary>입력 처리: 소환·합성·판매·치트 소환, 헌터 놓기와 빼기, 인게임 재화.</summary>
+    /// <summary>입력 처리: 소환·합성·판매·치트 소환, 타워 놓기와 빼기, 인게임 재화.</summary>
     public sealed partial class BattleLogic
     {
         /// <summary>
-        /// 합성 짝: (x, y) 헌터와 같은 종류인 헌터를 가까운 고리부터 찾는다 (가로·세로·대각선 모두 거리 1).
+        /// 합성 짝: (x, y) 타워와 같은 종류인 타워를 가까운 고리부터 찾는다 (가로·세로·대각선 모두 거리 1).
         /// 고리 안에서는 바로 위 칸(y + r)부터 시계 방향으로 돈다. 없으면 null.
         /// </summary>
-        public HunterState? FindMergePartner(int x, int y, int slot = 0)
+        public TowerState? FindMergePartner(int x, int y, int slot = 0)
         {
             PlayerSlotState side = _slots[slot];
-            if (!side.Cells.TryGetValue((x, y), out HunterState? self))
+            if (!side.Cells.TryGetValue((x, y), out TowerState? self))
                 return null;
             int maxRing = Math.Max(side.Zone.Width, side.Zone.Height);
             for (int r = 1; r <= maxRing; r++)
             {
                 foreach ((int dx, int dy) in RingClockwiseFromTop(r))
                 {
-                    if (side.Cells.TryGetValue((x + dx, y + dy), out HunterState? other) && other.Data.Id == self.Data.Id)
+                    if (side.Cells.TryGetValue((x + dx, y + dy), out TowerState? other) && other.Data.Id == self.Data.Id)
                         return other;
                 }
             }
@@ -40,19 +40,19 @@ namespace SlimeTD.Battle
             for (int dx = -r + 1; dx < 0; dx++) yield return (dx, r);        // 왼쪽 위 → 위 가운데 바로 앞
         }
 
-        /// <summary>그 자리에서 소환으로 나올 수 있는 헌터: 소환 등급, 켜짐, 그 자리 플레이어가 해금. towerId 순서.</summary>
-        public List<HunterData> SummonPool(int slot = 0) => PoolOfGrade(_rules?.Summon.GradeId ?? -1, slot);
+        /// <summary>그 자리에서 소환으로 나올 수 있는 타워: 소환 등급, 켜짐, 그 자리 플레이어가 해금. towerId 순서.</summary>
+        public List<TowerData> SummonPool(int slot = 0) => PoolOfGrade(_rules?.Summon.GradeId ?? -1, slot);
 
-        /// <summary>그 자리에서 합성 결과로 나올 수 있는 헌터: 다음 등급, 켜짐, 해금. towerId 순서.</summary>
-        public List<HunterData> MergePool(int gradeId, int slot = 0) => PoolOfGrade(gradeId + 1, slot);
+        /// <summary>그 자리에서 합성 결과로 나올 수 있는 타워: 다음 등급, 켜짐, 해금. towerId 순서.</summary>
+        public List<TowerData> MergePool(int gradeId, int slot = 0) => PoolOfGrade(gradeId + 1, slot);
 
-        private List<HunterData> PoolOfGrade(int gradeId, int slot)
+        private List<TowerData> PoolOfGrade(int gradeId, int slot)
         {
-            var pool = new List<HunterData>();
+            var pool = new List<TowerData>();
             if (_rules == null)
                 return pool;
-            IReadOnlyDictionary<int, int> levels = _slots[slot].HunterLevels;
-            foreach (HunterData h in _rules.Hunters.Values)
+            IReadOnlyDictionary<int, int> levels = _slots[slot].TowerLevels;
+            foreach (TowerData h in _rules.Towers.Values)
             {
                 if (h.Enabled && h.GradeId == gradeId && levels.ContainsKey(h.Id))
                     pool.Add(h);
@@ -80,40 +80,40 @@ namespace SlimeTD.Battle
             switch (input.Type)
             {
                 case BattleInputType.Summon:
-                    return Summon(side, input.X, input.Y, input.HunterDataId);
+                    return Summon(side, input.X, input.Y, input.TowerDataId);
                 case BattleInputType.Merge:
-                    return Merge(side, input.X, input.Y, input.PartnerX, input.PartnerY, input.HunterDataId);
+                    return Merge(side, input.X, input.Y, input.PartnerX, input.PartnerY, input.TowerDataId);
                 case BattleInputType.Sell:
                     return Sell(side, input.X, input.Y);
                 case BattleInputType.CheatSummon:
-                    return CheatSummon(side, input.X, input.Y, input.HunterDataId, input.Amount);
+                    return CheatSummon(side, input.X, input.Y, input.TowerDataId, input.Amount);
                 default:
                     throw new InvalidOperationException($"처리하지 않는 입력 종류입니다: {input.Type}");
             }
         }
 
-        private InputRejectReason Summon(PlayerSlotState side, int x, int y, int hunterDataId)
+        private InputRejectReason Summon(PlayerSlotState side, int x, int y, int towerDataId)
         {
             if (_rules == null)
-                return InputRejectReason.NoHunterRules;
+                return InputRejectReason.NoTowerRules;
             if (side.Zone.GetCell(x, y) != CellState.Placeable)
                 return InputRejectReason.NotPlaceable;
             if (side.Cells.ContainsKey((x, y)))
                 return InputRejectReason.CellOccupied;
-            List<HunterData> pool = SummonPool(side.Slot);
-            if (pool.Count == 0 || (hunterDataId != 0 && pool.Find(h => h.Id == hunterDataId) == null))
+            List<TowerData> pool = SummonPool(side.Slot);
+            if (pool.Count == 0 || (towerDataId != 0 && pool.Find(h => h.Id == towerDataId) == null))
                 return InputRejectReason.NotInSummonPool;
             int cost = SummonCostOf(side.Slot);
             if (side.Gold < cost)
                 return InputRejectReason.NotEnoughGold;
             // 뽑기는 소환이 성공할 때만 한다 (칸·골드가 안 되면 뽑지 않는다)
-            HunterData? data = Draw(side.SummonRandom, pool, hunterDataId);
+            TowerData? data = Draw(side.SummonRandom, pool, towerDataId);
             if (data == null)
                 return InputRejectReason.DrawMismatch;
 
             side.SummonCount++;
-            HunterState hunter = Place(side, data, x, y);
-            _events.Add(new BattleEvent(BattleEventType.HunterSummoned, State.Tick, State.CurrentWave, value: data.Id, hunterId: hunter.Id, slot: side.Slot));
+            TowerState tower = Place(side, data, x, y);
+            _events.Add(new BattleEvent(BattleEventType.TowerSummoned, State.Tick, State.CurrentWave, value: data.Id, towerId: tower.Id, slot: side.Slot));
             ChangeCurrency(side.Slot, BattleCurrency.Gold, -cost, GoldCause.Summon);
             return InputRejectReason.None;
         }
@@ -121,41 +121,41 @@ namespace SlimeTD.Battle
         private InputRejectReason Merge(PlayerSlotState side, int x, int y, int partnerX, int partnerY, int resultDataId)
         {
             if (_rules == null)
-                return InputRejectReason.NoHunterRules;
-            if (!side.Cells.TryGetValue((x, y), out HunterState? self))
-                return InputRejectReason.NoHunterAtCell;
-            HunterState? partner = FindMergePartner(x, y, side.Slot);
+                return InputRejectReason.NoTowerRules;
+            if (!side.Cells.TryGetValue((x, y), out TowerState? self))
+                return InputRejectReason.NoTowerAtCell;
+            TowerState? partner = FindMergePartner(x, y, side.Slot);
             if (partner == null || partner.X != partnerX || partner.Y != partnerY)
                 return InputRejectReason.WrongMergePartner;
-            List<HunterData> pool = MergePool(self.Data.GradeId, side.Slot);
+            List<TowerData> pool = MergePool(self.Data.GradeId, side.Slot);
             if (pool.Count == 0 || (resultDataId != 0 && pool.Find(h => h.Id == resultDataId) == null))
                 return InputRejectReason.NotInMergePool;
-            // 뽑기는 합성이 실제로 일어날 때만 한다 (헌터를 선택만 하거나 짝이 틀리면 뽑지 않는다)
-            HunterData? result = Draw(side.MergeRandom, pool, resultDataId);
+            // 뽑기는 합성이 실제로 일어날 때만 한다 (타워를 선택만 하거나 짝이 틀리면 뽑지 않는다)
+            TowerData? result = Draw(side.MergeRandom, pool, resultDataId);
             if (result == null)
                 return InputRejectReason.DrawMismatch;
 
             Remove(side, self);
             Remove(side, partner);
-            HunterState hunter = Place(side, result, x, y);
-            _events.Add(new BattleEvent(BattleEventType.HunterMerged, State.Tick, State.CurrentWave, value: result.Id, hunterId: hunter.Id, slot: side.Slot));
+            TowerState tower = Place(side, result, x, y);
+            _events.Add(new BattleEvent(BattleEventType.TowerMerged, State.Tick, State.CurrentWave, value: result.Id, towerId: tower.Id, slot: side.Slot));
             return InputRejectReason.None;
         }
 
         /// <summary>
-        /// 판매 (싱글·협동, 2026-12-01 사용자 결정): 헌터를 칸에서 없애고 등급별 판매 보상(일반 = 골드, 희귀 이상 = 젤리)을 그 자리에 준다.
+        /// 판매 (싱글·협동, 2026-12-01 사용자 결정): 타워를 칸에서 없애고 등급별 판매 보상(일반 = 골드, 희귀 이상 = 젤리)을 그 자리에 준다.
         /// 소환 횟수(다음 소환 비용)는 그대로다. 진행 중이던 공격은 없어지고, 이미 날아가는 투사체는 그대로 맞힌다.
         /// </summary>
         private InputRejectReason Sell(PlayerSlotState side, int x, int y)
         {
-            if (!side.Cells.TryGetValue((x, y), out HunterState? hunter))
-                return InputRejectReason.NoHunterAtCell;
-            HunterData data = hunter.Data;
+            if (!side.Cells.TryGetValue((x, y), out TowerState? tower))
+                return InputRejectReason.NoTowerAtCell;
+            TowerData data = tower.Data;
             if (data.SellCurrency == BattleCurrency.None)
                 return InputRejectReason.NotSellable;
 
-            Remove(side, hunter);
-            _events.Add(new BattleEvent(BattleEventType.HunterSold, State.Tick, State.CurrentWave, value: data.SellAmount, hunterId: hunter.Id,
+            Remove(side, tower);
+            _events.Add(new BattleEvent(BattleEventType.TowerSold, State.Tick, State.CurrentWave, value: data.SellAmount, towerId: tower.Id,
                 slot: side.Slot, extra: (int)data.SellCurrency));
             ChangeCurrency(side.Slot, data.SellCurrency, data.SellAmount, GoldCause.Sell);
             return InputRejectReason.None;
@@ -179,16 +179,16 @@ namespace SlimeTD.Battle
         }
 
         /// <summary>
-        /// 개발 치트 소환: 골드·소환 횟수·뽑기 없이 그 헌터를 놓는다. 등급·해금과 상관없이 켜진 헌터면 된다.
-        /// 레벨은 level (0이면 그 자리 계정 레벨, 해금 안 된 헌터는 1). x가 0보다 작으면 첫 빈 칸 (y 작은 줄부터, 줄 안에서 x 작은 칸부터).
+        /// 개발 치트 소환: 골드·소환 횟수·뽑기 없이 그 타워를 놓는다. 등급·해금과 상관없이 켜진 타워면 된다.
+        /// 레벨은 level (0이면 그 자리 계정 레벨, 해금 안 된 타워는 1). x가 0보다 작으면 첫 빈 칸 (y 작은 줄부터, 줄 안에서 x 작은 칸부터).
         /// 최대 레벨 제한은 서버(데이터)가 넣기 전에 자른다.
         /// </summary>
-        private InputRejectReason CheatSummon(PlayerSlotState side, int x, int y, int hunterDataId, int level)
+        private InputRejectReason CheatSummon(PlayerSlotState side, int x, int y, int towerDataId, int level)
         {
             if (_rules == null)
-                return InputRejectReason.NoHunterRules;
-            if (!_rules.Hunters.TryGetValue(hunterDataId, out HunterData? data) || !data.Enabled)
-                return InputRejectReason.UnknownHunter;
+                return InputRejectReason.NoTowerRules;
+            if (!_rules.Towers.TryGetValue(towerDataId, out TowerData? data) || !data.Enabled)
+                return InputRejectReason.UnknownTower;
             if (x < 0)
             {
                 (x, y) = (-1, -1);
@@ -212,22 +212,22 @@ namespace SlimeTD.Battle
                 return InputRejectReason.CellOccupied;
 
             if (level <= 0)
-                level = side.HunterLevels.TryGetValue(data.Id, out int accountLevel) ? accountLevel : 1;
-            HunterState hunter = Place(side, data, x, y, level);
-            _events.Add(new BattleEvent(BattleEventType.HunterSummoned, State.Tick, State.CurrentWave, value: data.Id, hunterId: hunter.Id, slot: side.Slot));
+                level = side.TowerLevels.TryGetValue(data.Id, out int accountLevel) ? accountLevel : 1;
+            TowerState tower = Place(side, data, x, y, level);
+            _events.Add(new BattleEvent(BattleEventType.TowerSummoned, State.Tick, State.CurrentWave, value: data.Id, towerId: tower.Id, slot: side.Slot));
             return InputRejectReason.None;
         }
 
         /// <summary>
-        /// 후보(towerId 순서)에서 하나를 뽑는다. 시드가 없으면 뽑지 않고 요청한 헌터를 쓴다.
-        /// 요청한 헌터(0이 아니면)가 뽑힌 헌터와 다르면 null을 돌려주고 난수 위치를 되돌린다 (거절된 입력이 뒤 결과를 바꾸지 않게).
+        /// 후보(towerId 순서)에서 하나를 뽑는다. 시드가 없으면 뽑지 않고 요청한 타워를 쓴다.
+        /// 요청한 타워(0이 아니면)가 뽑힌 타워와 다르면 null을 돌려주고 난수 위치를 되돌린다 (거절된 입력이 뒤 결과를 바꾸지 않게).
         /// </summary>
-        private static HunterData? Draw(BattleRandom? random, List<HunterData> pool, int requestedId)
+        private static TowerData? Draw(BattleRandom? random, List<TowerData> pool, int requestedId)
         {
             if (random == null)
                 return pool.Find(h => h.Id == requestedId);
             ulong saved = random.Save();
-            HunterData drawn = pool[random.NextInt(pool.Count)];
+            TowerData drawn = pool[random.NextInt(pool.Count)];
             if (requestedId != 0 && drawn.Id != requestedId)
             {
                 random.Restore(saved);
@@ -236,24 +236,24 @@ namespace SlimeTD.Battle
             return drawn;
         }
 
-        private HunterState Place(PlayerSlotState side, HunterData data, int x, int y, int? level = null)
+        private TowerState Place(PlayerSlotState side, TowerData data, int x, int y, int? level = null)
         {
-            var hunter = new HunterState(++_hunterCount, side.Slot, data, level ?? side.HunterLevels[data.Id], x, y, State.Tick);
-            SetCombatStats(side, hunter);
-            _hunters.Add(hunter);
-            side.Cells[(x, y)] = hunter;
-            return hunter;
+            var tower = new TowerState(++_towerCount, side.Slot, data, level ?? side.TowerLevels[data.Id], x, y, State.Tick);
+            SetCombatStats(side, tower);
+            _towers.Add(tower);
+            side.Cells[(x, y)] = tower;
+            return tower;
         }
 
-        /// <summary>테스트 전용: 소환·합성 규칙(등급·골드·뽑기) 없이 헌터를 칸에 바로 놓는다. 그 자리에서 해금한 헌터여야 한다.</summary>
-        internal HunterState PlaceForTest(int slot, int towerId, int x, int y)
-            => Place(_slots[slot], _rules!.Hunters[towerId], x, y);
+        /// <summary>테스트 전용: 소환·합성 규칙(등급·골드·뽑기) 없이 타워를 칸에 바로 놓는다. 그 자리에서 해금한 타워여야 한다.</summary>
+        internal TowerState PlaceForTest(int slot, int towerId, int x, int y)
+            => Place(_slots[slot], _rules!.Towers[towerId], x, y);
 
-        private void Remove(PlayerSlotState side, HunterState hunter)
+        private void Remove(PlayerSlotState side, TowerState tower)
         {
-            _hunters.Remove(hunter);
-            side.Cells.Remove((hunter.X, hunter.Y));
-            _events.Add(new BattleEvent(BattleEventType.HunterRemoved, State.Tick, State.CurrentWave, hunterId: hunter.Id, slot: side.Slot));
+            _towers.Remove(tower);
+            side.Cells.Remove((tower.X, tower.Y));
+            _events.Add(new BattleEvent(BattleEventType.TowerRemoved, State.Tick, State.CurrentWave, towerId: tower.Id, slot: side.Slot));
         }
     }
 }

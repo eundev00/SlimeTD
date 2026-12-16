@@ -1,5 +1,5 @@
 using System;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 
 namespace SlimeTD.Battle.Skills
 {
@@ -17,7 +17,7 @@ namespace SlimeTD.Battle.Skills
     }
 
     /// <summary>
-    /// 헌터나 이 공격의 수치를 바꾸는 능력: 헌터 수치(Attack, AttackSpeed, CritChance, CritBonus, Pierce), 이 공격의 수치(MultiShot, DamageMultiplier, Splash, Cross).
+    /// 타워나 이 공격의 수치를 바꾸는 능력: 타워 수치(Attack, AttackSpeed, CritChance, CritBonus, Pierce), 이 공격의 수치(MultiShot, DamageMultiplier, Splash, Cross).
     /// 바꾸는 수치와 값을 읽는 방법만 다르고, 수치 묶음(AttributeSet)에 더한다.
     /// </summary>
     public sealed class ModifierRule : EffectRule
@@ -58,19 +58,19 @@ namespace SlimeTD.Battle.Skills
     }
 
     /// <summary>
-    /// 감속: 걸린 동안 슬라임 이동속도 × (1 − N%). 보스는 N × bossSlowScale. 다시 걸리면 세기와 시간을 새로 한다.
-    /// 여러 스킬의 감속은 곱해서 쌓이고, 하한(slowMinSpeedRatio)은 슬라임이 적용한다 (SlimeState.RecalculateSpeed).
+    /// 감속: 걸린 동안 적 이동속도 × (1 − N%). 보스는 N × bossSlowScale. 다시 걸리면 세기와 시간을 새로 한다.
+    /// 여러 스킬의 감속은 곱해서 쌓이고, 하한(slowMinSpeedRatio)은 적이 적용한다 (EnemyState.RecalculateSpeed).
     /// </summary>
     public sealed class SlowRule : EffectRule
     {
-        public SlowRule() : base(SkillEffectType.Slow, EffectKind.Modifier, EffectTarget.Slime)
+        public SlowRule() : base(SkillEffectType.Slow, EffectKind.Modifier, EffectTarget.Enemy)
         {
         }
 
-        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, SlimeState slime, HunterRulesData rules, int ticks, int now, bool created)
+        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, TowerRulesData rules, int ticks, int now, bool created)
         {
             long percent = Fixed.FromPercent(effect.Value);
-            if (slime.Data.Kind == SlimeKind.Boss)
+            if (enemy.Data.Kind == EnemyKind.Boss)
                 percent = percent * rules.BossSlowScale / Fixed.Unit;
             active.Value = percent;
             active.EndTick = now + ticks;

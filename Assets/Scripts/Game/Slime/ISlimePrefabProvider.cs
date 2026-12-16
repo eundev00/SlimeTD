@@ -4,5 +4,5 @@ using UnityEngine;
 public interface ISlimePrefabProvider
 {
     UniTask LoadAsync(StageWaves waves);
-    bool TryGet(SlimeData data, out GameObject prefab);
+    bool TryGet(EnemyData data, out GameObject prefab);
 }

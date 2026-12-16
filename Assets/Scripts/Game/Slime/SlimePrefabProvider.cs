@@ -24,7 +24,7 @@ public class SlimePrefabProvider : ISlimePrefabProvider
         {
             foreach (var group in waves.GetWave(wave))
             {
-                if (!_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) || string.IsNullOrEmpty(slime.CodeName) || _prefabs.ContainsKey(slime.CodeName))
+                if (!_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) || string.IsNullOrEmpty(slime.CodeName) || _prefabs.ContainsKey(slime.CodeName))
                     continue;
 
                 var prefab = await _resourceLoadService.LoadAsync<GameObject>(slime.CodeName);
@@ -39,7 +39,7 @@ public class SlimePrefabProvider : ISlimePrefabProvider
         }
     }
 
-    public bool TryGet(SlimeData data, out GameObject prefab)
+    public bool TryGet(EnemyData data, out GameObject prefab)
     {
         prefab = null;
         return data != null && !string.IsNullOrEmpty(data.CodeName) && _prefabs.TryGetValue(data.CodeName, out prefab) && prefab != null;

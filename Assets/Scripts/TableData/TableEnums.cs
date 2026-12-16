@@ -35,14 +35,14 @@ public enum OpenMode
     OnAcquire = 1,
 }
 
-public enum SlimeKind
+public enum EnemyKind
 {
     None = 0,
     Normal = 1,
     Boss = 2,
 }
 
-public enum SlimeRenderGroup
+public enum EnemyRenderGroup
 {
     Normal = 0,
     Boss = 1,
@@ -81,16 +81,9 @@ public enum VfxAnchor
     Front = 3,
 }
 
-public enum SlimeVfxAnchor
+public enum EnemyVfxAnchor
 {
     Top = 0,
     Center = 1,
     Bottom = 2,
-}
-
-public enum TowerAttackType
-{
-    Melee = 0,
-    Projectile = 1,
-    Beam = 2,
 }

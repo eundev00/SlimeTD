@@ -47,7 +47,7 @@ namespace SlimeTD.Protocol {
   public enum BattleOutcome {
     [pbr::OriginalName("BATTLE_OUTCOME_NONE")] None = 0,
     /// <summary>
-    /// 마지막 웨이브까지 다 나오고 슬라임이 모두 처리됨 (스테이지 클리어)
+    /// 마지막 웨이브까지 다 나오고 적이 모두 처리됨 (스테이지 클리어)
     /// </summary>
     [pbr::OriginalName("BATTLE_OUTCOME_VICTORY")] Victory = 1,
     /// <summary>
@@ -586,7 +586,7 @@ namespace SlimeTD.Protocol {
     public const int FieldFieldNumber = 1;
     private string field_ = "";
     /// <summary>
-    /// 예: "outcome", "arrival slime 3"
+    /// 예: "outcome", "arrival enemy 3"
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]

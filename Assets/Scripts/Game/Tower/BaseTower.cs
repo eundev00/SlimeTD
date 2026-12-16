@@ -202,7 +202,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
         var skill = FindActiveSkill(skillId);
         float hitDelay = skill != null && skill.AttackHitDelay > 0f ? skill.AttackHitDelay
-            : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _tableService.GameConstants.GetFloat(GameConstantKeys.HunterAttackHitDelay);
+            : _data.AttackHitDelay > 0f ? _data.AttackHitDelay : _tableService.GameConstants.GetFloat(GameConstantKeys.TowerAttackHitDelay);
         float tickSeconds = 1f / _clock.TicksPerSecond;
         float remaining = Mathf.Max((hitTick - _clock.Tick) * tickSeconds, tickSeconds);
 
@@ -213,8 +213,7 @@ public class BaseTower : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _aiming = true;
         _hitTime = Time.time + remaining;
         _hitTick = hitTick;
-        // 투사체 없는 스킬은 전투 코어가 바로 맞혀 발사 이벤트가 오지 않는다
-        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null && (skill == null || skill.Projectile);
+        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null;
         _meleeHitConfirmed = false;
         if (_launcher != null)
             _launcher.SetHeldProjectileActive(true);

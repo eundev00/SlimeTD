@@ -102,7 +102,7 @@ public class WaveSpawner : MonoBehaviour
             var demand = new Dictionary<GameObject, int>();
             foreach (var group in _waves.GetWave(waveIndex))
             {
-                if (!_tableService.SlimeMap.TryGetValue(group.SlimeId, out var slime) || !_slimePrefabProvider.TryGet(slime, out var prefab))
+                if (!_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) || !_slimePrefabProvider.TryGet(slime, out var prefab))
                     continue;
 
                 demand.TryGetValue(prefab, out int current);
@@ -148,7 +148,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 동작을 붙여야 움직인다
-    public BaseSlime SpawnSlime(SlimeData slimeData, int health, int pathIndex)
+    public BaseSlime SpawnSlime(EnemyData slimeData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {

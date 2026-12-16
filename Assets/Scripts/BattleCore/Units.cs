@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
 {
-    /// <summary>전투 중인 슬라임 하나.</summary>
-    public sealed class SlimeState
+    /// <summary>전투 중인 적 하나.</summary>
+    public sealed class EnemyState
     {
         private readonly BattleState _battle;
 
-        internal SlimeState(int id, SlimeData data, int wave, int pathIndex, int health, int spawnTick, BattleState battle)
+        internal EnemyState(int id, EnemyData data, int wave, int pathIndex, int health, int spawnTick, BattleState battle)
         {
             _battle = battle;
             Id = id;
@@ -25,8 +25,8 @@ namespace SlimeTD.Battle
         /// <summary>전투 안에서 1부터 소환 순서대로 붙는 번호.</summary>
         public int Id { get; }
 
-        /// <summary>종류별 고정 정보 (Slimes.csv).</summary>
-        public SlimeData Data { get; }
+        /// <summary>종류별 고정 정보 (Enemies.csv).</summary>
+        public EnemyData Data { get; }
 
         public int Wave { get; }
         public int PathIndex { get; }
@@ -69,7 +69,7 @@ namespace SlimeTD.Battle
             }
         }
 
-        /// <summary>이번 틱에 속도 비율이 바뀌었거나 기절이 걸렸다 (틱 끝에 SlimeMoveChanged로 알린다).</summary>
+        /// <summary>이번 틱에 속도 비율이 바뀌었거나 기절이 걸렸다 (틱 끝에 EnemyMoveChanged로 알린다).</summary>
         internal bool MoveChanged { get; set; }
 
         /// <summary>걸려 있는 능력 (감속·기절·지속 피해), 건 순서대로. 스킬마다 능력 종류별로 하나다 (ActiveEffectState).</summary>
@@ -94,10 +94,10 @@ namespace SlimeTD.Battle
         }
     }
 
-    /// <summary>칸에 놓인 헌터 하나.</summary>
-    public sealed class HunterState
+    /// <summary>칸에 놓인 타워 하나.</summary>
+    public sealed class TowerState
     {
-        internal HunterState(int id, int slot, HunterData data, int level, int x, int y, int spawnTick)
+        internal TowerState(int id, int slot, TowerData data, int level, int x, int y, int spawnTick)
         {
             Slot = slot;
             Id = id;
@@ -114,9 +114,9 @@ namespace SlimeTD.Battle
         /// <summary>주인 자리 (구역 번호). X, Y는 이 자리 구역의 칸이다.</summary>
         public int Slot { get; }
 
-        public HunterData Data { get; }
+        public TowerData Data { get; }
 
-        /// <summary>계정의 헌터 레벨 (전투 시작 때 고정).</summary>
+        /// <summary>계정의 타워 레벨 (전투 시작 때 고정).</summary>
         public int Level { get; }
 
         public int X { get; }
@@ -145,12 +145,12 @@ namespace SlimeTD.Battle
         public bool TargetsBossFirst { get; internal set; }
 
         /// <summary>
-        /// 이 헌터가 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
+        /// 이 타워가 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
         /// 스킬이 발동하지 않은 공격은 상태 능력이 있는 Always(패시브)를 이 목록에서 순서대로 본다 (순서는 SkillState.ListFor).
         /// </summary>
         internal List<SkillState> Skills { get; } = new List<SkillState>();
 
-        /// <summary>상시 스킬이 바꾼 헌터 수치 (공격력·공격속도·치명타·관통의 증가분).</summary>
+        /// <summary>상시 스킬이 바꾼 타워 수치 (공격력·공격속도·치명타·관통의 증가분).</summary>
         internal AttributeSet Attributes { get; } = new AttributeSet();
 
         /// <summary>치명타 피해.</summary>
@@ -159,7 +159,7 @@ namespace SlimeTD.Battle
         /// <summary>치명타 확률 (100,000,000 = 100%).</summary>
         public int CritChance { get; internal set; }
 
-        /// <summary>사거리 (고정 단위). 슬라임 반지름을 더해 판정한다.</summary>
+        /// <summary>사거리 (고정 단위). 적 반지름을 더해 판정한다.</summary>
         public long Range { get; internal set; }
 
         public int IntervalTicks { get; internal set; }
@@ -178,42 +178,42 @@ namespace SlimeTD.Battle
     /// </summary>
     public sealed class ProjectileState
     {
-        internal ProjectileState(int id, AttackState attack, int slimeId, int fireTick, int arriveTick, long targetX, long targetZ)
+        internal ProjectileState(int id, AttackState attack, int enemyId, int fireTick, int arriveTick, long targetX, long targetZ)
         {
-            HunterState hunter = attack.Hunter;
+            TowerState tower = attack.Tower;
             Attack = attack;
-            Hunter = hunter;
+            Tower = tower;
             SkillId = attack.SkillId;
-            PierceLeft = hunter.PierceCount;
-            EndTick = fireTick + (hunter.Data.Projectile?.LifetimeTicks ?? 1);
+            PierceLeft = tower.PierceCount;
+            EndTick = fireTick + (tower.Data.Projectile.LifetimeTicks);
             Id = id;
-            HunterId = hunter.Id;
-            Slot = hunter.Slot;
-            SlimeId = slimeId;
+            TowerId = tower.Id;
+            Slot = tower.Slot;
+            EnemyId = enemyId;
             FireTick = fireTick;
             ArriveTick = arriveTick;
             TargetX = targetX;
             TargetZ = targetZ;
             Damage = attack.Damage;
             Crit = attack.Crit;
-            StartX = hunter.WorldX;
-            StartZ = hunter.WorldZ;
+            StartX = tower.WorldX;
+            StartZ = tower.WorldZ;
         }
 
         /// <summary>전투 안에서 1부터 발사 순서대로 붙는 번호.</summary>
         public int Id { get; }
 
-        /// <summary>쏜 헌터 (합성으로 없어져도 투사체는 날아간다).</summary>
-        public int HunterId { get; }
+        /// <summary>쏜 타워 (합성으로 없어져도 투사체는 날아간다).</summary>
+        public int TowerId { get; }
 
-        /// <summary>쏜 헌터의 주인 자리 (처치 골드를 받는다).</summary>
+        /// <summary>쏜 타워의 주인 자리 (처치 골드를 받는다).</summary>
         public int Slot { get; }
 
-        public int SlimeId { get; }
+        public int EnemyId { get; }
         public int FireTick { get; }
         public int ArriveTick { get; }
 
-        /// <summary>출발 위치 = 헌터 칸 중앙 (고정 단위).</summary>
+        /// <summary>출발 위치 = 타워 칸 중앙 (고정 단위).</summary>
         public long StartX { get; }
         public long StartZ { get; }
 
@@ -228,8 +228,8 @@ namespace SlimeTD.Battle
         public long EndX { get; internal set; }
         public long EndZ { get; internal set; }
 
-        /// <summary>쏜 헌터 (감속·기절·광역 정보를 읽는다).</summary>
-        internal HunterState Hunter { get; }
+        /// <summary>쏜 타워 (감속·기절·광역 정보를 읽는다).</summary>
+        internal TowerState Tower { get; }
 
         /// <summary>이 투사체를 쏜 공격 1회 (쌍발이면 여러 투사체가 같이 쓴다). 도착할 때 이 공격의 스킬 능력이 들어간다.</summary>
         internal AttackState Attack { get; }
@@ -246,8 +246,8 @@ namespace SlimeTD.Battle
         /// <summary>첫 타겟 지점을 지나 관통 비행 중인가.</summary>
         internal bool Piercing { get; set; }
 
-        /// <summary>이 투사체가 이미 맞힌 슬라임 (관통에서 다시 맞히지 않는다).</summary>
-        internal HashSet<int> HitSlimes { get; } = new HashSet<int>();
+        /// <summary>이 투사체가 이미 맞힌 적 (관통에서 다시 맞히지 않는다).</summary>
+        internal HashSet<int> HitEnemies { get; } = new HashSet<int>();
 
         /// <summary>
         /// 한 번 공격에서 쏜 화살 중 몇 번째인지 (0부터). 쌍발 사격이면 0, 1, ... 화면 표시용이고 판정·피해와는 상관없다.

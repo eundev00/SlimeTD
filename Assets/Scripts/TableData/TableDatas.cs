@@ -11,7 +11,6 @@ public class TowerData : TableData
     public string CodeName { get; private set; }
     public string Name { get; private set; }
     public int GradeId { get; private set; }
-    public TowerAttackType AttackType { get; private set; }
     public bool Enabled { get; private set; } = true;
     public float AttackRange { get; private set; }
     public float AttackInterval { get; private set; }
@@ -21,7 +20,7 @@ public class TowerData : TableData
     public int UnlockDiamondPrice { get; private set; }
     public bool InGacha { get; private set; } = true;
 
-    // 0이면 GameConstants hunter.attackHitDelay / hunter.attackDuration
+    // 0이면 GameConstants tower.attackHitDelay / tower.attackDuration
     public float AttackHitDelay { get; private set; }
     public float AttackDuration { get; private set; }
 
@@ -74,9 +73,6 @@ public class SkillData : TableData
     public float AttackHitDelay { get; private set; }
     public float AttackDuration { get; private set; }
 
-    // 발동한 공격이 투사체로 날아가 도착할 때 효과가 들어가는가 (OnAttack만)
-    public bool Projectile { get; private set; }
-
     public string IconName => $"SkillIcon_{SkillId}";
     public bool IsUpgrade => UpgradeOf != 0;
 }
@@ -106,20 +102,20 @@ public class SkillEffectData : TableData
     }
 }
 
-public class SlimeData : TableData
+public class EnemyData : TableData
 {
-    public int SlimeId { get; private set; }
+    public int EnemyId { get; private set; }
     public string CodeName { get; private set; }
-    public SlimeKind Kind { get; private set; }
+    public EnemyKind Kind { get; private set; }
     public int BaseHealth { get; private set; }
     public float BaseSpeed { get; private set; }
     public int LifeCost { get; private set; }
     public int GoldReward { get; private set; }
     public bool InstantGameOver { get; private set; }
-    public SlimeRenderGroup RenderGroup { get; private set; }
+    public EnemyRenderGroup RenderGroup { get; private set; }
     public float Radius { get; private set; }
 
-    public bool IsBoss => Kind == SlimeKind.Boss;
+    public bool IsBoss => Kind == EnemyKind.Boss;
 }
 
 public abstract class StageData : TableData
@@ -166,7 +162,7 @@ public class WaveData : TableData
 {
     public int Wave { get; private set; }
     public int Order { get; private set; }
-    public int SlimeId { get; private set; }
+    public int EnemyId { get; private set; }
     public int Count { get; private set; }
     public float Delay { get; private set; }
 }
@@ -195,7 +191,7 @@ public class NewAccountData : TableData
     public int Amount { get; private set; }
 }
 
-public class HunterCardGachaPackData : TableData
+public class TowerCardGachaPackData : TableData
 {
     public int PackId { get; private set; }
     public int CardCount { get; private set; }
@@ -207,7 +203,7 @@ public class HunterCardGachaPackData : TableData
     public bool HasGuarantee => GuaranteeGradeId > 0;
 }
 
-// GameConstants, HunterCardGachaSettings
+// GameConstants, TowerCardGachaSettings
 public class KeyValueData : TableData
 {
     public string Key { get; private set; }

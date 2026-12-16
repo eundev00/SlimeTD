@@ -8,7 +8,7 @@
     <type fullname="TowerProjectileData" preserve="all" />
     <type fullname="SkillData" preserve="all" />
     <type fullname="SkillEffectData" preserve="all" />
-    <type fullname="SlimeData" preserve="all" />
+    <type fullname="EnemyData" preserve="all" />
     <type fullname="StageData" preserve="all" />
     <type fullname="SingleStageData" preserve="all" />
     <type fullname="CoopStageData" preserve="all" />
@@ -16,7 +16,7 @@
     <type fullname="WaveData" preserve="all" />
     <type fullname="ItemData" preserve="all" />
     <type fullname="NewAccountData" preserve="all" />
-    <type fullname="HunterCardGachaPackData" preserve="all" />
+    <type fullname="TowerCardGachaPackData" preserve="all" />
     <type fullname="KeyValueData" preserve="all" />
   </assembly>
 </linker>

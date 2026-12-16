@@ -16,10 +16,10 @@ namespace SlimeTD.Battle
 
         public BattleRandom(ulong seed) => _state = seed;
 
-        /// <summary>소환할 때 어떤 헌터가 나올지 뽑는 목록.</summary>
+        /// <summary>소환할 때 어떤 타워가 나올지 뽑는 목록.</summary>
         public static BattleRandom ForSummon(ulong seed) => new BattleRandom(seed ^ SummonStream);
 
-        /// <summary>합성할 때 다음 등급 중 어떤 헌터가 나올지 뽑는 목록.</summary>
+        /// <summary>합성할 때 다음 등급 중 어떤 타워가 나올지 뽑는 목록.</summary>
         public static BattleRandom ForMerge(ulong seed) => new BattleRandom(seed ^ MergeStream);
 
         /// <summary>공격 판정(치명타) 목록. 서버가 공격을 계산하는 협동 전투에서만 쓴다.</summary>

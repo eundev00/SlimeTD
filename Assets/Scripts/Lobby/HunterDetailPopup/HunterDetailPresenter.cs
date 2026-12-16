@@ -143,7 +143,7 @@ public class HunterDetailPresenter : IPopupPresenter
             ResultCode.Ok => string.Empty,
             ResultCode.NotEnoughItems => "재화나 카드가 부족합니다",
             ResultCode.MaxLevel => "이미 최대 레벨입니다",
-            ResultCode.HunterLocked => "보유하지 않은 헌터입니다",
+            ResultCode.TowerLocked => "보유하지 않은 헌터입니다",
             ResultCode.AlreadyUnlocked => "이미 보유한 헌터입니다",
             ResultCode.NotPurchasable => "구매할 수 없는 헌터입니다",
             _ => "서버 요청에 실패했습니다",

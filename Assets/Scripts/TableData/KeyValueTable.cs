@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// key,value 두 열 테이블 (GameConstants, HunterCardGachaSettings)
+// key,value 두 열 테이블 (GameConstants, TowerCardGachaSettings)
 public class KeyValueTable
 {
     private readonly string _name;

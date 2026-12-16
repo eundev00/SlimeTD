@@ -1,5 +1,5 @@
 using System;
-using SlimeTD.Battle.Hunters;
+using SlimeTD.Battle.Towers;
 
 namespace SlimeTD.Battle.Skills
 {
@@ -9,11 +9,11 @@ namespace SlimeTD.Battle.Skills
     /// </summary>
     public sealed class DamageOverTimeRule : EffectRule
     {
-        public DamageOverTimeRule() : base(SkillEffectType.DamageOverTime, EffectKind.Periodic, EffectTarget.Slime)
+        public DamageOverTimeRule() : base(SkillEffectType.DamageOverTime, EffectKind.Periodic, EffectTarget.Enemy)
         {
         }
 
-        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, SlimeState slime, HunterRulesData rules, int ticks, int now, bool created)
+        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, TowerRulesData rules, int ticks, int now, bool created)
         {
             active.EndTick = now + ticks;
             active.Value = (int)Math.Round(effect.Value, MidpointRounding.AwayFromZero);
