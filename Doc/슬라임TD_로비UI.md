@@ -20,7 +20,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 |---|---|---|
 | `LobbyHeader` | `Scripts/Lobby` | 프리팹 `LobbyHeader`(높이 150, 배경 없음)를 로비와 전체 팝업이 같이 쓴다. 에너지/코인/다이아 `CurrencyView`와 `EnergyTimerView` 초기화 (메서드 주입). 왼쪽은 프로필(`LobbyProfile`, 폭 420), 재화 칩은 그 오른쪽에 10 간격 (x 10 / 220 / 430) |
 | `LobbyProfileView` | `Scripts/Lobby` | `LobbyProfile` 루트에 붙어 계정 닉네임(`IAccountService.Nickname`)을 표시한다. 닉네임 변경 화면은 예정 (`// TODO`) |
-| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConfig.EnergyCostPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점은 전체 팝업 예정 (`// TODO`), 헌터는 `HunterCardPopup`, 카드팩은 `HunterCardGachaPopup`을 연다 |
+| `BattleView` / `BattlePresenter` | `Scripts/Lobby/BattleView` | 메인 화면(전투). 시작 버튼(`StartClicked`, `SetStartInteractable`)을 노출하고, Presenter가 `TransitionAsync(Lobby, Game)`으로 게임 씬에 들어간다. 플레이 버튼 아래 배지(`EnergyCost`)에 에너지 소모량(`GameConstants`의 `energy.costPerBattle`)을 표시한다. 에너지가 모자라도 버튼을 막지 않고, 누르면 충전 팝업을 띄운다 (`// TODO`). 하단 버튼 3개(`BottomButtons`)도 맡는다: 상점은 전체 팝업 예정 (`// TODO`), 헌터는 `HunterCardPopup`, 카드팩은 `HunterCardGachaPopup`을 연다 |
 | `HunterCardGachaPopup` / `HunterCardGachaPresenter` | `Scripts/Lobby/HunterCardGachaPopup` | 헌터 카드팩 구매. 가격은 팩 티켓이고, 팝업 오른쪽 위 `CurrencyPackTicket` 칩에 보유 팩 티켓을 보여 준다 |
 | `HunterCardPopup` / `HunterCardPresenter` | `Scripts/Lobby/HunterCardPopup` | 헌터 전체 팝업 (아래). 카드는 레벨순/등급순 4단계 정렬 |
 | `HunterCard` / `SortButton` | `Scripts/Lobby/HunterView` | 헌터 카드 한 장, 정렬 버튼 |
@@ -96,7 +96,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 스킬 계열(업그레이드로 이어진 스킬들) 하나가 슬롯 하나다. 헌터 상세 팝업의 `SkillGroup`에 `SkillSlotGroup`이 붙어 있고, 공통 프리팹 `Assets/Prefabs/Common/SkillSlotItem.prefab` 3개를 담고 있다. 인게임 타워 정보 창(미구현)도 같은 두 부품을 붙여 쓴다.
 
-- Presenter는 `SkillSlotGroup.Show(catalog, atlas, towerId, level)`만 부른다. 계열 목록은 `SkillCatalog.GetSlots`가 만든다
+- Presenter는 `SkillSlotGroup.Show(tables, visuals, atlas, towerId, level)`만 부른다. 계열 목록은 `TableQueries.GetSkillSlots`가 만든다
 - 계열 수만큼 슬롯을 켜고 나머지는 끈다. 계열이 슬롯보다 많으면 로그를 남긴다. 슬롯이 더 필요하면 `SkillSlotItem` 프리팹을 하나 더 넣고 `SkillSlotGroup._slots` 배열에 연결한다 (가로 폭: 슬롯 160, 간격 30, 팝업 내용 900이라 5개는 넘친다)
 - 표시 규칙
 
@@ -110,7 +110,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 - 보유하지 않은 헌터는 레벨 0으로 넘겨 모든 슬롯을 잠김으로 보여 준다
 - 아이콘은 `SkillIconAtlas`에서 `TowerSkillData.IconName`으로 꺼낸다. `GetSprite`는 부를 때마다 복제본을 만들어서 `SkillSlotGroup`이 이름별로 한 번만 받아 두고 파괴될 때 정리한다
-- `SkillCatalog`과 아틀라스는 Presenter가 `IResourceLoadService`로 읽는다. 전역 서비스가 캐시하므로 다시 열어도 다시 읽지 않는다
+- 스킬 데이터는 `ITableService`, 이름·설명은 `ISkillVisualService`에서 받고, 아틀라스는 Presenter가 `IResourceLoadService`로 읽는다. 전역 서비스가 캐시하므로 다시 열어도 다시 읽지 않는다
 ### 스킬 툴팁
 
 슬롯마다 자기 위에 뜨는 툴팁(`SkillTooltip`)을 하나씩 갖는다. `SkillSlotItem.prefab`의 자식이며 처음엔 꺼져 있다. 모양은 LayerLab `BubbleFrame_02`를 풀어서(unpack) 쓴다 (크림 배경 `#F7E9C9`, 아래 꼬리, 글자는 왼쪽 정렬).
@@ -121,7 +121,7 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 | 해금, 마지막 단계 | 현재 단계 이름·설명만 |
 | 잠김 | 맨 위 `Lv.N에서 해금`(강조색), 첫 단계 이름·설명, 남은 단계 전부 |
 
-- 남은 단계는 `NextStage` 블록(`SkillTooltipStageView`)을 단계 수만큼 복제해서 그린다. 계열 목록은 `SkillCatalog.GetChain`으로 얻는다
+- 남은 단계는 `NextStage` 블록(`SkillTooltipStageView`)을 단계 수만큼 복제해서 그린다. 계열 목록은 `TableQueries.GetSkillChain`으로 얻는다
 - 슬롯을 누르면 그 슬롯 툴팁만 열리고 다른 슬롯 툴팁은 닫힌다. 같은 슬롯을 다시 누르면 닫힌다
 - 바깥을 누르면 닫히되 그 터치를 막지 않는다 (닫기 버튼이면 팝업도 닫힌다). `SkillTooltip`이 열려 있는 동안만 Input System의 `<Pointer>/press`를 듣는다. 자기 슬롯 영역은 슬롯 버튼이 처리하므로 무시한다
 - 툴팁의 그래픽은 터치를 받지 않는다(raycastTarget 끔). 툴팁을 눌러도 닫히지 않고 아래 UI도 눌리지 않는다
