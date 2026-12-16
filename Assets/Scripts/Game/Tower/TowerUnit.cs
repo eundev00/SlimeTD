@@ -12,10 +12,11 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private const string DefaultAttackTrigger = "Attack";
     private const int ProjectilePoolCapacity = 10;
     private const int ProjectilePoolMaxSize = 20;
+    private const float MultiShotSpacing = 0.4f;
 
     private static int _nextSpawnId;
 
-    [NotNull][SerializeField] private TowerRangeIndicator _rangeIndicator;
+    [NotNull][SerializeField] private TowerIndicator _indicator;
     [NotNull][SerializeField] private TowerAnimator _animator;
     [NotNull][SerializeField] private TowerAnimationEventListener _animationEventListener;
 
@@ -95,8 +96,8 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _stats.AttackRange
             .Subscribe(range =>
             {
-                if (_rangeIndicator != null)
-                    _rangeIndicator.UpdateRangeVisual(range);
+                if (_indicator != null)
+                    _indicator.UpdateRangeVisual(range);
             })
             .AddTo(_disposables);
 
@@ -133,9 +134,9 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _skills = new TowerSkillController(_activeSkills, _skillVisualService);
         _skillVfx.Create(_activeVisuals, GetComponent<TowerVfxAnchors>(), transform);
 
-        if (_launcher != null && _launcher.ProjectilePrefab != null)
+        if (_launcher != null && _launcher.BaseProjectile != null)
         {
-            _poolService.CreatePool(_launcher.ProjectilePrefab, ProjectilePoolCapacity, ProjectilePoolMaxSize);
+            _poolService.CreatePool(_launcher.BaseProjectile, ProjectilePoolCapacity, ProjectilePoolMaxSize);
             foreach (var visual in _activeVisuals)
             {
                 if (visual.Projectile != null)
@@ -213,10 +214,8 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         _aiming = true;
         _hitTime = Time.time + remaining;
         _hitTick = hitTick;
-        _awaitingShot = _launcher != null && _launcher.ProjectilePrefab != null;
+        _awaitingShot = _launcher != null && _launcher.BaseProjectile != null;
         _meleeHitConfirmed = false;
-        if (_launcher != null)
-            _launcher.SetHeldProjectileActive(true);
 
         var visual = skill != null ? _skillVisualService.Get(skill.SkillId) : null;
         _procs.Clear();
@@ -374,7 +373,7 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     private Projectile LaunchProjectile(int projectileId, float targetX, float targetZ, float? targetHeight, float fireTick, int arriveTick, bool keepFlying,
         int shotIndex, int shotCount)
     {
-        if (_launcher == null || _launcher.ProjectilePrefab == null)
+        if (_launcher == null || _launcher.BaseProjectile == null)
             return null;
 
         var projectileObject = _poolService.Get(GetProjectilePrefab());
@@ -388,7 +387,7 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         {
             Vector3 aim = target - from;
             Vector3 side = Vector3.Cross(Vector3.up, new Vector3(aim.x, 0f, aim.z)).normalized;
-            from += side * ((shotIndex - (shotCount - 1) * 0.5f) * _launcher.MultiShotSpacing);
+            from += side * ((shotIndex - (shotCount - 1) * 0.5f) * MultiShotSpacing);
         }
         projectile.Fly(projectileId, from, target, _clock, fireTick, arriveTick, keepFlying);
         return projectile;
@@ -404,7 +403,7 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         }
 
         var always = _skills != null ? _skills.AlwaysProjectileSkill : null;
-        return always != null ? always.Projectile : _launcher.ProjectilePrefab;
+        return always != null ? always.Projectile : _launcher.BaseProjectile;
     }
 
     private void OnHitFrame()
@@ -414,8 +413,6 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
             transform.rotation = hitRotation;
         _aiming = false;
         _animator.ResetTrigger(_attackTrigger);
-        if (_launcher != null)
-            _launcher.SetHeldProjectileActive(false);
     }
 
     public void ManagedUpdate()
@@ -490,8 +487,8 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
 
     private void ApplySelection()
     {
-        if (_rangeIndicator != null)
-            _rangeIndicator.SetVisible(_isSelected.Value);
+        if (_indicator != null)
+            _indicator.SetVisible(_isSelected.Value);
     }
 
 #if UNITY_EDITOR

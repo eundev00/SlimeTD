@@ -38,6 +38,7 @@ public static class PrefabKeys
     public const string DruidEnergyBolt = "DruidEnergyBolt";
     public const string DruidStaff = "DruidStaff";
     public const string DruidStormBolt = "DruidStormBolt";
+    public const string FireSlime = "FireSlime";
     public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
@@ -146,14 +147,18 @@ public static class PrefabKeys
     public const string RockCliff02 = "RockCliff02";
     public const string RockSmall = "RockSmall";
     public const string SignPost01 = "SignPost01";
+    public const string Skeleton_01 = "Skeleton_01";
     public const string SkillSlotItem = "SkillSlotItem";
+    public const string SlimeOrb = "SlimeOrb";
     public const string SlimePortal = "SlimePortal";
+    public const string SlimeTemplate = "SlimeTemplate";
     public const string Slime_01 = "Slime_01";
     public const string Slime_02 = "Slime_02";
     public const string Slime_03 = "Slime_03";
     public const string Slime_04 = "Slime_04";
     public const string Slime_05 = "Slime_05";
     public const string SortButton = "SortButton";
+    public const string SproutSlime = "SproutSlime";
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
     public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
     public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
@@ -185,6 +190,7 @@ public static class PrefabKeys
     public const string VfxStun = "VfxStun";
     public const string VfxSwordSlash = "VfxSwordSlash";
     public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
+    public const string WaterSlime = "WaterSlime";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
 
@@ -226,6 +232,7 @@ public static class PrefabKeys
         { DruidEnergyBolt, "Assets/Prefabs/Game/Characters/DruidEnergyBolt.prefab" },
         { DruidStaff, "Assets/Prefabs/Game/Characters/DruidStaff.prefab" },
         { DruidStormBolt, "Assets/Prefabs/Game/Characters/DruidStormBolt.prefab" },
+        { FireSlime, "Assets/Prefabs/Game/Characters/FireSlime.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
@@ -334,14 +341,18 @@ public static class PrefabKeys
         { RockCliff02, "Assets/Prefabs/Game/Env/RockCliff02.prefab" },
         { RockSmall, "Assets/Prefabs/Game/Env/RockSmall.prefab" },
         { SignPost01, "Assets/Prefabs/Game/Env/SignPost01.prefab" },
+        { Skeleton_01, "Assets/Prefabs/Game/Enemy/Skeleton_01.prefab" },
         { SkillSlotItem, "Assets/Prefabs/Common/SkillSlotItem.prefab" },
+        { SlimeOrb, "Assets/Prefabs/Game/Characters/SlimeOrb.prefab" },
         { SlimePortal, "Assets/Prefabs/Game/Env/SlimePortal.prefab" },
+        { SlimeTemplate, "Assets/Prefabs/Game/Characters/SlimeTemplate.prefab" },
         { Slime_01, "Assets/Prefabs/Game/Slime_Old/Slime_01.prefab" },
         { Slime_02, "Assets/Prefabs/Game/Slime_Old/Slime_02.prefab" },
         { Slime_03, "Assets/Prefabs/Game/Slime_Old/Slime_03.prefab" },
         { Slime_04, "Assets/Prefabs/Game/Slime_Old/Slime_04.prefab" },
         { Slime_05, "Assets/Prefabs/Game/Slime_Old/Slime_05.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
+        { SproutSlime, "Assets/Prefabs/Game/Characters/SproutSlime.prefab" },
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },
         { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
         { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
@@ -373,6 +384,7 @@ public static class PrefabKeys
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
+        { WaterSlime, "Assets/Prefabs/Game/Characters/WaterSlime.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
     };

@@ -233,7 +233,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 7315406795763680720, guid: d429765bafefcbb4ebf1ba181fc87453, type: 3}
+  m_Mesh: {fileID: 1727361603250775257, guid: 4119f070a79cb434f926dd3ecd8e7c8e, type: 3}
   m_Bones:
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
@@ -5199,6 +5199,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7385034156950563216}
+  - component: {fileID: 73530662304407893}
+  - component: {fileID: 5196871420828654487}
+  - component: {fileID: 5561695197509486313}
+  - component: {fileID: 2005689159717159140}
   m_Layer: 0
   m_Name: SproutSlime
   m_TagString: Untagged
@@ -5225,6 +5229,60 @@ Transform:
   - {fileID: 3200670331714690433}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &73530662304407893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941929678292297010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba8f2b66e5b6e4a64a00a5403ab5a774, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerUnit
+  _indicator: {fileID: 2005689159717159140}
+  _animator: {fileID: 5196871420828654487}
+  _animationEventListener: {fileID: 3725411414237000352}
+--- !u!114 &5196871420828654487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941929678292297010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb9c12abece84110b07c92edb86dd51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerAnimator
+--- !u!114 &5561695197509486313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941929678292297010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af8010ac43f0c4e03b030752c462b515, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
+  _firePoint: {fileID: 6411385638477002558}
+  _baseProjectile: {fileID: 154084, guid: dd8717143a577304188ce383ca74bdb1, type: 3}
+--- !u!114 &2005689159717159140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941929678292297010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851b6801a3c9d429d802b5a720e6aec3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerIndicator
+  _rangeParticle: {fileID: 1179081624358802726}
 --- !u!1 &6847697669228772074
 GameObject:
   m_ObjectHideFlags: 0
@@ -5235,6 +5293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6074291652830617680}
   - component: {fileID: 1481019008075855848}
+  - component: {fileID: 3725411414237000352}
   m_Layer: 0
   m_Name: Slime
   m_TagString: Untagged
@@ -5282,6 +5341,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3725411414237000352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6847697669228772074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a4b2c1c33d69414a80afde031b951fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerAnimationEventListener
 --- !u!1 &7625016691814995265
 GameObject:
   m_ObjectHideFlags: 0

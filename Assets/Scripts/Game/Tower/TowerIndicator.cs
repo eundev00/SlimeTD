@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TowerRangeIndicator : MonoBehaviour
+public class TowerIndicator : MonoBehaviour
 {
     [NotNull][SerializeField] private ParticleSystem _rangeParticle;
 

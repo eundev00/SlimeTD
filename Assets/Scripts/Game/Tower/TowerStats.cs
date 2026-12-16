@@ -13,7 +13,7 @@ public class TowerStats : IDisposable
 
     public int Level { get; private set; } = 1;
 
-    // TowerRangeIndicator가 _attackRange를 구독하므로 인스턴스를 교체하면 구독이 끊긴다.
+    // TowerIndicator가 _attackRange를 구독하므로 인스턴스를 교체하면 구독이 끊긴다.
     // 타워 레벨은 로비에서 정해지므로 인게임에서는 생성 시점의 값으로 확정한다.
     public void Initialize(TowerData data, int level, IReadOnlyList<SkillData> skills, ITableService tables)
     {

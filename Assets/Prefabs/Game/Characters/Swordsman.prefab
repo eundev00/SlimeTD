@@ -621,7 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba8f2b66e5b6e4a64a00a5403ab5a774, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseTower
-  _rangeIndicator: {fileID: 4824485404277675976}
+  _indicator: {fileID: 4824485404277675976}
   _animator: {fileID: 301936111937207002}
   _animationEventListener: {fileID: 5598831796159584584}
   _liftTarget: {fileID: 7008035818036247474}

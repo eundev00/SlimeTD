@@ -307,7 +307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba8f2b66e5b6e4a64a00a5403ab5a774, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseTower
-  _rangeIndicator: {fileID: 613357904063341106}
+  _indicator: {fileID: 613357904063341106}
   _animator: {fileID: 8028167222665907839}
   _animationEventListener: {fileID: 3384880705160152640}
 --- !u!114 &8028167222665907839
@@ -335,7 +335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
   _firePoint: {fileID: 7658518761273737914}
-  _projectilePrefab: {fileID: 2717176595723297759, guid: 6ce103a3c1f974b9586882c7ff946232, type: 3}
+  _baseProjectile: {fileID: 2717176595723297759, guid: 6ce103a3c1f974b9586882c7ff946232, type: 3}
   _heldProjectile: {fileID: 3851875231930780981}
   _multiShotSpacing: 0.4
 --- !u!114 &613357904063341106

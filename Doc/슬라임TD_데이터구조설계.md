@@ -202,7 +202,7 @@ SO는 기준값만 담고, 변화하는 상태는 아래 클래스가 `ReactiveP
 
 ```
 TowerStats
-└─ AttackRange       : ReactiveProperty<float>  // TowerRangeIndicator가 구독. 인스턴스 교체 금지
+└─ AttackRange       : ReactiveProperty<float>  // TowerIndicator가 구독. 인스턴스 교체 금지
 
 SlimeStats
 ├─ CurrentHealth     : ReactiveProperty<int>    // 피해 이벤트의 남은 체력
