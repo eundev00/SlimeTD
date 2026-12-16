@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MAT_MIDRock_01_Toon
+  m_Name: BoxSmallRock_01
   m_Shader: {fileID: 4800000, guid: da4ffbdddbb74cb583032a68518a53dd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -33,7 +33,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 82ba7a21ce530674a825617ade00112a, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2156bcb032e729b4a9caa2f3a3168a9b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:

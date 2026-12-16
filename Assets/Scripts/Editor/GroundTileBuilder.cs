@@ -16,18 +16,18 @@ public static class GroundTileBuilder
 
     private static readonly (string Target, string BaseMaterial, bool Old)[] Tiles =
     {
-        ("GroundGrassLight", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundGrassDark", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundSand", "MAT_Plane_MUD_01_Toon", true),
-        ("GroundDirt1", "MAT_Plane_MUD_01_Toon", false),
-        ("GroundDirt2", "MAT_Plane_MUD_01_Toon", false),
-        ("GroundDirt3", "MAT_Plane_MUD_01_Toon", false),
-        ("GroundStoneLight", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundStoneDark", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundSnowLight", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundSnowDark", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundPinkLight", "MAT_Plane_Grass_01_Toon", true),
-        ("GroundPinkDark", "MAT_Plane_Grass_01_Toon", true),
+        ("GroundGrassLight", "BoxPlane_Grass_01", true),
+        ("GroundGrassDark", "BoxPlane_Grass_01", true),
+        ("GroundSand", "BoxPlane_MUD_01", true),
+        ("GroundDirt1", "BoxPlane_MUD_01", false),
+        ("GroundDirt2", "BoxPlane_MUD_01", false),
+        ("GroundDirt3", "BoxPlane_MUD_01", false),
+        ("GroundStoneLight", "BoxPlane_Grass_01", true),
+        ("GroundStoneDark", "BoxPlane_Grass_01", true),
+        ("GroundSnowLight", "BoxPlane_Grass_01", true),
+        ("GroundSnowDark", "BoxPlane_Grass_01", true),
+        ("GroundPinkLight", "BoxPlane_Grass_01", true),
+        ("GroundPinkDark", "BoxPlane_Grass_01", true),
     };
 
     [MenuItem("SlimeTD/Map/Build Ground Tiles")]
