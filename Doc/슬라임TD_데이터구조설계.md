@@ -160,7 +160,7 @@ GridCellState (enum)
 |---|---|
 | `Skills` 테이블 | 언제·얼마나 자주 발동하는지 (`trigger`, `chance`, `cooldown`), 해금(`unlockLevel`), 업그레이드(`upgradeOf`). `name`은 작업자용 |
 | `SkillEffects` 테이블 | 발동하면 하는 일(능력). 스킬 하나에 여러 줄일 수 있다 |
-| SO `SkillVisual_{스킬ID}` | 화면 이름·설명, 타워 연출(`vfx`, `vfxAnchor`, `animTrigger`), 적 연출(`hitVfx`, `hitVfxAnchor`, `hitVfxTarget`), 스킬 투사체(`projectile`). 부트스트랩에서 어드레서블 라벨 `SkillVisual`로 전부 읽어 `ISkillVisualService`로 쓴다 |
+| SO `SkillVisual_{스킬ID}` | 화면 이름·설명, 타워 연출(`vfx`, `vfxAnchor`, `animTrigger`), 적 연출(`hitVfx`, `hitVfxTarget`), 스킬 투사체(`projectile`). 부트스트랩에서 어드레서블 라벨 `SkillVisual`로 전부 읽어 `ISkillVisualService`로 쓴다 |
 | 아이콘 | `Assets/Art/UI/SkillIcon/SkillIcon_{스킬ID}.png`(128x128). 스프라이트 이름은 `SkillData.IconName` |
 
 ```

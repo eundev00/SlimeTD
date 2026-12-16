@@ -80,10 +80,3 @@ public enum VfxAnchor
     Head = 2,
     Front = 3,
 }
-
-public enum EnemyVfxAnchor
-{
-    Top = 0,
-    Center = 1,
-    Bottom = 2,
-}

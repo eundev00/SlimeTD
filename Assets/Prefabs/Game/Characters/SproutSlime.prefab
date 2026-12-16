@@ -206,7 +206,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 05f5596cdbf047cf9eefcce70e43c163, type: 2}
+  - {fileID: 2100000, guid: e1bad11a0d5a41a7af9a6c5151a5f02f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5225,8 +5225,8 @@ Transform:
   m_Children:
   - {fileID: 6074291652830617680}
   - {fileID: 8679650528120950627}
-  - {fileID: 6411385638477002558}
   - {fileID: 3200670331714690433}
+  - {fileID: 6411385638477002558}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &73530662304407893
@@ -5311,7 +5311,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.10886683, y: 0, z: 0, w: 0.9940564}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7950034562630052804}

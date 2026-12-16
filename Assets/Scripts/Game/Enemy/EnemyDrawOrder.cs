@@ -15,8 +15,8 @@ public class EnemyDrawOrder : IDisposable
     private readonly List<Renderer> _attached = new List<Renderer>();
     private int _sortingOrder;
 
-    // sortingOrder가 그리는 순서를 정하는 건 Transparent 큐뿐이라 슬라임을 그 큐로 옮긴다 (ZWrite는 그대로 켜서 자기 몸 가림은 깊이로 한다).
-    // 스텐실 값이 슬라임마다 달라야 해서 머티리얼을 인스턴스로 쓴다 (렌더 상태는 PropertyBlock으로 못 바꾼다)
+    // sortingOrder가 그리는 순서를 정하는 건 Transparent 큐뿐이라 적을 그 큐로 옮긴다 (ZWrite는 그대로 켜서 자기 몸 가림은 깊이로 한다).
+    // 스텐실 값이 적마다 달라야 해서 머티리얼을 인스턴스로 쓴다 (렌더 상태는 PropertyBlock으로 못 바꾼다)
     public EnemyDrawOrder(GameObject root)
     {
         var renderers = new List<Renderer>();
@@ -43,7 +43,7 @@ public class EnemyDrawOrder : IDisposable
         _materials = materials.ToArray();
     }
 
-    // 슬라임에 붙인 연출도 슬라임과 같은 순서로 그린다. 몸보다 나중에 그려지도록 연출 머티리얼의 큐는 슬라임 큐(3000~3001)보다 뒤여야 한다 (가림은 깊이 비교)
+    // 적에 붙인 연출도 적과 같은 순서로 그린다. 몸보다 나중에 그려지도록 연출 머티리얼의 큐는 적 큐(3000~3001)보다 뒤여야 한다 (가림은 깊이 비교)
     public void Attach(GameObject vfx)
     {
         foreach (var renderer in vfx.GetComponentsInChildren<ParticleSystemRenderer>(true))

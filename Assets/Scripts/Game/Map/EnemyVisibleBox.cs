@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 슬라임은 이 박스 안에서만 그린다 (포탈 뒤에서 걸어 나오는 모습을 가린다). 박스는 같은 오브젝트의 BoxCollider로 정한다
+// 적은 이 박스 안에서만 그린다 (포탈 뒤에서 걸어 나오는 모습을 가린다). 적 머티리얼이 프로젝트 툰 셰이더일 때만 잘린다. 박스는 같은 오브젝트의 BoxCollider로 정한다
 // 콜라이더는 Trigger + Ignore Raycast 레이어로 두어 레이캐스트·충돌에 걸리지 않게 한다
 [RequireComponent(typeof(BoxCollider))]
 public class EnemyVisibleBox : MonoBehaviour
