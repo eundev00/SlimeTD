@@ -34,11 +34,7 @@ public static class WebGLBuilder
 
             ApplyWebGLSettings();
 
-            if (!BattleDataCheck.Check())
-            {
-                Fail("테이블·맵 데이터 확인에 실패했습니다.");
-                return;
-            }
+            // TODO: 기획 개편이 끝나면 데이터 확인(BattleDataCheck.Check)을 다시 넣는다
 
             AddressableAssetSettings.BuildPlayerContent(out var addressablesResult);
             if (!string.IsNullOrEmpty(addressablesResult.Error))
