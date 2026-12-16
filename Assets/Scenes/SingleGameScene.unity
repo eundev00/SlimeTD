@@ -2898,7 +2898,7 @@ MonoBehaviour:
   autoInjectGameObjects: []
   _popupRoot: {fileID: 1436157988}
   _overlayRoot: {fileID: 1037576507}
-  _stageCode: SingleForest01
+  _stageCode: SingleStage01
   _debugTowerLevel: 1
 --- !u!4 &1772568649
 Transform:

@@ -7,7 +7,7 @@ public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private RectTransform _popupRoot;
     [SerializeField] private RectTransform _overlayRoot;
-    [SerializeField] private string _stageCode = StageCodes.SingleForest01;
+    [SerializeField] private string _stageCode = StageCodes.SingleStage01;
     [SerializeField] private int _debugTowerLevel = 1;
 
     protected override void Configure(IContainerBuilder builder)

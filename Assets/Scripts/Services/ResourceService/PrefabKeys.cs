@@ -106,6 +106,7 @@ public static class PrefabKeys
     public const string Map_Forest03 = "Map_Forest03";
     public const string Map_Forest04 = "Map_Forest04";
     public const string Map_Forest05 = "Map_Forest05";
+    public const string Map_Stage01 = "Map_Stage01";
     public const string Map_Temp01 = "Map_Temp01";
     public const string Map_Temp02 = "Map_Temp02";
     public const string Map_Template01 = "Map_Template01";
@@ -153,11 +154,11 @@ public static class PrefabKeys
     public const string Slime_04 = "Slime_04";
     public const string Slime_05 = "Slime_05";
     public const string SortButton = "SortButton";
-    public const string StageIcon_SingleForest01 = "StageIcon_SingleForest01";
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
     public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
     public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
     public const string StageIcon_SingleForest05 = "StageIcon_SingleForest05";
+    public const string StageIcon_SingleStage01 = "StageIcon_SingleStage01";
     public const string StageIcon_Temp = "StageIcon_Temp";
     public const string StoneFlat01 = "StoneFlat01";
     public const string StoneFlat02 = "StoneFlat02";
@@ -193,11 +194,11 @@ public static class PrefabKeys
         { ArcherArrow, "Assets/Prefabs/Game/Characters/ArcherArrow.prefab" },
         { ArcherBow, "Assets/Prefabs/Game/Characters/ArcherBow.prefab" },
         { BossWarning, "Assets/Prefabs/Game/UI/Hud/BossWarning.prefab" },
-        { Boss_01, "Assets/Prefabs/Game/Slime/Boss_01.prefab" },
-        { Boss_02, "Assets/Prefabs/Game/Slime/Boss_02.prefab" },
-        { Boss_03, "Assets/Prefabs/Game/Slime/Boss_03.prefab" },
-        { Boss_04, "Assets/Prefabs/Game/Slime/Boss_04.prefab" },
-        { Boss_05, "Assets/Prefabs/Game/Slime/Boss_05.prefab" },
+        { Boss_01, "Assets/Prefabs/Game/Slime_Old/Boss_01.prefab" },
+        { Boss_02, "Assets/Prefabs/Game/Slime_Old/Boss_02.prefab" },
+        { Boss_03, "Assets/Prefabs/Game/Slime_Old/Boss_03.prefab" },
+        { Boss_04, "Assets/Prefabs/Game/Slime_Old/Boss_04.prefab" },
+        { Boss_05, "Assets/Prefabs/Game/Slime_Old/Boss_05.prefab" },
         { BrickWall01, "Assets/Prefabs/Game/Env/BrickWall01.prefab" },
         { BridgeWood01, "Assets/Prefabs/Game/Env/BridgeWood01.prefab" },
         { BridgeWood02, "Assets/Prefabs/Game/Env/BridgeWood02.prefab" },
@@ -288,11 +289,12 @@ public static class PrefabKeys
         { MageNovaBolt, "Assets/Prefabs/Game/Characters/MageNovaBolt.prefab" },
         { MageStaff, "Assets/Prefabs/Game/Characters/MageStaff.prefab" },
         { Map_Coop01, "Assets/Prefabs/Game/Map/Map_Coop01.prefab" },
-        { Map_Forest01, "Assets/Prefabs/Game/Map/Map_Forest01.prefab" },
-        { Map_Forest02, "Assets/Prefabs/Game/Map/Map_Forest02.prefab" },
-        { Map_Forest03, "Assets/Prefabs/Game/Map/Map_Forest03.prefab" },
-        { Map_Forest04, "Assets/Prefabs/Game/Map/Map_Forest04.prefab" },
-        { Map_Forest05, "Assets/Prefabs/Game/Map/Map_Forest05.prefab" },
+        { Map_Forest01, "Assets/Prefabs/Game/Map_Old/Map_Forest01.prefab" },
+        { Map_Forest02, "Assets/Prefabs/Game/Map_Old/Map_Forest02.prefab" },
+        { Map_Forest03, "Assets/Prefabs/Game/Map_Old/Map_Forest03.prefab" },
+        { Map_Forest04, "Assets/Prefabs/Game/Map_Old/Map_Forest04.prefab" },
+        { Map_Forest05, "Assets/Prefabs/Game/Map_Old/Map_Forest05.prefab" },
+        { Map_Stage01, "Assets/Prefabs/Game/Map/Map_Stage01.prefab" },
         { Map_Temp01, "Assets/Prefabs/Game/Map/Map_Temp01.prefab" },
         { Map_Temp02, "Assets/Prefabs/Game/Map/Map_Temp02.prefab" },
         { Map_Template01, "Assets/Prefabs/Game/Map/Map_Template01.prefab" },
@@ -334,17 +336,17 @@ public static class PrefabKeys
         { SignPost01, "Assets/Prefabs/Game/Env/SignPost01.prefab" },
         { SkillSlotItem, "Assets/Prefabs/Common/SkillSlotItem.prefab" },
         { SlimePortal, "Assets/Prefabs/Game/Env/SlimePortal.prefab" },
-        { Slime_01, "Assets/Prefabs/Game/Slime/Slime_01.prefab" },
-        { Slime_02, "Assets/Prefabs/Game/Slime/Slime_02.prefab" },
-        { Slime_03, "Assets/Prefabs/Game/Slime/Slime_03.prefab" },
-        { Slime_04, "Assets/Prefabs/Game/Slime/Slime_04.prefab" },
-        { Slime_05, "Assets/Prefabs/Game/Slime/Slime_05.prefab" },
+        { Slime_01, "Assets/Prefabs/Game/Slime_Old/Slime_01.prefab" },
+        { Slime_02, "Assets/Prefabs/Game/Slime_Old/Slime_02.prefab" },
+        { Slime_03, "Assets/Prefabs/Game/Slime_Old/Slime_03.prefab" },
+        { Slime_04, "Assets/Prefabs/Game/Slime_Old/Slime_04.prefab" },
+        { Slime_05, "Assets/Prefabs/Game/Slime_Old/Slime_05.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
-        { StageIcon_SingleForest01, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest01.prefab" },
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },
         { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
         { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
         { StageIcon_SingleForest05, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest05.prefab" },
+        { StageIcon_SingleStage01, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleStage01.prefab" },
         { StageIcon_Temp, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_Temp.prefab" },
         { StoneFlat01, "Assets/Prefabs/Game/Env/StoneFlat01.prefab" },
         { StoneFlat02, "Assets/Prefabs/Game/Env/StoneFlat02.prefab" },

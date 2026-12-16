@@ -163,4 +163,4 @@ LobbyLifetimeScope  (_popupRoot를 인스펙터에서 받는다)
 
 - 상점 (`CurrencyViewClickedEvent` 수신)
 - 난이도 시스템
-- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (`SingleForest01`·`02`는 그림이 있고, `03`·`04`는 임시 그림 `StageIcon_Temp.png`를 쓴다. 그림이 오면 `StageIcon_{codeName}.png`로 넣고 그 프리팹의 `ImgBase`에 연결한다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장
+- 월드맵 아트: 번호·이름 배지, 스테이지별 베이스 아이콘 (`SingleStage01`·`02`는 그림이 있고, `03`·`04`는 임시 그림 `StageIcon_Temp.png`를 쓴다. 그림이 오면 `StageIcon_{codeName}.png`로 넣고 그 프리팹의 `ImgBase`에 연결한다). 스테이지별 최고 웨이브 표시와 고른 스테이지 저장

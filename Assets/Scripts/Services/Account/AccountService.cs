@@ -57,9 +57,9 @@ public class AccountService : IAccountService, IDisposable
         if (IsInitialized)
             return true;
 
-        if (!_tableService.TryGetStage(StageCodes.SingleForest01, out var bestWaveStage))
+        if (!_tableService.TryGetStage(StageCodes.SingleStage01, out var bestWaveStage))
         {
-            Debug.Log($"[AccountService] 스테이지 테이블에 {StageCodes.SingleForest01}가 없습니다.");
+            Debug.Log($"[AccountService] 스테이지 테이블에 {StageCodes.SingleStage01}가 없습니다.");
             return false;
         }
 

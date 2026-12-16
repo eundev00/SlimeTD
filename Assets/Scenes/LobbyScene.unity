@@ -640,7 +640,7 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _popupRoot: {fileID: 1101106652}
-  _stageCode: SingleForest01
+  _stageCode: SingleStage01
 --- !u!4 &761882078
 Transform:
   m_ObjectHideFlags: 0
