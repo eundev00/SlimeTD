@@ -165,6 +165,7 @@ Material:
     - _SlimeStencilComp: 8
     - _SlimeStencilPass: 0
     - _SlimeStencilRef: 0
+    - _SlimeVisibleBoxClip: 0
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularEnabled: 0

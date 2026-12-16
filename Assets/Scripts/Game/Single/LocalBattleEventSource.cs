@@ -150,13 +150,13 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 break;
 
             case BattleEventType.EnemySpawned:
-                var spawned = FindSlime(e.EnemyId);
+                var spawned = FindEnemy(e.EnemyId);
                 if (spawned != null)
-                    _screen.SpawnSlime(e.EnemyId, spawned.Data.EnemyId, e.Value, spawned.PathIndex, e.Tick);
+                    _screen.SpawnEnemy(e.EnemyId, spawned.Data.EnemyId, e.Value, spawned.PathIndex, e.Tick);
                 break;
 
             case BattleEventType.EnemyReachedEnd:
-                _screen.SlimeArrived(e.EnemyId, e.Value);
+                _screen.EnemyArrived(e.EnemyId, e.Value);
                 break;
 
             case BattleEventType.TowerRemoved:
@@ -186,23 +186,23 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 break;
 
             case BattleEventType.EnemyMoveChanged:
-                var moved = FindSlime(e.EnemyId);
+                var moved = FindEnemy(e.EnemyId);
                 if (moved != null)
-                    _screen.MoveSlime(moved.Id, e.Tick, (float)Fixed.ToWorld(moved.Distance), (float)Fixed.ToWorld(moved.SpeedRatio), e.Tick + moved.StunTicks);
+                    _screen.MoveEnemy(moved.Id, e.Tick, (float)Fixed.ToWorld(moved.Distance), (float)Fixed.ToWorld(moved.SpeedRatio), e.Tick + moved.StunTicks);
                 break;
 
             case BattleEventType.EnemyDamaged:
-                _screen.DamageSlime(e.EnemyId, e.TowerId, e.ProjectileId, e.SkillId, e.Value, e.Critical, e.Extra);
+                _screen.DamageEnemy(e.EnemyId, e.TowerId, e.ProjectileId, e.SkillId, e.Value, e.Critical, e.Extra);
                 break;
         }
     }
 
-    private EnemyState FindSlime(int slimeId)
+    private EnemyState FindEnemy(int enemyId)
     {
-        foreach (var slime in _logic.Enemies)
+        foreach (var enemy in _logic.Enemies)
         {
-            if (slime.Id == slimeId)
-                return slime;
+            if (enemy.Id == enemyId)
+                return enemy;
         }
         return null;
     }

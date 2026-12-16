@@ -2,7 +2,7 @@
 
 수치의 원본은 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets`(CSV)다. 클라이언트는 CSV를 그대로 옮긴 테이블 JSON(`Assets/TableDatas`)을 전역 `ITableService`로 읽는다. ScriptableObject는 설정과 스킬 연출에만 쓴다. 열 설명과 스킬 규칙의 원본은 데이터 저장소 `Sheets/README.md`다.
 
-이름 규칙: 적은 `Enemy`, 플레이어가 소환하는 것은 `Tower`다. `Slime`은 캐릭터·외형 이름에만 쓴다 (지금 타워가 슬라임이고 적은 해골이다). 클라이언트의 적 부품 스크립트(`SlimeStats`, `SlimePathMover`, `SlimeVfx` 등, `Scripts/Game/Slime`)와 계정 쪽 `Hunter*` 이름은 아직 옛 이름이고 뒤에 바꾼다.
+이름 규칙: 적은 `Enemy`, 플레이어가 소환하는 것은 `Tower`다. `Slime`은 캐릭터·외형 이름에만 쓴다 (지금 타워가 슬라임이고 적은 해골이다). 적 부품 스크립트는 `Enemy` 이름이다 (`EnemyStats`, `EnemyPathMover`, `EnemyVfx` 등, `Scripts/Game/Enemy`). 셰이더 이름·프로퍼티(`_Slime*`)는 그대로 쓴다. 계정 쪽 `Hunter*` 이름은 아직 옛 이름이고 뒤에 바꾼다.
 
 ## 테이블 파이프라인
 
@@ -147,8 +147,8 @@ GridCellState (enum)
 
 ## 적
 
-- 프리팹: `Assets/Prefabs/Game/Enemy/<codeName>.prefab`. `SlimePrefabProvider`가 스테이지 웨이브에 나오는 적만 `codeName`으로 로드한다 (개편 전 슬라임 프리팹은 `Prefabs/Game/Slime_Old`)
-- 루트에 `EnemyUnit`: `_bodyCollider`(몸통 충돌체), `_damageTextAnchor`(데미지 숫자 위치), `_vfx`(`SlimeVfx`, 없으면 처치·상태 연출을 건너뛴다)
+- 프리팹: `Assets/Prefabs/Game/Enemy/<codeName>.prefab`. `EnemyPrefabProvider`가 스테이지 웨이브에 나오는 적만 `codeName`으로 로드한다 (개편 전 슬라임 프리팹은 `Prefabs/Game/Slime_Old`)
+- 루트에 `EnemyUnit`: `_bodyCollider`(몸통 충돌체), `_damageTextAnchor`(데미지 숫자 위치), `_vfx`(`EnemyVfx`, 없으면 처치·상태 연출을 건너뛴다)
 - `radius`는 프리팹 충돌체의 월드 반지름을 옮긴 값이고 전투 코어가 사거리·투사체 판정에 쓴다. 충돌체나 모델 배율을 바꾸면 시트도 고친다
 - 일반 HP는 웨이브 성장률을 곱하고 보스 HP는 `baseHealth` 그대로다. 웨이브 구조와 계산식은 [웨이브 데이터 구조](슬라임TD_웨이브데이터구조.md) 참고
 
@@ -242,9 +242,9 @@ TowerStats
 ├─ AttackRange       : ReactiveProperty<float>  // TowerIndicator가 사거리 원 크기로 쓴다
 └─ AttackSpeed       : ReactiveProperty<float>  // TowerAnimator의 모션 속도
 
-SlimeStats (적)
+EnemyStats (적)
 ├─ CurrentHealth     : ReactiveProperty<int>    // 피해 이벤트의 남은 체력
 └─ IsDead            : bool                     // CurrentHealth <= 0
 ```
 
-`SlimeStats.Reset(0)`이 풀 반환 시 호출되므로, `IsDead`는 "죽었거나 풀에 반환된 상태"를 뜻한다.
+`EnemyStats.Reset(0)`이 풀 반환 시 호출되므로, `IsDead`는 "죽었거나 풀에 반환된 상태"를 뜻한다.

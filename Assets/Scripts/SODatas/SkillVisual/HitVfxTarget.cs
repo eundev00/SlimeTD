@@ -1,5 +1,5 @@
 public enum HitVfxTarget
 {
-    EachSlime = 0,
+    EachEnemy = 0,
     Target = 1,
 }

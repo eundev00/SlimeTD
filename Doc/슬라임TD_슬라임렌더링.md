@@ -63,7 +63,7 @@ Stencil { Ref [_SlimeStencilRef]  Comp [_SlimeStencilComp]  Pass [_SlimeStencilP
 
 먼저 그린 슬라임이 큰 값을 써 두므로, 나중 슬라임은 실제로 더 앞에 있어도 그 픽셀을 덮지 못한다. 같은 슬라임의 몸통·얼굴은 값이 같아 서로 통과하고, 그 사이 앞뒤는 깊이로 정한다.
 
-### 배정 (`SlimeDrawOrderService`)
+### 배정 (`EnemyDrawOrderService`)
 
 ```
 보스        → sortingOrder 0, 스텐실 255     (항상 맨 위)
@@ -78,17 +78,17 @@ Stencil { Ref [_SlimeStencilRef]  Comp [_SlimeStencilComp]  Pass [_SlimeStencilP
 
 ```
 EnemyUnit.Initialize()
-  └ SlimeDrawOrderService.Add(drawOrder, renderGroup)
-      └ SlimeDrawOrder.Set(sortingOrder, stencilRef)
+  └ EnemyDrawOrderService.Add(drawOrder, renderGroup)
+      └ EnemyDrawOrder.Set(sortingOrder, stencilRef)
           ├ 모든 렌더러 sortingOrder
           └ 머티리얼 인스턴스 _SlimeStencilRef
 ```
 
-`SlimeDrawOrder`는 슬라임 하나의 렌더러와 머티리얼 인스턴스를 들고 값만 넣는다. `EnemyUnit`이 `Awake`에서 만들고, 풀 반환·파괴 때 서비스에서 빼며, 파괴 때 머티리얼 인스턴스를 지운다.
+`EnemyDrawOrder`는 슬라임 하나의 렌더러와 머티리얼 인스턴스를 들고 값만 넣는다. `EnemyUnit`이 `Awake`에서 만들고, 풀 반환·파괴 때 서비스에서 빼며, 파괴 때 머티리얼 인스턴스를 지운다.
 
 ### 머티리얼 인스턴스와 큐
 
-- **`sortingOrder`가 그리는 순서를 정하는 건 Transparent 큐뿐이다.** 그래서 `SlimeDrawOrder` 생성자가 처음 한 번 머티리얼을 인스턴스로 만들어 Transparent 큐(몸통 3000, 얼굴 3001)로 옮기고 스텐실 Comp/Pass를 켠다. ZWrite는 그대로 켜 둔다
+- **`sortingOrder`가 그리는 순서를 정하는 건 Transparent 큐뿐이다.** 그래서 `EnemyDrawOrder` 생성자가 처음 한 번 머티리얼을 인스턴스로 만들어 Transparent 큐(몸통 3000, 얼굴 3001)로 옮기고 스텐실 Comp/Pass를 켠다. ZWrite는 그대로 켜 둔다
 - **스텐실 값은 렌더 상태라 MaterialPropertyBlock으로 못 바꾼다.** 슬라임마다 값이 달라야 해서 머티리얼 인스턴스를 쓴다. 풀링이라 인스턴스는 슬라임 오브젝트마다 처음 한 번만 생긴다
 - 파티클 렌더러는 건드리지 않는다
 

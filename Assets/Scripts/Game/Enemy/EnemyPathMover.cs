@@ -2,19 +2,19 @@ using UnityEngine;
 using UnityEngine.Splines;
 
 // 경로 위 거리(월드 단위)를 위치·방향으로 바꾼다
-public class SlimePathMover
+public class EnemyPathMover
 {
     private readonly Transform _transform;
-    private SlimePath _path;
+    private EnemyPath _path;
 
     public float Length => _path?.Length ?? 0f;
 
-    public SlimePathMover(Transform transform)
+    public EnemyPathMover(Transform transform)
     {
         _transform = transform;
     }
 
-    public void SetPath(SlimePath path)
+    public void SetPath(EnemyPath path)
     {
         _path = path;
         ApplyPose(0f);

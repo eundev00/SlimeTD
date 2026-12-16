@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 167940641148195027}
   - component: {fileID: 9163351922706094324}
+  - component: {fileID: 4126556676387329917}
   m_Layer: 0
   m_Name: Skeleton_01
   m_TagString: Untagged
@@ -32,6 +33,7 @@ Transform:
   m_Children:
   - {fileID: 5057961598906061004}
   - {fileID: 5036667750888247833}
+  - {fileID: 6083944502903537936}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9163351922706094324
@@ -47,8 +49,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyUnit
   _damageTextAnchor: {fileID: 5036667750888247833}
-  _vfx: {fileID: 0}
+  _vfx: {fileID: 4126556676387329917}
   _bodyCollider: {fileID: 1018720062296114119}
+--- !u!114 &4126556676387329917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287902734154478843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6784f87a325df114c8e5f104e50b6d51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVfx
+  _center: {fileID: 6083944502903537936}
+  _deathVfx: {fileID: 6370453131833959089}
 --- !u!1 &1698208557219089990
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +179,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6370453131833959089
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6083944502903537936}
+  m_Layer: 0
+  m_Name: VfxTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6083944502903537936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370453131833959089}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 167940641148195027}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8663679655009075461
 GameObject:
   m_ObjectHideFlags: 0
@@ -173,7 +220,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5036667750888247833}
   m_Layer: 0
-  m_Name: DamageAnchor
+  m_Name: DamageTransform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

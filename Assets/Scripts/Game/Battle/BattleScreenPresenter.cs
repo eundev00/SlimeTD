@@ -9,9 +9,9 @@ public class BattleScreenPresenter : IDisposable
     private readonly IGameplayService _gameplayService;
     private readonly ITableService _tableService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
-    private readonly Dictionary<int, EventSlimeBehaviour> _slimes = new Dictionary<int, EventSlimeBehaviour>();
+    private readonly Dictionary<int, EventEnemyBehaviour> _enemies = new Dictionary<int, EventEnemyBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
-    private readonly Dictionary<EnemyUnit, EventSlimeBehaviour> _behaviours = new Dictionary<EnemyUnit, EventSlimeBehaviour>();
+    private readonly Dictionary<EnemyUnit, EventEnemyBehaviour> _behaviours = new Dictionary<EnemyUnit, EventEnemyBehaviour>();
 
     private readonly Dictionary<int, (int Slot, Vector2Int Cell, TowerUnit Tower)> _hunters = new Dictionary<int, (int, Vector2Int, TowerUnit)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
@@ -20,7 +20,7 @@ public class BattleScreenPresenter : IDisposable
     // 투사체 없는 공격은 전투 코어가 노린 슬라임부터 같은 틱에 맞힌다
     private readonly Dictionary<int, int> _instantTargetTicks = new Dictionary<int, int>();
     private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
-    // 기절·감속 스킬은 피해 없이 상태이상만 걸어 SlimeDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
+    // 기절·감속 스킬은 피해 없이 상태이상만 걸어 EnemyDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
     private readonly List<(int EnemyId, int TowerId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
 
     private WaveSpawner _spawner;
@@ -63,64 +63,64 @@ public class BattleScreenPresenter : IDisposable
         }
     }
 
-    public void StartWave(int wave, int slimeCount)
+    public void StartWave(int wave, int enemyCount)
     {
-        _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveStarted, wave, slimeCount, wave == _waves.FinalWave));
+        _gameProgressPublisher.Publish(new GameProgressEvent(GameProgressType.WaveStarted, wave, enemyCount, wave == _waves.FinalWave));
     }
 
-    public void SpawnSlime(int slimeId, int slimeDataId, int health, int pathIndex, int tick)
+    public void SpawnEnemy(int enemyId, int enemyDataId, int health, int pathIndex, int tick)
     {
-        if (!_tableService.EnemyMap.TryGetValue(slimeDataId, out var data))
+        if (!_tableService.EnemyMap.TryGetValue(enemyDataId, out var data))
         {
-            Debug.Log($"[BattleScreenPresenter] Enemies 테이블에 없는 적입니다: {slimeDataId}");
+            Debug.Log($"[BattleScreenPresenter] Enemies 테이블에 없는 적입니다: {enemyDataId}");
             return;
         }
 
-        var slime = _spawner.SpawnSlime(data, health, pathIndex);
-        if (slime == null)
+        var enemy = _spawner.SpawnEnemy(data, health, pathIndex);
+        if (enemy == null)
             return;
 
-        if (!_behaviours.TryGetValue(slime, out var behaviour))
+        if (!_behaviours.TryGetValue(enemy, out var behaviour))
         {
-            behaviour = new EventSlimeBehaviour(slime, _clock);
-            _behaviours.Add(slime, behaviour);
+            behaviour = new EventEnemyBehaviour(enemy, _clock);
+            _behaviours.Add(enemy, behaviour);
         }
 
         behaviour.Reset(tick);
-        slime.Begin(behaviour);
-        _slimes[slimeId] = behaviour;
+        enemy.Begin(behaviour);
+        _enemies[enemyId] = behaviour;
     }
 
-    public void SlimeArrived(int slimeId, int life)
+    public void EnemyArrived(int enemyId, int life)
     {
-        if (_slimes.TryGetValue(slimeId, out var slime))
+        if (_enemies.TryGetValue(enemyId, out var enemy))
         {
-            _slimes.Remove(slimeId);
-            ReleaseHunterTargets(slime);
-            slime.Remove();
+            _enemies.Remove(enemyId);
+            ReleaseHunterTargets(enemy);
+            enemy.Remove();
         }
         _gameplayService.SetLife(life);
     }
 
-    private void ReleaseHunterTargets(EventSlimeBehaviour slime)
+    private void ReleaseHunterTargets(EventEnemyBehaviour enemy)
     {
         foreach (var hunter in _hunters.Values)
         {
             if (hunter.Tower != null)
-                hunter.Tower.ReleaseTarget(slime.Slime.transform);
+                hunter.Tower.ReleaseTarget(enemy.Enemy.transform);
         }
     }
 
-    public void MoveSlime(int slimeId, int tick, float distance, float speedRatio, int stunEndTick)
+    public void MoveEnemy(int enemyId, int tick, float distance, float speedRatio, int stunEndTick)
     {
-        if (!_slimes.TryGetValue(slimeId, out var slime))
+        if (!_enemies.TryGetValue(enemyId, out var enemy))
             return;
 
-        slime.ApplyMove(tick, distance, speedRatio, stunEndTick);
-        PlayPendingStatuses(slime, slimeId, tick, speedRatio, stunEndTick);
+        enemy.ApplyMove(tick, distance, speedRatio, stunEndTick);
+        PlayPendingStatuses(enemy, enemyId, tick, speedRatio, stunEndTick);
     }
 
-    private void PlayPendingStatuses(EventSlimeBehaviour slime, int slimeId, int tick, float speedRatio, int stunEndTick)
+    private void PlayPendingStatuses(EventEnemyBehaviour enemy, int enemyId, int tick, float speedRatio, int stunEndTick)
     {
         for (int i = _pendingStatuses.Count - 1; i >= 0; i--)
         {
@@ -131,7 +131,7 @@ public class BattleScreenPresenter : IDisposable
                 continue;
             }
 
-            if (pending.EnemyId != slimeId || pending.HitTick != tick)
+            if (pending.EnemyId != enemyId || pending.HitTick != tick)
                 continue;
 
             _pendingStatuses.RemoveAt(i);
@@ -142,43 +142,43 @@ public class BattleScreenPresenter : IDisposable
             var status = _tableService.GetStatusEffect(skill.SkillId);
             bool applied = status != null && (status.EffectType == SkillEffectType.Stun ? stunEndTick > tick : speedRatio < 1f);
             if (applied)
-                slime.Slime.Vfx.PlayHit(status, visual, hitVfx);
+                enemy.Enemy.Vfx.PlayHit(status, visual, hitVfx);
         }
     }
 
-    public void DamageSlime(int slimeId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
+    public void DamageEnemy(int enemyId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
     {
-        bool isTarget = IsAttackTarget(slimeId, hunterId, projectileId);
+        bool isTarget = IsAttackTarget(enemyId, hunterId, projectileId);
 
         // 관통 투사체는 맞혀도 계속 날고 EndProjectile에서 사라진다
         if (projectileId != 0 && !_piercingProjectiles.Contains(projectileId))
             EndProjectile(projectileId);
 
-        if (!_slimes.TryGetValue(slimeId, out var slime))
+        if (!_enemies.TryGetValue(enemyId, out var enemy))
             return;
 
         if (_hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null)
         {
             if (projectileId == 0)
-                hunter.Tower.ConfirmMeleeHit(slime.Slime.transform.position);
+                hunter.Tower.ConfirmMeleeHit(enemy.Enemy.transform.position);
 
             if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx)
-                && (visual.HitVfxTarget == HitVfxTarget.EachSlime || isTarget))
-                slime.Slime.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
+                && (visual.HitVfxTarget == HitVfxTarget.EachEnemy || isTarget))
+                enemy.Enemy.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
         }
 
         if (health <= 0)
         {
-            _slimes.Remove(slimeId);
-            ReleaseHunterTargets(slime);
+            _enemies.Remove(enemyId);
+            ReleaseHunterTargets(enemy);
         }
-        slime.ApplyDamage(damage, critical, health);
+        enemy.ApplyDamage(damage, critical, health);
     }
 
-    private bool IsAttackTarget(int slimeId, int hunterId, int projectileId)
+    private bool IsAttackTarget(int enemyId, int hunterId, int projectileId)
     {
         if (projectileId != 0)
-            return _projectileTargets.TryGetValue(projectileId, out int targetId) && targetId == slimeId;
+            return _projectileTargets.TryGetValue(projectileId, out int targetId) && targetId == enemyId;
 
         int now = Mathf.FloorToInt(_clock.Tick);
         if (_instantTargetTicks.TryGetValue(hunterId, out int tick) && tick == now)
@@ -213,10 +213,10 @@ public class BattleScreenPresenter : IDisposable
         return tower != null;
     }
 
-    public bool TryGetSlime(int slimeId, out EnemyUnit slime)
+    public bool TryGetEnemy(int enemyId, out EnemyUnit enemy)
     {
-        slime = _slimes.TryGetValue(slimeId, out var behaviour) ? behaviour.Slime : null;
-        return slime != null;
+        enemy = _enemies.TryGetValue(enemyId, out var behaviour) ? behaviour.Enemy : null;
+        return enemy != null;
     }
 
     public void RemoveHunter(int hunterId)
@@ -231,10 +231,10 @@ public class BattleScreenPresenter : IDisposable
             board.Remove(hunter.Cell);
     }
 
-    public void HunterAttack(int hunterId, int slimeId, int hitTick, int skillId)
+    public void HunterAttack(int hunterId, int enemyId, int hitTick, int skillId)
     {
         if (_hunters.TryGetValue(hunterId, out var attacker))
-            attacker.Tower.PlayAttack(_slimes.TryGetValue(slimeId, out var target) ? target.Slime.transform : null, hitTick, skillId);
+            attacker.Tower.PlayAttack(_enemies.TryGetValue(enemyId, out var target) ? target.Enemy.transform : null, hitTick, skillId);
     }
 
     private bool IsStatusSkill(int skillId, out SkillData skill)
@@ -247,18 +247,18 @@ public class BattleScreenPresenter : IDisposable
         return status != null && (status.EffectType == SkillEffectType.Stun || status.EffectType == SkillEffectType.Slow);
     }
 
-    public void FireProjectile(int projectileId, int hunterId, int slimeId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
+    public void FireProjectile(int projectileId, int hunterId, int enemyId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
         int shotIndex, int shotCount, int skillId)
     {
         if (shotIndex == 0 && IsStatusSkill(skillId, out _))
-            _pendingStatuses.Add((slimeId, hunterId, skillId, arriveTick));
-        _projectileTargets[projectileId] = slimeId;
+            _pendingStatuses.Add((enemyId, hunterId, skillId, arriveTick));
+        _projectileTargets[projectileId] = enemyId;
 
         if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
             return;
 
         // 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
-        float? height = _slimes.TryGetValue(slimeId, out var target) ? target.Slime.BodyCenter.y : null;
+        float? height = _enemies.TryGetValue(enemyId, out var target) ? target.Enemy.BodyCenter.y : null;
         var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing, shotIndex, shotCount);
         if (projectile == null)
             return;
@@ -303,7 +303,7 @@ public class BattleScreenPresenter : IDisposable
 
     public void Dispose()
     {
-        _slimes.Clear();
+        _enemies.Clear();
         _behaviours.Clear();
         _hunters.Clear();
         _projectiles.Clear();

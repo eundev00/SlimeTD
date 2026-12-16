@@ -3,17 +3,17 @@ using UnityEngine;
 
 // 먼저 나온 슬라임을 먼저 그리고(sortingOrder 작을수록 먼저), 스텐실 값은 클수록 앞선다.
 // 셰이더는 "내 값 >= 이미 쓰인 값"일 때만 그려서, 나중 슬라임이 실제로 더 앞에 있어도 먼저 나온 슬라임을 덮지 못한다
-public class SlimeDrawOrderService : ISlimeDrawOrderService
+public class EnemyDrawOrderService : IEnemyDrawOrderService
 {
     private const int BossStencilRef = 255;
     private const int BossSortingOrder = 0;
     // 스텐실이 8비트라 일반 슬라임은 동시에 254마리(1~254)까지 순서를 구분한다
     private const int MaxNormalRank = 253;
 
-    private readonly List<SlimeDrawOrder> _normals = new List<SlimeDrawOrder>();
+    private readonly List<EnemyDrawOrder> _normals = new List<EnemyDrawOrder>();
     private int _nextRank;
 
-    public void Add(SlimeDrawOrder drawOrder, EnemyRenderGroup group)
+    public void Add(EnemyDrawOrder drawOrder, EnemyRenderGroup group)
     {
         if (drawOrder == null)
             return;
@@ -32,7 +32,7 @@ public class SlimeDrawOrderService : ISlimeDrawOrderService
         _nextRank++;
     }
 
-    public void Remove(SlimeDrawOrder drawOrder)
+    public void Remove(EnemyDrawOrder drawOrder)
     {
         _normals.Remove(drawOrder);
     }
@@ -46,7 +46,7 @@ public class SlimeDrawOrderService : ISlimeDrawOrderService
         _nextRank = _normals.Count;
     }
 
-    private static void Apply(SlimeDrawOrder drawOrder, int rank)
+    private static void Apply(EnemyDrawOrder drawOrder, int rank)
     {
         int clamped = Mathf.Min(rank, MaxNormalRank);
         drawOrder.Set(clamped + 1, MaxNormalRank + 1 - clamped);

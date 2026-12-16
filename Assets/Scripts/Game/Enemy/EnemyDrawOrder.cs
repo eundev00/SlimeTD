@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class SlimeDrawOrder : IDisposable
+public class EnemyDrawOrder : IDisposable
 {
     private static readonly int StencilRefId = Shader.PropertyToID("_SlimeStencilRef");
     private static readonly int StencilCompId = Shader.PropertyToID("_SlimeStencilComp");
@@ -17,7 +17,7 @@ public class SlimeDrawOrder : IDisposable
 
     // sortingOrder가 그리는 순서를 정하는 건 Transparent 큐뿐이라 슬라임을 그 큐로 옮긴다 (ZWrite는 그대로 켜서 자기 몸 가림은 깊이로 한다).
     // 스텐실 값이 슬라임마다 달라야 해서 머티리얼을 인스턴스로 쓴다 (렌더 상태는 PropertyBlock으로 못 바꾼다)
-    public SlimeDrawOrder(GameObject root)
+    public EnemyDrawOrder(GameObject root)
     {
         var renderers = new List<Renderer>();
         var materials = new List<Material>();

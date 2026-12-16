@@ -83,12 +83,12 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
             case CoopBattleEvent.KindOneofCase.EnemySpawn:
                 var spawn = battleEvent.EnemySpawn;
-                _screen.SpawnSlime(spawn.EnemyId, spawn.EnemyDataId, spawn.Health, spawn.PathIndex, tick);
+                _screen.SpawnEnemy(spawn.EnemyId, spawn.EnemyDataId, spawn.Health, spawn.PathIndex, tick);
                 break;
 
             case CoopBattleEvent.KindOneofCase.EnemyArrival:
                 var arrival = battleEvent.EnemyArrival;
-                _screen.SlimeArrived(arrival.EnemyId, arrival.Life);
+                _screen.EnemyArrived(arrival.EnemyId, arrival.Life);
                 break;
 
             case CoopBattleEvent.KindOneofCase.TowerSummon:
@@ -127,12 +127,12 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
             case CoopBattleEvent.KindOneofCase.EnemyDamage:
                 var damage = battleEvent.EnemyDamage;
-                _screen.DamageSlime(damage.EnemyId, damage.TowerId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
+                _screen.DamageEnemy(damage.EnemyId, damage.TowerId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
                 break;
 
             case CoopBattleEvent.KindOneofCase.EnemyMove:
                 var move = battleEvent.EnemyMove;
-                _screen.MoveSlime(move.EnemyId, tick, move.Distance, move.SpeedRatio, move.StunEndTick);
+                _screen.MoveEnemy(move.EnemyId, tick, move.Distance, move.SpeedRatio, move.StunEndTick);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileEnd:

@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 {
     private const int MySlot = 0;
-    // 기준 틱을 먼 미래로 두면 EventSlimeBehaviour가 지난 틱을 0으로 보고 슬라임을 제자리에 둔다
+    // 기준 틱을 먼 미래로 두면 EventEnemyBehaviour가 지난 틱을 0으로 보고 적을 제자리에 둔다
     private const int StandStillTick = int.MaxValue;
     // 전투 코어 십자 판정의 띠 반폭 (칸 절반)
     private const float CrossHalfWidth = 0.5f;
@@ -57,7 +57,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 
     private void SpawnDummies(StageWaves waves)
     {
-        var data = FindNormalSlime(waves);
+        var data = FindNormalEnemy(waves);
         if (data == null)
         {
             Debug.Log($"[HunterTestEventSource] 스테이지에 일반 슬라임이 없습니다: {waves.Stage.CodeName}");
@@ -68,25 +68,25 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         for (int i = 0; i < count; i++)
         {
             int id = i + 1;
-            _screen.SpawnSlime(id, data.EnemyId, _settings.DummyHealth, 0, 0);
-            if (!_screen.TryGetSlime(id, out var slime))
+            _screen.SpawnEnemy(id, data.EnemyId, _settings.DummyHealth, 0, 0);
+            if (!_screen.TryGetEnemy(id, out var enemy))
                 continue;
 
             float ratio = count == 1 ? _settings.PathStartRatio : Mathf.Lerp(_settings.PathStartRatio, _settings.PathEndRatio, i / (float)(count - 1));
-            var dummy = new Dummy { Id = id, Distance = slime.Mover.Length * ratio, Health = _settings.DummyHealth };
+            var dummy = new Dummy { Id = id, Distance = enemy.Mover.Length * ratio, Health = _settings.DummyHealth };
             _dummies.Add(dummy);
             SendMove(dummy);
         }
     }
 
-    private EnemyData FindNormalSlime(StageWaves waves)
+    private EnemyData FindNormalEnemy(StageWaves waves)
     {
         for (int wave = 1; wave <= waves.FinalWave; wave++)
         {
             foreach (var group in waves.GetWave(wave))
             {
-                if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) && !slime.IsBoss)
-                    return slime;
+                if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var enemy) && !enemy.IsBoss)
+                    return enemy;
             }
         }
         return null;
@@ -393,7 +393,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         dummy.Health -= damage;
         if (dummy.Health <= 0)
             dummy.Health = _settings.DummyHealth;
-        _screen.DamageSlime(dummy.Id, hunter.Id, projectileId, skillId, damage, crit, dummy.Health);
+        _screen.DamageEnemy(dummy.Id, hunter.Id, projectileId, skillId, damage, crit, dummy.Health);
     }
 
     private void ApplyStatus(Dummy target, SkillEffectData effect, int tick)
@@ -414,7 +414,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 
     private void SendMove(Dummy dummy)
     {
-        _screen.MoveSlime(dummy.Id, StandStillTick, dummy.Distance, dummy.SpeedRatio, dummy.StunEndTick);
+        _screen.MoveEnemy(dummy.Id, StandStillTick, dummy.Distance, dummy.SpeedRatio, dummy.StunEndTick);
     }
 
     // 연출 확인용이라 사거리와 상관없이 가장 가까운 더미를 친다
@@ -441,10 +441,10 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private bool TryGetPosition(Dummy dummy, out Vector3 position)
     {
         position = default;
-        if (!_screen.TryGetSlime(dummy.Id, out var slime))
+        if (!_screen.TryGetEnemy(dummy.Id, out var enemy))
             return false;
 
-        position = slime.Position;
+        position = enemy.Position;
         return true;
     }
 

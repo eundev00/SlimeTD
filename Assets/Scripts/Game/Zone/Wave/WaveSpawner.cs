@@ -15,24 +15,24 @@ public class WaveSpawner : MonoBehaviour
     private IGameObjectPoolService _poolService;
     private IGameplayService _gameplayService;
     private ITableService _tableService;
-    private ISlimePrefabProvider _slimePrefabProvider;
+    private IEnemyPrefabProvider _enemyPrefabProvider;
     private IGroundHeightSampler _groundHeightSampler;
-    private SlimePath[] _slimePaths;
-    private readonly Dictionary<GameObject, EnemyUnit> _slimes = new Dictionary<GameObject, EnemyUnit>();
+    private EnemyPath[] _enemyPaths;
+    private readonly Dictionary<GameObject, EnemyUnit> _enemies = new Dictionary<GameObject, EnemyUnit>();
 
     [Inject]
     public void Construct(
         IGameObjectPoolService poolService,
         IGameplayService gameplayService,
         ITableService tableService,
-        ISlimePrefabProvider slimePrefabProvider,
+        IEnemyPrefabProvider enemyPrefabProvider,
         IGroundHeightSampler groundHeightSampler)
     {
         _groundHeightSampler = groundHeightSampler;
         _poolService = poolService;
         _gameplayService = gameplayService;
         _tableService = tableService;
-        _slimePrefabProvider = slimePrefabProvider;
+        _enemyPrefabProvider = enemyPrefabProvider;
     }
 
     // spawnsPerPlan: 무리 한 줄이 몇 번 나오는지 (협동은 입구마다 웨이브 전부라 입구 수)
@@ -54,17 +54,17 @@ public class WaveSpawner : MonoBehaviour
         }
 
         _gameplayService.SetMaxWave(_waves.FinalWave);
-        BuildSlimePaths();
+        BuildEnemyPaths();
         PreparePools(Mathf.Max(1, spawnsPerPlan));
         return true;
     }
 
     // 슬라임 길은 평탄해서 경로마다 땅 높이를 한 번만 찾는다. 타워와 같이 Ground 충돌체에 레이캐스트하고,
     // 입구(문)처럼 땅 밖인 지점은 건너뛰어 경로에서 처음 땅에 맞는 곳을 쓴다
-    private void BuildSlimePaths()
+    private void BuildEnemyPaths()
     {
         const int Samples = 20;
-        _slimePaths = new SlimePath[_paths.Count];
+        _enemyPaths = new EnemyPath[_paths.Count];
 
         // 맵을 방금 만들었으므로 충돌체 위치를 물리에 반영한 뒤 쏜다
         Physics.SyncTransforms();
@@ -88,7 +88,7 @@ public class WaveSpawner : MonoBehaviour
             if (!found)
                 Debug.Log($"[WaveSpawner] 경로 {_paths[i].Entrance} 아래에서 땅(Ground 레이어)을 찾지 못해 스플라인 높이를 씁니다.", _paths[i]);
 
-            _slimePaths[i] = new SlimePath(spline, groundHeight);
+            _enemyPaths[i] = new EnemyPath(spline, groundHeight);
         }
     }
 
@@ -102,7 +102,7 @@ public class WaveSpawner : MonoBehaviour
             var demand = new Dictionary<GameObject, int>();
             foreach (var group in _waves.GetWave(waveIndex))
             {
-                if (!_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) || !_slimePrefabProvider.TryGet(slime, out var prefab))
+                if (!_tableService.EnemyMap.TryGetValue(group.EnemyId, out var enemy) || !_enemyPrefabProvider.TryGet(enemy, out var prefab))
                     continue;
 
                 demand.TryGetValue(prefab, out int current);
@@ -148,7 +148,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 동작을 붙여야 움직인다
-    public EnemyUnit SpawnSlime(EnemyData slimeData, int health, int pathIndex)
+    public EnemyUnit SpawnEnemy(EnemyData enemyData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {
@@ -156,9 +156,9 @@ public class WaveSpawner : MonoBehaviour
             return null;
         }
 
-        if (!_slimePrefabProvider.TryGet(slimeData, out var prefab))
+        if (!_enemyPrefabProvider.TryGet(enemyData, out var prefab))
         {
-            Debug.Log($"[WaveSpawner] 슬라임 프리팹이 없습니다: {slimeData.CodeName}", this);
+            Debug.Log($"[WaveSpawner] 적 프리팹이 없습니다: {enemyData.CodeName}", this);
             return null;
         }
 
@@ -167,21 +167,21 @@ public class WaveSpawner : MonoBehaviour
             return null;
 
         // 풀 인스턴스는 재사용되므로 컴포넌트는 처음 나올 때 한 번만 찾는다
-        if (!_slimes.TryGetValue(obj, out var slime))
+        if (!_enemies.TryGetValue(obj, out var enemy))
         {
-            slime = obj.GetComponent<EnemyUnit>();
-            if (slime == null)
+            enemy = obj.GetComponent<EnemyUnit>();
+            if (enemy == null)
             {
                 Debug.Log("[WaveSpawner] 슬라임 프리팹에 EnemyUnit 컴포넌트가 없습니다.", obj);
                 _poolService.Release(obj);
                 return null;
             }
 
-            _slimes.Add(obj, slime);
+            _enemies.Add(obj, enemy);
         }
 
         obj.transform.SetParent(_spawnRoot, false);
-        slime.Initialize(_slimePaths[pathIndex], slimeData, health);
-        return slime;
+        enemy.Initialize(_enemyPaths[pathIndex], enemyData, health);
+        return enemy;
     }
 }

@@ -51,7 +51,7 @@ public class GameToastPresenter : IStartable, IDisposable
 
         foreach (var group in waves.GetWave(wave))
         {
-            if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var slime) && slime.IsBoss)
+            if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var enemy) && enemy.IsBoss)
                 return true;
         }
 

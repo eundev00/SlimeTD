@@ -10,14 +10,14 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
     public const float TicksPerSecond = 30f;
 
     [NotNull][SerializeField] private Transform _damageTextAnchor;
-    [NotNull][SerializeField] private SlimeVfx _vfx;
+    [NotNull][SerializeField] private EnemyVfx _vfx;
     [NotNull][SerializeField] private Collider _bodyCollider;
 
-    private SlimeDrawOrder _drawOrder;
-    private SlimePathMover _mover;
-    private SlimeStats _stats;
+    private EnemyDrawOrder _drawOrder;
+    private EnemyPathMover _mover;
+    private EnemyStats _stats;
     private EnemyData _data;
-    private ISlimeBehaviour _behaviour;
+    private IEnemyBehaviour _behaviour;
     private CompositeDisposable _disposables;
     private bool _moving;
     private bool _gameOver;
@@ -27,12 +27,12 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
     private IUpdateSubscriptionService _updateService;
     private ISubscriber<GameProgressEvent> _gameProgressSubscriber;
     private DamageTextSpawner _damageTextSpawner;
-    private ISlimeDrawOrderService _drawOrderService;
+    private IEnemyDrawOrderService _drawOrderService;
 
-    public SlimeStats Stats => _stats;
+    public EnemyStats Stats => _stats;
     public EnemyData Data => _data;
-    public SlimePathMover Mover => _mover;
-    public SlimeVfx Vfx => _vfx;
+    public EnemyPathMover Mover => _mover;
+    public EnemyVfx Vfx => _vfx;
     public Vector3 Position => transform.position;
     public Vector3 BodyCenter => _bodyCollider.bounds.center;
 
@@ -42,7 +42,7 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
         IUpdateSubscriptionService updateService,
         ISubscriber<GameProgressEvent> gameProgressSubscriber,
         DamageTextSpawner damageTextSpawner,
-        ISlimeDrawOrderService drawOrderService)
+        IEnemyDrawOrderService drawOrderService)
     {
         _poolService = poolService;
         _updateService = updateService;
@@ -59,11 +59,11 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
             _damageTextAnchor = transform;
         }
 
-        _drawOrder = new SlimeDrawOrder(gameObject);
-        _mover = new SlimePathMover(transform);
+        _drawOrder = new EnemyDrawOrder(gameObject);
+        _mover = new EnemyPathMover(transform);
         if (_vfx != null)
             _vfx.SetDrawOrder(_drawOrder);
-        _stats = new SlimeStats(0);
+        _stats = new EnemyStats(0);
     }
 
     public void OnGetFromPool()
@@ -98,7 +98,7 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
     }
 
     // 몸과 경로만 준비한다. 움직이기 시작하는 건 Begin으로 상태를 정할 쪽을 붙인 뒤다
-    public void Initialize(SlimePath path, EnemyData data, int health)
+    public void Initialize(EnemyPath path, EnemyData data, int health)
     {
         if (data == null)
             return;
@@ -112,7 +112,7 @@ public class EnemyUnit : MonoBehaviour, IPoolItem, IUpdatable
         RegisterUpdate();
     }
 
-    public void Begin(ISlimeBehaviour behaviour)
+    public void Begin(IEnemyBehaviour behaviour)
     {
         _behaviour = behaviour;
         _moving = !_gameOver;

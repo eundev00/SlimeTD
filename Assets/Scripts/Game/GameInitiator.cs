@@ -12,7 +12,7 @@ public class GameInitiator : IAsyncStartable
     private readonly ITableService _tableService;
     private readonly ITowerLevelService _towerLevelService;
     private readonly ITowerPrefabProvider _towerPrefabProvider;
-    private readonly ISlimePrefabProvider _slimePrefabProvider;
+    private readonly IEnemyPrefabProvider _enemyPrefabProvider;
     private readonly IResourceLoadService _resourceLoadService;
     private readonly Zone _zone;
     private readonly WaveSpawner _waveSpawner;
@@ -25,7 +25,7 @@ public class GameInitiator : IAsyncStartable
     private readonly ISceneLoader _sceneLoader;
     private readonly ILoadingScreenService _loadingScreen;
 
-    public GameInitiator(IGameplayService gameplayService, ITableService tableService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, ISlimePrefabProvider slimePrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
+    public GameInitiator(IGameplayService gameplayService, ITableService tableService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, IEnemyPrefabProvider enemyPrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource, IObjectResolver resolver,
         ISceneLoader sceneLoader, ILoadingScreenService loadingScreen)
     {
@@ -39,7 +39,7 @@ public class GameInitiator : IAsyncStartable
         _tableService = tableService;
         _towerLevelService = towerLevelService;
         _towerPrefabProvider = towerPrefabProvider;
-        _slimePrefabProvider = slimePrefabProvider;
+        _enemyPrefabProvider = enemyPrefabProvider;
         _resourceLoadService = resourceLoadService;
         _zone = zone;
         _waveSpawner = waveSpawner;
@@ -80,7 +80,7 @@ public class GameInitiator : IAsyncStartable
         if (battleStage != null)
             WarnStageDifference(_gameplayService.Waves, battleStage);
         await _towerPrefabProvider.LoadAsync(_tableService.Towers);
-        await _slimePrefabProvider.LoadAsync(_gameplayService.Waves);
+        await _enemyPrefabProvider.LoadAsync(_gameplayService.Waves);
 
         var map = await CreateMapAsync(_gameplayService.Stage);
         if (map == null)

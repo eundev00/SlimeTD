@@ -327,19 +327,19 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
     }
 
     // 근접은 쏘는 이벤트가 없어 처음 맞은 슬라임으로 실제 타겟을 안다
-    public void ConfirmMeleeHit(Vector3 slimePosition)
+    public void ConfirmMeleeHit(Vector3 enemyPosition)
     {
         if (_launcher != null || _meleeHitConfirmed || _clock == null || _clock.Tick < _hitTick)
             return;
 
         _meleeHitConfirmed = true;
-        SetAimPoint(slimePosition);
+        SetAimPoint(enemyPosition);
     }
 
     // 사라진 슬라임은 풀에서 다른 슬라임으로 다시 나오므로 놓고, 마지막 위치를 계속 본다
-    public void ReleaseTarget(Transform slime)
+    public void ReleaseTarget(Transform enemy)
     {
-        if (_target == slime)
+        if (_target == enemy)
             _target = null;
     }
 

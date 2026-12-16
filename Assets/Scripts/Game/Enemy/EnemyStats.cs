@@ -1,14 +1,14 @@
 using System;
 using UniRx;
 
-public class SlimeStats : IDisposable
+public class EnemyStats : IDisposable
 {
     private ReactiveProperty<int> _currentHealth;
 
     public IReadOnlyReactiveProperty<int> CurrentHealth => _currentHealth;
     public bool IsDead => _currentHealth.Value <= 0;
 
-    public SlimeStats(int maxHealth)
+    public EnemyStats(int maxHealth)
     {
         _currentHealth = new ReactiveProperty<int>(maxHealth);
     }

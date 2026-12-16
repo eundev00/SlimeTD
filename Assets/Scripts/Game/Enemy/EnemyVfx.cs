@@ -2,21 +2,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
-// 슬라임에 뜨는 연출. 위치와 크기는 슬라임 프리팹의 앵커 오브젝트가 정한다.
+// 적에 뜨는 연출. 위치와 크기는 적 프리팹의 센터 앵커 하나가 정한다.
 // 피격 연출은 스킬 연출 SO(SkillVisual)가 정하고, 지속시간이 있는 상태이상 연출은 그 상태가 끝날 때까지 붙어 있는다
-public class SlimeVfx : MonoBehaviour
+public class EnemyVfx : MonoBehaviour
 {
-    [NotNull][SerializeField] private Transform _top;
     [NotNull][SerializeField] private Transform _center;
-    [NotNull][SerializeField] private Transform _bottom;
     [NotNull][SerializeField] private GameObject _deathVfx;
 
-    // 슬라임은 풀에서 재사용되므로 상태이상 연출은 (프리팹, 앵커)마다 한 번만 만들어 두고 켜고 끈다
-    private readonly Dictionary<(GameObject, EnemyVfxAnchor), GameObject> _instances = new Dictionary<(GameObject, EnemyVfxAnchor), GameObject>();
+    // 적은 풀에서 재사용되므로 상태이상 연출은 프리팹마다 한 번만 만들어 두고 켜고 끈다
+    private readonly Dictionary<GameObject, GameObject> _instances = new Dictionary<GameObject, GameObject>();
     private readonly Dictionary<SkillEffectType, GameObject> _statuses = new Dictionary<SkillEffectType, GameObject>();
 
     private IVfxPlayer _vfxPlayer;
-    private SlimeDrawOrder _drawOrder;
+    private EnemyDrawOrder _drawOrder;
 
     [Inject]
     public void Construct(IVfxPlayer vfxPlayer)
@@ -24,7 +22,7 @@ public class SlimeVfx : MonoBehaviour
         _vfxPlayer = vfxPlayer;
     }
 
-    public void SetDrawOrder(SlimeDrawOrder drawOrder)
+    public void SetDrawOrder(EnemyDrawOrder drawOrder)
     {
         _drawOrder = drawOrder;
     }
@@ -35,19 +33,18 @@ public class SlimeVfx : MonoBehaviour
         if (visual == null || prefab == null)
             return;
 
-        var anchor = GetAnchor(visual.HitVfxAnchor);
         if (status == null)
         {
-            _vfxPlayer?.Play(prefab, anchor.position, anchor.lossyScale.x);
+            _vfxPlayer?.Play(prefab, _center.position, _center.lossyScale.x);
             return;
         }
 
-        PlayStatus(status.EffectType, visual, prefab, anchor);
+        PlayStatus(status.EffectType, prefab);
     }
 
-    private void PlayStatus(SkillEffectType status, SkillVisual visual, GameObject prefab, Transform anchor)
+    private void PlayStatus(SkillEffectType status, GameObject prefab)
     {
-        var instance = GetInstance(prefab, visual.HitVfxAnchor, anchor);
+        var instance = GetInstance(prefab);
         if (_statuses.TryGetValue(status, out var current) && current != null && current != instance)
             current.SetActive(false);
 
@@ -80,29 +77,15 @@ public class SlimeVfx : MonoBehaviour
         _statuses.Clear();
     }
 
-    private GameObject GetInstance(GameObject prefab, EnemyVfxAnchor anchorType, Transform anchor)
+    private GameObject GetInstance(GameObject prefab)
     {
-        var key = (prefab, anchorType);
-        if (_instances.TryGetValue(key, out var instance) && instance != null)
+        if (_instances.TryGetValue(prefab, out var instance) && instance != null)
             return instance;
 
-        instance = Instantiate(prefab, anchor, false);
+        instance = Instantiate(prefab, _center, false);
         instance.SetActive(false);
         _drawOrder?.Attach(instance);
-        _instances[key] = instance;
+        _instances[prefab] = instance;
         return instance;
-    }
-
-    private Transform GetAnchor(EnemyVfxAnchor anchor)
-    {
-        switch (anchor)
-        {
-            case EnemyVfxAnchor.Center:
-                return _center;
-            case EnemyVfxAnchor.Bottom:
-                return _bottom;
-            default:
-                return _top;
-        }
     }
 }
