@@ -271,6 +271,8 @@ public class TowerUnit : MonoBehaviour, IUpdatable, ITowerInteractionHandler
         return bounds;
     }
 
+    public GameObject BaseHitVfx => _launcher != null ? _launcher.BaseHitVfx : null;
+
     // 이 헌터의 스킬에 맞은 슬라임이 띄울 연출
     public bool TryGetHitVfx(int skillId, out SkillData skill, out SkillVisual visual, out GameObject prefab)
     {

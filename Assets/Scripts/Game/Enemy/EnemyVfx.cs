@@ -3,7 +3,7 @@ using UnityEngine;
 using VContainer;
 
 // 적에 뜨는 연출. 위치와 크기는 적 프리팹의 센터 앵커 하나가 정한다.
-// 피격 연출은 스킬 연출 SO(SkillVisual)가 정하고, 지속시간이 있는 상태이상 연출은 그 상태가 끝날 때까지 붙어 있는다
+// 피격 연출은 스킬 연출 SO(SkillVisual)나 기본 공격 연출 SO(AttackVisual)가 정하고, 지속시간이 있는 상태이상 연출은 그 상태가 끝날 때까지 붙어 있는다
 public class EnemyVfx : MonoBehaviour
 {
     [NotNull][SerializeField] private Transform _center;
@@ -25,6 +25,12 @@ public class EnemyVfx : MonoBehaviour
     public void SetDrawOrder(EnemyDrawOrder drawOrder)
     {
         _drawOrder = drawOrder;
+    }
+
+    public void PlayHit(GameObject prefab)
+    {
+        if (prefab != null)
+            _vfxPlayer?.Play(prefab, _center.position, _center.lossyScale.x);
     }
 
     // status: 스킬의 상태 능력 (TableQueries.GetStatusEffect). null이면 한 번 재생하고 끝나는 피격 연출

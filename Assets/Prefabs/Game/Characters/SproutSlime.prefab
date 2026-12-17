@@ -5363,7 +5363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
   _firePoint: {fileID: 6411385638477002558}
-  _baseProjectile: {fileID: 154084, guid: dd8717143a577304188ce383ca74bdb1, type: 3}
+  _attackVisual: {fileID: 11400000, guid: 594b9a0164b64870acf5de6cb20e25bd, type: 2}
 --- !u!114 &2005689159717159140
 MonoBehaviour:
   m_ObjectHideFlags: 0

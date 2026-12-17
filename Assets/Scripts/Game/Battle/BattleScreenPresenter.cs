@@ -162,9 +162,15 @@ public class BattleScreenPresenter : IDisposable
             if (projectileId == 0)
                 hunter.Tower.ConfirmMeleeHit(enemy.Enemy.transform.position);
 
-            if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx)
-                && (visual.HitVfxTarget == HitVfxTarget.EachEnemy || isTarget))
-                enemy.Enemy.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
+            if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
+            {
+                if (visual.HitVfxTarget == HitVfxTarget.EachEnemy || isTarget)
+                    enemy.Enemy.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
+            }
+            else
+            {
+                enemy.Enemy.Vfx.PlayHit(hunter.Tower.BaseHitVfx);
+            }
         }
 
         if (health <= 0)

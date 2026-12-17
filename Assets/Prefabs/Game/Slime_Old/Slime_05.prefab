@@ -472,7 +472,7 @@ MonoBehaviour:
   _top: {fileID: 7859654468464774324}
   _center: {fileID: 5222197111445823245}
   _bottom: {fileID: 5794134764093321001}
-  _deathVfxPrefab: {fileID: 187952, guid: 074112fabd878e149b43553a8e625993, type: 3}
+  _deathVfxPrefab: {fileID: 119968, guid: 074112fabd878e149b43553a8e625993, type: 3}
 --- !u!1 &6847697669228772074
 GameObject:
   m_ObjectHideFlags: 0
