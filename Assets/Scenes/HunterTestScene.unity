@@ -3167,13 +3167,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HunterTestLifetimeScope
   parentReference:
-    TypeName: HunterTestRootLifetimeScope
+    TypeName:
   autoRun: 1
   autoInjectGameObjects: []
-  _popupRoot: {fileID: 1436157988}
   _overlayRoot: {fileID: 1037576507}
   _stageCode: SingleStage01
-  _debugTowerLevel: 1
   _testSettings:
     _dummyHealth: 1000000
     _alwaysProcSkill: 0
@@ -3385,30 +3383,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1962867183}
-  - component: {fileID: 1962867182}
   m_Layer: 0
-  m_Name: HunterTestRootLifetimeScope
+  m_Name: Common
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1962867182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1962867181}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10079c8aff04a19409beab18c6cb7817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HunterTestRootLifetimeScope
-  parentReference:
-    TypeName: 
-  autoRun: 1
-  autoInjectGameObjects: []
 --- !u!4 &1962867183
 Transform:
   m_ObjectHideFlags: 0

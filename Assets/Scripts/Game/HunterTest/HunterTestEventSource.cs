@@ -18,7 +18,6 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private readonly ITableService _tableService;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly HunterTestSettings _settings;
-    private readonly IReadOnlyList<HunterTestPlacedEnemy> _placedEnemies;
     private readonly LocalBattleClock _clock = new LocalBattleClock();
     private readonly List<Dummy> _dummies = new List<Dummy>();
     private readonly Dictionary<int, Hunter> _hunters = new Dictionary<int, Hunter>();
@@ -34,10 +33,8 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     public IBattleClock Clock => _clock;
     public bool SellEnabled => true;
 
-    public HunterTestEventSource(BattleScreenPresenter screen, ITableService tableService, IUpdateSubscriptionService updateService, HunterTestSettings settings,
-        HunterTestPlacedEnemies placedEnemies)
+    public HunterTestEventSource(BattleScreenPresenter screen, ITableService tableService, IUpdateSubscriptionService updateService, HunterTestSettings settings)
     {
-        _placedEnemies = placedEnemies.Items;
         _screen = screen;
         _tableService = tableService;
         _updateService = updateService;
@@ -56,15 +53,19 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         _updateService.RegisterUpdatable(this);
     }
 
-    // 에디터에서 씬에 놓아 둔 적마다 같은 적을 풀에서 꺼내 그 자리에 더미로 세운다
+    // 화면은 풀에서 꺼낸 적만 다루므로(BattleScreenPresenter.SpawnEnemy) 씬에 놓아 둔 적은 끄고 같은 적을 풀에서 꺼내 그 자리에 더미로 세운다
     private void SpawnDummies()
     {
-        foreach (var placed in _placedEnemies)
+        // 풀에 든 적은 꺼져 있어서 켜져 있는 적은 씬에 놓아 둔 것뿐이다
+        var placedEnemies = UnityEngine.Object.FindObjectsByType<EnemyUnit>(FindObjectsSortMode.None);
+        foreach (var placed in placedEnemies)
         {
-            var data = FindEnemyData(placed.Name);
+            placed.gameObject.SetActive(false);
+
+            var data = FindEnemyData(placed.name);
             if (data == null)
             {
-                Debug.Log($"[HunterTestEventSource] 오브젝트 이름으로 적 데이터를 찾지 못했습니다 (이름은 codeName으로 시작해야 한다): {placed.Name}");
+                Debug.Log($"[HunterTestEventSource] 오브젝트 이름으로 적 데이터를 찾지 못했습니다 (이름은 codeName으로 시작해야 한다): {placed.name}");
                 continue;
             }
 
@@ -72,13 +73,13 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             _screen.SpawnEnemy(id, data.EnemyId, _settings.DummyHealth, 0, 0);
             if (!_screen.TryGetEnemy(id, out var enemy))
             {
-                Debug.Log($"[HunterTestEventSource] 적을 꺼내지 못했습니다. 스테이지 웨이브에 나오는 적만 세울 수 있습니다: {placed.Name}");
+                Debug.Log($"[HunterTestEventSource] 적을 꺼내지 못했습니다. 스테이지 웨이브에 나오는 적만 세울 수 있습니다: {placed.name}");
                 continue;
             }
 
             // 경로를 떼어야 경로 시작점으로 끌려가지 않고 놓은 자리에 선다
             enemy.Mover.Clear();
-            enemy.transform.SetPositionAndRotation(placed.Position, placed.Rotation);
+            enemy.transform.SetPositionAndRotation(placed.transform.position, placed.transform.rotation);
             _dummies.Add(new Dummy { Id = id, Health = _settings.DummyHealth });
         }
 
