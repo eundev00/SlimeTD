@@ -6,13 +6,11 @@ using SlimeTD.Protocol;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-// 헌터 연출 확인용: 전투 코어 대신 죽지 않는 더미 슬라임을 세워 두고 헌터 공격·스킬을 흉내 내 화면(BattleScreenPresenter)에 넘긴다.
+// 헌터 연출 확인용: 전투 코어 대신 씬에 놓인 적을 죽지 않는 더미로 삼아 헌터 공격·스킬을 흉내 내 화면(BattleScreenPresenter)에 넘긴다.
 // 공격 간격·타점·스킬 발동 순서는 전투 코어 규칙을 따르지만 판정(타겟, 관통, 광역 범위)은 대략이다. 게임에서는 쓰지 않는다
 public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 {
     private const int MySlot = 0;
-    // 기준 틱을 먼 미래로 두면 EventEnemyBehaviour가 지난 틱을 0으로 보고 적을 제자리에 둔다
-    private const int StandStillTick = int.MaxValue;
     // 전투 코어 십자 판정의 띠 반폭 (칸 절반)
     private const float CrossHalfWidth = 0.5f;
 
@@ -20,6 +18,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private readonly ITableService _tableService;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly HunterTestSettings _settings;
+    private readonly IReadOnlyList<HunterTestPlacedEnemy> _placedEnemies;
     private readonly LocalBattleClock _clock = new LocalBattleClock();
     private readonly List<Dummy> _dummies = new List<Dummy>();
     private readonly Dictionary<int, Hunter> _hunters = new Dictionary<int, Hunter>();
@@ -35,8 +34,10 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     public IBattleClock Clock => _clock;
     public bool SellEnabled => true;
 
-    public HunterTestEventSource(BattleScreenPresenter screen, ITableService tableService, IUpdateSubscriptionService updateService, HunterTestSettings settings)
+    public HunterTestEventSource(BattleScreenPresenter screen, ITableService tableService, IUpdateSubscriptionService updateService, HunterTestSettings settings,
+        HunterTestPlacedEnemies placedEnemies)
     {
+        _placedEnemies = placedEnemies.Items;
         _screen = screen;
         _tableService = tableService;
         _updateService = updateService;
@@ -49,47 +50,52 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         _tick = 0;
         _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
         _screen.SetGold(MySlot, 0, 0, 0);
-        SpawnDummies(waves);
+        SpawnDummies();
 
         _running = true;
         _updateService.RegisterUpdatable(this);
     }
 
-    private void SpawnDummies(StageWaves waves)
+    // 에디터에서 씬에 놓아 둔 적마다 같은 적을 풀에서 꺼내 그 자리에 더미로 세운다
+    private void SpawnDummies()
     {
-        var data = FindNormalEnemy(waves);
-        if (data == null)
+        foreach (var placed in _placedEnemies)
         {
-            Debug.Log($"[HunterTestEventSource] 스테이지에 일반 슬라임이 없습니다: {waves.Stage.CodeName}");
-            return;
-        }
+            var data = FindEnemyData(placed.Name);
+            if (data == null)
+            {
+                Debug.Log($"[HunterTestEventSource] 오브젝트 이름으로 적 데이터를 찾지 못했습니다 (이름은 codeName으로 시작해야 한다): {placed.Name}");
+                continue;
+            }
 
-        int count = Mathf.Max(1, _settings.DummyCount);
-        for (int i = 0; i < count; i++)
-        {
-            int id = i + 1;
+            int id = _dummies.Count + 1;
             _screen.SpawnEnemy(id, data.EnemyId, _settings.DummyHealth, 0, 0);
             if (!_screen.TryGetEnemy(id, out var enemy))
+            {
+                Debug.Log($"[HunterTestEventSource] 적을 꺼내지 못했습니다. 스테이지 웨이브에 나오는 적만 세울 수 있습니다: {placed.Name}");
                 continue;
+            }
 
-            float ratio = count == 1 ? _settings.PathStartRatio : Mathf.Lerp(_settings.PathStartRatio, _settings.PathEndRatio, i / (float)(count - 1));
-            var dummy = new Dummy { Id = id, Distance = enemy.Mover.Length * ratio, Health = _settings.DummyHealth };
-            _dummies.Add(dummy);
-            SendMove(dummy);
+            // 경로를 떼어야 경로 시작점으로 끌려가지 않고 놓은 자리에 선다
+            enemy.Mover.Clear();
+            enemy.transform.SetPositionAndRotation(placed.Position, placed.Rotation);
+            _dummies.Add(new Dummy { Id = id, Health = _settings.DummyHealth });
         }
+
+        if (_dummies.Count == 0)
+            Debug.Log("[HunterTestEventSource] 씬에 놓인 적이 없습니다. 적 프리팹을 씬에 놓으면 타워가 그 적을 공격합니다.");
     }
 
-    private EnemyData FindNormalEnemy(StageWaves waves)
+    // 씬에서 복제하면 이름 뒤에 " (1)"이 붙으므로 codeName으로 시작하는 가장 긴 이름을 고른다
+    private EnemyData FindEnemyData(string objectName)
     {
-        for (int wave = 1; wave <= waves.FinalWave; wave++)
+        EnemyData best = null;
+        foreach (var enemy in _tableService.Enemies)
         {
-            foreach (var group in waves.GetWave(wave))
-            {
-                if (_tableService.EnemyMap.TryGetValue(group.EnemyId, out var enemy) && !enemy.IsBoss)
-                    return enemy;
-            }
+            if (objectName.StartsWith(enemy.CodeName, StringComparison.Ordinal) && (best == null || enemy.CodeName.Length > best.CodeName.Length))
+                best = enemy;
         }
-        return null;
+        return best;
     }
 
     public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level) => UniTask.FromResult(PlaceHunter(towerId, cell, level));
@@ -210,7 +216,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             {
                 dummy.SlowEndTick = 0;
                 dummy.SpeedRatio = 1f;
-                SendMove(dummy);
+                SendMove(dummy, tick);
             }
         }
     }
@@ -409,12 +415,13 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             target.SpeedRatio = Mathf.Max(minRatio, 1f - effect.Amount / 100f);
             target.SlowEndTick = tick + ticks;
         }
-        SendMove(target);
+        SendMove(target, tick);
     }
 
-    private void SendMove(Dummy dummy)
+    // 더미는 경로를 떼어 움직이지 않는다. 이동 변경은 상태이상 연출을 켜고 끄는 데만 쓰인다
+    private void SendMove(Dummy dummy, int tick)
     {
-        _screen.MoveEnemy(dummy.Id, StandStillTick, dummy.Distance, dummy.SpeedRatio, dummy.StunEndTick);
+        _screen.MoveEnemy(dummy.Id, tick, 0f, dummy.SpeedRatio, dummy.StunEndTick);
     }
 
     // 연출 확인용이라 사거리와 상관없이 가장 가까운 더미를 친다
@@ -482,7 +489,6 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private class Dummy
     {
         public int Id;
-        public float Distance;
         public int Health;
         public float SpeedRatio = 1f;
         public int SlowEndTick;
