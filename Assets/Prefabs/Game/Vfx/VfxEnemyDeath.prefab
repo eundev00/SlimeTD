@@ -4828,7 +4828,7 @@ GameObject:
   - component: {fileID: 19826678}
   - component: {fileID: 19916344}
   m_Layer: 0
-  m_Name: VfxSlimeDeath
+  m_Name: VfxEnemyDeath
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

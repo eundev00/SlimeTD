@@ -7,7 +7,7 @@ using VContainer;
 public class EnemyVfx : MonoBehaviour
 {
     [NotNull][SerializeField] private Transform _center;
-    [NotNull][SerializeField] private GameObject _deathVfx;
+    [NotNull][SerializeField] private GameObject _deathVfxPrefab;
 
     // 적은 풀에서 재사용되므로 상태이상 연출은 프리팹마다 한 번만 만들어 두고 켜고 끈다
     private readonly Dictionary<GameObject, GameObject> _instances = new Dictionary<GameObject, GameObject>();
@@ -64,7 +64,7 @@ public class EnemyVfx : MonoBehaviour
 
     public void PlayDeath()
     {
-        _vfxPlayer?.Play(_deathVfx, _center.position, _center.lossyScale.x);
+        _vfxPlayer?.Play(_deathVfxPrefab, _center.position, _center.lossyScale.x);
     }
 
     public void Clear()

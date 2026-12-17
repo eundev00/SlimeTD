@@ -176,12 +176,12 @@ public static class PrefabKeys
     public const string TreeGreen02 = "TreeGreen02";
     public const string TreeOrange = "TreeOrange";
     public const string TreePine = "TreePine";
+    public const string VfxEnemyDeath = "VfxEnemyDeath";
     public const string VfxFireTorchGreen = "VfxFireTorchGreen";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
     public const string VfxKnightSlash = "VfxKnightSlash";
     public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
-    public const string VfxSlimeDeath = "VfxSlimeDeath";
     public const string VfxSlow = "VfxSlow";
     public const string VfxSlowLeaves = "VfxSlowLeaves";
     public const string VfxSlowPuddle = "VfxSlowPuddle";
@@ -368,12 +368,12 @@ public static class PrefabKeys
         { TreeGreen02, "Assets/Prefabs/Game/Env/TreeGreen02.prefab" },
         { TreeOrange, "Assets/Prefabs/Game/Env/TreeOrange.prefab" },
         { TreePine, "Assets/Prefabs/Game/Env/TreePine.prefab" },
+        { VfxEnemyDeath, "Assets/Prefabs/Game/Vfx/VfxEnemyDeath.prefab" },
         { VfxFireTorchGreen, "Assets/Prefabs/Game/Vfx/VfxFireTorchGreen.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
-        { VfxSlimeDeath, "Assets/Prefabs/Game/Vfx/VfxSlimeDeath.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },
         { VfxSlowLeaves, "Assets/Prefabs/Game/Vfx/VfxSlowLeaves.prefab" },
         { VfxSlowPuddle, "Assets/Prefabs/Game/Vfx/VfxSlowPuddle.prefab" },

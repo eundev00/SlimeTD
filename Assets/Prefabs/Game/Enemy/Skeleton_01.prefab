@@ -64,7 +64,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVfx
   _center: {fileID: 6083944502903537936}
-  _deathVfx: {fileID: 6370453131833959089}
+  _deathVfxPrefab: {fileID: 187952, guid: 074112fabd878e149b43553a8e625993, type: 3}
 --- !u!1 &1698208557219089990
 GameObject:
   m_ObjectHideFlags: 0
