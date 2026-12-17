@@ -93,7 +93,7 @@ public class CheatPresenter : IStartable, IDisposable
             SummonAsync(_towers[_index].TowerId, cell).Forget();
     }
 
-    // 싱글·협동·테스트 씬이 각자의 전투 입력으로 처리한다
+    // 싱글·협동이 각자의 전투 입력으로 처리한다
     private async UniTaskVoid SummonAsync(int towerId, Vector2Int cell)
     {
         var input = _zone.BattleInput;

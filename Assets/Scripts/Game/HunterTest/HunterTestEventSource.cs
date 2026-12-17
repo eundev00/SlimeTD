@@ -24,7 +24,9 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private readonly List<Shot> _shots = new List<Shot>();
     private readonly List<SkillData> _skillBuffer = new List<SkillData>();
     private readonly List<int> _hunterOrder = new List<int>();
+    private readonly HashSet<EnemyUnit> _dummyUnits = new HashSet<EnemyUnit>();
 
+    private GridMapData _grid;
     private bool _running;
     private int _tick;
     private int _hunterCount;
@@ -45,6 +47,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     {
         _clock.Reset();
         _tick = 0;
+        _grid = map.GetZone(MySlot).GridMapData;
         _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
         _screen.SetGold(MySlot, 0, 0, 0);
         SpawnDummies();
@@ -59,9 +62,10 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         // 풀에 든 적은 꺼져 있어서 켜져 있는 적은 씬에 놓아 둔 것뿐이다
         var placedEnemies = UnityEngine.Object.FindObjectsByType<EnemyUnit>(FindObjectsSortMode.None);
         foreach (var placed in placedEnemies)
-        {
             placed.gameObject.SetActive(false);
 
+        foreach (var placed in placedEnemies)
+        {
             var data = FindEnemyData(placed.name);
             if (data == null)
             {
@@ -71,7 +75,8 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 
             int id = _dummies.Count + 1;
             _screen.SpawnEnemy(id, data.EnemyId, _settings.DummyHealth, 0, 0);
-            if (!_screen.TryGetEnemy(id, out var enemy))
+            var enemy = FindNewDummyUnit();
+            if (enemy == null)
             {
                 Debug.Log($"[HunterTestEventSource] 적을 꺼내지 못했습니다. 스테이지 웨이브에 나오는 적만 세울 수 있습니다: {placed.name}");
                 continue;
@@ -80,11 +85,22 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             // 경로를 떼어야 경로 시작점으로 끌려가지 않고 놓은 자리에 선다
             enemy.Mover.Clear();
             enemy.transform.SetPositionAndRotation(placed.transform.position, placed.transform.rotation);
-            _dummies.Add(new Dummy { Id = id, Health = _settings.DummyHealth });
+            _dummies.Add(new Dummy { Id = id, Health = _settings.DummyHealth, Position = placed.transform.position });
         }
 
         if (_dummies.Count == 0)
             Debug.Log("[HunterTestEventSource] 씬에 놓인 적이 없습니다. 적 프리팹을 씬에 놓으면 타워가 그 적을 공격합니다.");
+    }
+
+    // 화면은 꺼낸 적을 돌려주지 않는다. 놓아 둔 적은 모두 껐으므로 켜져 있는 적 중 아직 세우지 않은 것이 방금 꺼낸 적이다
+    private EnemyUnit FindNewDummyUnit()
+    {
+        foreach (var unit in UnityEngine.Object.FindObjectsByType<EnemyUnit>(FindObjectsSortMode.None))
+        {
+            if (_dummyUnits.Add(unit))
+                return unit;
+        }
+        return null;
     }
 
     // 씬에서 복제하면 이름 뒤에 " (1)"이 붙으므로 codeName으로 시작하는 가장 긴 이름을 고른다
@@ -117,10 +133,10 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
 
         int id = ++_hunterCount;
         _screen.PlaceHunter(MySlot, id, towerId, level, cell);
-        if (!_screen.TryGetHunterTower(id, out var tower))
+        if (!_screen.HasHunter(id))
             return ResultCode.CellNotAvailable;
 
-        var hunter = new Hunter { Id = id, Cell = cell, Data = data, Tower = tower };
+        var hunter = new Hunter { Id = id, Cell = cell, Data = data, Position = GridUtility.GridToWorld(cell.x, cell.y, _grid) };
         SetCombatStats(hunter, level);
         _hunters.Add(id, hunter);
         _hunterOrder.Add(id);
@@ -281,10 +297,8 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         }
         else
         {
-            if (!TryGetPosition(target, out var targetPosition))
-                return;
-
-            Vector3 from = hunter.Tower.transform.position;
+            Vector3 targetPosition = target.Position;
+            Vector3 from = hunter.Position;
             float distance = Vector2.Distance(new Vector2(from.x, from.z), new Vector2(targetPosition.x, targetPosition.z));
             float speedPerTick = projectile.Speed / _clock.TicksPerSecond;
             int flight = Mathf.Max(1, Mathf.CeilToInt((distance - projectile.HitRadius) / speedPerTick));
@@ -367,27 +381,23 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     private void HitWithSplash(Dummy target, float radius, Hunter hunter, int projectileId, int skillId, int damage, bool crit)
     {
         Damage(target, hunter, projectileId, skillId, damage, crit);
-        if (radius <= 0f || !TryGetPosition(target, out var center))
+        if (radius <= 0f)
             return;
 
         foreach (var dummy in _dummies)
         {
-            if (dummy != target && TryGetPosition(dummy, out var position) && FlatDistance(center, position) <= radius)
+            if (dummy != target && FlatDistance(target.Position, dummy.Position) <= radius)
                 Damage(dummy, hunter, projectileId, skillId, damage, crit);
         }
     }
 
     private void CrossHit(Dummy target, int range, Hunter hunter, int projectileId, int damage, bool crit, int skillId)
     {
-        if (!TryGetPosition(target, out var center))
-            return;
-
+        Vector3 center = target.Position;
         float reach = range + CrossHalfWidth;
         foreach (var dummy in _dummies)
         {
-            if (!TryGetPosition(dummy, out var position))
-                continue;
-
+            Vector3 position = dummy.Position;
             float dx = Mathf.Abs(position.x - center.x), dz = Mathf.Abs(position.z - center.z);
             if (dummy == target || (dx <= CrossHalfWidth && dz <= reach) || (dz <= CrossHalfWidth && dx <= reach))
                 Damage(dummy, hunter, projectileId, skillId, damage, crit);
@@ -430,13 +440,9 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     {
         Dummy best = null;
         float bestDistance = float.MaxValue;
-        Vector3 from = hunter.Tower.transform.position;
         foreach (var dummy in _dummies)
         {
-            if (!TryGetPosition(dummy, out var position))
-                continue;
-
-            float distance = FlatDistance(from, position);
+            float distance = FlatDistance(hunter.Position, dummy.Position);
             if (distance < bestDistance)
             {
                 best = dummy;
@@ -444,16 +450,6 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             }
         }
         return best;
-    }
-
-    private bool TryGetPosition(Dummy dummy, out Vector3 position)
-    {
-        position = default;
-        if (!_screen.TryGetEnemy(dummy.Id, out var enemy))
-            return false;
-
-        position = enemy.Position;
-        return true;
     }
 
     private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
@@ -482,6 +478,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             _updateService.UnregisterUpdatable(this);
         _running = false;
         _dummies.Clear();
+        _dummyUnits.Clear();
         _hunters.Clear();
         _hunterOrder.Clear();
         _shots.Clear();
@@ -491,6 +488,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
     {
         public int Id;
         public int Health;
+        public Vector3 Position;
         public float SpeedRatio = 1f;
         public int SlowEndTick;
         public int StunEndTick;
@@ -501,7 +499,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
         public int Id;
         public Vector2Int Cell;
         public TowerData Data;
-        public TowerUnit Tower;
+        public Vector3 Position;
         public readonly List<SkillData> OnAttackSkills = new List<SkillData>();
         public readonly List<int> SkillReadyTicks = new List<int>();
         public float Attack;

@@ -50,7 +50,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<BossWarningView>();
         builder.RegisterEntryPoint<GameToastPresenter>();
 
-        // 치트 화면이 있는 씬만 (싱글·협동·헌터 테스트)
+        // 치트 화면이 있는 씬만 (싱글·협동)
         var cheatView = FindFirstObjectByType<CheatView>(FindObjectsInactive.Include);
         if (cheatView != null)
         {

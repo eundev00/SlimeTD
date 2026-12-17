@@ -207,18 +207,6 @@ public class BattleScreenPresenter : IDisposable
 
     public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);
 
-    public bool TryGetHunterTower(int hunterId, out TowerUnit tower)
-    {
-        tower = _hunters.TryGetValue(hunterId, out var hunter) ? hunter.Tower : null;
-        return tower != null;
-    }
-
-    public bool TryGetEnemy(int enemyId, out EnemyUnit enemy)
-    {
-        enemy = _enemies.TryGetValue(enemyId, out var behaviour) ? behaviour.Enemy : null;
-        return enemy != null;
-    }
-
     public void RemoveHunter(int hunterId)
     {
         if (!_hunters.TryGetValue(hunterId, out var hunter))

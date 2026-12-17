@@ -7,8 +7,6 @@ public class EnemyPathMover
     private readonly Transform _transform;
     private EnemyPath _path;
 
-    public float Length => _path?.Length ?? 0f;
-
     public EnemyPathMover(Transform transform)
     {
         _transform = transform;
