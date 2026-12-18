@@ -47,6 +47,22 @@
                        "inGacha":  true,
                        "attackHitDelay":  0.13,
                        "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  104,
+                       "codeName":  "MushroomSlime",
+                       "name":  "버섯 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
                    }
                ],
     "Grades":  [
@@ -440,6 +456,12 @@
                              },
                              {
                                  "towerId":  103,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  104,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
