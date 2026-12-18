@@ -179,6 +179,7 @@ public static class PrefabKeys
     public const string TreePine = "TreePine";
     public const string VfxEnemyDeath = "VfxEnemyDeath";
     public const string VfxFireTorchGreen = "VfxFireTorchGreen";
+    public const string VfxFireTorchIntenseRed = "VfxFireTorchIntenseRed";
     public const string VfxGeneralHit = "VfxGeneralHit";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
     public const string VfxKnightSlash = "VfxKnightSlash";
@@ -374,6 +375,7 @@ public static class PrefabKeys
         { TreePine, "Assets/Prefabs/Game/Env/TreePine.prefab" },
         { VfxEnemyDeath, "Assets/Prefabs/Game/Vfx/VfxEnemyDeath.prefab" },
         { VfxFireTorchGreen, "Assets/Prefabs/Game/Vfx/VfxFireTorchGreen.prefab" },
+        { VfxFireTorchIntenseRed, "Assets/Prefabs/Game/Vfx/VfxFireTorchIntenseRed.prefab" },
         { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/VfxGeneralHit.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
