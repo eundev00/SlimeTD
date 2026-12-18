@@ -190,6 +190,7 @@ public static class PrefabKeys
     public const string VfxStun = "VfxStun";
     public const string VfxSwordSlash = "VfxSwordSlash";
     public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
+    public const string VfxTowerSpawn = "VfxTowerSpawn";
     public const string WaterSlime = "WaterSlime";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
@@ -384,6 +385,7 @@ public static class PrefabKeys
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
+        { VfxTowerSpawn, "Assets/Prefabs/Game/Vfx/VfxTowerSpawn.prefab" },
         { WaterSlime, "Assets/Prefabs/Game/Characters/WaterSlime.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },

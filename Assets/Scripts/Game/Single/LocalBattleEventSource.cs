@@ -167,7 +167,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
             case BattleEventType.TowerMerged:
                 var hunter = FindHunter(e.TowerId);
                 if (hunter != null)
-                    _screen.PlaceHunter(hunter.Slot, hunter.Id, hunter.Data.Id, hunter.Level, new Vector2Int(hunter.X, hunter.Y));
+                    _screen.PlaceHunter(hunter.Slot, hunter.Id, hunter.Data.Id, hunter.Level, new Vector2Int(hunter.X, hunter.Y), e.Type == BattleEventType.TowerSummoned);
                 break;
 
             case BattleEventType.TowerAttackStarted:

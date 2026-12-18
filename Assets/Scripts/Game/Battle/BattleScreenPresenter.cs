@@ -9,6 +9,8 @@ public class BattleScreenPresenter : IDisposable
     private readonly IGameplayService _gameplayService;
     private readonly ITableService _tableService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
+    private readonly ITowerPrefabProvider _towerPrefabProvider;
+    private readonly IVfxPlayer _vfxPlayer;
     private readonly Dictionary<int, EventEnemyBehaviour> _enemies = new Dictionary<int, EventEnemyBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
     private readonly Dictionary<EnemyUnit, EventEnemyBehaviour> _behaviours = new Dictionary<EnemyUnit, EventEnemyBehaviour>();
@@ -30,11 +32,14 @@ public class BattleScreenPresenter : IDisposable
     private int _mySlot;
     private bool _finished;
 
-    public BattleScreenPresenter(IGameplayService gameplayService, ITableService tableService, IPublisher<GameProgressEvent> gameProgressPublisher)
+    public BattleScreenPresenter(IGameplayService gameplayService, ITableService tableService, IPublisher<GameProgressEvent> gameProgressPublisher,
+        ITowerPrefabProvider towerPrefabProvider, IVfxPlayer vfxPlayer)
     {
         _gameplayService = gameplayService;
         _tableService = tableService;
         _gameProgressPublisher = gameProgressPublisher;
+        _towerPrefabProvider = towerPrefabProvider;
+        _vfxPlayer = vfxPlayer;
     }
 
     public void Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map, IBattleClock clock, int mySlot, IEnumerable<int> teammateSlots)
@@ -194,7 +199,8 @@ public class BattleScreenPresenter : IDisposable
         return true;
     }
 
-    public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell)
+    // summoned가 false면 합성으로 생긴 타워라 소환 연출을 띄우지 않는다
+    public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell, bool summoned)
     {
         if (!_tableService.TowerMap.TryGetValue(towerId, out var towerData))
         {
@@ -207,8 +213,12 @@ public class BattleScreenPresenter : IDisposable
             ? _myZone.PlaceHunter(towerData, cell, level, out tower)
             : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(towerData, cell, level, out tower);
 
-        if (placed)
-            _hunters[hunterId] = (slot, cell, tower);
+        if (!placed)
+            return;
+
+        _hunters[hunterId] = (slot, cell, tower);
+        if (summoned && _towerPrefabProvider.TryGetSpawnVfx(towerData, out var spawnVfx))
+            _vfxPlayer.Play(spawnVfx, tower.transform.position);
     }
 
     public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);

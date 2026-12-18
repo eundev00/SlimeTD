@@ -93,14 +93,14 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
             case CoopBattleEvent.KindOneofCase.TowerSummon:
                 var summon = battleEvent.TowerSummon;
-                _screen.PlaceHunter(summon.Slot, summon.TowerId, summon.TowerDataId, summon.Level, new Vector2Int(summon.X, summon.Y));
+                _screen.PlaceHunter(summon.Slot, summon.TowerId, summon.TowerDataId, summon.Level, new Vector2Int(summon.X, summon.Y), true);
                 break;
 
             case CoopBattleEvent.KindOneofCase.TowerMerge:
                 var merge = battleEvent.TowerMerge;
                 foreach (int removedId in merge.RemovedTowerIds)
                     _screen.RemoveHunter(removedId);
-                _screen.PlaceHunter(merge.Slot, merge.TowerId, merge.TowerDataId, merge.Level, new Vector2Int(merge.X, merge.Y));
+                _screen.PlaceHunter(merge.Slot, merge.TowerId, merge.TowerDataId, merge.Level, new Vector2Int(merge.X, merge.Y), false);
                 break;
 
             case CoopBattleEvent.KindOneofCase.GoldChange:

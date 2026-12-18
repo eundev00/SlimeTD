@@ -132,7 +132,7 @@ public class HunterTestEventSource : IBattleInput, IUpdatable, IDisposable
             return ResultCode.NotFound;
 
         int id = ++_hunterCount;
-        _screen.PlaceHunter(MySlot, id, towerId, level, cell);
+        _screen.PlaceHunter(MySlot, id, towerId, level, cell, true);
         if (!_screen.HasHunter(id))
             return ResultCode.CellNotAvailable;
 
