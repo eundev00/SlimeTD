@@ -53,7 +53,7 @@ namespace SlimeTD.Protocol {
   }
   #region Messages
   /// <summary>
-  /// 메타 재화·에너지(Items.csv에서 Currency이고 scope Account인 것: 코인, 다이아, 팩 티켓, 에너지)를 item_id에 amount만큼 더한다.
+  /// 메타 재화·에너지(Items.csv에서 Currency이고 scope Account인 것: 코인, 다이아, 뽑기 티켓, 에너지)를 item_id에 amount만큼 더한다.
   /// amount가 음수면 그만큼 빼고, 0 아래로는 내려가지 않는다. 에너지는 최대치를 넘겨도 된다 (넘으면 회복이 멈춘다).
   /// 실패: 없거나 메타 재화가 아닌 아이템(인게임 골드·젤리 포함) RESULT_CODE_NOT_FOUND, amount 0 RESULT_CODE_INVALID_REQUEST
   /// </summary>

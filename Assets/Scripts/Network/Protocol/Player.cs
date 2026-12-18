@@ -37,9 +37,9 @@ namespace SlimeTD.Protocol {
             "dXNlcl9sZXZlbF91cF9leHBSCHVzZXJfZXhwIiwKCUl0ZW1TdGFjaxIPCgdp",
             "dGVtX2lkGAEgASgFEg4KBmFtb3VudBgCIAEoAyJDCgtTdGFnZVJlY29yZBIQ",
             "CghzdGFnZV9pZBgBIAEoBRIRCgliZXN0X3dhdmUYAiABKAUSDwoHY2xlYXJl",
-            "ZBgDIAEoCCJJCgVUb3dlchIQCgh0b3dlcl9pZBgBIAEoBRINCgVsZXZlbBgC",
-            "IAEoBRIQCgh1bmxvY2tlZBgDIAEoCBINCgVjYXJkcxgEIAEoBUITqgIQU2xp",
-            "bWVURC5Qcm90b2NvbGIGcHJvdG8z"));
+            "ZBgDIAEoCCJICgVUb3dlchIQCgh0b3dlcl9pZBgBIAEoBRINCgVsZXZlbBgC",
+            "IAEoBRIQCgh1bmxvY2tlZBgDIAEoCBIMCgRvcmJzGAQgASgFQhOqAhBTbGlt",
+            "ZVRELlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -48,7 +48,7 @@ namespace SlimeTD.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.PlayerInfo), global::SlimeTD.Protocol.PlayerInfo.Parser, new[]{ "AccountId", "Items", "Stages", "Towers", "EnergyRecoverAtMs", "EnergyMax", "Nickname", "NicknameChangeCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.ItemStack), global::SlimeTD.Protocol.ItemStack.Parser, new[]{ "ItemId", "Amount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.StageRecord), global::SlimeTD.Protocol.StageRecord.Parser, new[]{ "StageId", "BestWave", "Cleared" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.Tower), global::SlimeTD.Protocol.Tower.Parser, new[]{ "TowerId", "Level", "Unlocked", "Cards" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.Tower), global::SlimeTD.Protocol.Tower.Parser, new[]{ "TowerId", "Level", "Unlocked", "Orbs" }, null, null, null, null)
           }));
     }
     #endregion
@@ -1456,7 +1456,7 @@ namespace SlimeTD.Protocol {
       towerId_ = other.towerId_;
       level_ = other.level_;
       unlocked_ = other.unlocked_;
-      cards_ = other.cards_;
+      orbs_ = other.orbs_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1505,15 +1505,15 @@ namespace SlimeTD.Protocol {
       }
     }
 
-    /// <summary>Field number for the "cards" field.</summary>
-    public const int CardsFieldNumber = 4;
-    private int cards_;
+    /// <summary>Field number for the "orbs" field.</summary>
+    public const int OrbsFieldNumber = 4;
+    private int orbs_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Cards {
-      get { return cards_; }
+    public int Orbs {
+      get { return orbs_; }
       set {
-        cards_ = value;
+        orbs_ = value;
       }
     }
 
@@ -1535,7 +1535,7 @@ namespace SlimeTD.Protocol {
       if (TowerId != other.TowerId) return false;
       if (Level != other.Level) return false;
       if (Unlocked != other.Unlocked) return false;
-      if (Cards != other.Cards) return false;
+      if (Orbs != other.Orbs) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1546,7 +1546,7 @@ namespace SlimeTD.Protocol {
       if (TowerId != 0) hash ^= TowerId.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
       if (Unlocked != false) hash ^= Unlocked.GetHashCode();
-      if (Cards != 0) hash ^= Cards.GetHashCode();
+      if (Orbs != 0) hash ^= Orbs.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1577,9 +1577,9 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteBool(Unlocked);
       }
-      if (Cards != 0) {
+      if (Orbs != 0) {
         output.WriteRawTag(32);
-        output.WriteInt32(Cards);
+        output.WriteInt32(Orbs);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -1603,9 +1603,9 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(24);
         output.WriteBool(Unlocked);
       }
-      if (Cards != 0) {
+      if (Orbs != 0) {
         output.WriteRawTag(32);
-        output.WriteInt32(Cards);
+        output.WriteInt32(Orbs);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -1626,8 +1626,8 @@ namespace SlimeTD.Protocol {
       if (Unlocked != false) {
         size += 1 + 1;
       }
-      if (Cards != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Cards);
+      if (Orbs != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Orbs);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1650,8 +1650,8 @@ namespace SlimeTD.Protocol {
       if (other.Unlocked != false) {
         Unlocked = other.Unlocked;
       }
-      if (other.Cards != 0) {
-        Cards = other.Cards;
+      if (other.Orbs != 0) {
+        Orbs = other.Orbs;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1685,7 +1685,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 32: {
-            Cards = input.ReadInt32();
+            Orbs = input.ReadInt32();
             break;
           }
         }
@@ -1720,7 +1720,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 32: {
-            Cards = input.ReadInt32();
+            Orbs = input.ReadInt32();
             break;
           }
         }

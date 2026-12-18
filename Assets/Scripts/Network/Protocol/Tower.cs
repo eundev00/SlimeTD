@@ -47,7 +47,7 @@ namespace SlimeTD.Protocol {
   }
   #region Messages
   /// <summary>
-  /// 타워 레벨업. 비용은 LevelUpCosts.csv (그 타워의 카드 + 코인). 성공하면 바뀐 타워와 차감 후 코인 잔액을 돌려준다.
+  /// 타워 레벨업. 비용은 LevelUpCosts.csv (그 타워의 구슬 + 코인). 성공하면 바뀐 타워와 차감 후 코인 잔액을 돌려준다.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TowerLevelUpReq : pb::IMessage<TowerLevelUpReq>

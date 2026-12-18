@@ -121,7 +121,7 @@ public class AccountService : IAccountService, IDisposable
                 continue;
             }
 
-            var state = new HunterState(tower, record.Level, record.Unlocked, record.Cards);
+            var state = new HunterState(tower, record.Level, record.Unlocked, record.Orbs);
             _hunters.Add(state);
             _huntersById.Add(tower.TowerId, state);
             _towerLevelService.SetLevel(tower.TowerId, record.Level);
@@ -216,7 +216,7 @@ public class AccountService : IAccountService, IDisposable
         if (record == null || !_huntersById.TryGetValue(record.TowerId, out var hunter))
             return;
 
-        hunter.Cards.Value = record.Cards;
+        hunter.Cards.Value = record.Orbs;
         hunter.Unlocked.Value = record.Unlocked;
         hunter.Level.Value = record.Level;
         _towerLevelService.SetLevel(record.TowerId, record.Level);
@@ -393,7 +393,7 @@ public class AccountService : IAccountService, IDisposable
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.TowerCardGachaDrawReq, new TowerCardGachaDrawReq { PackId = packId }, MsgId.TowerCardGachaDrawRes, TowerCardGachaDrawRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.TowerOrbGachaDrawReq, new TowerOrbGachaDrawReq { GachaId = packId }, MsgId.TowerOrbGachaDrawRes, TowerOrbGachaDrawRes.Parser);
             if (res.Result != ResultCode.Ok)
                 return (res.Result, null);
 
@@ -401,10 +401,10 @@ public class AccountService : IAccountService, IDisposable
             foreach (var hunter in res.Towers)
                 ApplyHunter(hunter);
 
-            var cards = new List<HunterCardGachaCard>(res.Cards.Count);
-            foreach (var card in res.Cards)
+            var cards = new List<HunterCardGachaCard>(res.Orbs.Count);
+            foreach (var card in res.Orbs)
             {
-                var kind = card.Kind == GachaCardKind.Refund ? HunterCardGachaCardKind.Refund : HunterCardGachaCardKind.Card;
+                var kind = card.Kind == GachaOrbKind.Refund ? HunterCardGachaCardKind.Refund : HunterCardGachaCardKind.Card;
                 cards.Add(new HunterCardGachaCard(card.TowerId, card.GradeId, kind, (int)card.RefundCoin));
             }
 
