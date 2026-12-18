@@ -12,7 +12,6 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - DR_RIM_ON
   - DR_ENABLE_LIGHTMAP_DIR
   - _CELPRIMARYMODE_SINGLE
   - _DETAILMAPBLENDINGMODE_MULTIPLY
@@ -428,7 +427,7 @@ Material:
     - _QueueOffset: 0
     - _ReceivesSSR: 1
     - _RefractionModel: 0
-    - _RimEnabled: 1
+    - _RimEnabled: 0
     - _RimLight: 0
     - _RimLightOverridden: 0
     - _RimLightVisible: 1
