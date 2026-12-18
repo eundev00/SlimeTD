@@ -114,6 +114,7 @@ public static class PrefabKeys
     public const string MonolithBolt = "MonolithBolt";
     public const string Mushroom01 = "Mushroom01";
     public const string Mushroom02 = "Mushroom02";
+    public const string MushroomMissile = "MushroomMissile";
     public const string MushroomSlime = "MushroomSlime";
     public const string ObstacleBox = "ObstacleBox";
     public const string ObstacleCrate = "ObstacleCrate";
@@ -307,6 +308,7 @@ public static class PrefabKeys
         { MonolithBolt, "Assets/Prefabs/Game/Characters/Old/MonolithBolt.prefab" },
         { Mushroom01, "Assets/Prefabs/Game/Env/Mushroom01.prefab" },
         { Mushroom02, "Assets/Prefabs/Game/Env/Mushroom02.prefab" },
+        { MushroomMissile, "Assets/Prefabs/Game/Projectile/MushroomMissile.prefab" },
         { MushroomSlime, "Assets/Prefabs/Game/Characters/MushroomSlime.prefab" },
         { ObstacleBox, "Assets/Prefabs/Game/Env/Obstacle/ObstacleBox.prefab" },
         { ObstacleCrate, "Assets/Prefabs/Game/Env/Obstacle/ObstacleCrate.prefab" },
