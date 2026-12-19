@@ -32,7 +32,7 @@ Material:
     - _Cutoff: 0.2
     - _InnerOffset: 0.3
     - _InnerStrength: 1
-    - _Opacity: 0.5
+    - _Opacity: 0.2
     - _Softness: 0.03
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
