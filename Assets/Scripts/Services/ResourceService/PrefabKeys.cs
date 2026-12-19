@@ -88,6 +88,7 @@ public static class PrefabKeys
     public const string Knight = "Knight";
     public const string KnightShield = "KnightShield";
     public const string KnightSword = "KnightSword";
+    public const string LavaSlime = "LavaSlime";
     public const string LeafPile01 = "LeafPile01";
     public const string LeafPile02 = "LeafPile02";
     public const string LeafPile03 = "LeafPile03";
@@ -284,6 +285,7 @@ public static class PrefabKeys
         { Knight, "Assets/Prefabs/Game/Characters/Old/Knight.prefab" },
         { KnightShield, "Assets/Prefabs/Game/Characters/Old/KnightShield.prefab" },
         { KnightSword, "Assets/Prefabs/Game/Characters/Old/KnightSword.prefab" },
+        { LavaSlime, "Assets/Prefabs/Game/Characters/LavaSlime.prefab" },
         { LeafPile01, "Assets/Prefabs/Game/Env/LeafPile01.prefab" },
         { LeafPile02, "Assets/Prefabs/Game/Env/LeafPile02.prefab" },
         { LeafPile03, "Assets/Prefabs/Game/Env/LeafPile03.prefab" },
