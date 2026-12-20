@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skeleton_01
       objectReference: {fileID: 0}
+    - target: {fileID: 6083944502903537936, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1057,6 +1061,67 @@ MonoBehaviour:
     right: 0
   influence: 1
   flipPadding: 0
+--- !u!1001 &332034227
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 128572, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_Name
+      value: NovaSmallFireOBJ
+      objectReference: {fileID: 0}
+    - target: {fileID: 128572, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.92875
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.02472
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 450904, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a88a85cdc8dc2a6458878ef6e4032d43, type: 3}
 --- !u!1 &387163512
 GameObject:
   m_ObjectHideFlags: 0
@@ -2876,23 +2941,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4303616530691992298, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4303616530691992298, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4303616530691992298, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 26
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4303616530691992298, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 32.975
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4303616530691992298, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -27
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6121333263741542422, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_Name
@@ -2900,23 +2965,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7723027161961851445, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7723027161961851445, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7723027161961851445, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 29.05
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7723027161961851445, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 65.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7723027161961851445, guid: 2b4aa9d57f2379b4f87427f19e7f2ad1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -27
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3167,7 +3232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HunterTestLifetimeScope
   parentReference:
-    TypeName:
+    TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
   _overlayRoot: {fileID: 1037576507}
@@ -3420,3 +3485,4 @@ SceneRoots:
   - {fileID: 933988709}
   - {fileID: 80729709}
   - {fileID: 1962867183}
+  - {fileID: 332034227}
