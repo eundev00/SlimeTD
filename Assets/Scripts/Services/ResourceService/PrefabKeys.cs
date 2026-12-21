@@ -16,7 +16,7 @@ public static class PrefabKeys
     public const string CastleWall01 = "CastleWall01";
     public const string CastleWall03 = "CastleWall03";
     public const string CastleWall04 = "CastleWall04";
-    public const string Cloud = "Cloud";
+    public const string Cloud1 = "Cloud1";
     public const string CriticalDamageText = "CriticalDamageText";
     public const string CurrencyCoin = "CurrencyCoin";
     public const string CurrencyDiamond = "CurrencyDiamond";
@@ -173,7 +173,7 @@ public static class PrefabKeys
         { CastleWall01, "Assets/Prefabs/Game/Env/CastleWall01.prefab" },
         { CastleWall03, "Assets/Prefabs/Game/Env/CastleWall03.prefab" },
         { CastleWall04, "Assets/Prefabs/Game/Env/CastleWall04.prefab" },
-        { Cloud, "Assets/Prefabs/Game/Env/Cloud.prefab" },
+        { Cloud1, "Assets/Prefabs/Game/Env/Cloud1.prefab" },
         { CriticalDamageText, "Assets/Prefabs/Game/UI/CriticalDamageText.prefab" },
         { CurrencyCoin, "Assets/Prefabs/Common/CurrencyCoin.prefab" },
         { CurrencyDiamond, "Assets/Prefabs/Common/CurrencyDiamond.prefab" },
