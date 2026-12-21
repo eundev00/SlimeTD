@@ -23,6 +23,7 @@ public static class PrefabKeys
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
     public const string FireSlime = "FireSlime";
+    public const string FireSlimeProjectile = "FireSlimeProjectile";
     public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
@@ -113,6 +114,7 @@ public static class PrefabKeys
     public const string Skeleton_01 = "Skeleton_01";
     public const string SkillSlotItem = "SkillSlotItem";
     public const string SlimePortal = "SlimePortal";
+    public const string SlimeTemplate = "SlimeTemplate";
     public const string SortButton = "SortButton";
     public const string SproutSlime = "SproutSlime";
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
@@ -137,17 +139,20 @@ public static class PrefabKeys
     public const string VfxFireTorchIntenseRed = "VfxFireTorchIntenseRed";
     public const string VfxGeneralHit = "VfxGeneralHit";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
+    public const string VfxHitDustExplosion = "VfxHitDustExplosion";
     public const string VfxKnightSlash = "VfxKnightSlash";
     public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
     public const string VfxSlow = "VfxSlow";
     public const string VfxSlowLeaves = "VfxSlowLeaves";
     public const string VfxSlowPuddle = "VfxSlowPuddle";
+    public const string VfxStarHit = "VfxStarHit";
     public const string VfxStun = "VfxStun";
     public const string VfxSwordSlash = "VfxSwordSlash";
     public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
     public const string VfxTowerSpawn = "VfxTowerSpawn";
     public const string WaterSlime = "WaterSlime";
+    public const string WaterSlimeProjectile = "WaterSlimeProjectile";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
 
@@ -174,6 +179,7 @@ public static class PrefabKeys
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
         { FireSlime, "Assets/Prefabs/Game/Characters/FireSlime.prefab" },
+        { FireSlimeProjectile, "Assets/Prefabs/Game/Characters/FireSlimeProjectile.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
@@ -264,6 +270,7 @@ public static class PrefabKeys
         { Skeleton_01, "Assets/Prefabs/Game/Enemy/Skeleton_01.prefab" },
         { SkillSlotItem, "Assets/Prefabs/Common/SkillSlotItem.prefab" },
         { SlimePortal, "Assets/Prefabs/Game/Env/SlimePortal.prefab" },
+        { SlimeTemplate, "Assets/Prefabs/Game/Characters/SlimeTemplate.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
         { SproutSlime, "Assets/Prefabs/Game/Characters/SproutSlime.prefab" },
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },
@@ -288,17 +295,20 @@ public static class PrefabKeys
         { VfxFireTorchIntenseRed, "Assets/Prefabs/Game/Vfx/VfxFireTorchIntenseRed.prefab" },
         { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/VfxGeneralHit.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
+        { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/VfxHitDustExplosion.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },
         { VfxSlowLeaves, "Assets/Prefabs/Game/Vfx/VfxSlowLeaves.prefab" },
         { VfxSlowPuddle, "Assets/Prefabs/Game/Vfx/VfxSlowPuddle.prefab" },
+        { VfxStarHit, "Assets/Prefabs/Game/Vfx/VfxStarHit.prefab" },
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
         { VfxTowerSpawn, "Assets/Prefabs/Game/Vfx/VfxTowerSpawn.prefab" },
         { WaterSlime, "Assets/Prefabs/Game/Characters/WaterSlime.prefab" },
+        { WaterSlimeProjectile, "Assets/Prefabs/Game/Characters/WaterSlimeProjectile.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
     };

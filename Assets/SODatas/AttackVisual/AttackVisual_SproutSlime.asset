@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: AttackVisual_SproutSlime
   m_EditorClassIdentifier: Assembly-CSharp::AttackVisual
   _projectile: {fileID: 154084, guid: dd8717143a577304188ce383ca74bdb1, type: 3}
-  _hitVfx: {fileID: 107336, guid: 10a807b58cea4e3faea6a24d936deea5, type: 3}
+  _hitVfx: {fileID: 2837609728858217907, guid: 39dff64dddbebb048bf4e398be06abc3, type: 3}

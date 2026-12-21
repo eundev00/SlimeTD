@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0db4874c2aaa4af28084b7b06dc4fa6f, type: 3}
   m_Name: AttackVisual_WaterSlime
   m_EditorClassIdentifier: Assembly-CSharp::AttackVisual
-  _projectile: {fileID: 154084, guid: dd8717143a577304188ce383ca74bdb1, type: 3}
-  _hitVfx: {fileID: 107336, guid: 10a807b58cea4e3faea6a24d936deea5, type: 3}
+  _projectile: {fileID: 1475867683034562413, guid: ff2387e698014290a9970fab66d280dc, type: 3}
+  _hitVfx: {fileID: 2837609728858217907, guid: 39dff64dddbebb048bf4e398be06abc3, type: 3}
