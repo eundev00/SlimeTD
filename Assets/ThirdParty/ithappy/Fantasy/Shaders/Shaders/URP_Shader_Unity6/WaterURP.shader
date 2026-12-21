@@ -118,7 +118,7 @@ Shader "ithappy/WaterURP"
             }
 
             // Packing
-            half3 UnpackNormalAG(half4 packedNormal, half scale)
+            half3 WaterUnpackNormalAG(half4 packedNormal, half scale)
             {
                 half3 normal;
                 normal.xy = packedNormal.ag * 2.0 - 1.0;
@@ -131,7 +131,7 @@ Shader "ithappy/WaterURP"
             half3 UnpackNormalmapRGorAG(half4 packedNormal, half scale)
             {
                 packedNormal.a *= packedNormal.r;
-                return UnpackNormalAG(packedNormal, scale);
+                return WaterUnpackNormalAG(packedNormal, scale);
             }
 
             // Operations

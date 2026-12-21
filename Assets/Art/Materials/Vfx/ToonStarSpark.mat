@@ -29,6 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ZTest: 8
     - _Cutoff: 0.3
     - _InnerOffset: 0.35
     - _InnerStrength: 1
