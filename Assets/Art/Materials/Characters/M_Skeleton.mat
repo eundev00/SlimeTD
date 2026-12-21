@@ -51,7 +51,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: d9b6d600c1bd1874ea77f01ed6ce32b1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CelCurveTexture:
@@ -175,10 +175,10 @@ Material:
     - _ShadowEdgeSize: 0.2
     - _ShadowEdgeSizeExtra: 0.05
     - _SlimeDepthBucket: 0
-    - _SlimeVisibleBoxClip: 0
     - _SlimeStencilComp: 8
     - _SlimeStencilPass: 0
     - _SlimeStencilRef: 0
+    - _SlimeVisibleBoxClip: 0
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularEnabled: 0
