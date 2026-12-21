@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5178895386092041416}
   m_Layer: 0
-  m_Name: Cloud
+  m_Name: Cloud1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
