@@ -12,6 +12,8 @@ Shader "SlimeTD/ToonParticle"
         _InnerStrength ("Inner Strength", Range(0, 1)) = 1
         // 전체 불투명도. 모양은 그대로 두고 비쳐 보이게만 한다
         _Opacity ("Opacity", Range(0, 1)) = 1
+        // Always로 두면 다른 물체에 가려지지 않고 항상 보인다 (타격 연출용)
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
     }
 
     SubShader
@@ -30,6 +32,7 @@ Shader "SlimeTD/ToonParticle"
 
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
+            ZTest [_ZTest]
             Cull Off
 
             HLSLPROGRAM
