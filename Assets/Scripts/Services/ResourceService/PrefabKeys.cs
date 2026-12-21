@@ -16,7 +16,7 @@ public static class PrefabKeys
     public const string CastleWall01 = "CastleWall01";
     public const string CastleWall03 = "CastleWall03";
     public const string CastleWall04 = "CastleWall04";
-    public const string Cloud = "Cloud";
+    public const string Cloud1 = "Cloud1";
     public const string CriticalDamageText = "CriticalDamageText";
     public const string CurrencyCoin = "CurrencyCoin";
     public const string CurrencyDiamond = "CurrencyDiamond";
@@ -173,7 +173,7 @@ public static class PrefabKeys
         { CastleWall01, "Assets/Prefabs/Game/Env/CastleWall01.prefab" },
         { CastleWall03, "Assets/Prefabs/Game/Env/CastleWall03.prefab" },
         { CastleWall04, "Assets/Prefabs/Game/Env/CastleWall04.prefab" },
-        { Cloud, "Assets/Prefabs/Game/Env/Cloud.prefab" },
+        { Cloud1, "Assets/Prefabs/Game/Env/Cloud1.prefab" },
         { CriticalDamageText, "Assets/Prefabs/Game/UI/CriticalDamageText.prefab" },
         { CurrencyCoin, "Assets/Prefabs/Common/CurrencyCoin.prefab" },
         { CurrencyDiamond, "Assets/Prefabs/Common/CurrencyDiamond.prefab" },
@@ -295,16 +295,16 @@ public static class PrefabKeys
         { VfxEnemyDeath, "Assets/Prefabs/Game/Vfx/VfxEnemyDeath.prefab" },
         { VfxFireTorchGreen, "Assets/Prefabs/Game/Vfx/VfxFireTorchGreen.prefab" },
         { VfxFireTorchIntenseRed, "Assets/Prefabs/Game/Vfx/VfxFireTorchIntenseRed.prefab" },
-        { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/VfxGeneralHit.prefab" },
+        { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/Hit/VfxGeneralHit.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
-        { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/VfxHitDustExplosion.prefab" },
+        { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxHitDustExplosion.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },
         { VfxSlowLeaves, "Assets/Prefabs/Game/Vfx/VfxSlowLeaves.prefab" },
         { VfxSlowPuddle, "Assets/Prefabs/Game/Vfx/VfxSlowPuddle.prefab" },
-        { VfxStarHit, "Assets/Prefabs/Game/Vfx/VfxStarHit.prefab" },
+        { VfxStarHit, "Assets/Prefabs/Game/Vfx/Hit/VfxStarHit.prefab" },
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
         { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
         { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
