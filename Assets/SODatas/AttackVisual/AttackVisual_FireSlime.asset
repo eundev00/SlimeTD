@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0db4874c2aaa4af28084b7b06dc4fa6f, type: 3}
   m_Name: AttackVisual_FireSlime
   m_EditorClassIdentifier: Assembly-CSharp::AttackVisual
-  _projectile: {fileID: 1475867683034562413, guid: 732bddb7b6c304d019ee360a87297539, type: 3}
+  _projectile: {fileID: 144206, guid: 65d14fc347c9116459482e305d43b863, type: 3}
   _hitVfx: {fileID: 195742, guid: c32132d065cd78943af4e6e129977dc1, type: 3}

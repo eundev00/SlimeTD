@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 public static class PrefabKeys
 {
+    public const string AngelSlime = "AngelSlime";
     public const string BossWarning = "BossWarning";
     public const string BrickWall01 = "BrickWall01";
     public const string BridgeWood01 = "BridgeWood01";
@@ -24,6 +25,9 @@ public static class PrefabKeys
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
     public const string DarkSlime = "DarkSlime";
+    public const string DarkSlimeProjectile = "DarkSlimeProjectile";
+    public const string DevilSlime = "DevilSlime";
+    public const string DevilSlimeProjectile = "DevilSlimeProjectile";
     public const string FireSlime = "FireSlime";
     public const string FireSlimeProjectile = "FireSlimeProjectile";
     public const string FlyingStone03 = "FlyingStone03";
@@ -69,6 +73,7 @@ public static class PrefabKeys
     public const string HunterDetailPopup = "HunterDetailPopup";
     public const string HunterGainFloats = "HunterGainFloats";
     public const string LavaSlime = "LavaSlime";
+    public const string LavaSlimeProjectile = "LavaSlimeProjectile";
     public const string LeafPile01 = "LeafPile01";
     public const string LeafPile02 = "LeafPile02";
     public const string LeafPile03 = "LeafPile03";
@@ -119,6 +124,7 @@ public static class PrefabKeys
     public const string SlimeTemplate = "SlimeTemplate";
     public const string SortButton = "SortButton";
     public const string SproutSlime = "SproutSlime";
+    public const string SproutSlimeProjectile = "SproutSlimeProjectile";
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
     public const string StageIcon_SingleForest03 = "StageIcon_SingleForest03";
     public const string StageIcon_SingleForest04 = "StageIcon_SingleForest04";
@@ -142,7 +148,6 @@ public static class PrefabKeys
     public const string VfxGeneralHit = "VfxGeneralHit";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
     public const string VfxHitDustExplosion = "VfxHitDustExplosion";
-    public const string VfxKnightSlash = "VfxKnightSlash";
     public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
     public const string VfxPumpkinExplosion = "VfxPumpkinExplosion";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
@@ -151,17 +156,17 @@ public static class PrefabKeys
     public const string VfxSlowPuddle = "VfxSlowPuddle";
     public const string VfxStarHit = "VfxStarHit";
     public const string VfxStun = "VfxStun";
-    public const string VfxSwordSlash = "VfxSwordSlash";
-    public const string VfxSwordSlashCrush = "VfxSwordSlashCrush";
     public const string VfxTowerSpawn = "VfxTowerSpawn";
     public const string WaterSlime = "WaterSlime";
     public const string WaterSlimeProjectile = "WaterSlimeProjectile";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
     public const string ZombieSlime = "ZombieSlime";
+    public const string ZombieSlimeProjectile = "ZombieSlimeProjectile";
 
     public static readonly Dictionary<string, string> PrefabPaths = new Dictionary<string, string>()
     {
+        { AngelSlime, "Assets/Prefabs/Game/Characters/AngelSlime.prefab" },
         { BossWarning, "Assets/Prefabs/Game/UI/Hud/BossWarning.prefab" },
         { BrickWall01, "Assets/Prefabs/Game/Env/BrickWall01.prefab" },
         { BridgeWood01, "Assets/Prefabs/Game/Env/BridgeWood01.prefab" },
@@ -184,8 +189,11 @@ public static class PrefabKeys
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
         { DarkSlime, "Assets/Prefabs/Game/Characters/DarkSlime.prefab" },
+        { DarkSlimeProjectile, "Assets/Prefabs/Game/Projectile/DarkSlimeProjectile.prefab" },
+        { DevilSlime, "Assets/Prefabs/Game/Characters/DevilSlime.prefab" },
+        { DevilSlimeProjectile, "Assets/Prefabs/Game/Projectile/DevilSlimeProjectile.prefab" },
         { FireSlime, "Assets/Prefabs/Game/Characters/FireSlime.prefab" },
-        { FireSlimeProjectile, "Assets/Prefabs/Game/Characters/FireSlimeProjectile.prefab" },
+        { FireSlimeProjectile, "Assets/Prefabs/Game/Projectile/FireSlimeProjectile.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
@@ -229,6 +237,7 @@ public static class PrefabKeys
         { HunterDetailPopup, "Assets/Prefabs/Lobby/HunterDetailPopup.prefab" },
         { HunterGainFloats, "Assets/Prefabs/Game/UI/Hud/HunterGainFloats.prefab" },
         { LavaSlime, "Assets/Prefabs/Game/Characters/LavaSlime.prefab" },
+        { LavaSlimeProjectile, "Assets/Prefabs/Game/Projectile/LavaSlimeProjectile.prefab" },
         { LeafPile01, "Assets/Prefabs/Game/Env/LeafPile01.prefab" },
         { LeafPile02, "Assets/Prefabs/Game/Env/LeafPile02.prefab" },
         { LeafPile03, "Assets/Prefabs/Game/Env/LeafPile03.prefab" },
@@ -279,6 +288,7 @@ public static class PrefabKeys
         { SlimeTemplate, "Assets/Prefabs/Game/Characters/SlimeTemplate.prefab" },
         { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
         { SproutSlime, "Assets/Prefabs/Game/Characters/SproutSlime.prefab" },
+        { SproutSlimeProjectile, "Assets/Prefabs/Game/Projectile/SproutSlimeProjectile.prefab" },
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },
         { StageIcon_SingleForest03, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest03.prefab" },
         { StageIcon_SingleForest04, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest04.prefab" },
@@ -302,7 +312,6 @@ public static class PrefabKeys
         { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/Hit/VfxGeneralHit.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
         { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxHitDustExplosion.prefab" },
-        { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
         { VfxPumpkinExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxPumpkinExplosion.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
@@ -311,14 +320,13 @@ public static class PrefabKeys
         { VfxSlowPuddle, "Assets/Prefabs/Game/Vfx/VfxSlowPuddle.prefab" },
         { VfxStarHit, "Assets/Prefabs/Game/Vfx/Hit/VfxStarHit.prefab" },
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
-        { VfxSwordSlash, "Assets/Prefabs/Game/Vfx/VfxSwordSlash.prefab" },
-        { VfxSwordSlashCrush, "Assets/Prefabs/Game/Vfx/VfxSwordSlashCrush.prefab" },
         { VfxTowerSpawn, "Assets/Prefabs/Game/Vfx/VfxTowerSpawn.prefab" },
         { WaterSlime, "Assets/Prefabs/Game/Characters/WaterSlime.prefab" },
         { WaterSlimeProjectile, "Assets/Prefabs/Game/Characters/WaterSlimeProjectile.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
         { ZombieSlime, "Assets/Prefabs/Game/Characters/ZombieSlime.prefab" },
+        { ZombieSlimeProjectile, "Assets/Prefabs/Game/Projectile/ZombieSlimeProjectile.prefab" },
     };
 
     public static string GetPrefabPath(string key)
