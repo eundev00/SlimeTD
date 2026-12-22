@@ -23,6 +23,7 @@ public static class PrefabKeys
     public const string CurrencyEnergy = "CurrencyEnergy";
     public const string CurrencyPackTicket = "CurrencyPackTicket";
     public const string DamageText = "DamageText";
+    public const string DarkSlime = "DarkSlime";
     public const string FireSlime = "FireSlime";
     public const string FireSlimeProjectile = "FireSlimeProjectile";
     public const string FlyingStone03 = "FlyingStone03";
@@ -157,6 +158,7 @@ public static class PrefabKeys
     public const string WaterSlimeProjectile = "WaterSlimeProjectile";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
+    public const string ZombieSlime = "ZombieSlime";
 
     public static readonly Dictionary<string, string> PrefabPaths = new Dictionary<string, string>()
     {
@@ -181,6 +183,7 @@ public static class PrefabKeys
         { CurrencyEnergy, "Assets/Prefabs/Common/CurrencyEnergy.prefab" },
         { CurrencyPackTicket, "Assets/Prefabs/Common/CurrencyPackTicket.prefab" },
         { DamageText, "Assets/Prefabs/Game/UI/DamageText.prefab" },
+        { DarkSlime, "Assets/Prefabs/Game/Characters/DarkSlime.prefab" },
         { FireSlime, "Assets/Prefabs/Game/Characters/FireSlime.prefab" },
         { FireSlimeProjectile, "Assets/Prefabs/Game/Characters/FireSlimeProjectile.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
@@ -315,6 +318,7 @@ public static class PrefabKeys
         { WaterSlimeProjectile, "Assets/Prefabs/Game/Characters/WaterSlimeProjectile.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
+        { ZombieSlime, "Assets/Prefabs/Game/Characters/ZombieSlime.prefab" },
     };
 
     public static string GetPrefabPath(string key)

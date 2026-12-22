@@ -58,7 +58,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: de3f4134e6b944ba592012eb4b06112c, type: 2}
+  - {fileID: 2100000, guid: 67048ace8a2a49a48689274cccb87689, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -85,15 +85,16 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 1677276391810556131, guid: 4119f070a79cb434f926dd3ecd8e7c8e, type: 3}
+  m_Mesh: {fileID: 1677276391810556131, guid: f1d7e732969546b78114fb9b2678c416, type: 3}
   m_Bones:
+  - {fileID: 7950034562630052804}
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 6240646396668184687}
+  m_RootBone: {fileID: 7950034562630052804}
   m_AABB:
-    m_Center: {x: 0, y: 0.16307092, z: 0.20435575}
-    m_Extent: {x: 0.19111893, y: 0.13594896, z: 0.06085366}
+    m_Center: {x: -0.0011035055, y: 0.31216475, z: 0.16616867}
+    m_Extent: {x: 0.19055465, y: 0.258518, z: 0.098235235}
   m_DirtyAABB: 0
 --- !u!95 &385336844868598333
 Animator:
@@ -206,7 +207,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: adf98a8e4df243bcbc10bee19a7df1f1, type: 2}
+  - {fileID: 2100000, guid: ef3a57b6ba454d5bb1922b601cf7eda1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -233,15 +234,16 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 1727361603250775257, guid: 4119f070a79cb434f926dd3ecd8e7c8e, type: 3}
+  m_Mesh: {fileID: 1727361603250775257, guid: f1d7e732969546b78114fb9b2678c416, type: 3}
   m_Bones:
+  - {fileID: 7950034562630052804}
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 6240646396668184687}
+  m_RootBone: {fileID: 7950034562630052804}
   m_AABB:
-    m_Center: {x: 0, y: 0.18530346, z: 0}
-    m_Extent: {x: 0.2637384, y: 0.18639578, z: 0.26373836}
+    m_Center: {x: -0.0011035204, y: 0.35444176, z: 0}
+    m_Extent: {x: 0.26263463, y: 0.35444677, z: 0.2626346}
   m_DirtyAABB: 0
 --- !u!135 &7728436527363987313
 SphereCollider:
