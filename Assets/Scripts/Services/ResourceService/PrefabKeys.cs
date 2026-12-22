@@ -143,6 +143,7 @@ public static class PrefabKeys
     public const string VfxHitDustExplosion = "VfxHitDustExplosion";
     public const string VfxKnightSlash = "VfxKnightSlash";
     public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
+    public const string VfxPumpkinExplosion = "VfxPumpkinExplosion";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
     public const string VfxSlow = "VfxSlow";
     public const string VfxSlowLeaves = "VfxSlowLeaves";
@@ -300,6 +301,7 @@ public static class PrefabKeys
         { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxHitDustExplosion.prefab" },
         { VfxKnightSlash, "Assets/Prefabs/Game/Vfx/VfxKnightSlash.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
+        { VfxPumpkinExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxPumpkinExplosion.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },
         { VfxSlowLeaves, "Assets/Prefabs/Game/Vfx/VfxSlowLeaves.prefab" },
