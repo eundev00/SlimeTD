@@ -14,7 +14,7 @@ public class HunterCardGachaService : IHunterCardGachaService
 
     public async UniTask<(ResultCode Result, HunterCardGachaResult Gacha)> DrawAsync(int packId)
     {
-        int price = _tableService.TowerCardGachaPackMap.TryGetValue(packId, out var pack) ? pack.Price : 0;
+        int price = _tableService.TowerOrbGachaMap.TryGetValue(packId, out var pack) ? pack.Price : 0;
 
         var (result, cards) = await _accountService.DrawHunterCardGachaAsync(packId);
         if (result != ResultCode.Ok)

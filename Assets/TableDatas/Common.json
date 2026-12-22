@@ -63,6 +63,54 @@
                        "inGacha":  true,
                        "attackHitDelay":  0.13,
                        "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  105,
+                       "codeName":  "DarkSlime",
+                       "name":  "어둠 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  106,
+                       "codeName":  "ZombieSlime",
+                       "name":  "좀비 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  107,
+                       "codeName":  "DevilSlime",
+                       "name":  "악마 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
                    }
                ],
     "Grades":  [
@@ -107,337 +155,337 @@
                          {
                              "gradeId":  1,
                              "level":  1,
-                             "cards":  5,
+                             "orbs":  5,
                              "coin":  200
                          },
                          {
                              "gradeId":  1,
                              "level":  2,
-                             "cards":  10,
+                             "orbs":  10,
                              "coin":  300
                          },
                          {
                              "gradeId":  1,
                              "level":  3,
-                             "cards":  15,
+                             "orbs":  15,
                              "coin":  400
                          },
                          {
                              "gradeId":  1,
                              "level":  4,
-                             "cards":  20,
+                             "orbs":  20,
                              "coin":  500
                          },
                          {
                              "gradeId":  1,
                              "level":  5,
-                             "cards":  25,
+                             "orbs":  25,
                              "coin":  600
                          },
                          {
                              "gradeId":  1,
                              "level":  6,
-                             "cards":  44,
+                             "orbs":  44,
                              "coin":  1200
                          },
                          {
                              "gradeId":  1,
                              "level":  7,
-                             "cards":  63,
+                             "orbs":  63,
                              "coin":  1800
                          },
                          {
                              "gradeId":  1,
                              "level":  8,
-                             "cards":  82,
+                             "orbs":  82,
                              "coin":  2400
                          },
                          {
                              "gradeId":  1,
                              "level":  9,
-                             "cards":  101,
+                             "orbs":  101,
                              "coin":  3000
                          },
                          {
                              "gradeId":  1,
                              "level":  10,
-                             "cards":  120,
+                             "orbs":  120,
                              "coin":  3600
                          },
                          {
                              "gradeId":  1,
                              "level":  11,
-                             "cards":  165,
+                             "orbs":  165,
                              "coin":  5200
                          },
                          {
                              "gradeId":  1,
                              "level":  12,
-                             "cards":  210,
+                             "orbs":  210,
                              "coin":  6800
                          },
                          {
                              "gradeId":  1,
                              "level":  13,
-                             "cards":  255,
+                             "orbs":  255,
                              "coin":  8400
                          },
                          {
                              "gradeId":  1,
                              "level":  14,
-                             "cards":  300,
+                             "orbs":  300,
                              "coin":  10000
                          },
                          {
                              "gradeId":  2,
                              "level":  1,
-                             "cards":  3,
+                             "orbs":  3,
                              "coin":  400
                          },
                          {
                              "gradeId":  2,
                              "level":  2,
-                             "cards":  6,
+                             "orbs":  6,
                              "coin":  600
                          },
                          {
                              "gradeId":  2,
                              "level":  3,
-                             "cards":  9,
+                             "orbs":  9,
                              "coin":  800
                          },
                          {
                              "gradeId":  2,
                              "level":  4,
-                             "cards":  12,
+                             "orbs":  12,
                              "coin":  1000
                          },
                          {
                              "gradeId":  2,
                              "level":  5,
-                             "cards":  15,
+                             "orbs":  15,
                              "coin":  1200
                          },
                          {
                              "gradeId":  2,
                              "level":  6,
-                             "cards":  32,
+                             "orbs":  32,
                              "coin":  2400
                          },
                          {
                              "gradeId":  2,
                              "level":  7,
-                             "cards":  49,
+                             "orbs":  49,
                              "coin":  3600
                          },
                          {
                              "gradeId":  2,
                              "level":  8,
-                             "cards":  66,
+                             "orbs":  66,
                              "coin":  4800
                          },
                          {
                              "gradeId":  2,
                              "level":  9,
-                             "cards":  83,
+                             "orbs":  83,
                              "coin":  6000
                          },
                          {
                              "gradeId":  2,
                              "level":  10,
-                             "cards":  100,
+                             "orbs":  100,
                              "coin":  7200
                          },
                          {
                              "gradeId":  2,
                              "level":  11,
-                             "cards":  130,
+                             "orbs":  130,
                              "coin":  10400
                          },
                          {
                              "gradeId":  2,
                              "level":  12,
-                             "cards":  160,
+                             "orbs":  160,
                              "coin":  13600
                          },
                          {
                              "gradeId":  2,
                              "level":  13,
-                             "cards":  190,
+                             "orbs":  190,
                              "coin":  16800
                          },
                          {
                              "gradeId":  2,
                              "level":  14,
-                             "cards":  220,
+                             "orbs":  220,
                              "coin":  20000
                          },
                          {
                              "gradeId":  3,
                              "level":  1,
-                             "cards":  2,
+                             "orbs":  2,
                              "coin":  800
                          },
                          {
                              "gradeId":  3,
                              "level":  2,
-                             "cards":  4,
+                             "orbs":  4,
                              "coin":  1100
                          },
                          {
                              "gradeId":  3,
                              "level":  3,
-                             "cards":  6,
+                             "orbs":  6,
                              "coin":  1400
                          },
                          {
                              "gradeId":  3,
                              "level":  4,
-                             "cards":  8,
+                             "orbs":  8,
                              "coin":  1700
                          },
                          {
                              "gradeId":  3,
                              "level":  5,
-                             "cards":  10,
+                             "orbs":  10,
                              "coin":  2000
                          },
                          {
                              "gradeId":  3,
                              "level":  6,
-                             "cards":  24,
+                             "orbs":  24,
                              "coin":  3800
                          },
                          {
                              "gradeId":  3,
                              "level":  7,
-                             "cards":  38,
+                             "orbs":  38,
                              "coin":  5600
                          },
                          {
                              "gradeId":  3,
                              "level":  8,
-                             "cards":  52,
+                             "orbs":  52,
                              "coin":  7400
                          },
                          {
                              "gradeId":  3,
                              "level":  9,
-                             "cards":  66,
+                             "orbs":  66,
                              "coin":  9200
                          },
                          {
                              "gradeId":  3,
                              "level":  10,
-                             "cards":  80,
+                             "orbs":  80,
                              "coin":  11000
                          },
                          {
                              "gradeId":  3,
                              "level":  11,
-                             "cards":  105,
+                             "orbs":  105,
                              "coin":  17000
                          },
                          {
                              "gradeId":  3,
                              "level":  12,
-                             "cards":  130,
+                             "orbs":  130,
                              "coin":  23000
                          },
                          {
                              "gradeId":  3,
                              "level":  13,
-                             "cards":  155,
+                             "orbs":  155,
                              "coin":  29000
                          },
                          {
                              "gradeId":  3,
                              "level":  14,
-                             "cards":  180,
+                             "orbs":  180,
                              "coin":  35000
                          },
                          {
                              "gradeId":  4,
                              "level":  1,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  1500
                          },
                          {
                              "gradeId":  4,
                              "level":  2,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  2000
                          },
                          {
                              "gradeId":  4,
                              "level":  3,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  2500
                          },
                          {
                              "gradeId":  4,
                              "level":  4,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  3000
                          },
                          {
                              "gradeId":  4,
                              "level":  5,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  3500
                          },
                          {
                              "gradeId":  4,
                              "level":  6,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  6800
                          },
                          {
                              "gradeId":  4,
                              "level":  7,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  10100
                          },
                          {
                              "gradeId":  4,
                              "level":  8,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  13400
                          },
                          {
                              "gradeId":  4,
                              "level":  9,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  16700
                          },
                          {
                              "gradeId":  4,
                              "level":  10,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  20000
                          },
                          {
                              "gradeId":  4,
                              "level":  11,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  30000
                          },
                          {
                              "gradeId":  4,
                              "level":  12,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  40000
                          },
                          {
                              "gradeId":  4,
                              "level":  13,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  50000
                          },
                          {
                              "gradeId":  4,
                              "level":  14,
-                             "cards":  0,
+                             "orbs":  0,
                              "coin":  60000
                          }
                      ],
@@ -462,6 +510,24 @@
                              },
                              {
                                  "towerId":  104,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  105,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  106,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  107,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3
@@ -555,8 +621,8 @@
                   },
                   {
                       "itemId":  1000006,
-                      "codeName":  "PackTicket",
-                      "name":  "팩 티켓",
+                      "codeName":  "GachaTicket",
+                      "name":  "뽑기 티켓",
                       "itemType":  "Currency",
                       "scope":  "Account"
                   },
@@ -582,26 +648,26 @@
                            "amount":  30
                        }
                    ],
-    "TowerCardGachaPacks":  [
-                                {
-                                    "packId":  1001,
-                                    "cardCount":  1,
-                                    "price":  10,
-                                    "guaranteeGradeId":  0
-                                },
-                                {
-                                    "packId":  1002,
-                                    "cardCount":  10,
-                                    "price":  100,
-                                    "guaranteeGradeId":  0
-                                }
-                            ],
-    "TowerCardGachaSettings":  [
-                                   {
-                                       "key":  "maxLevelRefundCoin",
-                                       "value":  "10"
-                                   }
-                               ],
+    "TowerOrbGachas":  [
+                           {
+                               "gachaId":  1001,
+                               "orbCount":  1,
+                               "price":  10,
+                               "guaranteeGradeId":  0
+                           },
+                           {
+                               "gachaId":  1002,
+                               "orbCount":  10,
+                               "price":  100,
+                               "guaranteeGradeId":  0
+                           }
+                       ],
+    "TowerOrbGachaSettings":  [
+                                  {
+                                      "key":  "maxLevelRefundCoin",
+                                      "value":  "10"
+                                  }
+                              ],
     "GameConstants":  [
                           {
                               "key":  "summonBaseCost",

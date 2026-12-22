@@ -120,7 +120,7 @@ public class GameResultPopup : PopupBase
         {
             case ItemData.Coin: return _coinIcon;
             case ItemData.Diamond: return _diamondIcon;
-            case ItemData.PackTicket: return _packTicketIcon;
+            case ItemData.GachaTicket: return _packTicketIcon;
             default:
                 Debug.Log($"[GameResultPopup] 아이콘이 없는 보상입니다: {codeName}", this);
                 return null;

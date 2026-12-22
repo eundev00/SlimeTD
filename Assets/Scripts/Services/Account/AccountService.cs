@@ -64,9 +64,9 @@ public class AccountService : IAccountService, IDisposable
         }
 
         if (!_tableService.TryGetItemId(ItemData.Coin, out _coinItemId) || !_tableService.TryGetItemId(ItemData.Diamond, out _diamondItemId)
-            || !_tableService.TryGetItemId(ItemData.PackTicket, out _packTicketItemId) || !_tableService.TryGetItemId(ItemData.Energy, out _energyItemId))
+            || !_tableService.TryGetItemId(ItemData.GachaTicket, out _packTicketItemId) || !_tableService.TryGetItemId(ItemData.Energy, out _energyItemId))
         {
-            Debug.Log("[AccountService] Items 테이블에 Coin, Diamond, PackTicket, Energy 중 없는 것이 있습니다.");
+            Debug.Log("[AccountService] Items 테이블에 Coin, Diamond, GachaTicket, Energy 중 없는 것이 있습니다.");
             return false;
         }
 
@@ -327,7 +327,7 @@ public class AccountService : IAccountService, IDisposable
         if (!_tableService.TryGetLevelUpCost(hunter.Data.GradeId, level, out var cost))
             return false;
 
-        cards = cost.Cards;
+        cards = cost.Orbs;
         coin = cost.Coin;
         return true;
     }

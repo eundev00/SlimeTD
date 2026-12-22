@@ -60,10 +60,10 @@ public class TableService : ITableService
     public IReadOnlyList<ItemData> Items { get; private set; } = Array.Empty<ItemData>();
     public IReadOnlyDictionary<int, ItemData> ItemMap { get; private set; } = new Dictionary<int, ItemData>();
     public IReadOnlyList<NewAccountData> NewAccount { get; private set; } = Array.Empty<NewAccountData>();
-    public IReadOnlyList<TowerCardGachaPackData> TowerCardGachaPacks { get; private set; } = Array.Empty<TowerCardGachaPackData>();
-    public IReadOnlyDictionary<int, TowerCardGachaPackData> TowerCardGachaPackMap { get; private set; } = new Dictionary<int, TowerCardGachaPackData>();
+    public IReadOnlyList<TowerOrbGachaData> TowerOrbGachas { get; private set; } = Array.Empty<TowerOrbGachaData>();
+    public IReadOnlyDictionary<int, TowerOrbGachaData> TowerOrbGachaMap { get; private set; } = new Dictionary<int, TowerOrbGachaData>();
     public KeyValueTable GameConstants { get; private set; } = new KeyValueTable("GameConstants", null);
-    public KeyValueTable TowerCardGachaSettings { get; private set; } = new KeyValueTable("TowerCardGachaSettings", null);
+    public KeyValueTable TowerOrbGachaSettings { get; private set; } = new KeyValueTable("TowerOrbGachaSettings", null);
 
     [Inject]
     public TableService() : this(ReadAddressableAsync)
@@ -86,9 +86,9 @@ public class TableService : ITableService
         Register<StageRewardData>("StageRewards", rows => StageRewards = rows);
         Register<ItemData>("Items", rows => { Items = rows; ItemMap = ToMap("Items", rows, x => x.ItemId); Fill(_itemIdByCode, "Items", rows, x => x.CodeName, x => x.ItemId); });
         Register<NewAccountData>("NewAccount", rows => NewAccount = rows);
-        Register<TowerCardGachaPackData>("TowerCardGachaPacks", rows => { TowerCardGachaPacks = rows; TowerCardGachaPackMap = ToMap("TowerCardGachaPacks", rows, x => x.PackId); });
+        Register<TowerOrbGachaData>("TowerOrbGachas", rows => { TowerOrbGachas = rows; TowerOrbGachaMap = ToMap("TowerOrbGachas", rows, x => x.GachaId); });
         Register<KeyValueData>("GameConstants", rows => GameConstants = new KeyValueTable("GameConstants", rows));
-        Register<KeyValueData>("TowerCardGachaSettings", rows => TowerCardGachaSettings = new KeyValueTable("TowerCardGachaSettings", rows));
+        Register<KeyValueData>("TowerOrbGachaSettings", rows => TowerOrbGachaSettings = new KeyValueTable("TowerOrbGachaSettings", rows));
     }
 
     public async UniTask<bool> LoadAsync()

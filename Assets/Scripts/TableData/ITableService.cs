@@ -23,10 +23,10 @@ public interface ITableService
     IReadOnlyList<ItemData> Items { get; }
     IReadOnlyDictionary<int, ItemData> ItemMap { get; }
     IReadOnlyList<NewAccountData> NewAccount { get; }
-    IReadOnlyList<TowerCardGachaPackData> TowerCardGachaPacks { get; }
-    IReadOnlyDictionary<int, TowerCardGachaPackData> TowerCardGachaPackMap { get; }
+    IReadOnlyList<TowerOrbGachaData> TowerOrbGachas { get; }
+    IReadOnlyDictionary<int, TowerOrbGachaData> TowerOrbGachaMap { get; }
     KeyValueTable GameConstants { get; }
-    KeyValueTable TowerCardGachaSettings { get; }
+    KeyValueTable TowerOrbGachaSettings { get; }
 
     // 실패하면 false (로그를 남긴다)
     UniTask<bool> LoadAsync();

@@ -46,7 +46,7 @@ public class LevelUpCostData : TableData
 
     // 올리기 전 레벨 (1이면 1 -> 2)
     public int Level { get; private set; }
-    public int Cards { get; private set; }
+    public int Orbs { get; private set; }
     public int Coin { get; private set; }
 }
 
@@ -171,7 +171,7 @@ public class ItemData : TableData
 {
     public const string Coin = "Coin";
     public const string Diamond = "Diamond";
-    public const string PackTicket = "PackTicket";
+    public const string GachaTicket = "GachaTicket";
     public const string Energy = "Energy";
     public const string Gold = "Gold";
     public const string Jelly = "Jelly";
@@ -191,10 +191,10 @@ public class NewAccountData : TableData
     public int Amount { get; private set; }
 }
 
-public class TowerCardGachaPackData : TableData
+public class TowerOrbGachaData : TableData
 {
-    public int PackId { get; private set; }
-    public int CardCount { get; private set; }
+    public int GachaId { get; private set; }
+    public int OrbCount { get; private set; }
     public int Price { get; private set; }
 
     // 0이면 보장 없음
@@ -203,7 +203,7 @@ public class TowerCardGachaPackData : TableData
     public bool HasGuarantee => GuaranteeGradeId > 0;
 }
 
-// GameConstants, TowerCardGachaSettings
+// GameConstants, TowerOrbGachaSettings
 public class KeyValueData : TableData
 {
     public string Key { get; private set; }

@@ -31,10 +31,10 @@ public class HunterCardGachaPresenter : IPopupPresenter
 
         foreach (var pack in _popup.Packs)
         {
-            if (_tableService.TowerCardGachaPackMap.TryGetValue(pack.PackId, out var data))
+            if (_tableService.TowerOrbGachaMap.TryGetValue(pack.PackId, out var data))
                 pack.SetPrice(data.Price);
             else
-                Debug.Log($"[HunterCardGachaPresenter] TowerCardGachaPacks 테이블에 없는 팩입니다: {pack.PackId}", pack);
+                Debug.Log($"[HunterCardGachaPresenter] TowerOrbGachas 테이블에 없는 팩입니다: {pack.PackId}", pack);
         }
 
         _accountService.PackTicket.Subscribe(_ => RenderAffordable()).AddTo(_disposables);
@@ -53,7 +53,7 @@ public class HunterCardGachaPresenter : IPopupPresenter
         int tickets = _accountService.PackTicket.Value;
         foreach (var pack in _popup.Packs)
         {
-            bool affordable = !_drawing && _tableService.TowerCardGachaPackMap.TryGetValue(pack.PackId, out var data) && tickets >= data.Price;
+            bool affordable = !_drawing && _tableService.TowerOrbGachaMap.TryGetValue(pack.PackId, out var data) && tickets >= data.Price;
             pack.SetAffordable(affordable);
         }
     }

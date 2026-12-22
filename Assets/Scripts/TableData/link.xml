@@ -16,7 +16,7 @@
     <type fullname="WaveData" preserve="all" />
     <type fullname="ItemData" preserve="all" />
     <type fullname="NewAccountData" preserve="all" />
-    <type fullname="TowerCardGachaPackData" preserve="all" />
+    <type fullname="TowerOrbGachaData" preserve="all" />
     <type fullname="KeyValueData" preserve="all" />
   </assembly>
 </linker>
