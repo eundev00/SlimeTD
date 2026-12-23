@@ -111,6 +111,54 @@
                        "inGacha":  true,
                        "attackHitDelay":  0.13,
                        "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  108,
+                       "codeName":  "YellowSlime",
+                       "name":  "노랑 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  109,
+                       "codeName":  "AngelSlime",
+                       "name":  "천사 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
+                   },
+                   {
+                       "towerId":  110,
+                       "codeName":  "LavaSlime",
+                       "name":  "용암 슬라임",
+                       "gradeId":  1,
+                       "enabled":  true,
+                       "attackRange":  2,
+                       "attackInterval":  1.5,
+                       "critChance":  10,
+                       "critBonus":  100,
+                       "startUnlocked":  true,
+                       "unlockDiamondPrice":  0,
+                       "inGacha":  true,
+                       "attackHitDelay":  0.13,
+                       "attackDuration":  0.55
                    }
                ],
     "Grades":  [
@@ -528,6 +576,24 @@
                              },
                              {
                                  "towerId":  107,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  108,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  109,
+                                 "speed":  5,
+                                 "hitRadius":  0.1,
+                                 "lifetime":  3
+                             },
+                             {
+                                 "towerId":  110,
                                  "speed":  5,
                                  "hitRadius":  0.1,
                                  "lifetime":  3

@@ -161,6 +161,7 @@ public static class PrefabKeys
     public const string WaterSlimeProjectile = "WaterSlimeProjectile";
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
+    public const string YellowSlime = "YellowSlime";
     public const string ZombieSlime = "ZombieSlime";
     public const string ZombieSlimeProjectile = "ZombieSlimeProjectile";
 
@@ -325,6 +326,7 @@ public static class PrefabKeys
         { WaterSlimeProjectile, "Assets/Prefabs/Game/Characters/WaterSlimeProjectile.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
+        { YellowSlime, "Assets/Prefabs/Game/Characters/YellowSlime.prefab" },
         { ZombieSlime, "Assets/Prefabs/Game/Characters/ZombieSlime.prefab" },
         { ZombieSlimeProjectile, "Assets/Prefabs/Game/Projectile/ZombieSlimeProjectile.prefab" },
     };
