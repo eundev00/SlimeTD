@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_AngelSlime_Body
-  m_Shader: {fileID: 4800000, guid: d4de51d0f0269974a91bee6644da8b1b, type: 3}
+  m_Shader: {fileID: 4800000, guid: 2403b47b2c013984fbd673260561c91c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -36,6 +36,13 @@ Material:
     - _EdgePower: 2.5
     - _EdgeStrength: 0
     - _Emission: 0
+    - _GlossSoftness: 0.03
+    - _GlossStrength: 0.45
+    - _GlowBrightness: 0.5
+    - _GlowHeight: 0.16
+    - _GlowStart: 0.45
+    - _GlowStrength: 0.85
+    - _GlowTint: 0.6
     - _GradientHeight: 0.055
     - _GradientStrength: 1
     - _HemiWeight: 0.2
@@ -43,6 +50,7 @@ Material:
     - _RimSoftness: 0.12
     - _RimStrength: 0.85
     - _RimWidth: 0.26
+    - _Saturation: 1.18
     - _ShadeEnd: 0.83
     - _ShadePower: 1.5
     - _ShadeStart: 0.23
