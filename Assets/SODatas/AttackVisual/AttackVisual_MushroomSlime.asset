@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: AttackVisual_MushroomSlime
   m_EditorClassIdentifier: Assembly-CSharp::AttackVisual
   _projectile: {fileID: 8859236006880898665, guid: 38e9e43102f54d89bda6e79dfc5e714b, type: 3}
-  _hitVfx: {fileID: 8080307054810306849, guid: 505952ecede0b63468a322712bbc40f7, type: 3}
+  _hitVfx: {fileID: 1316766552006370948, guid: 5eb4853d7abf48e5acf567a2520aa7a5, type: 3}
