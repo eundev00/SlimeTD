@@ -36,6 +36,12 @@ Shader "SlimeTD/SlimeSoft"
         [Toggle(_EMISSION)] _Emission ("Emission", Float) = 0
         _EmissionMap ("Emission Map", 2D) = "black" {}
         [HDR] _EmissionColor ("Emission Color", Color) = (1, 1, 1, 1)
+
+        // 적 그리기 순서(EnemyDrawOrder)와 맵 밖 가리기(EnemyVisibleBox)가 쓰는 값. 기본값이면 아무 일도 하지 않는다
+        [HideInInspector] _SlimeStencilRef ("Slime Stencil Ref", Float) = 0
+        [HideInInspector] _SlimeStencilComp ("Slime Stencil Comp", Float) = 8
+        [HideInInspector] _SlimeStencilPass ("Slime Stencil Pass", Float) = 0
+        [HideInInspector] _SlimeVisibleBoxClip ("Slime Visible Box Clip", Float) = 0
     }
 
     SubShader
@@ -46,6 +52,13 @@ Shader "SlimeTD/SlimeSoft"
         {
             Name "Forward"
             Tags { "LightMode" = "UniversalForward" }
+
+            Stencil
+            {
+                Ref [_SlimeStencilRef]
+                Comp [_SlimeStencilComp]
+                Pass [_SlimeStencilPass]
+            }
 
             HLSLPROGRAM
             #pragma vertex Vert
@@ -78,7 +91,10 @@ Shader "SlimeTD/SlimeSoft"
                 half _RimSoftness;
                 half _RimBrightness;
                 half _RimStrength;
+                half _SlimeVisibleBoxClip;
             CBUFFER_END
+
+            #include "SlimeVisibleBox.hlsl"
 
             struct Attributes
             {
@@ -114,6 +130,8 @@ Shader "SlimeTD/SlimeSoft"
 
             half4 Frag(Varyings input) : SV_Target
             {
+                SlimeVisibleBoxClip(input.positionWS, _SlimeVisibleBoxClip);
+
                 half3 baseColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
                 // 거듭제곱으로 색을 진하게, 틴트로 밝기를 내린다. 몸 색이 무엇이든 같은 규칙이다
                 // 가장 밝은 채널로 나눈 뒤 거듭제곱해야 어두운 몸 색이 까맣게 뭉개지지 않는다
