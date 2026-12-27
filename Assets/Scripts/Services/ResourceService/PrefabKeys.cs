@@ -10,7 +10,6 @@ public static class PrefabKeys
     public const string BridgeWood03 = "BridgeWood03";
     public const string BridgeWood04 = "BridgeWood04";
     public const string BridgeWood05 = "BridgeWood05";
-    public const string BulletSmallBlue2 = "BulletSmallBlue2";
     public const string BushRound = "BushRound";
     public const string BushTall = "BushTall";
     public const string CastleBrick01 = "CastleBrick01";
@@ -93,8 +92,9 @@ public static class PrefabKeys
     public const string MessagePopup = "MessagePopup";
     public const string Mushroom01 = "Mushroom01";
     public const string Mushroom02 = "Mushroom02";
-    public const string MushroomMissile = "MushroomMissile";
+    public const string MushroomProjectile = "MushroomProjectile";
     public const string MushroomSlime = "MushroomSlime";
+    public const string NovaMissileSmallFire = "NovaMissileSmallFire";
     public const string ObstacleBox = "ObstacleBox";
     public const string ObstacleCrate = "ObstacleCrate";
     public const string ObstacleFence = "ObstacleFence";
@@ -149,8 +149,8 @@ public static class PrefabKeys
     public const string VfxGeneralHit = "VfxGeneralHit";
     public const string VfxGrenadeExplosionGreen = "VfxGrenadeExplosionGreen";
     public const string VfxHitDustExplosion = "VfxHitDustExplosion";
+    public const string VfxMushroomHit = "VfxMushroomHit";
     public const string VfxNukeExplosionFire = "VfxNukeExplosionFire";
-    public const string VfxPumpkinExplosion = "VfxPumpkinExplosion";
     public const string VfxRoundHitBlue = "VfxRoundHitBlue";
     public const string VfxSlow = "VfxSlow";
     public const string VfxSlowLeaves = "VfxSlowLeaves";
@@ -176,7 +176,6 @@ public static class PrefabKeys
         { BridgeWood03, "Assets/Prefabs/Game/Env/BridgeWood03.prefab" },
         { BridgeWood04, "Assets/Prefabs/Game/Env/BridgeWood04.prefab" },
         { BridgeWood05, "Assets/Prefabs/Game/Env/BridgeWood05.prefab" },
-        { BulletSmallBlue2, "Assets/Prefabs/Game/Slime/FireSlime/BulletSmallBlue2.prefab" },
         { BushRound, "Assets/Prefabs/Game/Env/BushRound.prefab" },
         { BushTall, "Assets/Prefabs/Game/Env/BushTall.prefab" },
         { CastleBrick01, "Assets/Prefabs/Game/Env/CastleBrick01.prefab" },
@@ -259,8 +258,9 @@ public static class PrefabKeys
         { MessagePopup, "Assets/Prefabs/Common/MessagePopup.prefab" },
         { Mushroom01, "Assets/Prefabs/Game/Env/Mushroom01.prefab" },
         { Mushroom02, "Assets/Prefabs/Game/Env/Mushroom02.prefab" },
-        { MushroomMissile, "Assets/Prefabs/Game/Slime/MushroomSlime/MushroomMissile.prefab" },
+        { MushroomProjectile, "Assets/Prefabs/Game/Slime/MushroomSlime/MushroomProjectile.prefab" },
         { MushroomSlime, "Assets/Prefabs/Game/Slime/MushroomSlime/MushroomSlime.prefab" },
+        { NovaMissileSmallFire, "Assets/Prefabs/Game/Slime/FireSlime/NovaMissileSmallFire.prefab" },
         { ObstacleBox, "Assets/Prefabs/Game/Env/Obstacle/ObstacleBox.prefab" },
         { ObstacleCrate, "Assets/Prefabs/Game/Env/Obstacle/ObstacleCrate.prefab" },
         { ObstacleFence, "Assets/Prefabs/Game/Env/Obstacle/ObstacleFence.prefab" },
@@ -315,8 +315,8 @@ public static class PrefabKeys
         { VfxGeneralHit, "Assets/Prefabs/Game/Vfx/Hit/VfxGeneralHit.prefab" },
         { VfxGrenadeExplosionGreen, "Assets/Prefabs/Game/Vfx/VfxGrenadeExplosionGreen.prefab" },
         { VfxHitDustExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxHitDustExplosion.prefab" },
+        { VfxMushroomHit, "Assets/Prefabs/Game/Slime/MushroomSlime/VfxMushroomHit.prefab" },
         { VfxNukeExplosionFire, "Assets/Prefabs/Game/Vfx/VfxNukeExplosionFire.prefab" },
-        { VfxPumpkinExplosion, "Assets/Prefabs/Game/Vfx/Hit/VfxPumpkinExplosion.prefab" },
         { VfxRoundHitBlue, "Assets/Prefabs/Game/Vfx/VfxRoundHitBlue.prefab" },
         { VfxSlow, "Assets/Prefabs/Game/Vfx/VfxSlow.prefab" },
         { VfxSlowLeaves, "Assets/Prefabs/Game/Vfx/VfxSlowLeaves.prefab" },

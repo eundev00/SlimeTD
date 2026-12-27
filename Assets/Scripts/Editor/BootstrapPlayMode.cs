@@ -11,6 +11,7 @@ public class SceneBootstrapper
     const string PreviousSceneKey = "PreviousScene";
     const string BootstrapButtonPressedKey = "BootstrapButtonPressed";
     const string BootstrapScenePath = "Assets/Scenes/Bootstrap.unity";
+    const string TestScenePath = "Assets/Scenes/HunterTestScene.unity";
 
     static bool IsBootstrapButtonPressed
     {
@@ -68,9 +69,32 @@ public class SceneBootstrapper
             EditorApplication.isPlaying = true;
         };
 
+        var testBtn = new Button();
+        testBtn.text = "T";
+        testBtn.tooltip = "테스트 씬 열기";
+        testBtn.AddToClassList("unity-editor-toolbar-element");
+        testBtn.style.alignSelf = Align.Center;
+        testBtn.clicked += OpenTestScene;
+
         var parent = playModeButtons.parent;
         int index = parent.IndexOf(playModeButtons);
-        parent.Insert(index, btn);
+        parent.Insert(index, testBtn);
+        parent.Insert(index + 1, btn);
+    }
+
+    static void OpenTestScene()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.Log("[SceneBootstrapper] 플레이 중에는 테스트 씬으로 옮길 수 없습니다.");
+            return;
+        }
+
+        if (EditorSceneManager.GetActiveScene().path == TestScenePath)
+            return;
+
+        if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            EditorSceneManager.OpenScene(TestScenePath);
     }
 
     static void OnPlayModeStateChanged(PlayModeStateChange state)
