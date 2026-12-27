@@ -8,6 +8,7 @@ public class EnemyDrawOrder : IDisposable
     private static readonly int StencilRefId = Shader.PropertyToID("_SlimeStencilRef");
     private static readonly int StencilCompId = Shader.PropertyToID("_SlimeStencilComp");
     private static readonly int StencilPassId = Shader.PropertyToID("_SlimeStencilPass");
+    private static readonly int OutlineStencilCompId = Shader.PropertyToID("_SlimeOutlineStencilComp");
     private static readonly int VisibleBoxClipId = Shader.PropertyToID("_SlimeVisibleBoxClip");
 
     private readonly Renderer[] _renderers;
@@ -34,6 +35,8 @@ public class EnemyDrawOrder : IDisposable
                 material.renderQueue = (int)RenderQueue.Transparent + queueOffset;
                 material.SetFloat(StencilCompId, (float)CompareFunction.GreaterEqual);
                 material.SetFloat(StencilPassId, (float)StencilOp.Replace);
+                // 외곽선은 자기 몸이 그려진 자리(같은 값)에는 그리지 않아 몸 안쪽 선이 생기지 않는다
+                material.SetFloat(OutlineStencilCompId, (float)CompareFunction.Greater);
                 material.SetFloat(VisibleBoxClipId, 1f);
                 materials.Add(material);
             }

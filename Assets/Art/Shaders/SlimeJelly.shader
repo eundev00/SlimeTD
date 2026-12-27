@@ -32,22 +32,57 @@ Shader "SlimeTD/SlimeJelly"
         [Header(Gloss)]
         _GlossStrength ("Gloss Strength", Range(0, 1)) = 0.45
         _GlossSoftness ("Gloss Softness", Range(0.005, 0.1)) = 0.03
-
-        [Header(Rim)]
-        _RimWidth ("Rim Width", Range(0, 1)) = 0.26
-        _RimSoftness ("Rim Softness", Range(0.01, 0.5)) = 0.12
-        _RimBrightness ("Rim Brightness", Range(0, 1)) = 0.12
-        _RimStrength ("Rim Strength", Range(0, 1)) = 0.85
+        // 0은 몸 가운데, 1은 윤곽선. 클수록 광택이 바깥으로 나간다
+        _GlossRadius ("Gloss Distance From Center", Range(0.5, 0.99)) = 0.88
 
         [Header(Emission)]
         [Toggle(_EMISSION)] _Emission ("Emission", Float) = 0
         _EmissionMap ("Emission Map", 2D) = "black" {}
         [HDR] _EmissionColor ("Emission Color", Color) = (1, 1, 1, 1)
+
+        [Header(Outline)]
+        [Toggle(_OUTLINE)] _Outline ("Outline", Float) = 0
+        // 가로 1080 화면 기준 픽셀
+        _OutlineWidth ("Outline Width", Range(0, 10)) = 3
+        _OutlineColor ("Outline Color", Color) = (0.3, 0.3, 0.3, 1)
     }
 
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_BaseMap);
+        SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_EmissionMap);
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            half4 _ShadeTint;
+            half4 _EmissionColor;
+            half4 _LightDirVS;
+            half4 _OutlineColor;
+            half _Saturation;
+            half _ShadePower;
+            half _ShadeStart;
+            half _ShadeEnd;
+            half _ShadeStrength;
+            half _HemiWeight;
+            half _EdgePower;
+            half _EdgeStrength;
+            half _GlowStart;
+            half _GlowStrength;
+            half _GlowBrightness;
+            half _GlowTint;
+            half _GlossStrength;
+            half _GlossSoftness;
+            half _GlossRadius;
+            half _OutlineWidth;
+        CBUFFER_END
+        ENDHLSL
 
         Pass
         {
@@ -59,38 +94,6 @@ Shader "SlimeTD/SlimeJelly"
             #pragma fragment Frag
             #pragma multi_compile_instancing
             #pragma shader_feature_local_fragment _EMISSION
-
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-            TEXTURE2D(_BaseMap);
-            SAMPLER(sampler_BaseMap);
-            TEXTURE2D(_EmissionMap);
-
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST;
-                half4 _BaseColor;
-                half4 _ShadeTint;
-                half4 _EmissionColor;
-                half4 _LightDirVS;
-                half _Saturation;
-                half _ShadePower;
-                half _ShadeStart;
-                half _ShadeEnd;
-                half _ShadeStrength;
-                half _HemiWeight;
-                half _EdgePower;
-                half _EdgeStrength;
-                half _GlowStart;
-                half _GlowStrength;
-                half _GlowBrightness;
-                half _GlowTint;
-                half _GlossStrength;
-                half _GlossSoftness;
-                half _RimWidth;
-                half _RimSoftness;
-                half _RimBrightness;
-                half _RimStrength;
-            CBUFFER_END
 
             struct Attributes
             {
@@ -157,16 +160,12 @@ Shader "SlimeTD/SlimeJelly"
 
                 // 곡선 광택: 뷰 공간 노멀 기준이라 화면에서 항상 왼쪽 위에 있다
                 half angle = clamp(atan2(normalVS.y, normalVS.x), 1.83, 2.62);
-                half2 arcPoint = 0.72 * half2(cos(angle), sin(angle));
+                half2 arcPoint = _GlossRadius * half2(cos(angle), sin(angle));
                 half halfWidth = lerp(0.065, 0.03, (angle - 1.83) / 0.79);
                 half gloss = 1.0 - smoothstep(halfWidth - _GlossSoftness, halfWidth + _GlossSoftness, distance(normalVS.xy, arcPoint));
                 gloss *= _GlossStrength;
                 color *= 1.0 + gloss * 0.3;
                 color = lerp(color, half3(1.0, 1.0, 1.0), gloss * peak);
-
-                half rim = 1.0 - smoothstep(_RimWidth - _RimSoftness, _RimWidth, facing);
-                half3 rimColor = lerp(baseColor, half3(1.0, 1.0, 1.0), _RimBrightness);
-                color = lerp(color, rimColor, rim * _RimStrength);
 
                 #if defined(_EMISSION)
                 color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_BaseMap, input.uv).rgb * _EmissionColor.rgb;
@@ -174,6 +173,22 @@ Shader "SlimeTD/SlimeJelly"
 
                 return half4(color, 1.0);
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Outline"
+            Tags { "LightMode" = "SRPDefaultUnlit" }
+            Cull Front
+
+            HLSLPROGRAM
+            #pragma vertex OutlineVert
+            #pragma fragment OutlineFrag
+            #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _OUTLINE
+
+            #include "SlimeOutline.hlsl"
             ENDHLSL
         }
 
