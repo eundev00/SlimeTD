@@ -4,11 +4,31 @@ Shader "SlimeTD/SlimeWater"
     {
         _Matcap ("Matcap (Ball Picture)", 2D) = "white" {}
         _ColorDepth ("Color Depth", Range(0.5, 2.5)) = 1.35
+
+        [Header(Outline)]
+        [Toggle(_OUTLINE)] _Outline ("Outline", Float) = 0
+        // 가로 1080 화면 기준 픽셀
+        _OutlineWidth ("Outline Width", Range(0, 10)) = 3
+        _OutlineColor ("Outline Color", Color) = (0.1, 0.28, 0.34, 1)
     }
 
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_Matcap);
+        SAMPLER(sampler_Matcap);
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _Matcap_ST;
+            half4 _OutlineColor;
+            half _ColorDepth;
+            half _OutlineWidth;
+        CBUFFER_END
+        ENDHLSL
 
         Pass
         {
@@ -19,16 +39,6 @@ Shader "SlimeTD/SlimeWater"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_instancing
-
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-            TEXTURE2D(_Matcap);
-            SAMPLER(sampler_Matcap);
-
-            CBUFFER_START(UnityPerMaterial)
-                float4 _Matcap_ST;
-                half _ColorDepth;
-            CBUFFER_END
 
             struct Attributes
             {
@@ -63,6 +73,22 @@ Shader "SlimeTD/SlimeWater"
                 half3 color = SAMPLE_TEXTURE2D(_Matcap, sampler_Matcap, uv).rgb;
                 return half4(pow(abs(color), _ColorDepth), 1.0);
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Outline"
+            Tags { "LightMode" = "SRPDefaultUnlit" }
+            Cull Front
+
+            HLSLPROGRAM
+            #pragma vertex OutlineVert
+            #pragma fragment OutlineFrag
+            #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _OUTLINE
+
+            #include "SlimeOutline.hlsl"
             ENDHLSL
         }
 

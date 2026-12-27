@@ -26,27 +26,58 @@ Shader "SlimeTD/SlimeSoft"
         _GradientHeight ("Gradient Falloff Height", Range(0.01, 0.5)) = 0.055
         _GradientStrength ("Gradient Strength", Range(0, 1)) = 1
 
-        [Header(Rim)]
-        _RimWidth ("Rim Width", Range(0, 1)) = 0.26
-        _RimSoftness ("Rim Softness", Range(0.01, 0.5)) = 0.12
-        _RimBrightness ("Rim Brightness", Range(0, 1)) = 0.12
-        _RimStrength ("Rim Strength", Range(0, 1)) = 0.85
-
         [Header(Emission)]
         [Toggle(_EMISSION)] _Emission ("Emission", Float) = 0
         _EmissionMap ("Emission Map", 2D) = "black" {}
         [HDR] _EmissionColor ("Emission Color", Color) = (1, 1, 1, 1)
 
+        [Header(Outline)]
+        [Toggle(_OUTLINE)] _Outline ("Outline", Float) = 0
+        // 가로 1080 화면 기준 픽셀
+        _OutlineWidth ("Outline Width", Range(0, 10)) = 3
+        _OutlineColor ("Outline Color", Color) = (0.25, 0.25, 0.27, 1)
+
         // 적 그리기 순서(EnemyDrawOrder)와 맵 밖 가리기(EnemyVisibleBox)가 쓰는 값. 기본값이면 아무 일도 하지 않는다
         [HideInInspector] _SlimeStencilRef ("Slime Stencil Ref", Float) = 0
         [HideInInspector] _SlimeStencilComp ("Slime Stencil Comp", Float) = 8
         [HideInInspector] _SlimeStencilPass ("Slime Stencil Pass", Float) = 0
+        [HideInInspector] _SlimeOutlineStencilComp ("Slime Outline Stencil Comp", Float) = 8
         [HideInInspector] _SlimeVisibleBoxClip ("Slime Visible Box Clip", Float) = 0
     }
 
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_BaseMap);
+        SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_EmissionMap);
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            half4 _ShadeTint;
+            half4 _EmissionColor;
+            half4 _LightDirVS;
+            half4 _OutlineColor;
+            half _ShadePower;
+            half _ShadeStart;
+            half _ShadeEnd;
+            half _ShadeStrength;
+            half _HemiWeight;
+            half _EdgePower;
+            half _EdgeStrength;
+            half _GradientHeight;
+            half _GradientStrength;
+            half _SlimeVisibleBoxClip;
+            half _OutlineWidth;
+        CBUFFER_END
+
+        #include "SlimeVisibleBox.hlsl"
+        ENDHLSL
 
         Pass
         {
@@ -65,36 +96,6 @@ Shader "SlimeTD/SlimeSoft"
             #pragma fragment Frag
             #pragma multi_compile_instancing
             #pragma shader_feature_local_fragment _EMISSION
-
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-            TEXTURE2D(_BaseMap);
-            SAMPLER(sampler_BaseMap);
-            TEXTURE2D(_EmissionMap);
-
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST;
-                half4 _BaseColor;
-                half4 _ShadeTint;
-                half4 _EmissionColor;
-                half4 _LightDirVS;
-                half _ShadePower;
-                half _ShadeStart;
-                half _ShadeEnd;
-                half _ShadeStrength;
-                half _HemiWeight;
-                half _EdgePower;
-                half _EdgeStrength;
-                half _GradientHeight;
-                half _GradientStrength;
-                half _RimWidth;
-                half _RimSoftness;
-                half _RimBrightness;
-                half _RimStrength;
-                half _SlimeVisibleBoxClip;
-            CBUFFER_END
-
-            #include "SlimeVisibleBox.hlsl"
 
             struct Attributes
             {
@@ -156,16 +157,37 @@ Shader "SlimeTD/SlimeSoft"
 
                 half3 color = lerp(shadeColor, baseColor, lit);
 
-                half rim = 1.0 - smoothstep(_RimWidth - _RimSoftness, _RimWidth, facing);
-                half3 rimColor = lerp(baseColor, half3(1.0, 1.0, 1.0), _RimBrightness);
-                color = lerp(color, rimColor, rim * _RimStrength);
-
                 #if defined(_EMISSION)
                 color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_BaseMap, input.uv).rgb * _EmissionColor.rgb;
                 #endif
 
                 return half4(color, 1.0);
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Outline"
+            // 몸 패스 다음에 그려져야 몸이 쓴 스텐실로 안쪽 선을 지운다
+            Tags { "LightMode" = "UniversalForwardOnly" }
+            Cull Front
+
+            Stencil
+            {
+                Ref [_SlimeStencilRef]
+                Comp [_SlimeOutlineStencilComp]
+                Pass [_SlimeStencilPass]
+            }
+
+            HLSLPROGRAM
+            #pragma vertex OutlineVert
+            #pragma fragment OutlineFrag
+            #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _OUTLINE
+
+            #define SLIME_OUTLINE_VISIBLE_BOX
+            #include "SlimeOutline.hlsl"
             ENDHLSL
         }
 
