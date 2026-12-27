@@ -171,6 +171,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skeleton_01
       objectReference: {fileID: 0}
+    - target: {fileID: 1856324305860608382, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0.00000032144308
+      objectReference: {fileID: 0}
+    - target: {fileID: 1856324305860608382, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.0000020153275
+      objectReference: {fileID: 0}
+    - target: {fileID: 1856324305860608382, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90.00001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667891215233785685, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0.0000003214465
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667891215233785685, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -0.0000040306554
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667891215233785685, guid: 6629038340e520649bd14d5cd269a125, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90.00001
+      objectReference: {fileID: 0}
     - target: {fileID: 6083944502903537936, guid: 6629038340e520649bd14d5cd269a125, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.5
