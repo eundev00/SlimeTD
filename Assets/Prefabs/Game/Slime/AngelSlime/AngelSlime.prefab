@@ -90,6 +90,7 @@ SkinnedMeshRenderer:
   - {fileID: 7950034562630052804}
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
+  - {fileID: 2305634093478828262}
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 7950034562630052804}
   m_AABB:
@@ -118,6 +119,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &464651106493827342
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2305634093478828262}
+  m_Layer: 0
+  m_Name: halo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2305634093478828262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464651106493827342}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.000000037748944, y: 0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.14156608, z: 0.000000038960536}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3128614972345509345}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &812228352313461044
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,7 +209,8 @@ Transform:
   m_LocalPosition: {x: -0, y: 0.37339458, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2305634093478828262}
   m_Father: {fileID: 6240646396668184687}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1949417635001582510
@@ -269,6 +302,7 @@ SkinnedMeshRenderer:
   - {fileID: 7950034562630052804}
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
+  - {fileID: 2305634093478828262}
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 7950034562630052804}
   m_AABB:
@@ -365,6 +399,7 @@ SkinnedMeshRenderer:
   - {fileID: 7950034562630052804}
   - {fileID: 6240646396668184687}
   - {fileID: 3128614972345509345}
+  - {fileID: 2305634093478828262}
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 7950034562630052804}
   m_AABB:
