@@ -96,7 +96,7 @@ public class BattlePresenter : IStartable, IDisposable
 
     private void HandleHunterClicked()
     {
-        _popupService.OpenAsync<HunterCardPopup>(PrefabKeys.HunterCardPopup).Forget();
+        _popupService.OpenAsync<TowerListPopup>(PrefabKeys.TowerListPopup).Forget();
     }
 
     private void HandleHunterCardGachaClicked()

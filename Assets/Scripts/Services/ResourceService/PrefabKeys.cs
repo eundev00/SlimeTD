@@ -3,6 +3,7 @@ using System.Collections.Generic;
 public static class PrefabKeys
 {
     public const string AngelSlime = "AngelSlime";
+    public const string AngelSlimeProjectile = "AngelSlimeProjectile";
     public const string BossWarning = "BossWarning";
     public const string BrickWall01 = "BrickWall01";
     public const string BridgeWood01 = "BridgeWood01";
@@ -138,6 +139,8 @@ public static class PrefabKeys
     public const string StoneWall02 = "StoneWall02";
     public const string StoneWall03 = "StoneWall03";
     public const string TowerAction = "TowerAction";
+    public const string TowerListItem = "TowerListItem";
+    public const string TowerListPopup = "TowerListPopup";
     public const string TreeGreen01 = "TreeGreen01";
     public const string TreeGreen02 = "TreeGreen02";
     public const string TreeOrange = "TreeOrange";
@@ -162,12 +165,14 @@ public static class PrefabKeys
     public const string WorldMapPopup = "WorldMapPopup";
     public const string WorldMapStageItem = "WorldMapStageItem";
     public const string YellowSlime = "YellowSlime";
+    public const string YellowSlimeProjectile = "YellowSlimeProjectile";
     public const string ZombieSlime = "ZombieSlime";
     public const string ZombieSlimeProjectile = "ZombieSlimeProjectile";
 
     public static readonly Dictionary<string, string> PrefabPaths = new Dictionary<string, string>()
     {
         { AngelSlime, "Assets/Prefabs/Game/Slime/AngelSlime/AngelSlime.prefab" },
+        { AngelSlimeProjectile, "Assets/Prefabs/Game/Slime/AngelSlime/AngelSlimeProjectile.prefab" },
         { BossWarning, "Assets/Prefabs/Game/UI/Hud/BossWarning.prefab" },
         { BrickWall01, "Assets/Prefabs/Game/Env/BrickWall01.prefab" },
         { BridgeWood01, "Assets/Prefabs/Game/Env/BridgeWood01.prefab" },
@@ -303,6 +308,8 @@ public static class PrefabKeys
         { StoneWall02, "Assets/Prefabs/Game/Env/StoneWall02.prefab" },
         { StoneWall03, "Assets/Prefabs/Game/Env/StoneWall03.prefab" },
         { TowerAction, "Assets/Prefabs/Game/UI/Hud/TowerAction.prefab" },
+        { TowerListItem, "Assets/Prefabs/Lobby/TowerList/TowerListItem.prefab" },
+        { TowerListPopup, "Assets/Prefabs/Lobby/TowerList/TowerListPopup.prefab" },
         { TreeGreen01, "Assets/Prefabs/Game/Env/TreeGreen01.prefab" },
         { TreeGreen02, "Assets/Prefabs/Game/Env/TreeGreen02.prefab" },
         { TreeOrange, "Assets/Prefabs/Game/Env/TreeOrange.prefab" },
@@ -327,6 +334,7 @@ public static class PrefabKeys
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },
         { WorldMapStageItem, "Assets/Prefabs/Lobby/WorldMap/WorldMapStageItem.prefab" },
         { YellowSlime, "Assets/Prefabs/Game/Slime/YellowSlime/YellowSlime.prefab" },
+        { YellowSlimeProjectile, "Assets/Prefabs/Game/Slime/YellowSlime/YellowSlimeProjectile.prefab" },
         { ZombieSlime, "Assets/Prefabs/Game/Slime/ZombieSlime/ZombieSlime.prefab" },
         { ZombieSlimeProjectile, "Assets/Prefabs/Game/Slime/ZombieSlime/ZombieSlimeProjectile.prefab" },
     };
