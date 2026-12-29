@@ -42,8 +42,8 @@ Material:
     - _GradientHeight: 0.055
     - _GradientStrength: 1
     - _HemiWeight: 0.2
-    - _InnerEdge: 0.42
-    - _OuterEdge: 0.16
+    - _InnerEdge: 0.58
+    - _OuterEdge: 0.29
     - _Outline: 1
     - _OutlineWidth: 4
     - _RefHeight: 0.96693486
@@ -55,7 +55,7 @@ Material:
     - _ShadePower: 1.5
     - _ShadeStart: 0.23
     - _ShadeStrength: 1
-    - _Softness: 0.2
+    - _Softness: 0.012
     - _TipRadius: 0.031622615
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
@@ -67,6 +67,6 @@ Material:
     - _OuterColor: {r: 0.33499998, g: 0.44099998, b: 0.68, a: 1}
     - _OutlineColor: {r: 0.1, g: 0.28, b: 0.34, a: 1}
     - _ShadeTint: {r: 0.85, g: 0.76, b: 0.72, a: 1}
-    - _TipPos: {r: -0.11393947, g: 0.39440215, b: 0.0000071716777, a: 0}
+    - _TipPos: {r: -0.11393947, g: 0.39440218, b: 0.0000071781283, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
