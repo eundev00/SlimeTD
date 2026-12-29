@@ -48,7 +48,6 @@ public class TowerListPresenter : IPopupPresenter
     }
 
     private readonly IAccountService _accountService;
-    private readonly IPopupService _popupService;
     private readonly IResourceLoadService _resourceLoadService;
     private readonly TowerListPopup _view;
     private readonly List<Entry> _entries = new List<Entry>();
@@ -59,12 +58,10 @@ public class TowerListPresenter : IPopupPresenter
 
     public TowerListPresenter(
         IAccountService accountService,
-        IPopupService popupService,
         IResourceLoadService resourceLoadService,
         TowerListPopup view)
     {
         _accountService = accountService;
-        _popupService = popupService;
         _resourceLoadService = resourceLoadService;
         _view = view;
     }
@@ -105,7 +102,7 @@ public class TowerListPresenter : IPopupPresenter
 
             int towerId = tower.TowerId;
             entry.Item.Button.OnClickAsObservable()
-                .Subscribe(_ => OpenDetailAsync(towerId).Forget())
+                .Subscribe(_ => HandleItemClicked(towerId))
                 .AddTo(_disposables);
 
             tower.Unlocked
@@ -152,11 +149,9 @@ public class TowerListPresenter : IPopupPresenter
         _view.RequestClose();
     }
 
-    private async UniTaskVoid OpenDetailAsync(int towerId)
+    private void HandleItemClicked(int towerId)
     {
-        var popup = await _popupService.OpenAsync<HunterDetailPopup>(PrefabKeys.HunterDetailPopup);
-        if (popup != null)
-            popup.SetTowerId(towerId);
+        // TODO: 슬라임 상세 팝업
     }
 
     private void RefreshAll()

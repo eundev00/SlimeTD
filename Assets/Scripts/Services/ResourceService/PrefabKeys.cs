@@ -65,12 +65,6 @@ public static class PrefabKeys
     public const string GroundSnowLight = "GroundSnowLight";
     public const string GroundStoneDark = "GroundStoneDark";
     public const string GroundStoneLight = "GroundStoneLight";
-    public const string HunterCard = "HunterCard";
-    public const string HunterCardGachaPopup = "HunterCardGachaPopup";
-    public const string HunterCardPopup = "HunterCardPopup";
-    public const string HunterCardResultPopup = "HunterCardResultPopup";
-    public const string HunterCardRevealPopup = "HunterCardRevealPopup";
-    public const string HunterDetailPopup = "HunterDetailPopup";
     public const string HunterGainFloats = "HunterGainFloats";
     public const string LavaSlime = "LavaSlime";
     public const string LavaSlimeProjectile = "LavaSlimeProjectile";
@@ -123,7 +117,6 @@ public static class PrefabKeys
     public const string SkillSlotItem = "SkillSlotItem";
     public const string SlimePortal = "SlimePortal";
     public const string SlimeTemplate = "SlimeTemplate";
-    public const string SortButton = "SortButton";
     public const string SproutSlime = "SproutSlime";
     public const string SproutSlimeProjectile = "SproutSlimeProjectile";
     public const string StageIcon_SingleForest02 = "StageIcon_SingleForest02";
@@ -234,12 +227,6 @@ public static class PrefabKeys
         { GroundSnowLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundSnowLight.prefab" },
         { GroundStoneDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneDark.prefab" },
         { GroundStoneLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneLight.prefab" },
-        { HunterCard, "Assets/Prefabs/Lobby/LobbyMain/HunterCard.prefab" },
-        { HunterCardGachaPopup, "Assets/Prefabs/Lobby/HunterCardGachaPopup.prefab" },
-        { HunterCardPopup, "Assets/Prefabs/Lobby/HunterCardPopup.prefab" },
-        { HunterCardResultPopup, "Assets/Prefabs/Lobby/HunterCardResultPopup.prefab" },
-        { HunterCardRevealPopup, "Assets/Prefabs/Lobby/HunterCardRevealPopup.prefab" },
-        { HunterDetailPopup, "Assets/Prefabs/Lobby/HunterDetailPopup.prefab" },
         { HunterGainFloats, "Assets/Prefabs/Game/UI/Hud/HunterGainFloats.prefab" },
         { LavaSlime, "Assets/Prefabs/Game/Slime/LavaSlime/LavaSlime.prefab" },
         { LavaSlimeProjectile, "Assets/Prefabs/Game/Slime/LavaSlime/LavaSlimeProjectile.prefab" },
@@ -292,7 +279,6 @@ public static class PrefabKeys
         { SkillSlotItem, "Assets/Prefabs/Common/SkillSlotItem.prefab" },
         { SlimePortal, "Assets/Prefabs/Game/Env/SlimePortal.prefab" },
         { SlimeTemplate, "Assets/Prefabs/Game/Slime/SlimeTemplate.prefab" },
-        { SortButton, "Assets/Prefabs/Lobby/LobbyMain/SortButton.prefab" },
         { SproutSlime, "Assets/Prefabs/Game/Slime/SproutSlime/SproutSlime.prefab" },
         { SproutSlimeProjectile, "Assets/Prefabs/Game/Slime/SproutSlime/SproutSlimeProjectile.prefab" },
         { StageIcon_SingleForest02, "Assets/Prefabs/Lobby/WorldMap/StageIcon/StageIcon_SingleForest02.prefab" },

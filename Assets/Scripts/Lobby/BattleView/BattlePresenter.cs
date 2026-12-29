@@ -101,7 +101,7 @@ public class BattlePresenter : IStartable, IDisposable
 
     private void HandleHunterCardGachaClicked()
     {
-        _popupService.OpenAsync<HunterCardGachaPopup>(PrefabKeys.HunterCardGachaPopup).Forget();
+        // TODO: 뽑기 팝업
     }
 
     private void HandleStartClicked()
