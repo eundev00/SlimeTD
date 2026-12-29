@@ -30,7 +30,7 @@ public class EnemyVfx : MonoBehaviour
     public void PlayHit(GameObject prefab)
     {
         if (prefab != null)
-            _vfxPlayer?.Play(prefab, _center.position, _center.lossyScale.x);
+            _vfxPlayer?.PlayFollow(prefab, _center, _center.lossyScale.x);
     }
 
     // status: 스킬의 상태 능력 (TableQueries.GetStatusEffect). null이면 한 번 재생하고 끝나는 피격 연출
@@ -41,7 +41,7 @@ public class EnemyVfx : MonoBehaviour
 
         if (status == null)
         {
-            _vfxPlayer?.Play(prefab, _center.position, _center.lossyScale.x);
+            _vfxPlayer?.PlayFollow(prefab, _center, _center.lossyScale.x);
             return;
         }
 
