@@ -7,7 +7,7 @@
                              "enabled":  true,
                              "spawnInterval":  0.8,
                              "interWaveDelay":  2,
-                             "normalHpGrowth":  0.06,
+                             "normalHpGrowth":  0.11,
                              "mapKey":  "Map_Stage01",
                              "iconName":  "StageIcon_SingleStage01",
                              "backgroundName":  "StageBg_SingleStage01",

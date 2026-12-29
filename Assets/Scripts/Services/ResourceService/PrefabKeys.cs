@@ -29,7 +29,6 @@ public static class PrefabKeys
     public const string DevilSlime = "DevilSlime";
     public const string DevilSlimeProjectile = "DevilSlimeProjectile";
     public const string FireSlime = "FireSlime";
-    public const string FireSlimeProjectile = "FireSlimeProjectile";
     public const string FlyingStone03 = "FlyingStone03";
     public const string GameHud = "GameHud";
     public const string GameResultPopup = "GameResultPopup";
@@ -195,7 +194,6 @@ public static class PrefabKeys
         { DevilSlime, "Assets/Prefabs/Game/Slime/DevilSlime/DevilSlime.prefab" },
         { DevilSlimeProjectile, "Assets/Prefabs/Game/Slime/DevilSlime/DevilSlimeProjectile.prefab" },
         { FireSlime, "Assets/Prefabs/Game/Slime/FireSlime/FireSlime.prefab" },
-        { FireSlimeProjectile, "Assets/Prefabs/Game/Slime/FireSlime/FireSlimeProjectile.prefab" },
         { FlyingStone03, "Assets/Prefabs/Game/Env/FlyingStone03.prefab" },
         { GameHud, "Assets/Prefabs/Game/UI/Hud/GameHud.prefab" },
         { GameResultPopup, "Assets/Prefabs/Game/UI/Popup/GameResultPopup.prefab" },
