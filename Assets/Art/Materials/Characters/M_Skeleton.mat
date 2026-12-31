@@ -224,7 +224,7 @@ Material:
     - _FlatSpecularColor: {r: 0.85023, g: 0.85034, b: 0.85045, a: 0.85056}
     - _LightDirVS: {r: -0.6, g: 0.5, b: 0.62, a: 0}
     - _LightmapDirection: {r: 0.3, g: 0.83, b: -0.47, a: 0}
-    - _OutlineColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
+    - _OutlineColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
     - _ShadeTint: {r: 0.85, g: 0.76, b: 0.72, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _UnityShadowColor: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}

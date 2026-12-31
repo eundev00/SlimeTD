@@ -72,7 +72,7 @@ Material:
     - _LightDirVS: {r: -0.6, g: 0.5, b: 0.62, a: 0}
     - _MidColor: {r: 0.76982766, g: 0.4534435, b: 0.3380999, a: 1}
     - _OuterColor: {r: 0.69494665, g: 0.3098008, b: 0.304563, a: 1}
-    - _OutlineColor: {r: 0.581, g: 0.262, b: 0.031, a: 1}
+    - _OutlineColor: {r: 0.4, g: 0.2144, b: 0.08, a: 1}
     - _ShadeTint: {r: 0.85, g: 0.76, b: 0.72, a: 1}
     - _TipPos: {r: 0.0000000037476706, g: 0.08040085, b: 0.000053544198, a: 0}
   m_BuildTextureStacks: []

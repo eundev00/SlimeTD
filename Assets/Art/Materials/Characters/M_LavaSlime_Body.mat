@@ -57,7 +57,7 @@ Material:
     - _ShadeStart: 0.23
     - _ShadeStrength: 1
     m_Colors:
-    - _OutlineColor: {r: 0.303, g: 0.235, b: 0.177, a: 1}
+    - _OutlineColor: {r: 0.4, g: 0.310231, b: 0.2336634, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _LightDirVS: {r: -0.6, g: 0.5, b: 0.62, a: 0}
