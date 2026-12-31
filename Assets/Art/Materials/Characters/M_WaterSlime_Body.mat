@@ -45,7 +45,7 @@ Material:
     - _InnerEdge: 0.58
     - _OuterEdge: 0.29
     - _Outline: 1
-    - _OutlineWidth: 4
+    - _OutlineWidth: 3
     - _RefHeight: 0.96693486
     - _RimBrightness: 0.12
     - _RimSoftness: 0.12

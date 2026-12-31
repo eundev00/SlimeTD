@@ -179,9 +179,7 @@ Transform:
   m_LocalPosition: {x: -0, y: 0.37339458, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 714154633151079208}
-  - {fileID: 4493691606009006709}
+  m_Children: []
   m_Father: {fileID: 6240646396668184687}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2560096022365685221
@@ -328,11 +326,11 @@ Transform:
   m_GameObject: {fileID: 2629668895313341265}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071067}
-  m_LocalPosition: {x: -0.27378553, y: -0.060746193, z: -0.065356664}
+  m_LocalPosition: {x: -0.24764286, y: 0.3126484, z: -0.065356664}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3128614972345509345}
+  m_Father: {fileID: 6240646396668184687}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2865687459870571547
 GameObject:
@@ -364,6 +362,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3128614972345509345}
+  - {fileID: 4493691606009006709}
+  - {fileID: 714154633151079208}
   m_Father: {fileID: 7950034562630052804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4619677350821481382
@@ -5475,11 +5475,11 @@ Transform:
   m_GameObject: {fileID: 6661946093569693014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071067}
-  m_LocalPosition: {x: 0.27378553, y: -0.060746193, z: -0.065356664}
+  m_LocalPosition: {x: 0.24764286, y: 0.3126484, z: -0.065356664}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3128614972345509345}
+  m_Father: {fileID: 6240646396668184687}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6847697669228772074
 GameObject:
@@ -5528,7 +5528,7 @@ Animator:
   m_GameObject: {fileID: 6847697669228772074}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b6e75ff28e19f4543a6a1e4d5eb49a24, type: 2}
+  m_Controller: {fileID: 9100000, guid: 06b90b9fbc8c125468aed84fd06e3a9d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

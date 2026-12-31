@@ -49,14 +49,14 @@ Material:
     - _GradientStrength: 1
     - _HemiWeight: 0.2
     - _Outline: 1
-    - _OutlineWidth: 4
+    - _OutlineWidth: 3
     - _Saturation: 1.18
     - _ShadeEnd: 0.83
     - _ShadePower: 1.5
     - _ShadeStart: 0.23
     - _ShadeStrength: 1
     m_Colors:
-    - _OutlineColor: {r: 0.2, g: 0.42, b: 0.15, a: 1}
+    - _OutlineColor: {r: 0.665, g: 0.341, b: 0.156, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _LightDirVS: {r: -0.6, g: 0.5, b: 0.62, a: 0}

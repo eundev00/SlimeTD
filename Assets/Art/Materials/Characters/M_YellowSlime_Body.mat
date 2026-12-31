@@ -49,7 +49,7 @@ Material:
     - _GradientStrength: 1
     - _HemiWeight: 0.2
     - _Outline: 1
-    - _OutlineWidth: 4
+    - _OutlineWidth: 3
     - _Saturation: 1.18
     - _ShadeEnd: 0.83
     - _ShadePower: 1.5

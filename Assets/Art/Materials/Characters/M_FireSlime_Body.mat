@@ -55,7 +55,7 @@ Material:
     - _InnerRound: 0.6
     - _OuterEdge: 0.24
     - _Outline: 1
-    - _OutlineWidth: 4
+    - _OutlineWidth: 3
     - _RefHeight: 0.72186303
     - _Saturation: 1.18
     - _ShadeEnd: 0.83
