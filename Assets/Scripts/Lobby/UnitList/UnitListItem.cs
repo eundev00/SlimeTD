@@ -7,9 +7,10 @@ public class UnitListItem : MonoBehaviour
     // TODO: 썸네일 그림이 생기면 없앤다
     private const string ThumbnailPlaceholder = "?";
 
-    [NotNull][SerializeField] private GradeStyle _gradeStyle;
-    [NotNull][SerializeField] private Image _gradeFill;
-    [NotNull][SerializeField] private Image _gradeRim;
+    [NotNull][SerializeField] private Image _frame;
+    // 인덱스 0 = 등급 1
+    [SerializeField] private Sprite[] _gradeFrames;
+    [NotNull][SerializeField] private Image _deco;
     [NotNull][SerializeField] private Image _thumbnail;
     [NotNull][SerializeField] private TMP_Text _thumbnailPlaceholder;
     [SerializeField] private Color _lockedThumbnailColor = new Color(0f, 0f, 0f, 0.35f);
@@ -23,7 +24,7 @@ public class UnitListItem : MonoBehaviour
 
     public Button Button => _button;
 
-    public void Set(string unitName, Sprite thumbnail, int gradeId, bool unlocked, int level, bool canLevelUp)
+    public void Set(string unitName, Sprite thumbnail, Sprite deco, int gradeId, bool unlocked, int level, bool canLevelUp)
     {
         _nameText.text = unitName;
 
@@ -38,15 +39,18 @@ public class UnitListItem : MonoBehaviour
         _thumbnailPlaceholder.text = ThumbnailPlaceholder;
         _thumbnailPlaceholder.color = thumbnailColor;
 
-        if (_gradeStyle.TryGetColors(gradeId, out var colors))
-        {
-            _gradeFill.color = colors.Fill;
-            _gradeRim.color = colors.Border;
-        }
+        _deco.sprite = deco;
+        _deco.enabled = deco != null;
+
+        if (deco != null)
+            _deco.SetNativeSize();
+
+        int frameIndex = gradeId - 1;
+
+        if (_gradeFrames != null && frameIndex >= 0 && frameIndex < _gradeFrames.Length && _gradeFrames[frameIndex] != null)
+            _frame.sprite = _gradeFrames[frameIndex];
         else
-        {
-            Debug.Log($"[UnitListItem] 등급 스타일이 없다: {gradeId}", this);
-        }
+            Debug.Log($"[UnitListItem] 등급 배경이 없다: {gradeId}", this);
 
         _lockIcon.SetActive(!unlocked);
         _levelText.gameObject.SetActive(unlocked);

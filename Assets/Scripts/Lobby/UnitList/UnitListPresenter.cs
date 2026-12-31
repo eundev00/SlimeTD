@@ -54,6 +54,7 @@ public class UnitListPresenter : IPopupPresenter
     private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
     private SpriteAtlasCache _thumbnails;
+    private SpriteAtlasCache _decos;
     private int _sortIndex;
 
     public UnitListPresenter(
@@ -78,13 +79,18 @@ public class UnitListPresenter : IPopupPresenter
     {
         var itemObject = await _resourceLoadService.LoadAsync<GameObject>(PrefabKeys.UnitListItem);
         var thumbnailAtlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.ThumbnailAtlas);
+        var decoAtlas = await _resourceLoadService.LoadAsync<SpriteAtlas>(AtlasKeys.UnitDecoAtlas);
         if (_disposables.IsDisposed)
             return;
 
         if (thumbnailAtlas == null)
             Debug.Log($"[UnitListPresenter] {AtlasKeys.ThumbnailAtlas} 로드에 실패했습니다.");
 
+        if (decoAtlas == null)
+            Debug.Log($"[UnitListPresenter] {AtlasKeys.UnitDecoAtlas} 로드에 실패했습니다.");
+
         _thumbnails = new SpriteAtlasCache(thumbnailAtlas);
+        _decos = new SpriteAtlasCache(decoAtlas);
 
         if (itemObject == null || !itemObject.TryGetComponent<UnitListItem>(out var itemPrefab))
         {
@@ -167,6 +173,7 @@ public class UnitListPresenter : IPopupPresenter
         entry.Item.Set(
             unit.Data.Name,
             _thumbnails.GetSprite(unit.Data.ThumbnailName),
+            _decos.GetSprite(unit.Data.DecoName),
             unit.Data.GradeId,
             unit.Unlocked.Value,
             unit.Level.Value,

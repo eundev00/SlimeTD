@@ -25,6 +25,7 @@ public class UnitData : TableData
     public float AttackDuration { get; private set; }
 
     public string ThumbnailName => $"Thumb_{CodeName}";
+    public string DecoName => $"UnitDeco_{UnitId}";
 }
 
 public class GradeData : TableData

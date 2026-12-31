@@ -1700,7 +1700,7 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 304, y: 352}
+  m_CellSize: {x: 290, y: 370}
   m_Spacing: {x: 28, y: 26}
   m_Constraint: 1
   m_ConstraintCount: 3
