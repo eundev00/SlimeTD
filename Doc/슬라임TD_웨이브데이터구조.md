@@ -1,6 +1,6 @@
 # 슬라임TD 웨이브 데이터 구조
 
-웨이브 데이터의 타입·필드·계산식을 정리한 문서다. 구간별 수치, 전체 웨이브 표, 골드, 밸런싱 근거는 [웨이브 기획](슬라임TD_웨이브기획.md)을 참고한다 (개편 전 기준).
+웨이브 데이터의 타입·필드·계산식을 정리한 문서다.
 
 수치의 원본은 데이터 저장소(`C:\Projects\SlimeTD-Data`)의 `Sheets/Enemies.csv`, `Sheets/CoopStages.csv`, `Sheets/SingleStages.csv`, `Sheets/Waves/<codeName>.csv`다. 클라이언트는 이를 그대로 옮긴 테이블 JSON을 `ITableService`로 읽는다 ([데이터 구조 설계](슬라임TD_데이터구조설계.md)). 열 설명은 데이터 저장소 `Sheets/README.md`에 있다.
 
@@ -46,8 +46,6 @@ StageWaves (ITableService.LoadWavesAsync(stage)의 결과)
 
 웨이브 파일은 `SingleWaves_{codeName}.json` / `CoopWaves_{codeName}.json`이고 스테이지를 열 때 읽는다. 스테이지는 `ITableService.TryGetStage(stageId 또는 codeName)`로 싱글·협동을 함께 찾는다.
 
-지금 데이터는 `SingleStage01`(맵 `Map_Stage01`)과 `CoopNormal`이 각 50웨이브이고, 적은 `Skeleton_01`(100001) 하나라 보스 웨이브가 없다.
-
 ---
 
 ## 2. 웨이브 진행
@@ -59,7 +57,7 @@ StageWaves (ITableService.LoadWavesAsync(stage)의 결과)
 - 보스 웨이브는 따로 표시하지 않는다. 보스(`EnemyData.IsBoss`)가 든 무리가 있는 웨이브가 보스 웨이브다
 - 협동은 무리 안에서 입구를 번갈아 내보낸다
 
-최종 웨이브 = `StageWaves.FinalWave`. 싱글 게임 씬은 로비에서 서버 시작 요청이 돌려준 스테이지(`code_name`)를 읽고, 서버 없이 게임 씬만 실행하면 씬의 `GameLifetimeScope._stageCode`(`SingleStage01`)를 읽는다 (스테이지 선택은 아직 없다).
+최종 웨이브 = `StageWaves.FinalWave`. 싱글 게임 씬은 로비에서 서버 시작 요청이 돌려준 스테이지(`code_name`)를 읽고, 서버 없이 게임 씬만 실행하면 씬의 `GameLifetimeScope._stageCode`를 읽는다.
 
 ---
 
@@ -82,9 +80,3 @@ StageWaves (ITableService.LoadWavesAsync(stage)의 결과)
 - 경로 끝 도달 시 `LifeCost`만큼 라이프 차감. 라이프 0이면 게임오버
 - `InstantGameOver`가 켜진 보스는 도달 즉시 게임오버
 - 시작 라이프와 시작 골드는 모든 스테이지가 같은 공통 값이다 (`GameConstants`의 `battle.startingLife`, `battle.startingGold`)
-
----
-
-## 5. 수치
-
-초기 수치, HP 표, 보스 HP, 골드, 밸런싱 노브와 근거는 [웨이브 기획](슬라임TD_웨이브기획.md) 참고 (개편 전 슬라임 구간 기준이라 지금 데이터와 다르다).

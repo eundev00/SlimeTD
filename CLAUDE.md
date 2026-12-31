@@ -1,20 +1,17 @@
 # SlimeTD
 
-3D 캐주얼 타워 디펜스. Bloons TD 구조를 차용하되, "풍선이 터지는" 대신 **"슬라임이 말랑하게 튕기는"** 손맛을 핵심 차별점으로 삼는다.
+3D 캐주얼 타워 디펜스. 슬라임 유닛을 소환하고 합성해서, 경로를 따라 쳐들어오는 언데드를 막는다. 피격·처치의 **손맛**이 핵심 품질 기준이다.
 
 - 기획서: [Doc/슬라임TD_게임기획서.md](Doc/슬라임TD_게임기획서.md)
-- 타워 로스터: [Doc/슬라임TD_타워로스터.md](Doc/슬라임TD_타워로스터.md)
-- 타워 스킬 설계: [Doc/슬라임TD_타워스킬설계.md](Doc/슬라임TD_타워스킬설계.md)
 - 데이터 구조: [Doc/슬라임TD_데이터구조설계.md](Doc/슬라임TD_데이터구조설계.md)
 - 메타 재화 밸런스: [Doc/슬라임TD_메타재화밸런스.md](Doc/슬라임TD_메타재화밸런스.md)
-- 웨이브 기획: [Doc/슬라임TD_웨이브기획.md](Doc/슬라임TD_웨이브기획.md)
 - 웨이브 데이터: [Doc/슬라임TD_웨이브데이터구조.md](Doc/슬라임TD_웨이브데이터구조.md)
 - 슬라임 렌더링: [Doc/슬라임TD_슬라임렌더링.md](Doc/슬라임TD_슬라임렌더링.md)
 - 로비 UI: [Doc/슬라임TD_로비UI.md](Doc/슬라임TD_로비UI.md)
 - 인게임 UI: [Doc/슬라임TD_인게임UI.md](Doc/슬라임TD_인게임UI.md)
 - 팝업 시스템: [Doc/슬라임TD_팝업시스템.md](Doc/슬라임TD_팝업시스템.md)
 - WebGL 확인용 빌드: [Doc/슬라임TD_WebGL빌드.md](Doc/슬라임TD_WebGL빌드.md) (WebGL 설정은 커밋하지 않고 빌드 스크립트가 넣는다. Android/iOS 설정을 건드리지 않는다)
-**기획 개편 중 (2026-12)**: 유닛이 여러 슬라임이고 적은 해골 언데드다. 이름은 적 = `Enemy`, 플레이어가 소환하는 것 = `Unit`(유닛)이고, `Slime`은 캐릭터·외형 이름에만 쓴다. 본체 컴포넌트는 `Unit` / `Enemy`이다 (꼬리말 없는 두 이름은 클라이언트 본체만 쓰고, 서버 프로토콜·전투 코어는 `UnitInfo`·`UnitState`·`EnemyState`처럼 꼬리말을 붙인다). 레벨업 재료는 코드에서 `UnitExp`이고 화면 글자는 구슬이다. 기획서·타워 로스터·타워 스킬 설계·웨이브 기획은 개편 전(헌터 vs 슬라임) 내용이다.
+**이름**: 유닛이 여러 슬라임이고 적은 해골 언데드다. 이름은 적 = `Enemy`, 플레이어가 소환하는 것 = `Unit`(유닛)이고, `Slime`은 캐릭터·외형 이름에만 쓴다. 본체 컴포넌트는 `Unit` / `Enemy`이다 (꼬리말 없는 두 이름은 클라이언트 본체만 쓰고, 서버 프로토콜·전투 코어는 `UnitInfo`·`UnitState`·`EnemyState`처럼 꼬리말을 붙인다). 레벨업 재료는 코드에서 `UnitExp`이고 화면 글자는 구슬이다.
 
 **화면**: 모바일 **세로(Portrait) 고정**. UI/카메라/맵 관련 작업은 항상 세로 비율을 기준으로 한다. 자세한 내용은 아래 [5. 세로 화면(Portrait) 기준](#5-세로-화면portrait-기준) 참고.
 
@@ -127,10 +124,10 @@ UI가 작을 때는 View 하나로 시작하고, 커지면 3계층으로 승격�
 - **전투 진행**: 싱글은 서버와 같은 전투 코어(`SlimeTD.Battle`, `Assets/Scripts/BattleCore`, 서버 저장소에서 복사)를 로컬에서 돌리고, 협동은 서버가 돌린다. 웨이브 일정, 적 이동, 유닛 공격·투사체·피해·처치, 소환·합성·판매, 골드·라이프는 모두 전투 코어가 틱(1/30초)으로 정한다. 클라이언트는 판정(타겟 탐색, SphereCast, 범위 피해, 감속 계산)을 돌리지 않고, 화면은 전투 이벤트와 전투 시계(`IBattleClock`)로만 그린다. 적 위치는 마지막 이동 이벤트부터 지난 틱 × 속도다
 - **오브젝트 풀링**: 적/투사체는 스폰 빈도가 높다. Unity `ObjectPool<T>`를 쓰고, 반환 시 `ReactiveProperty`와 구독 상태를 반드시 초기화한다
 - **밸런스 수치**: 체력/데미지/골드/라이프 차감량은 테이블 데이터로 두고 코드에 하드코딩하지 않는다
-- **기획 데이터 파이프라인**: 수치의 원본은 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets`(CSV)다. 클라이언트 프로젝트 안에 CSV 복사본을 커밋하지 않고, 시트는 데이터 저장소에서만 고친다. 클라이언트는 CSV를 그대로 옮긴 테이블 JSON(`Assets/TableDatas`, 커밋한다)을 전역 `ITableService`로 읽는다 (Bootstrap에서 계정보다 먼저 로드). 행 클래스는 `Assets/Scripts/TableData/TableDatas.cs` 한 파일에 `XxxData`(열 이름 = 프로퍼티 이름)로 두고, 값을 가공해 합치지 않는다 (여러 테이블을 엮는 계산은 `TableQueries`). 반영은 `tables-to-json` 스킬(`.claude/skills/tables-to-json`)로 하고 JSON을 손으로 고치지 않는다. `Common.json`(스테이지·웨이브 외 전부), `SingleStages.json`/`CoopStages.json`, 스테이지마다 `SingleWaves_{codeName}.json`/`CoopWaves_{codeName}.json`(필요할 때 `LoadWavesAsync`로 읽음)으로 나눈다. 전투 코어 데이터는 `BattleDataLoader`가 이 테이블로 만든다 (서버와 같은 검사). 확인은 메뉴 `SlimeTD > Data > Check Battle Data`(맵 파일 비교 포함)인데, 기획 개편 중이라 지금은 보류다: WebGL 빌드에서 뺐고, 싱글 맵은 데이터 저장소로 내보내지 않는다. 스테이지는 `StageCodes`의 codeName으로 찾는다. 코드에서 "Sheet"라는 이름을 쓰지 않는다 (데이터 형식은 바뀔 수 있다). SO는 `Assets/SODatas`(스크립트 `Assets/Scripts/SODatas`)에 둔다: 설정(`ServerConfig`, `GradeStyle`)은 `Config/`, 스킬 연출은 `SkillVisual/`. 유닛 프리팹은 `codeName`과 같은 이름의 프리팹(`Assets/Prefabs/Game/Characters`, 루트 `Unit`)을 `UnitPrefabProvider`가 로드하고, 투사체 모양은 유닛 프리팹의 `ProjectileLauncher`(`_firePoint`, `_baseProjectile`)가 가진다 (모든 공격은 투사체이고 속도·판정·수명은 시트 값). 적 프리팹도 `codeName`과 같은 이름의 프리팹(`Assets/Prefabs/Game/Enemy`, 루트 `Enemy`)을 `EnemyPrefabProvider`가 로드한다. 프리팹을 추가하면 `PrefabKeys`를 다시 만든다 (`ResourceKeysGenerator.CreatePrefabKeys`). 썸네일 연결은 인스펙터에서 한다. 이넘은 `Assets/Scripts/TableData/TableEnums.cs`에 `Enums.csv`를 옮겨 적은 임시 파일이다 (서버 프로토콜 코드가 생기면 교체). 스킬은 유닛 한 개에 귀속되고 UnitData는 스킬을 모른다 (유닛 생성 시 `ITableService.GetSkills(unitId)`로 찾는다. 화면 이름·설명·연출·스킬 투사체는 스킬마다 SO `SkillVisual_{스킬ID}`가 갖고, 부트스트랩에서 어드레서블 라벨 `SkillVisual`로 전부 읽어 `ISkillVisualService`로 쓴다. 시트 `name`은 작업자용). 열 설명은 데이터 저장소 `Sheets/README.md`, 상세는 [Doc/슬라임TD_데이터구조설계.md](Doc/슬라임TD_데이터구조설계.md) 참고
+- **기획 데이터 파이프라인**: 수치의 원본은 데이터 저장소 `C:\Projects\SlimeTD-Data\Sheets`(CSV)다. 클라이언트 프로젝트 안에 CSV 복사본을 커밋하지 않고, 시트는 데이터 저장소에서만 고친다. 클라이언트는 CSV를 그대로 옮긴 테이블 JSON(`Assets/TableDatas`, 커밋한다)을 전역 `ITableService`로 읽는다 (Bootstrap에서 계정보다 먼저 로드). 행 클래스는 `Assets/Scripts/TableData/TableDatas.cs` 한 파일에 `XxxData`(열 이름 = 프로퍼티 이름)로 두고, 값을 가공해 합치지 않는다 (여러 테이블을 엮는 계산은 `TableQueries`). 반영은 `tables-to-json` 스킬(`.claude/skills/tables-to-json`)로 하고 JSON을 손으로 고치지 않는다. `Common.json`(스테이지·웨이브 외 전부), `SingleStages.json`/`CoopStages.json`, 스테이지마다 `SingleWaves_{codeName}.json`/`CoopWaves_{codeName}.json`(필요할 때 `LoadWavesAsync`로 읽음)으로 나눈다. 전투 코어 데이터는 `BattleDataLoader`가 이 테이블로 만든다 (서버와 같은 검사). 확인은 메뉴 `SlimeTD > Data > Check Battle Data`(맵 파일 비교 포함)인데, 기획 개편 중이라 지금은 보류다: WebGL 빌드에서 뺐고, 싱글 맵은 데이터 저장소로 내보내지 않는다. 스테이지는 `StageCodes`의 codeName으로 찾는다. 코드에서 "Sheet"라는 이름을 쓰지 않는다 (데이터 형식은 바뀔 수 있다). SO는 `Assets/SODatas`(스크립트 `Assets/Scripts/SODatas`)에 둔다: 설정(`ServerConfig`, `GradeStyle`)은 `Config/`, 스킬 연출은 `SkillVisual/`. 유닛 프리팹은 `codeName`과 같은 이름의 프리팹(`Assets/Prefabs/Game/Slime/<codeName>`, 루트 `Unit`)을 `UnitPrefabProvider`가 로드하고, 투사체 모양은 유닛 프리팹의 `ProjectileLauncher`(`_firePoint`, `_baseProjectile`)가 가진다 (모든 공격은 투사체이고 속도·판정·수명은 시트 값). 적 프리팹도 `codeName`과 같은 이름의 프리팹(`Assets/Prefabs/Game/Enemy`, 루트 `Enemy`)을 `EnemyPrefabProvider`가 로드한다. 프리팹을 추가하면 `PrefabKeys`를 다시 만든다 (`ResourceKeysGenerator.CreatePrefabKeys`). 썸네일 연결은 인스펙터에서 한다. 이넘은 `Assets/Scripts/TableData/TableEnums.cs`에 `Enums.csv`를 옮겨 적은 임시 파일이다 (서버 프로토콜 코드가 생기면 교체). 스킬은 유닛 한 개에 귀속되고 UnitData는 스킬을 모른다 (유닛 생성 시 `ITableService.GetSkills(unitId)`로 찾는다. 화면 이름·설명·연출·스킬 투사체는 스킬마다 SO `SkillVisual_{스킬ID}`가 갖고, 부트스트랩에서 어드레서블 라벨 `SkillVisual`로 전부 읽어 `ISkillVisualService`로 쓴다. 시트 `name`은 작업자용). 열 설명은 데이터 저장소 `Sheets/README.md`, 상세는 [Doc/슬라임TD_데이터구조설계.md](Doc/슬라임TD_데이터구조설계.md) 참고
 - **로비 메인 배경**: 스크롤 없는 한 화면이다. 파랑 그라데이션(`ImgBackground`) 위에 구름과 섬(`LobbyMain/Backdrop`)을 1080×1920 기준으로 놓는다 (웨이브 진행도 맵은 지웠다). 상세는 [Doc/슬라임TD_로비UI.md](Doc/슬라임TD_로비UI.md) 참고
 - **데이터 ID 규칙**: 모든 데이터(유닛, 스킬 등)의 ID는 종류와 상관없이 서로 겹치지 않아야 한다. 새 시트나 행을 추가할 때 기존 시트의 ID와 비교해 중복을 확인한다. 대역: 유닛 101~(3자리), 스킬 유닛ID×100+순번(5자리. 유닛 101 → 10101~, 유닛 103 → 10301~), 적 100001~(6자리, 보스 100101~), 아이템 1000001~(7자리), 프로필 이미지 2001~(4자리, 뽑기 팩 1001~과 앞자리로 구분. `Art/UI/ProfileImage/ProfileImage_{ID}.png`). 한 번 정한 ID는 바꾸지 않고, 추가는 그 유닛의 다음 빈 번호를 쓴다. 자릿수가 다르면 구조적으로 겹치지 않으니 새 종류의 데이터는 자릿수가 다른 대역을 잡는다. 게임 중 유닛 인스턴스를 구분하는 번호는 데이터 ID가 아니라 `Unit.SpawnId`다 (생성마다 새로 발급, 저장하지 않음)
-- **외형 (슬라임, 유닛)**: 슬라임 몸과 부속은 공통 셰이더 `SlimeTD/SlimeSoft`(부드러운 명암, 그늘 색은 몸 색에서 계산), 얼굴은 `SlimeTD/SlimeFace`를 쓴다. 적과 맵은 툰 셰이더 `SlimeTD/SlimeFlatKit`이다. 외곽선은 넣지 않는다 (셰이더에서 외곽선 패스를 지웠다). 유닛 색은 팔레트 텍스처를 쓴다. 외곽선을 시도했던 기록은 [Doc/슬라임TD_슬라임렌더링.md](Doc/슬라임TD_슬라임렌더링.md) 5장
+- **외형**: 외곽선은 넣지 않는다 (셰이더에서 외곽선 패스를 지웠다). 시도했던 기록은 [Doc/슬라임TD_슬라임렌더링.md](Doc/슬라임TD_슬라임렌더링.md) 4장
 - **유닛 공격 애니메이션**: 공격 클립에는 `OnAttackHit`(타격 프레임)과 `OnAttackEnd`(모션 끝) 이벤트를 둔다. 공격은 `OnAttackHit`에서 끝나고(없으면 10초 타임아웃), `OnAttackEnd`는 시트 `attackDuration`을 뽑는 기준이다. 공격 간격(`attackInterval`)은 공격 시작에 걸린다. 모션이 간격보다 길 수 있으므로 공격 상태(마지막 상태 포함)와 등장(`Spawn`) 상태에도 공격 트리거 전이를 둬서 다음 공격이 남은 모션을 끊게 한다
 - **스킬 아이콘**: `Assets/Art/UI/SkillIcon/SkillIcon_{스킬ID}.png` (128x128 투명 PNG). 새 아이콘은 Texture Type을 Sprite로 바꿔야 아틀라스에 들어간다 (Default면 에러 없이 빠진다). 폴더 전체를 `Assets/Art/Images/SkillIconAtlas.spriteatlasv2`가 묶고, 런타임은 `LoadAsync<SpriteAtlas>(AtlasKeys.SkillIconAtlas)` 후 `GetSprite(skill.IconName)`으로 쓴다. `Assets/Art/Images`는 Addressables 폴더로 등록되어 있고 Sprite Packer 모드는 SpriteAtlasV2다
 - **TMP 폰트 글자**: 화면에 보이는 한글(시트의 이름/설명 포함)을 바꾸면 메뉴 `SlimeTD > Data > Trim TMP Fonts To Used Characters`를 다시 실행해야 새 글자가 네모로 깨지지 않는다. 글자 정리는 코드 폴더 `Scripts/Lobby`, `Scripts/Game/Hud`와 데이터만 훑으므로 화면 문구는 그 폴더에 두고 프리팹에 직접 적지 않는다. **닉네임처럼 유저가 입력한 글은 TMP가 아니라 UGUI `Text`에 폰트 파일(`Pretendard-SemiBold.otf`)을 직접 연결한다**
@@ -204,7 +201,6 @@ Match를 0으로 두는 이유는 세로 게임에서 **가로 폭이 UI 레이�
 
 
 - 적 부품 코드는 `Enemy`로 바꿨다 (`EnemyStats`, `EnemyPathMover`, `EnemyVfx` 등, 폴더 `Scripts/Game/Enemy`). 코드 식별자에 `Slime`을 쓰지 않는다 (프로젝트 이름 `SlimeTD`, 셰이더 이름·프로퍼티 `_Slime*`, 캐릭터·에셋 이름은 예외). 플레이어 쪽 이름은 `Unit`으로 통일했다 (옛 `Tower`, `Hunter`)
-- 개편 전 프리팹: 적 슬라임 `Prefabs/Game/Slime_Old`, 헌터 타워 11종(`Prefabs/Game/Characters`의 Archer 등). 지금 데이터는 쓰지 않는다
 - 어셈블리 정의(asmdef)는 전투 코어(`SlimeTD.Battle`)에만 있다. 스크립트가 늘어나면 컴파일 시간을 위해 나머지에도 도입을 고려한다
 
 ---
