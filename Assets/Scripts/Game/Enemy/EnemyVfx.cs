@@ -16,6 +16,8 @@ public class EnemyVfx : MonoBehaviour
     private IVfxPlayer _vfxPlayer;
     private EnemyDrawOrder _drawOrder;
 
+    public GameObject DeathVfxPrefab => _deathVfxPrefab;
+
     [Inject]
     public void Construct(IVfxPlayer vfxPlayer)
     {

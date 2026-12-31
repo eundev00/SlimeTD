@@ -22,13 +22,15 @@ public class GameInitiator : IAsyncStartable
     private readonly LocalBattleEventSource _localBattleEventSource;
     private readonly ISceneLoader _sceneLoader;
     private readonly ILoadingScreenService _loadingScreen;
+    private readonly BattlePreloader _preloader;
 
     public GameInitiator(IGameplayService gameplayService, ITableService tableService, IUnitLevelService unitLevelService, IUnitPrefabProvider unitPrefabProvider, IEnemyPrefabProvider enemyPrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource,
-        ISceneLoader sceneLoader, ILoadingScreenService loadingScreen)
+        ISceneLoader sceneLoader, ILoadingScreenService loadingScreen, BattlePreloader preloader)
     {
         _sceneLoader = sceneLoader;
         _loadingScreen = loadingScreen;
+        _preloader = preloader;
         _coopBattleService = coopBattleService;
         _coopBattleEventSource = coopBattleEventSource;
         _localBattleEventSource = localBattleEventSource;
@@ -90,6 +92,8 @@ public class GameInitiator : IAsyncStartable
             return;
         }
 
+        await _preloader.PreloadAsync(_gameplayService.Waves, FindGameCamera());
+
         // 로비에서 레벨을 정하는 구조가 생기기 전까지 디버그 레벨을 기본값으로 쓴다.
         _unitLevelService.SetDefaultLevel(_sceneSettings.DebugUnitLevel);
 
@@ -106,6 +110,19 @@ public class GameInitiator : IAsyncStartable
         _zone.Initialize(myZone, _localBattleEventSource.Clock, _localBattleEventSource);
         if (_waveSpawner.Prepare(_gameplayService.Waves, map.Paths))
             _localBattleEventSource.Begin(_gameplayService.Waves, _waveSpawner, _zone, map);
+    }
+
+    // 씬 전환 중에는 로비 카메라도 살아 있어 Camera.main이 게임 카메라가 아닐 수 있다
+    private Camera FindGameCamera()
+    {
+        var scene = _zone.gameObject.scene;
+        foreach (var camera in Camera.allCameras)
+        {
+            if (camera.gameObject.scene == scene)
+                return camera;
+        }
+
+        return null;
     }
 
     // 클라이언트 테이블과 서버 데이터 값이 다르면 서버 검증 결과가 어긋난다

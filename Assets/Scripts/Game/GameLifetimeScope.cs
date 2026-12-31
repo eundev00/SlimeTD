@@ -22,6 +22,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<EnemyPrefabProvider>(Lifetime.Singleton).As<IEnemyPrefabProvider>();
         builder.Register<GroundHeightSampler>(Lifetime.Scoped).As<IGroundHeightSampler>();
         builder.Register<EnemyDrawOrderService>(Lifetime.Scoped).As<IEnemyDrawOrderService>();
+        builder.Register<BattlePreloader>(Lifetime.Singleton);
         builder.RegisterInstance(new GameSceneSettings(_stageCode, _debugUnitLevel));
         builder.RegisterEntryPoint<GameInitiator>();
         builder.Register<BattleScreenPresenter>(Lifetime.Singleton);
