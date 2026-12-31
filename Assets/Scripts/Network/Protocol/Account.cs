@@ -335,7 +335,7 @@ namespace SlimeTD.Protocol {
     public const int NicknameFieldNumber = 4;
     private string nickname_ = "";
     /// <summary>
-    /// 내 닉네임. 새 계정은 모두 기본 닉네임 "익명의헌터" (중복 허용)
+    /// 내 닉네임. 새 계정은 모두 기본 닉네임 "익명의 슬라임" (중복 허용)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -562,7 +562,7 @@ namespace SlimeTD.Protocol {
   /// <summary>
   /// 닉네임을 바꾼다 (프로필). 첫 변경은 무료, 이후 다이아 GameConstants nickname.changeDiamond (100).
   /// 규칙: 2~10자 (한글·영문·숫자 모두 1글자), 한글(완성형)·영문·숫자만 (공백·특수문자·이모지 불가),
-  /// 다른 계정과 겹치면 안 된다 (대소문자 구분: Slime과 slime은 다른 닉네임). 기본 닉네임 "익명의헌터"는 예약어라 쓸 수 없다.
+  /// 다른 계정과 겹치면 안 된다 (대소문자 구분: Slime과 slime은 다른 닉네임). 기본 닉네임 "익명의 슬라임"는 예약어라 쓸 수 없다.
   /// 금칙어(데이터 BannedWords.csv, 없으면 검사 안 함)가 들어 있으면 안 된다.
   /// 실패: 규칙 위반·예약어·금칙어 RESULT_CODE_NICKNAME_INVALID, 이미 있는 닉네임 RESULT_CODE_NICKNAME_TAKEN,
   /// 다이아 부족 RESULT_CODE_NOT_ENOUGH_ITEMS. 지금 닉네임과 같으면 비용 없이 OK

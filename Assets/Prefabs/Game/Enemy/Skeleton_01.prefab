@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cafa8867af1f4772806c795bd687a41, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyUnit
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _damageTextAnchor: {fileID: 5036667750888247833}
   _vfx: {fileID: 4126556676387329917}
   _bodyCollider: {fileID: 1018720062296114119}

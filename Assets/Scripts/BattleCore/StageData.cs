@@ -99,7 +99,7 @@ namespace SlimeTD.Battle
         public int StageId { get; }
         public int StartingLife { get; }
 
-        /// <summary>인게임 골드 (타워 소환 재화) 시작값.</summary>
+        /// <summary>인게임 골드 (유닛 소환 재화) 시작값.</summary>
         public int StartingGold { get; }
 
         public double SpawnInterval { get; }

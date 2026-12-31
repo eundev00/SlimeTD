@@ -5,7 +5,7 @@ using SlimeTD.Protocol;
 using UnityEngine;
 using VContainer.Unity;
 
-// 치트 소환: 패널이 열려 있는 동안 내 구역 빈 칸을 누르면 고른 헌터를 최대 레벨로 그 칸에 놓는다 (비용 없음).
+// 치트 소환: 패널이 열려 있는 동안 내 구역 빈 칸을 누르면 고른 유닛을 최대 레벨로 그 칸에 놓는다 (비용 없음).
 // 화면은 일반 소환 이벤트로 그려진다. 패널이 닫혀 있으면 빈 칸 탭은 일반 소환이다
 public class CheatPresenter : IStartable, IDisposable
 {
@@ -14,7 +14,7 @@ public class CheatPresenter : IStartable, IDisposable
     private readonly CheatView _view;
     private readonly ITableService _tableService;
     private readonly Zone _zone;
-    private readonly List<TowerData> _towers = new List<TowerData>();
+    private readonly List<UnitData> _units = new List<UnitData>();
 
     private int _index;
 
@@ -49,18 +49,18 @@ public class CheatPresenter : IStartable, IDisposable
         _zone.SetEmptyCellOverride(visible ? HandleEmptyCellTapped : null);
     }
 
-    private bool EnsureTowers()
+    private bool EnsureUnits()
     {
-        if (_towers.Count > 0)
+        if (_units.Count > 0)
             return true;
 
-        foreach (var tower in _tableService.Towers)
+        foreach (var unit in _tableService.Units)
         {
-            if (tower.Enabled)
-                _towers.Add(tower);
+            if (unit.Enabled)
+                _units.Add(unit);
         }
 
-        return _towers.Count > 0;
+        return _units.Count > 0;
     }
 
     private void HandlePrev() => Move(-1);
@@ -68,33 +68,33 @@ public class CheatPresenter : IStartable, IDisposable
 
     private void Move(int step)
     {
-        if (!EnsureTowers())
+        if (!EnsureUnits())
             return;
 
-        _index = (_index + step + _towers.Count) % _towers.Count;
+        _index = (_index + step + _units.Count) % _units.Count;
         Refresh();
     }
 
     private void Refresh()
     {
-        if (!EnsureTowers())
+        if (!EnsureUnits())
         {
-            _view.SetTowerLabel("-");
+            _view.SetUnitLabel("-");
             return;
         }
 
-        var tower = _towers[_index];
-        _view.SetTowerLabel($"{tower.Name} ({tower.TowerId})");
+        var unit = _units[_index];
+        _view.SetUnitLabel($"{unit.Name} ({unit.UnitId})");
     }
 
     private void HandleEmptyCellTapped(Vector2Int cell)
     {
-        if (EnsureTowers())
-            SummonAsync(_towers[_index].TowerId, cell).Forget();
+        if (EnsureUnits())
+            SummonAsync(_units[_index].UnitId, cell).Forget();
     }
 
     // 싱글·협동이 각자의 전투 입력으로 처리한다
-    private async UniTaskVoid SummonAsync(int towerId, Vector2Int cell)
+    private async UniTaskVoid SummonAsync(int unitId, Vector2Int cell)
     {
         var input = _zone.BattleInput;
         if (input == null)
@@ -103,8 +103,8 @@ public class CheatPresenter : IStartable, IDisposable
             return;
         }
 
-        var result = await input.CheatSummonAsync(cell, towerId, TowerLevelService.MaxLevel);
+        var result = await input.CheatSummonAsync(cell, unitId, UnitLevelService.MaxLevel);
         if (result != ResultCode.Ok)
-            Debug.Log($"[CheatPresenter] 치트 소환 실패: {result} (헌터 {towerId}, 칸 {cell})");
+            Debug.Log($"[CheatPresenter] 치트 소환 실패: {result} (유닛 {unitId}, 칸 {cell})");
     }
 }

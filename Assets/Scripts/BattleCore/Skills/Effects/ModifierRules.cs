@@ -1,5 +1,5 @@
 using System;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 
 namespace SlimeTD.Battle.Skills
 {
@@ -17,7 +17,7 @@ namespace SlimeTD.Battle.Skills
     }
 
     /// <summary>
-    /// 타워나 이 공격의 수치를 바꾸는 능력: 타워 수치(Attack, AttackSpeed, CritChance, CritBonus, Pierce), 이 공격의 수치(MultiShot, DamageMultiplier, Splash, Cross).
+    /// 유닛이나 이 공격의 수치를 바꾸는 능력: 유닛 수치(Attack, AttackSpeed, CritChance, CritBonus, Pierce), 이 공격의 수치(MultiShot, DamageMultiplier, Splash, Cross).
     /// 바꾸는 수치와 값을 읽는 방법만 다르고, 수치 묶음(AttributeSet)에 더한다.
     /// </summary>
     public sealed class ModifierRule : EffectRule
@@ -67,7 +67,7 @@ namespace SlimeTD.Battle.Skills
         {
         }
 
-        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, TowerRulesData rules, int ticks, int now, bool created)
+        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, UnitRulesData rules, int ticks, int now, bool created)
         {
             long percent = Fixed.FromPercent(effect.Value);
             if (enemy.Data.Kind == EnemyKind.Boss)

@@ -11,7 +11,7 @@ public class ProjectLifetimeScope : LifetimeScope
         builder.Register<ResourceLoadService>(Lifetime.Singleton).As<IResourceLoadService>();
         builder.Register<TableService>(Lifetime.Singleton).As<ITableService>();
         builder.Register<SkillVisualService>(Lifetime.Singleton).As<ISkillVisualService>();
-        builder.Register<TowerLevelService>(Lifetime.Singleton).As<ITowerLevelService>();
+        builder.Register<UnitLevelService>(Lifetime.Singleton).As<IUnitLevelService>();
         builder.Register<GameServerConnection>(Lifetime.Singleton).As<IGameServerConnection>();
         builder.Register<AccountService>(Lifetime.Singleton).As<IAccountService>();
         builder.Register<SingleBattleService>(Lifetime.Singleton).As<ISingleBattleService>();
@@ -28,6 +28,6 @@ public class ProjectLifetimeScope : LifetimeScope
         var options = builder.RegisterMessagePipe();
         builder.RegisterMessageBroker<GameProgressEvent>(options);
         builder.RegisterMessageBroker<CurrencyViewClickedEvent>(options);
-        builder.RegisterMessageBroker<HunterGoldGainedEvent>(options);
+        builder.RegisterMessageBroker<UnitGoldGainedEvent>(options);
     }
 }

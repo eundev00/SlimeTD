@@ -21,7 +21,7 @@ public class LobbyLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<PopupService>();
 
         // 상점/카드 오픈 팝업 Presenter가 자식 스코프에서 읽으므로 Singleton이어야 같은 인스턴스를 받는다
-        builder.Register<HunterCardGachaService>(Lifetime.Singleton).As<IHunterCardGachaService>();
+        builder.Register<UnitGachaService>(Lifetime.Singleton).As<IUnitGachaService>();
         builder.Register<StageSelectionService>(Lifetime.Singleton).As<IStageSelectionService>();
     }
 }

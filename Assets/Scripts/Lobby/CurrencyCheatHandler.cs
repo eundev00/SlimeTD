@@ -4,7 +4,7 @@ using MessagePipe;
 using VContainer.Unity;
 
 // TODO: 개발용. 에너지 충전 팝업이 생기면 에너지 버튼은 그쪽으로 연결한다
-// 에너지 표시를 누르면 최대치까지 채우고, 팩 티켓 표시(헌터 팩 팝업)를 누르면 티켓을 더한다
+// 에너지 표시를 누르면 최대치까지 채우고, 팩 티켓 표시(유닛 팩 팝업)를 누르면 티켓을 더한다
 public class CurrencyCheatHandler : IStartable, IDisposable
 {
     private const int PackTicketCheatAmount = 100;

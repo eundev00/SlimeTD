@@ -21,7 +21,7 @@ public class BootstrapEntryPoint : IAsyncStartable
 
     public async UniTask StartAsync(CancellationToken ct)
     {
-        // 계정은 테이블(헌터, 아이템, 스테이지)을 보고 만든다
+        // 계정은 테이블(유닛, 아이템, 스테이지)을 보고 만든다
         while (!await _tableService.LoadAsync())
             await _errorView.WaitRetryAsync();
 

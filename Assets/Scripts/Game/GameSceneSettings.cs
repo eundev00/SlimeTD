@@ -3,12 +3,12 @@ public class GameSceneSettings
 {
     public string StageCode { get; }
 
-    // 계정 없이 게임 씬만 실행할 때 헌터 레벨
-    public int DebugTowerLevel { get; }
+    // 계정 없이 게임 씬만 실행할 때 유닛 레벨
+    public int DebugUnitLevel { get; }
 
-    public GameSceneSettings(string stageCode, int debugTowerLevel)
+    public GameSceneSettings(string stageCode, int debugUnitLevel)
     {
         StageCode = stageCode;
-        DebugTowerLevel = debugTowerLevel;
+        DebugUnitLevel = debugUnitLevel;
     }
 }

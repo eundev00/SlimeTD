@@ -41,7 +41,7 @@ public static class BattleDataCheck
             if (!tables.LoadAsync().GetAwaiter().GetResult())
                 return false;
 
-            var rules = BattleDataLoader.BuildTowerRules(tables);
+            var rules = BattleDataLoader.BuildUnitRules(tables);
             int stages = 0;
             foreach (var stage in AllStages(tables))
             {
@@ -54,7 +54,7 @@ public static class BattleDataCheck
                 stages++;
             }
 
-            Debug.Log($"[BattleDataCheck] 테이블 확인: 스테이지 {stages}개, 타워 {rules.Towers.Count}개");
+            Debug.Log($"[BattleDataCheck] 테이블 확인: 스테이지 {stages}개, 유닛 {rules.Units.Count}개");
             return true;
         }
         catch (Exception e)

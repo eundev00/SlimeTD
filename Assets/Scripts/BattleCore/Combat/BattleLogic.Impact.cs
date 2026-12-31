@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 using SlimeTD.Battle.Maps;
 using SlimeTD.Battle.Skills;
 
@@ -11,7 +11,7 @@ namespace SlimeTD.Battle
     {
         /// <summary>
         /// 걸린 능력 1틱. 걸린 능력의 시간은 여기 한 곳에서만 흐른다 (틱의 맨 끝, 이동과 공격 뒤). 적 순서 → 건 순서로:
-        /// 1. 주기 능력(지속 피해): 다음 주기 틱이 됐으면 일한다 (피해. 치명타 없음, 처치는 마지막에 건 타워)
+        /// 1. 주기 능력(지속 피해): 다음 주기 틱이 됐으면 일한다 (피해. 치명타 없음, 처치는 마지막에 건 유닛)
         /// 2. 만료: 끝나는 틱이 된 능력을 푼다
         /// 3. 능력이 풀린 적만 이동속도를 다시 계산한다
         /// 4. 이번 틱에 이동(속도·기절)이 바뀐 적을 알린다
@@ -47,7 +47,7 @@ namespace SlimeTD.Battle
                 if (e.Rule.Kind != EffectKind.Periodic || now < e.NextTick)
                     continue;
                 e.NextTick = now + e.IntervalTicks;
-                DealDamage(enemy, e.Tower!, (int)e.Value, false, 0, e.SkillId, overTime: true);
+                DealDamage(enemy, e.Unit!, (int)e.Value, false, 0, e.SkillId, overTime: true);
                 if (!_enemies.Contains(enemy))
                     return false;
             }
@@ -76,7 +76,7 @@ namespace SlimeTD.Battle
         /// </summary>
         private void Impact(AttackState attack, EnemyState target, int projectileId)
         {
-            TowerState tower = attack.Tower;
+            UnitState unit = attack.Unit;
             SkillData? skill = attack.Skill;
 
             AttributeSet attributes = attack.Attributes;
@@ -87,26 +87,26 @@ namespace SlimeTD.Battle
             if (skill == null || !skill.IsStatusOnly)
             {
                 foreach (EnemyState enemy in hits)
-                    DealDamage(enemy, tower, attack.Damage, attack.Crit, projectileId, attack.SkillId, overTime: false);
+                    DealDamage(enemy, unit, attack.Damage, attack.Crit, projectileId, attack.SkillId, overTime: false);
             }
 
             foreach (EnemyState enemy in hits)
             {
                 if (skill != null)
                 {
-                    ApplyEffects(tower, skill, enemy, !attack.OnceApplied);
+                    ApplyEffects(unit, skill, enemy, !attack.OnceApplied);
                     attack.OnceApplied = true;
                     continue;
                 }
-                foreach (SkillState passive in tower.Skills)
+                foreach (SkillState passive in unit.Skills)
                 {
                     if (passive.Skill.Trigger == SkillTrigger.Always)
-                        ApplyEffects(tower, passive.Skill, enemy, false);
+                        ApplyEffects(unit, passive.Skill, enemy, false);
                 }
             }
 
             foreach (EnemyState enemy in hits)
-                RollOnHit(tower, enemy);
+                RollOnHit(unit, enemy);
         }
 
         /// <summary>
@@ -114,31 +114,31 @@ namespace SlimeTD.Battle
         /// OnAttack 스킬·치명타와 따로 굴리고, 발동하면 스킬 발동을 알리고 그 스킬의 능력을 모두 적용한다 (그 피해로 처치된 적에는 걸지 않는다).
         /// 지속 피해는 공격이 아니라 굴리지 않는다.
         /// </summary>
-        private void RollOnHit(TowerState tower, EnemyState enemy)
+        private void RollOnHit(UnitState unit, EnemyState enemy)
         {
-            PlayerSlotState side = _slots[tower.Slot];
-            foreach (SkillState state in tower.Skills)
+            PlayerSlotState side = _slots[unit.Slot];
+            foreach (SkillState state in unit.Skills)
             {
                 if (state.Skill.Trigger != SkillTrigger.OnHit || !SkillTriggerRules.TryActivate(state, State.Tick, side.AttackRandom))
                     continue;
-                NotifyActivated(tower, state.Skill, enemy);
-                ApplyEffects(tower, state.Skill, enemy, true);
+                NotifyActivated(unit, state.Skill, enemy);
+                ApplyEffects(unit, state.Skill, enemy, true);
             }
         }
 
-        private void NotifyActivated(TowerState tower, SkillData skill, EnemyState enemy)
-            => _events.Add(new BattleEvent(BattleEventType.SkillActivated, State.Tick, enemy.Wave, enemy.Id, towerId: tower.Id, slot: tower.Slot, skillId: skill.Id));
+        private void NotifyActivated(UnitState unit, SkillData skill, EnemyState enemy)
+            => _events.Add(new BattleEvent(BattleEventType.SkillActivated, State.Tick, enemy.Wave, enemy.Id, unitId: unit.Id, slot: unit.Slot, skillId: skill.Id));
 
         /// <summary>
         /// 스킬의 능력을 시트에 적힌 순서대로 적용한다. 적 대상 능력은 enemy에 걸고, 그 밖의 대상(주인 자리: 골드)은 others일 때만 적용한다
         /// (공격에 실린 스킬은 공격 1회에 한 번, 타격 시 스킬은 발동할 때마다).
         /// </summary>
-        private void ApplyEffects(TowerState tower, SkillData skill, EnemyState enemy, bool others)
+        private void ApplyEffects(UnitState unit, SkillData skill, EnemyState enemy, bool others)
         {
             foreach (SkillEffectData effect in skill.Effects)
             {
                 if (others || EffectRules.Of(effect.Type).Target == EffectTarget.Enemy)
-                    ApplyEffect(tower, skill.Id, effect, enemy);
+                    ApplyEffect(unit, skill.Id, effect, enemy);
             }
         }
 
@@ -146,21 +146,21 @@ namespace SlimeTD.Battle
         /// 능력 적용. 능력이 들어가는 유일한 입구다 (docs/skill-system-design.md 4.5). 능력 종류는 보지 않고 능력 규칙에 맡긴다.
         /// - 즉시 능력 (골드): 바로 실행하고 EffectApplied (Extra 0, Amount = 실행한 값). enemy은 발동 계기가 된 적이다 (처치됐어도 된다)
         /// - 걸려서 남는 능력 (감속·기절·지속 피해): 살아 있는 enemy에 걸거나 갱신한다. 스킬마다 종류별로 하나다
-        ///   (같은 스킬이면 타워가 달라도 갱신, 다른 스킬은 따로 쌓인다). 세기와 끝나는 틱은 능력 규칙이 정한다 (EffectRule.Refresh).
+        ///   (같은 스킬이면 유닛이 달라도 갱신, 다른 스킬은 따로 쌓인다). 세기와 끝나는 틱은 능력 규칙이 정한다 (EffectRule.Refresh).
         ///   처음 걸리거나 끝 틱이 바뀌면 EffectApplied (Extra = 끝나는 틱, 그 틱에 실제로 풀린다), 바뀐 이동은 틱 끝에 EnemyMoveChanged로 알린다.
         ///   끝나는 틱에 다시 걸리면 아직 풀리기 전이므로 풀림 없이 갱신된다
-        /// - 수치 능력 (타워·이 공격): 타워를 놓을 때와 공격을 시작할 때 수치 묶음으로 이미 들어갔다. 여기서는 할 일이 없다
+        /// - 수치 능력 (유닛·이 공격): 유닛을 놓을 때와 공격을 시작할 때 수치 묶음으로 이미 들어갔다. 여기서는 할 일이 없다
         /// </summary>
-        private void ApplyEffect(TowerState tower, int skillId, SkillEffectData effect, EnemyState enemy)
+        private void ApplyEffect(UnitState unit, int skillId, SkillEffectData effect, EnemyState enemy)
         {
             EffectRule rule = EffectRules.Of(effect.Type);
             if (rule.Kind == EffectKind.Instant)
             {
                 // 걸림 알림이 그 능력이 낸 알림(골드 변화)보다 앞에 온다
                 int at = _events.Count;
-                int amount = rule.Execute(this, tower, effect);
-                _events.Insert(at, new BattleEvent(BattleEventType.EffectApplied, State.Tick, enemy.Wave, enemy.Id, (int)effect.Type, tower.Id,
-                    slot: tower.Slot, skillId: skillId, amount: amount));
+                int amount = rule.Execute(this, unit, effect);
+                _events.Insert(at, new BattleEvent(BattleEventType.EffectApplied, State.Tick, enemy.Wave, enemy.Id, (int)effect.Type, unit.Id,
+                    slot: unit.Slot, skillId: skillId, amount: amount));
                 return;
             }
             if (!rule.Lasts || !_enemies.Contains(enemy))
@@ -177,23 +177,23 @@ namespace SlimeTD.Battle
                 enemy.Effects.Add(active);
             }
             int endBefore = active.EndTick, stunBefore = enemy.StunTicks;
-            active.Tower = tower;
+            active.Unit = unit;
             // 세기와 끝나는 틱은 능력 규칙이 정한다 (다시 걸리면 시간 초기화 / 긴 쪽)
             rule.Refresh(active, effect, enemy, _rules, ticks, State.Tick, created);
             if (enemy.StunTicks != stunBefore)
                 enemy.MoveChanged = true;
             enemy.RecalculateSpeed(_rules.SlowMinSpeedRatio);
             if (created || active.EndTick != endBefore)
-                _events.Add(new BattleEvent(BattleEventType.EffectApplied, State.Tick, enemy.Wave, enemy.Id, (int)effect.Type, tower.Id,
-                    slot: tower.Slot, extra: active.EndTick, skillId: skillId, amount: rule.AppliedAmount(active)));
+                _events.Add(new BattleEvent(BattleEventType.EffectApplied, State.Tick, enemy.Wave, enemy.Id, (int)effect.Type, unit.Id,
+                    slot: unit.Slot, extra: active.EndTick, skillId: skillId, amount: rule.AppliedAmount(active)));
         }
 
         private void RemoveEffect(EnemyState enemy, int index)
         {
             ActiveEffectState entry = enemy.Effects[index];
             enemy.Effects.RemoveAt(index);
-            _events.Add(new BattleEvent(BattleEventType.EffectRemoved, State.Tick, enemy.Wave, enemy.Id, (int)entry.Type, entry.Tower?.Id ?? 0,
-                slot: entry.Tower?.Slot ?? 0, skillId: entry.SkillId));
+            _events.Add(new BattleEvent(BattleEventType.EffectRemoved, State.Tick, enemy.Wave, enemy.Id, (int)entry.Type, entry.Unit?.Id ?? 0,
+                slot: entry.Unit?.Slot ?? 0, skillId: entry.SkillId));
         }
 
         /// <summary>타겟과, 광역이면 맞은 지점(타겟 위치) 반경 + 적 반지름 안의 다른 적 (클라이언트 SplashDamage). 타겟이 먼저다.</summary>
@@ -240,21 +240,21 @@ namespace SlimeTD.Battle
         }
 
         /// <summary>
-        /// 피해를 주고, 체력이 0이 되면 처치해 그 타워 주인 자리에 골드를 준다. 능력은 걸지 않는다 (ApplyEffect).
+        /// 피해를 주고, 체력이 0이 되면 처치해 그 유닛 주인 자리에 골드를 준다. 능력은 걸지 않는다 (ApplyEffect).
         /// </summary>
-        private void DealDamage(EnemyState enemy, TowerState tower, int damage, bool crit, int projectileId, int skillId, bool overTime)
+        private void DealDamage(EnemyState enemy, UnitState unit, int damage, bool crit, int projectileId, int skillId, bool overTime)
         {
             if (!_enemies.Contains(enemy))
                 return;     // 같은 틱 앞선 피해로 이미 처치됨
             enemy.Health = Math.Max(0, enemy.Health - damage);
-            _events.Add(new BattleEvent(BattleEventType.EnemyDamaged, State.Tick, enemy.Wave, enemy.Id, damage, tower.Id, slot: tower.Slot,
+            _events.Add(new BattleEvent(BattleEventType.EnemyDamaged, State.Tick, enemy.Wave, enemy.Id, damage, unit.Id, slot: unit.Slot,
                 extra: enemy.Health, critical: crit, projectileId: projectileId, skillId: skillId, overTime: overTime));
             if (enemy.Health <= 0)
             {
                 _enemies.Remove(enemy);
-                int gold = Math.Max(0, _slots[tower.Slot].Gold + enemy.Data.GoldReward);
-                _events.Add(new BattleEvent(BattleEventType.EnemyKilled, State.Tick, enemy.Wave, enemy.Id, gold, tower.Id, slot: tower.Slot));
-                ChangeCurrency(tower.Slot, BattleCurrency.Gold, enemy.Data.GoldReward, GoldCause.Kill);
+                int gold = Math.Max(0, _slots[unit.Slot].Gold + enemy.Data.GoldReward);
+                _events.Add(new BattleEvent(BattleEventType.EnemyKilled, State.Tick, enemy.Wave, enemy.Id, gold, unit.Id, slot: unit.Slot));
+                ChangeCurrency(unit.Slot, BattleCurrency.Gold, enemy.Data.GoldReward, GoldCause.Kill);
             }
         }
     }

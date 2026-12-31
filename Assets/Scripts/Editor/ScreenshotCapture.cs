@@ -9,7 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 // 실제 게임 화면을 찍는 공용 도구. 배치 모드에서는 Game 뷰가 없어 UI가 틀어지므로 에디터 창을 띄워 실행한다.
-// Unity.exe -projectPath <프로젝트> -executeMethod ScreenshotCapture.Run -shotSteps "wait:3;click:TabHunter;wait:1;shot:hunter"
+// Unity.exe -projectPath <프로젝트> -executeMethod ScreenshotCapture.Run -shotSteps "wait:3;click:TabHunter;wait:1;shot:unit"
 //   [-shotOut <폴더>] [-shotScene <씬 경로>] [-shotSize 1080x1920] [-shotTimeout 120]
 // 단계: wait:<초>, click:<오브젝트 이름>, spawn:<프리팹 경로>[@<오브젝트 이름>], shot:<파일 이름>. 끝나면 에디터를 닫는다.
 [InitializeOnLoad]

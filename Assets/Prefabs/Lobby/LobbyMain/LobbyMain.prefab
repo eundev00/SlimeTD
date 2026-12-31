@@ -740,10 +740,10 @@ MonoBehaviour:
   _worldLabel: {fileID: 2831531651443554517}
   _shopButton: {fileID: 2406159465212589684}
   _shopLabel: {fileID: 1730069385529234139}
-  _hunterButton: {fileID: 267008473690480536}
-  _hunterLabel: {fileID: 8033716908946174131}
-  _hunterCardGachaButton: {fileID: 8901618982062537719}
-  _hunterCardGachaLabel: {fileID: 5074125109844365500}
+  _unitButton: {fileID: 267008473690480536}
+  _unitLabel: {fileID: 8033716908946174131}
+  _unitGachaButton: {fileID: 8901618982062537719}
+  _unitGachaLabel: {fileID: 5074125109844365500}
 --- !u!1 &1677631473188696554
 GameObject:
   m_ObjectHideFlags: 0

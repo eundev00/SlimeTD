@@ -3,21 +3,21 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SlimeTD.Battle;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 using CoreEnemyData = SlimeTD.Battle.EnemyData;
 using CoreEnemyKind = SlimeTD.Battle.EnemyKind;
 using CoreStageData = SlimeTD.Battle.StageData;
-using CoreTowerData = SlimeTD.Battle.Towers.TowerData;
-using CoreSkillData = SlimeTD.Battle.Towers.SkillData;
-using CoreSkillTrigger = SlimeTD.Battle.Towers.SkillTrigger;
-using CoreSkillEffectType = SlimeTD.Battle.Towers.SkillEffectType;
-using CoreSkillEffectData = SlimeTD.Battle.Towers.SkillEffectData;
+using CoreUnitData = SlimeTD.Battle.Units.UnitData;
+using CoreSkillData = SlimeTD.Battle.Units.SkillData;
+using CoreSkillTrigger = SlimeTD.Battle.Units.SkillTrigger;
+using CoreSkillEffectType = SlimeTD.Battle.Units.SkillEffectType;
+using CoreSkillEffectData = SlimeTD.Battle.Units.SkillEffectData;
 
 // 테이블(TableService)로 전투 코어 데이터를 만든다. 검사 규칙은 서버 SlimeTD.Server.Data.GameData와 같게 유지한다 (서버가 바뀌면 같이 고친다).
 // 맵은 클라이언트가 맵 프리팹에서 만든다 (BattleMapBuilder)
 public static class BattleDataLoader
 {
-    public static TowerRulesData BuildTowerRules(ITableService tables)
+    public static UnitRulesData BuildUnitRules(ITableService tables)
     {
         // 판매 보상 재화: Items codeName Gold·Jelly (전투 안 재화)
         var battleCurrencies = new Dictionary<int, BattleCurrency>();
@@ -48,30 +48,30 @@ public static class BattleDataLoader
 
         var constants = tables.GameConstants;
 
-        // 공격 시점 기본값: Towers·Skills에서 비운 칸이 쓴다
-        double defaultHitDelay = ToDouble(constants.GetFloat(GameConstantKeys.TowerAttackHitDelay));
-        double defaultDuration = ToDouble(constants.GetFloat(GameConstantKeys.TowerAttackDuration));
+        // 공격 시점 기본값: Units·Skills에서 비운 칸이 쓴다
+        double defaultHitDelay = ToDouble(constants.GetFloat(GameConstantKeys.UnitAttackHitDelay));
+        double defaultDuration = ToDouble(constants.GetFloat(GameConstantKeys.UnitAttackDuration));
 
         var projectiles = new Dictionary<int, ProjectileData>();
-        foreach (var p in tables.TowerProjectiles)
+        foreach (var p in tables.UnitProjectiles)
         {
-            var projectile = Wrap($"TowerProjectiles {p.TowerId}", () => new ProjectileData(ToDouble(p.Speed), ToDouble(p.HitRadius), ToDouble(p.Lifetime)));
-            if (!projectiles.TryAdd(p.TowerId, projectile))
-                throw new InvalidDataException($"TowerProjectiles towerId가 중복됩니다: {p.TowerId}");
+            var projectile = Wrap($"UnitProjectiles {p.UnitId}", () => new ProjectileData(ToDouble(p.Speed), ToDouble(p.HitRadius), ToDouble(p.Lifetime)));
+            if (!projectiles.TryAdd(p.UnitId, projectile))
+                throw new InvalidDataException($"UnitProjectiles unitId가 중복됩니다: {p.UnitId}");
         }
 
-        var towers = new List<CoreTowerData>();
-        foreach (var row in tables.Towers)
+        var units = new List<CoreUnitData>();
+        foreach (var row in tables.Units)
         {
             if (!grades.TryGetValue(row.GradeId, out var grade))
-                throw new InvalidDataException($"Towers {row.TowerId} Grades에 없는 gradeId입니다: {row.GradeId}");
+                throw new InvalidDataException($"Units {row.UnitId} Grades에 없는 gradeId입니다: {row.GradeId}");
 
-            // 모든 공격은 투사체다: 타워마다 TowerProjectiles 행이 꼭 있어야 한다
-            if (!projectiles.TryGetValue(row.TowerId, out ProjectileData projectile))
-                throw new InvalidDataException($"Towers {row.TowerId}의 TowerProjectiles 행이 없습니다");
+            // 모든 공격은 투사체다: 유닛마다 UnitProjectiles 행이 꼭 있어야 한다
+            if (!projectiles.TryGetValue(row.UnitId, out ProjectileData projectile))
+                throw new InvalidDataException($"Units {row.UnitId}의 UnitProjectiles 행이 없습니다");
 
-            towers.Add(Wrap($"Towers {row.TowerId}", () => new CoreTowerData(
-                row.TowerId, row.CodeName, row.GradeId, row.Enabled,
+            units.Add(Wrap($"Units {row.UnitId}", () => new CoreUnitData(
+                row.UnitId, row.CodeName, row.GradeId, row.Enabled,
                 ToDouble(row.AttackRange), ToDouble(row.AttackInterval), ToDouble(row.CritChance), ToDouble(row.CritBonus),
                 grade.BaseAttack, grade.Growth, projectile,
                 row.AttackHitDelay > 0 ? ToDouble(row.AttackHitDelay) : defaultHitDelay,
@@ -100,26 +100,26 @@ public static class BattleDataLoader
                 throw new InvalidDataException($"Skills {s.SkillId}의 능력(SkillEffects)이 없습니다");
 
             skills.Add(Wrap($"Skills {s.SkillId}", () => new CoreSkillData(
-                s.SkillId, s.TowerId, s.UnlockLevel, s.UpgradeOf,
+                s.SkillId, s.UnitId, s.UnlockLevel, s.UpgradeOf,
                 (CoreSkillTrigger)(int)s.Trigger, ToDouble(s.Chance), ToDouble(s.Cooldown), effects,
                 ToDouble(s.AttackHitDelay), ToDouble(s.AttackDuration))));
         }
         foreach (int orphan in effectsBySkill.Keys)
             throw new InvalidDataException($"SkillEffects: Skills에 없는 skillId입니다: {orphan}");
 
-        // 전용 모션 스킬의 타격 시점도 그 타워의 공격 간격보다 짧아야 한다
-        var towersById = towers.ToDictionary(t => t.Id);
+        // 전용 모션 스킬의 타격 시점도 그 유닛의 공격 간격보다 짧아야 한다
+        var unitsById = units.ToDictionary(t => t.Id);
         foreach (var s in skills)
         {
-            if (s.AttackHitDelay > 0 && towersById.TryGetValue(s.TowerId, out CoreTowerData owner) && s.AttackHitDelay >= owner.AttackInterval)
-                throw new InvalidDataException($"Skills {s.Id}: attackHitDelay({s.AttackHitDelay})가 타워 {owner.Id}의 attackInterval({owner.AttackInterval})보다 짧아야 합니다");
+            if (s.AttackHitDelay > 0 && unitsById.TryGetValue(s.UnitId, out CoreUnitData owner) && s.AttackHitDelay >= owner.AttackInterval)
+                throw new InvalidDataException($"Skills {s.Id}: attackHitDelay({s.AttackHitDelay})가 유닛 {owner.Id}의 attackInterval({owner.AttackInterval})보다 짧아야 합니다");
         }
 
         var summon = new SummonData(constants.GetInt(GameConstantKeys.SummonBaseCost), constants.GetInt(GameConstantKeys.SummonCostIncrease), constants.GetInt(GameConstantKeys.SummonGradeId));
 
-        return Wrap("GameConstants [slowMinSpeedRatio, bossSlowScale, tower.spawnAttackDelay]",
-            () => new TowerRulesData(towers, skills, summon, ToDouble(constants.GetFloat(GameConstantKeys.SlowMinSpeedRatio)),
-                ToDouble(constants.GetFloat(GameConstantKeys.BossSlowScale)), ToDouble(constants.GetFloat(GameConstantKeys.TowerSpawnAttackDelay))));
+        return Wrap("GameConstants [slowMinSpeedRatio, bossSlowScale, unit.spawnAttackDelay]",
+            () => new UnitRulesData(units, skills, summon, ToDouble(constants.GetFloat(GameConstantKeys.SlowMinSpeedRatio)),
+                ToDouble(constants.GetFloat(GameConstantKeys.BossSlowScale)), ToDouble(constants.GetFloat(GameConstantKeys.UnitSpawnAttackDelay))));
     }
 
     // wave는 1부터 빠짐없이 이어져야 하고, 웨이브 안에서는 order 순서다

@@ -45,8 +45,8 @@ public class BattlePresenter : IStartable, IDisposable
         _view.CoopClicked += HandleCoopClicked;
         _view.WorldClicked += HandleWorldClicked;
         _view.ShopClicked += HandleShopClicked;
-        _view.HunterClicked += HandleHunterClicked;
-        _view.HunterCardGachaClicked += HandleHunterCardGachaClicked;
+        _view.UnitClicked += HandleUnitClicked;
+        _view.UnitGachaClicked += HandleUnitGachaClicked;
         _energyCost = _tableService.GameConstants.GetInt(GameConstantKeys.EnergyCostPerBattle);
         _view.SetEnergyCost(_energyCost);
         _stageSelection.SelectedStageCode
@@ -65,8 +65,8 @@ public class BattlePresenter : IStartable, IDisposable
         _view.CoopClicked -= HandleCoopClicked;
         _view.WorldClicked -= HandleWorldClicked;
         _view.ShopClicked -= HandleShopClicked;
-        _view.HunterClicked -= HandleHunterClicked;
-        _view.HunterCardGachaClicked -= HandleHunterCardGachaClicked;
+        _view.UnitClicked -= HandleUnitClicked;
+        _view.UnitGachaClicked -= HandleUnitGachaClicked;
     }
 
     private async UniTaskVoid ShowStageIconAsync(string codeName)
@@ -94,12 +94,12 @@ public class BattlePresenter : IStartable, IDisposable
         // TODO: 상점 전체 팝업
     }
 
-    private void HandleHunterClicked()
+    private void HandleUnitClicked()
     {
-        _popupService.OpenAsync<TowerListPopup>(PrefabKeys.TowerListPopup).Forget();
+        _popupService.OpenAsync<UnitListPopup>(PrefabKeys.UnitListPopup).Forget();
     }
 
-    private void HandleHunterCardGachaClicked()
+    private void HandleUnitGachaClicked()
     {
         // TODO: 뽑기 팝업
     }

@@ -9,8 +9,8 @@ public class GameInitiator : IAsyncStartable
 {
     private readonly IGameplayService _gameplayService;
     private readonly ITableService _tableService;
-    private readonly ITowerLevelService _towerLevelService;
-    private readonly ITowerPrefabProvider _towerPrefabProvider;
+    private readonly IUnitLevelService _unitLevelService;
+    private readonly IUnitPrefabProvider _unitPrefabProvider;
     private readonly IEnemyPrefabProvider _enemyPrefabProvider;
     private readonly IResourceLoadService _resourceLoadService;
     private readonly Zone _zone;
@@ -23,7 +23,7 @@ public class GameInitiator : IAsyncStartable
     private readonly ISceneLoader _sceneLoader;
     private readonly ILoadingScreenService _loadingScreen;
 
-    public GameInitiator(IGameplayService gameplayService, ITableService tableService, ITowerLevelService towerLevelService, ITowerPrefabProvider towerPrefabProvider, IEnemyPrefabProvider enemyPrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
+    public GameInitiator(IGameplayService gameplayService, ITableService tableService, IUnitLevelService unitLevelService, IUnitPrefabProvider unitPrefabProvider, IEnemyPrefabProvider enemyPrefabProvider, IResourceLoadService resourceLoadService, Zone zone, WaveSpawner waveSpawner, GameSceneSettings sceneSettings, ISingleBattleService singleBattleService,
         ICoopBattleService coopBattleService, CoopBattleEventSource coopBattleEventSource, LocalBattleEventSource localBattleEventSource,
         ISceneLoader sceneLoader, ILoadingScreenService loadingScreen)
     {
@@ -34,8 +34,8 @@ public class GameInitiator : IAsyncStartable
         _localBattleEventSource = localBattleEventSource;
         _gameplayService = gameplayService;
         _tableService = tableService;
-        _towerLevelService = towerLevelService;
-        _towerPrefabProvider = towerPrefabProvider;
+        _unitLevelService = unitLevelService;
+        _unitPrefabProvider = unitPrefabProvider;
         _enemyPrefabProvider = enemyPrefabProvider;
         _resourceLoadService = resourceLoadService;
         _zone = zone;
@@ -76,7 +76,7 @@ public class GameInitiator : IAsyncStartable
             return;
         if (battleStage != null)
             WarnStageDifference(_gameplayService.Waves, battleStage);
-        await _towerPrefabProvider.LoadAsync(_tableService.Towers);
+        await _unitPrefabProvider.LoadAsync(_tableService.Units);
         await _enemyPrefabProvider.LoadAsync(_gameplayService.Waves);
 
         var map = await CreateMapAsync(_gameplayService.Stage);
@@ -91,9 +91,9 @@ public class GameInitiator : IAsyncStartable
         }
 
         // 로비에서 레벨을 정하는 구조가 생기기 전까지 디버그 레벨을 기본값으로 쓴다.
-        _towerLevelService.SetDefaultLevel(_sceneSettings.DebugTowerLevel);
+        _unitLevelService.SetDefaultLevel(_sceneSettings.DebugUnitLevel);
 
-        // 전투(웨이브, 슬라임 이동, 공격, 헌터 소환·합성, 골드)는 협동은 서버가, 싱글은 로컬 전투 코어가 돌린다
+        // 전투(웨이브, 슬라임 이동, 공격, 유닛 소환·합성, 골드)는 협동은 서버가, 싱글은 로컬 전투 코어가 돌린다
         if (coop)
         {
             _zone.Initialize(myZone, _coopBattleEventSource.Clock, _coopBattleEventSource);

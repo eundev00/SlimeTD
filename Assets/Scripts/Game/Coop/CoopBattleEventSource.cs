@@ -91,16 +91,16 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 _screen.EnemyArrived(arrival.EnemyId, arrival.Life);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.TowerSummon:
-                var summon = battleEvent.TowerSummon;
-                _screen.PlaceHunter(summon.Slot, summon.TowerId, summon.TowerDataId, summon.Level, new Vector2Int(summon.X, summon.Y), true);
+            case CoopBattleEvent.KindOneofCase.UnitSummon:
+                var summon = battleEvent.UnitSummon;
+                _screen.PlaceUnit(summon.Slot, summon.UnitId, summon.UnitDataId, summon.Level, new Vector2Int(summon.X, summon.Y), true);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.TowerMerge:
-                var merge = battleEvent.TowerMerge;
-                foreach (int removedId in merge.RemovedTowerIds)
-                    _screen.RemoveHunter(removedId);
-                _screen.PlaceHunter(merge.Slot, merge.TowerId, merge.TowerDataId, merge.Level, new Vector2Int(merge.X, merge.Y), false);
+            case CoopBattleEvent.KindOneofCase.UnitMerge:
+                var merge = battleEvent.UnitMerge;
+                foreach (int removedId in merge.RemovedUnitIds)
+                    _screen.RemoveUnit(removedId);
+                _screen.PlaceUnit(merge.Slot, merge.UnitId, merge.UnitDataId, merge.Level, new Vector2Int(merge.X, merge.Y), false);
                 break;
 
             case CoopBattleEvent.KindOneofCase.GoldChange:
@@ -108,26 +108,26 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 _screen.SetGold(gold.Slot, gold.Gold, gold.SummonCost, gold.Jelly);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.TowerSell:
-                var sell = battleEvent.TowerSell;
-                Debug.Log($"[CoopBattleEventSource] 판매 이벤트 tower_sell: slot {sell.Slot}, towerId {sell.TowerId}, 보상 {sell.ItemId}×{sell.Amount}, 화면에 있음 {_screen.HasHunter(sell.TowerId)}");
-                _screen.RemoveHunter(sell.TowerId);
+            case CoopBattleEvent.KindOneofCase.UnitSell:
+                var sell = battleEvent.UnitSell;
+                Debug.Log($"[CoopBattleEventSource] 판매 이벤트 unit_sell: slot {sell.Slot}, unitId {sell.UnitId}, 보상 {sell.ItemId}×{sell.Amount}, 화면에 있음 {_screen.HasUnit(sell.UnitId)}");
+                _screen.RemoveUnit(sell.UnitId);
                 break;
 
-            case CoopBattleEvent.KindOneofCase.TowerAttack:
-                var attack = battleEvent.TowerAttack;
-                _screen.HunterAttack(attack.TowerId, attack.EnemyId, attack.HitTick, attack.SkillId);
+            case CoopBattleEvent.KindOneofCase.UnitAttack:
+                var attack = battleEvent.UnitAttack;
+                _screen.UnitAttack(attack.UnitId, attack.EnemyId, attack.HitTick, attack.SkillId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.ProjectileFire:
                 var fire = battleEvent.ProjectileFire;
-                _screen.FireProjectile(fire.ProjectileId, fire.TowerId, fire.EnemyId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0,
+                _screen.FireProjectile(fire.ProjectileId, fire.UnitId, fire.EnemyId, fire.TargetX, fire.TargetZ, tick, fire.ArriveTick, fire.Pierce > 0,
                     fire.ShotIndex, fire.ShotCount, fire.SkillId);
                 break;
 
             case CoopBattleEvent.KindOneofCase.EnemyDamage:
                 var damage = battleEvent.EnemyDamage;
-                _screen.DamageEnemy(damage.EnemyId, damage.TowerId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
+                _screen.DamageEnemy(damage.EnemyId, damage.UnitId, damage.ProjectileId, damage.SkillId, damage.Damage, damage.Critical, damage.Health);
                 break;
 
             case CoopBattleEvent.KindOneofCase.EnemyMove:
@@ -145,7 +145,7 @@ public class CoopBattleEventSource : IBattleInput, IUpdatable, IDisposable
     public UniTask<ResultCode> MergeAsync(Vector2Int cell) => _coopBattleService.MergeAsync(cell.x, cell.y);
     public UniTask<ResultCode> SellAsync(Vector2Int cell) => _coopBattleService.SellAsync(cell.x, cell.y);
     // 서버 개발 설정에서만 받아 준다
-    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level) => _cheatService.SummonHunterAsync(towerId, cell.x, cell.y, level);
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int unitId, int level) => _cheatService.SummonUnitAsync(unitId, cell.x, cell.y, level);
 
     private void Finish(CoopBattleEndNtf end)
     {

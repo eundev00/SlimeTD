@@ -1,4 +1,4 @@
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
@@ -9,9 +9,9 @@ namespace SlimeTD.Battle
     /// </summary>
     public sealed class AttackState
     {
-        internal AttackState(TowerState tower, SkillData? skill, bool crit, int targetId, int hitTick)
+        internal AttackState(UnitState unit, SkillData? skill, bool crit, int targetId, int hitTick)
         {
-            Tower = tower;
+            Unit = unit;
             Skill = skill;
             Crit = crit;
             TargetId = targetId;
@@ -27,8 +27,8 @@ namespace SlimeTD.Battle
             }
         }
 
-        /// <summary>공격한 타워 (합성·판매로 없어져도 이미 쏜 투사체는 날아간다).</summary>
-        public TowerState Tower { get; }
+        /// <summary>공격한 유닛 (합성·판매로 없어져도 이미 쏜 투사체는 날아간다).</summary>
+        public UnitState Unit { get; }
 
         /// <summary>이 공격에서 발동한 공격 시(OnAttack) 스킬. 없으면 null.</summary>
         public SkillData? Skill { get; }

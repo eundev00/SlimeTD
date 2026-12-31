@@ -9,21 +9,21 @@ public class BattleScreenPresenter : IDisposable
     private readonly IGameplayService _gameplayService;
     private readonly ITableService _tableService;
     private readonly IPublisher<GameProgressEvent> _gameProgressPublisher;
-    private readonly ITowerPrefabProvider _towerPrefabProvider;
+    private readonly IUnitPrefabProvider _unitPrefabProvider;
     private readonly IVfxPlayer _vfxPlayer;
     private readonly Dictionary<int, EventEnemyBehaviour> _enemies = new Dictionary<int, EventEnemyBehaviour>();
     // 슬라임마다 하나만 만들어 두고 다시 꺼낼 때 재사용한다
-    private readonly Dictionary<EnemyUnit, EventEnemyBehaviour> _behaviours = new Dictionary<EnemyUnit, EventEnemyBehaviour>();
+    private readonly Dictionary<Enemy, EventEnemyBehaviour> _behaviours = new Dictionary<Enemy, EventEnemyBehaviour>();
 
-    private readonly Dictionary<int, (int Slot, Vector2Int Cell, TowerUnit Tower)> _hunters = new Dictionary<int, (int, Vector2Int, TowerUnit)>();
+    private readonly Dictionary<int, (int Slot, Vector2Int Cell, Unit Unit)> _units = new Dictionary<int, (int, Vector2Int, Unit)>();
     private readonly Dictionary<int, Projectile> _projectiles = new Dictionary<int, Projectile>();
     private readonly HashSet<int> _piercingProjectiles = new HashSet<int>();
     private readonly Dictionary<int, int> _projectileTargets = new Dictionary<int, int>();
     // 투사체 없는 공격은 전투 코어가 노린 슬라임부터 같은 틱에 맞힌다
     private readonly Dictionary<int, int> _instantTargetTicks = new Dictionary<int, int>();
-    private readonly Dictionary<int, TowerPlacer> _teammateBoards = new Dictionary<int, TowerPlacer>();
+    private readonly Dictionary<int, UnitPlacer> _teammateBoards = new Dictionary<int, UnitPlacer>();
     // 기절·감속 스킬은 피해 없이 상태이상만 걸어 EnemyDamaged가 오지 않는다. 공격 시작에 기억해 두고 타점의 이동 변경에서 연출을 켠다
-    private readonly List<(int EnemyId, int TowerId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
+    private readonly List<(int EnemyId, int UnitId, int SkillId, int HitTick)> _pendingStatuses = new List<(int, int, int, int)>();
 
     private WaveSpawner _spawner;
     private Zone _myZone;
@@ -33,12 +33,12 @@ public class BattleScreenPresenter : IDisposable
     private bool _finished;
 
     public BattleScreenPresenter(IGameplayService gameplayService, ITableService tableService, IPublisher<GameProgressEvent> gameProgressPublisher,
-        ITowerPrefabProvider towerPrefabProvider, IVfxPlayer vfxPlayer)
+        IUnitPrefabProvider unitPrefabProvider, IVfxPlayer vfxPlayer)
     {
         _gameplayService = gameplayService;
         _tableService = tableService;
         _gameProgressPublisher = gameProgressPublisher;
-        _towerPrefabProvider = towerPrefabProvider;
+        _unitPrefabProvider = unitPrefabProvider;
         _vfxPlayer = vfxPlayer;
     }
 
@@ -101,18 +101,18 @@ public class BattleScreenPresenter : IDisposable
         if (_enemies.TryGetValue(enemyId, out var enemy))
         {
             _enemies.Remove(enemyId);
-            ReleaseHunterTargets(enemy);
+            ReleaseUnitTargets(enemy);
             enemy.Remove();
         }
         _gameplayService.SetLife(life);
     }
 
-    private void ReleaseHunterTargets(EventEnemyBehaviour enemy)
+    private void ReleaseUnitTargets(EventEnemyBehaviour enemy)
     {
-        foreach (var hunter in _hunters.Values)
+        foreach (var unit in _units.Values)
         {
-            if (hunter.Tower != null)
-                hunter.Tower.ReleaseTarget(enemy.Enemy.transform);
+            if (unit.Unit != null)
+                unit.Unit.ReleaseTarget(enemy.Enemy.transform);
         }
     }
 
@@ -140,8 +140,8 @@ public class BattleScreenPresenter : IDisposable
                 continue;
 
             _pendingStatuses.RemoveAt(i);
-            if (!_hunters.TryGetValue(pending.TowerId, out var hunter) || hunter.Tower == null
-                || !hunter.Tower.TryGetHitVfx(pending.SkillId, out var skill, out var visual, out var hitVfx))
+            if (!_units.TryGetValue(pending.UnitId, out var unit) || unit.Unit == null
+                || !unit.Unit.TryGetHitVfx(pending.SkillId, out var skill, out var visual, out var hitVfx))
                 continue;
 
             var status = _tableService.GetStatusEffect(skill.SkillId);
@@ -151,9 +151,9 @@ public class BattleScreenPresenter : IDisposable
         }
     }
 
-    public void DamageEnemy(int enemyId, int hunterId, int projectileId, int skillId, int damage, bool critical, int health)
+    public void DamageEnemy(int enemyId, int unitId, int projectileId, int skillId, int damage, bool critical, int health)
     {
-        bool isTarget = IsAttackTarget(enemyId, hunterId, projectileId);
+        bool isTarget = IsAttackTarget(enemyId, unitId, projectileId);
 
         // 관통 투사체는 맞혀도 계속 날고 EndProjectile에서 사라진다
         if (projectileId != 0 && !_piercingProjectiles.Contains(projectileId))
@@ -162,22 +162,22 @@ public class BattleScreenPresenter : IDisposable
         if (!_enemies.TryGetValue(enemyId, out var enemy))
             return;
 
-        if (_hunters.TryGetValue(hunterId, out var hunter) && hunter.Tower != null)
+        if (_units.TryGetValue(unitId, out var unit) && unit.Unit != null)
         {
             if (projectileId == 0)
-                hunter.Tower.ConfirmMeleeHit(enemy.Enemy.transform.position);
+                unit.Unit.ConfirmMeleeHit(enemy.Enemy.transform.position);
 
             // 처치하는 타격은 피격 연출 없이 죽는 연출만 보여준다
             if (health > 0)
             {
-                if (skillId != 0 && hunter.Tower.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
+                if (skillId != 0 && unit.Unit.TryGetHitVfx(skillId, out var skill, out var visual, out var hitVfx))
                 {
                     if (visual.HitVfxTarget == HitVfxTarget.EachEnemy || isTarget)
                         enemy.Enemy.Vfx.PlayHit(_tableService.GetStatusEffect(skill.SkillId), visual, hitVfx);
                 }
                 else
                 {
-                    enemy.Enemy.Vfx.PlayHit(hunter.Tower.BaseHitVfx);
+                    enemy.Enemy.Vfx.PlayHit(unit.Unit.BaseHitVfx);
                 }
             }
         }
@@ -185,64 +185,64 @@ public class BattleScreenPresenter : IDisposable
         if (health <= 0)
         {
             _enemies.Remove(enemyId);
-            ReleaseHunterTargets(enemy);
+            ReleaseUnitTargets(enemy);
         }
         enemy.ApplyDamage(damage, critical, health);
     }
 
-    private bool IsAttackTarget(int enemyId, int hunterId, int projectileId)
+    private bool IsAttackTarget(int enemyId, int unitId, int projectileId)
     {
         if (projectileId != 0)
             return _projectileTargets.TryGetValue(projectileId, out int targetId) && targetId == enemyId;
 
         int now = Mathf.FloorToInt(_clock.Tick);
-        if (_instantTargetTicks.TryGetValue(hunterId, out int tick) && tick == now)
+        if (_instantTargetTicks.TryGetValue(unitId, out int tick) && tick == now)
             return false;
 
-        _instantTargetTicks[hunterId] = now;
+        _instantTargetTicks[unitId] = now;
         return true;
     }
 
-    // summoned가 false면 합성으로 생긴 타워라 소환 연출을 띄우지 않는다
-    public void PlaceHunter(int slot, int hunterId, int towerId, int level, Vector2Int cell, bool summoned)
+    // summoned가 false면 합성으로 생긴 유닛이라 소환 연출을 띄우지 않는다
+    public void PlaceUnit(int slot, int unitId, int unitDataId, int level, Vector2Int cell, bool summoned)
     {
-        if (!_tableService.TowerMap.TryGetValue(towerId, out var towerData))
+        if (!_tableService.UnitMap.TryGetValue(unitDataId, out var unitData))
         {
-            Debug.Log($"[BattleScreenPresenter] Towers 테이블에 없는 헌터입니다: {towerId}");
+            Debug.Log($"[BattleScreenPresenter] Units 테이블에 없는 유닛입니다: {unitDataId}");
             return;
         }
 
-        TowerUnit tower = null;
+        Unit unit = null;
         bool placed = slot == _mySlot
-            ? _myZone.PlaceHunter(towerData, cell, level, out tower)
-            : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(towerData, cell, level, out tower);
+            ? _myZone.PlaceUnit(unitData, cell, level, out unit)
+            : _teammateBoards.TryGetValue(slot, out var board) && board.TryPlace(unitData, cell, level, out unit);
 
         if (!placed)
             return;
 
-        _hunters[hunterId] = (slot, cell, tower);
-        if (summoned && _towerPrefabProvider.TryGetSpawnVfx(towerData, out var spawnVfx))
-            _vfxPlayer.Play(spawnVfx, tower.transform.position);
+        _units[unitId] = (slot, cell, unit);
+        if (summoned && _unitPrefabProvider.TryGetSpawnVfx(unitData, out var spawnVfx))
+            _vfxPlayer.Play(spawnVfx, unit.transform.position);
     }
 
-    public bool HasHunter(int hunterId) => _hunters.ContainsKey(hunterId);
+    public bool HasUnit(int unitId) => _units.ContainsKey(unitId);
 
-    public void RemoveHunter(int hunterId)
+    public void RemoveUnit(int unitId)
     {
-        if (!_hunters.TryGetValue(hunterId, out var hunter))
+        if (!_units.TryGetValue(unitId, out var unit))
             return;
 
-        _hunters.Remove(hunterId);
-        if (hunter.Slot == _mySlot)
-            _myZone.RemoveHunter(hunter.Cell);
-        else if (_teammateBoards.TryGetValue(hunter.Slot, out var board))
-            board.Remove(hunter.Cell);
+        _units.Remove(unitId);
+        if (unit.Slot == _mySlot)
+            _myZone.RemoveUnit(unit.Cell);
+        else if (_teammateBoards.TryGetValue(unit.Slot, out var board))
+            board.Remove(unit.Cell);
     }
 
-    public void HunterAttack(int hunterId, int enemyId, int hitTick, int skillId)
+    public void UnitAttack(int unitId, int enemyId, int hitTick, int skillId)
     {
-        if (_hunters.TryGetValue(hunterId, out var attacker))
-            attacker.Tower.PlayAttack(_enemies.TryGetValue(enemyId, out var target) ? target.Enemy.transform : null, hitTick, skillId);
+        if (_units.TryGetValue(unitId, out var attacker))
+            attacker.Unit.PlayAttack(_enemies.TryGetValue(enemyId, out var target) ? target.Enemy.transform : null, hitTick, skillId);
     }
 
     private bool IsStatusSkill(int skillId, out SkillData skill)
@@ -255,19 +255,19 @@ public class BattleScreenPresenter : IDisposable
         return status != null && (status.EffectType == SkillEffectType.Stun || status.EffectType == SkillEffectType.Slow);
     }
 
-    public void FireProjectile(int projectileId, int hunterId, int enemyId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
+    public void FireProjectile(int projectileId, int unitId, int enemyId, float targetX, float targetZ, int fireTick, int arriveTick, bool piercing,
         int shotIndex, int shotCount, int skillId)
     {
         if (shotIndex == 0 && IsStatusSkill(skillId, out _))
-            _pendingStatuses.Add((enemyId, hunterId, skillId, arriveTick));
+            _pendingStatuses.Add((enemyId, unitId, skillId, arriveTick));
         _projectileTargets[projectileId] = enemyId;
 
-        if (!_hunters.TryGetValue(hunterId, out var hunter) || hunter.Tower == null)
+        if (!_units.TryGetValue(unitId, out var unit) || unit.Unit == null)
             return;
 
         // 도착 지점은 바닥 평면 x·z다. 높이는 타겟 몸 가운데를 쓰고, 타겟이 없으면 발사 높이 그대로 난다
         float? height = _enemies.TryGetValue(enemyId, out var target) ? target.Enemy.BodyCenter.y : null;
-        var projectile = hunter.Tower.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing, shotIndex, shotCount);
+        var projectile = unit.Unit.FireProjectile(projectileId, targetX, targetZ, height, fireTick, arriveTick, piercing, shotIndex, shotCount);
         if (projectile == null)
             return;
 
@@ -313,7 +313,7 @@ public class BattleScreenPresenter : IDisposable
     {
         _enemies.Clear();
         _behaviours.Clear();
-        _hunters.Clear();
+        _units.Clear();
         _projectiles.Clear();
         _piercingProjectiles.Clear();
         _projectileTargets.Clear();

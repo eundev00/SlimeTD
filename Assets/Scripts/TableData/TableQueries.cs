@@ -5,9 +5,9 @@ using UnityEngine;
 // 테이블 여러 개를 엮어 읽는 조회. 테이블 행은 파일 그대로 두고 계산은 여기서 한다
 public static class TableQueries
 {
-    public static float GetAttack(this ITableService tables, TowerData tower, int level)
+    public static float GetAttack(this ITableService tables, UnitData unit, int level)
     {
-        if (tower == null || !tables.GradeMap.TryGetValue(tower.GradeId, out var grade))
+        if (unit == null || !tables.GradeMap.TryGetValue(unit.GradeId, out var grade))
             return 0f;
 
         int steps = Mathf.Max(0, level - 1);
@@ -15,9 +15,9 @@ public static class TableQueries
     }
 
     // 행이 없으면 null
-    public static TowerProjectileData GetProjectile(this ITableService tables, int towerId)
+    public static UnitProjectileData GetProjectile(this ITableService tables, int unitId)
     {
-        return tables.TowerProjectileMap.TryGetValue(towerId, out var projectile) ? projectile : null;
+        return tables.UnitProjectileMap.TryGetValue(unitId, out var projectile) ? projectile : null;
     }
 
     public static GradeData GetGrade(this ITableService tables, int gradeId)
@@ -30,14 +30,14 @@ public static class TableQueries
         return tables.GradeMap.TryGetValue(gradeId, out var grade) ? grade.Name : string.Empty;
     }
 
-    public static bool HasNextGrade(this ITableService tables, TowerData source, Func<TowerData, bool> filter = null)
+    public static bool HasNextGrade(this ITableService tables, UnitData source, Func<UnitData, bool> filter = null)
     {
         if (source == null)
             return false;
 
-        foreach (var tower in tables.Towers)
+        foreach (var unit in tables.Units)
         {
-            if (tower.Enabled && tower.GradeId == source.GradeId + 1 && (filter == null || filter(tower)))
+            if (unit.Enabled && unit.GradeId == source.GradeId + 1 && (filter == null || filter(unit)))
                 return true;
         }
 
@@ -78,12 +78,12 @@ public static class TableQueries
         return null;
     }
 
-    // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 TowerRulesData.ActiveSkills와 같다)
-    public static void GetActiveSkills(this ITableService tables, int towerId, int level, List<SkillData> buffer)
+    // 레벨에 해금되었고, 해금된 업그레이드 스킬에 대체되지 않은 스킬만 담는다 (전투 코어 UnitRulesData.ActiveSkills와 같다)
+    public static void GetActiveSkills(this ITableService tables, int unitId, int level, List<SkillData> buffer)
     {
         buffer.Clear();
 
-        var all = tables.GetSkills(towerId);
+        var all = tables.GetSkills(unitId);
         for (int i = 0; i < all.Count; i++)
         {
             var skill = all[i];
@@ -92,11 +92,11 @@ public static class TableQueries
         }
     }
 
-    public static void GetSkillSlots(this ITableService tables, int towerId, int level, List<SkillSlot> buffer)
+    public static void GetSkillSlots(this ITableService tables, int unitId, int level, List<SkillSlot> buffer)
     {
         buffer.Clear();
 
-        var all = tables.GetSkills(towerId);
+        var all = tables.GetSkills(unitId);
         var chain = new List<SkillData>();
 
         for (int i = 0; i < all.Count; i++)
@@ -127,7 +127,7 @@ public static class TableQueries
         if (root == null)
             return;
 
-        BuildChain(tables.GetSkills(root.TowerId), root, buffer);
+        BuildChain(tables.GetSkills(root.UnitId), root, buffer);
     }
 
     // 대체 대상이 목록에 없는 스킬도 대표로 본다. 그래야 잘못된 데이터가 슬롯을 숨기지 않는다

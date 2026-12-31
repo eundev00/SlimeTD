@@ -6,9 +6,9 @@ public static class GameConstantKeys
     public const string SummonGradeId = "summonGradeId";
     public const string SlowMinSpeedRatio = "slowMinSpeedRatio";
     public const string BossSlowScale = "bossSlowScale";
-    public const string TowerAttackHitDelay = "tower.attackHitDelay";
-    public const string TowerAttackDuration = "tower.attackDuration";
-    public const string TowerSpawnAttackDelay = "tower.spawnAttackDelay";
+    public const string UnitAttackHitDelay = "unit.attackHitDelay";
+    public const string UnitAttackDuration = "unit.attackDuration";
+    public const string UnitSpawnAttackDelay = "unit.spawnAttackDelay";
     public const string EnergyCostPerBattle = "energy.costPerBattle";
     public const string BattleStartingLife = "battle.startingLife";
     public const string BattleStartingGold = "battle.startingGold";

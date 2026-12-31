@@ -5,13 +5,13 @@ public interface ITableService
 {
     bool IsLoaded { get; }
 
-    IReadOnlyList<TowerData> Towers { get; }
-    IReadOnlyDictionary<int, TowerData> TowerMap { get; }
+    IReadOnlyList<UnitData> Units { get; }
+    IReadOnlyDictionary<int, UnitData> UnitMap { get; }
     IReadOnlyList<GradeData> Grades { get; }
     IReadOnlyDictionary<int, GradeData> GradeMap { get; }
     IReadOnlyList<LevelUpCostData> LevelUpCosts { get; }
-    IReadOnlyList<TowerProjectileData> TowerProjectiles { get; }
-    IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; }
+    IReadOnlyList<UnitProjectileData> UnitProjectiles { get; }
+    IReadOnlyDictionary<int, UnitProjectileData> UnitProjectileMap { get; }
     IReadOnlyList<SkillData> Skills { get; }
     IReadOnlyDictionary<int, SkillData> SkillMap { get; }
     IReadOnlyList<SkillEffectData> SkillEffects { get; }
@@ -23,10 +23,10 @@ public interface ITableService
     IReadOnlyList<ItemData> Items { get; }
     IReadOnlyDictionary<int, ItemData> ItemMap { get; }
     IReadOnlyList<NewAccountData> NewAccount { get; }
-    IReadOnlyList<TowerOrbGachaData> TowerOrbGachas { get; }
-    IReadOnlyDictionary<int, TowerOrbGachaData> TowerOrbGachaMap { get; }
+    IReadOnlyList<UnitGachaData> UnitGachas { get; }
+    IReadOnlyDictionary<int, UnitGachaData> UnitGachaMap { get; }
     KeyValueTable GameConstants { get; }
-    KeyValueTable TowerOrbGachaSettings { get; }
+    KeyValueTable UnitGachaSettings { get; }
 
     // 실패하면 false (로그를 남긴다)
     UniTask<bool> LoadAsync();
@@ -34,7 +34,7 @@ public interface ITableService
     bool TryGetLevelUpCost(int gradeId, int level, out LevelUpCostData cost);
 
     // 해금 레벨 순, 같으면 스킬 ID 순
-    IReadOnlyList<SkillData> GetSkills(int towerId);
+    IReadOnlyList<SkillData> GetSkills(int unitId);
 
     // 시트 순서
     IReadOnlyList<SkillEffectData> GetSkillEffects(int skillId);

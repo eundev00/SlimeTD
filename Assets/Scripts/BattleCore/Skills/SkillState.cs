@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 
 namespace SlimeTD.Battle.Skills
 {
-    /// <summary>타워가 가진 스킬 하나의 진행 상태. 타워는 발동 시점과 상관없이 이 목록 하나만 가진다.</summary>
+    /// <summary>유닛이 가진 스킬 하나의 진행 상태. 유닛은 발동 시점과 상관없이 이 목록 하나만 가진다.</summary>
     public sealed class SkillState
     {
         internal SkillState(SkillData skill)
@@ -17,7 +17,7 @@ namespace SlimeTD.Battle.Skills
         public int ReadyTick { get; internal set; }
 
         /// <summary>
-        /// 타워가 지금 쓰는 스킬(TowerRulesData.ActiveSkills)의 진행 상태 목록.
+        /// 유닛이 지금 쓰는 스킬(UnitRulesData.ActiveSkills)의 진행 상태 목록.
         /// 굴리는 스킬(OnAttack, OnHit)이 앞에 오고 해금 레벨 높은 것부터 (같으면 skillId 큰 것부터) 굴린다. 상시 스킬은 그 뒤에 시트 순서대로 둔다.
         /// </summary>
         internal static List<SkillState> ListFor(IReadOnlyList<SkillData> active)

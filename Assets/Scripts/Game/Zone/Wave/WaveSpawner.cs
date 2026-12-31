@@ -18,7 +18,7 @@ public class WaveSpawner : MonoBehaviour
     private IEnemyPrefabProvider _enemyPrefabProvider;
     private IGroundHeightSampler _groundHeightSampler;
     private EnemyPath[] _enemyPaths;
-    private readonly Dictionary<GameObject, EnemyUnit> _enemies = new Dictionary<GameObject, EnemyUnit>();
+    private readonly Dictionary<GameObject, Enemy> _enemies = new Dictionary<GameObject, Enemy>();
 
     [Inject]
     public void Construct(
@@ -59,7 +59,7 @@ public class WaveSpawner : MonoBehaviour
         return true;
     }
 
-    // 슬라임 길은 평탄해서 경로마다 땅 높이를 한 번만 찾는다. 타워와 같이 Ground 충돌체에 레이캐스트하고,
+    // 슬라임 길은 평탄해서 경로마다 땅 높이를 한 번만 찾는다. 유닛과 같이 Ground 충돌체에 레이캐스트하고,
     // 입구(문)처럼 땅 밖인 지점은 건너뛰어 경로에서 처음 땅에 맞는 곳을 쓴다
     private void BuildEnemyPaths()
     {
@@ -148,7 +148,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     // 몸과 경로만 준비한다. 부른 쪽이 Begin으로 동작을 붙여야 움직인다
-    public EnemyUnit SpawnEnemy(EnemyData enemyData, int health, int pathIndex)
+    public Enemy SpawnEnemy(EnemyData enemyData, int health, int pathIndex)
     {
         if (pathIndex < 0 || pathIndex >= _paths.Count)
         {
@@ -169,10 +169,10 @@ public class WaveSpawner : MonoBehaviour
         // 풀 인스턴스는 재사용되므로 컴포넌트는 처음 나올 때 한 번만 찾는다
         if (!_enemies.TryGetValue(obj, out var enemy))
         {
-            enemy = obj.GetComponent<EnemyUnit>();
+            enemy = obj.GetComponent<Enemy>();
             if (enemy == null)
             {
-                Debug.Log("[WaveSpawner] 슬라임 프리팹에 EnemyUnit 컴포넌트가 없습니다.", obj);
+                Debug.Log("[WaveSpawner] 슬라임 프리팹에 Enemy 컴포넌트가 없습니다.", obj);
                 _poolService.Release(obj);
                 return null;
             }

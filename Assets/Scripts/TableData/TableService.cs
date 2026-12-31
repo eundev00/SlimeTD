@@ -32,7 +32,7 @@ public class TableService : ITableService
 
     private readonly Func<string, UniTask<string>> _readFile;
     private readonly Dictionary<string, Action<JToken>> _loaders = new Dictionary<string, Action<JToken>>();
-    private readonly Dictionary<int, IReadOnlyList<SkillData>> _skillsByTower = new Dictionary<int, IReadOnlyList<SkillData>>();
+    private readonly Dictionary<int, IReadOnlyList<SkillData>> _skillsByUnit = new Dictionary<int, IReadOnlyList<SkillData>>();
     private readonly Dictionary<int, IReadOnlyList<SkillEffectData>> _effectsBySkill = new Dictionary<int, IReadOnlyList<SkillEffectData>>();
     private readonly Dictionary<(int GradeId, int Level), LevelUpCostData> _levelUpCostMap = new Dictionary<(int, int), LevelUpCostData>();
     private readonly Dictionary<int, StageData> _stageMap = new Dictionary<int, StageData>();
@@ -42,13 +42,13 @@ public class TableService : ITableService
 
     public bool IsLoaded { get; private set; }
 
-    public IReadOnlyList<TowerData> Towers { get; private set; } = Array.Empty<TowerData>();
-    public IReadOnlyDictionary<int, TowerData> TowerMap { get; private set; } = new Dictionary<int, TowerData>();
+    public IReadOnlyList<UnitData> Units { get; private set; } = Array.Empty<UnitData>();
+    public IReadOnlyDictionary<int, UnitData> UnitMap { get; private set; } = new Dictionary<int, UnitData>();
     public IReadOnlyList<GradeData> Grades { get; private set; } = Array.Empty<GradeData>();
     public IReadOnlyDictionary<int, GradeData> GradeMap { get; private set; } = new Dictionary<int, GradeData>();
     public IReadOnlyList<LevelUpCostData> LevelUpCosts { get; private set; } = Array.Empty<LevelUpCostData>();
-    public IReadOnlyList<TowerProjectileData> TowerProjectiles { get; private set; } = Array.Empty<TowerProjectileData>();
-    public IReadOnlyDictionary<int, TowerProjectileData> TowerProjectileMap { get; private set; } = new Dictionary<int, TowerProjectileData>();
+    public IReadOnlyList<UnitProjectileData> UnitProjectiles { get; private set; } = Array.Empty<UnitProjectileData>();
+    public IReadOnlyDictionary<int, UnitProjectileData> UnitProjectileMap { get; private set; } = new Dictionary<int, UnitProjectileData>();
     public IReadOnlyList<SkillData> Skills { get; private set; } = Array.Empty<SkillData>();
     public IReadOnlyDictionary<int, SkillData> SkillMap { get; private set; } = new Dictionary<int, SkillData>();
     public IReadOnlyList<SkillEffectData> SkillEffects { get; private set; } = Array.Empty<SkillEffectData>();
@@ -60,10 +60,10 @@ public class TableService : ITableService
     public IReadOnlyList<ItemData> Items { get; private set; } = Array.Empty<ItemData>();
     public IReadOnlyDictionary<int, ItemData> ItemMap { get; private set; } = new Dictionary<int, ItemData>();
     public IReadOnlyList<NewAccountData> NewAccount { get; private set; } = Array.Empty<NewAccountData>();
-    public IReadOnlyList<TowerOrbGachaData> TowerOrbGachas { get; private set; } = Array.Empty<TowerOrbGachaData>();
-    public IReadOnlyDictionary<int, TowerOrbGachaData> TowerOrbGachaMap { get; private set; } = new Dictionary<int, TowerOrbGachaData>();
+    public IReadOnlyList<UnitGachaData> UnitGachas { get; private set; } = Array.Empty<UnitGachaData>();
+    public IReadOnlyDictionary<int, UnitGachaData> UnitGachaMap { get; private set; } = new Dictionary<int, UnitGachaData>();
     public KeyValueTable GameConstants { get; private set; } = new KeyValueTable("GameConstants", null);
-    public KeyValueTable TowerOrbGachaSettings { get; private set; } = new KeyValueTable("TowerOrbGachaSettings", null);
+    public KeyValueTable UnitGachaSettings { get; private set; } = new KeyValueTable("UnitGachaSettings", null);
 
     [Inject]
     public TableService() : this(ReadAddressableAsync)
@@ -74,10 +74,10 @@ public class TableService : ITableService
     public TableService(Func<string, UniTask<string>> readFile)
     {
         _readFile = readFile;
-        Register<TowerData>("Towers", rows => { Towers = rows; TowerMap = ToMap("Towers", rows, x => x.TowerId); });
+        Register<UnitData>("Units", rows => { Units = rows; UnitMap = ToMap("Units", rows, x => x.UnitId); });
         Register<GradeData>("Grades", rows => { Grades = rows; GradeMap = ToMap("Grades", rows, x => x.GradeId); });
         Register<LevelUpCostData>("LevelUpCosts", rows => { LevelUpCosts = rows; Fill(_levelUpCostMap, "LevelUpCosts", rows, x => (x.GradeId, x.Level)); });
-        Register<TowerProjectileData>("TowerProjectiles", rows => { TowerProjectiles = rows; TowerProjectileMap = ToMap("TowerProjectiles", rows, x => x.TowerId); });
+        Register<UnitProjectileData>("UnitProjectiles", rows => { UnitProjectiles = rows; UnitProjectileMap = ToMap("UnitProjectiles", rows, x => x.UnitId); });
         Register<SkillData>("Skills", rows => { Skills = rows; SkillMap = ToMap("Skills", rows, x => x.SkillId); IndexSkills(rows); });
         Register<SkillEffectData>("SkillEffects", rows => { SkillEffects = rows; IndexSkillEffects(rows); });
         Register<EnemyData>("Enemies", rows => { Enemies = rows; EnemyMap = ToMap("Enemies", rows, x => x.EnemyId); });
@@ -86,9 +86,9 @@ public class TableService : ITableService
         Register<StageRewardData>("StageRewards", rows => StageRewards = rows);
         Register<ItemData>("Items", rows => { Items = rows; ItemMap = ToMap("Items", rows, x => x.ItemId); Fill(_itemIdByCode, "Items", rows, x => x.CodeName, x => x.ItemId); });
         Register<NewAccountData>("NewAccount", rows => NewAccount = rows);
-        Register<TowerOrbGachaData>("TowerOrbGachas", rows => { TowerOrbGachas = rows; TowerOrbGachaMap = ToMap("TowerOrbGachas", rows, x => x.GachaId); });
+        Register<UnitGachaData>("UnitGachas", rows => { UnitGachas = rows; UnitGachaMap = ToMap("UnitGachas", rows, x => x.GachaId); });
         Register<KeyValueData>("GameConstants", rows => GameConstants = new KeyValueTable("GameConstants", rows));
-        Register<KeyValueData>("TowerOrbGachaSettings", rows => TowerOrbGachaSettings = new KeyValueTable("TowerOrbGachaSettings", rows));
+        Register<KeyValueData>("UnitGachaSettings", rows => UnitGachaSettings = new KeyValueTable("UnitGachaSettings", rows));
     }
 
     public async UniTask<bool> LoadAsync()
@@ -112,9 +112,9 @@ public class TableService : ITableService
         return _levelUpCostMap.TryGetValue((gradeId, level), out cost);
     }
 
-    public IReadOnlyList<SkillData> GetSkills(int towerId)
+    public IReadOnlyList<SkillData> GetSkills(int unitId)
     {
-        return _skillsByTower.TryGetValue(towerId, out var skills) ? skills : Array.Empty<SkillData>();
+        return _skillsByUnit.TryGetValue(unitId, out var skills) ? skills : Array.Empty<SkillData>();
     }
 
     public IReadOnlyList<SkillEffectData> GetSkillEffects(int skillId)
@@ -242,9 +242,9 @@ public class TableService : ITableService
 
     private void IndexSkills(List<SkillData> rows)
     {
-        _skillsByTower.Clear();
-        foreach (var group in rows.GroupBy(x => x.TowerId))
-            _skillsByTower[group.Key] = group.OrderBy(x => x.UnlockLevel).ThenBy(x => x.SkillId).ToList();
+        _skillsByUnit.Clear();
+        foreach (var group in rows.GroupBy(x => x.UnitId))
+            _skillsByUnit[group.Key] = group.OrderBy(x => x.UnlockLevel).ThenBy(x => x.SkillId).ToList();
     }
 
     private void IndexSkillEffects(List<SkillEffectData> rows)

@@ -1,8 +1,8 @@
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 
 public interface IBattleDataService
 {
     // 데이터가 잘못되면 InvalidDataException
-    TowerRulesData GetTowerRules();
+    UnitRulesData GetUnitRules();
     SlimeTD.Battle.StageData BuildStage(StageWaves waves);
 }

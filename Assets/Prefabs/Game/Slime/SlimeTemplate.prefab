@@ -408,7 +408,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba8f2b66e5b6e4a64a00a5403ab5a774, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerUnit
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
   _indicator: {fileID: 4883657956527786425}
   _animator: {fileID: 2827753322721820431}
   _animationEventListener: {fileID: 5280981649227192285}
@@ -423,7 +423,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0eb9c12abece84110b07c92edb86dd51, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerAnimator
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimator
 --- !u!114 &3792949723996612214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449,7 +449,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 851b6801a3c9d429d802b5a720e6aec3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerIndicator
+  m_EditorClassIdentifier: Assembly-CSharp::UnitIndicator
   _rangeParticle: {fileID: 7355326470978841178}
 --- !u!1 &6621858250697101404
 GameObject:
@@ -5414,7 +5414,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a4b2c1c33d69414a80afde031b951fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerAnimationEventListener
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimationEventListener
 --- !u!1 &7729507268799653696
 GameObject:
   m_ObjectHideFlags: 0

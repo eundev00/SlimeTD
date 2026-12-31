@@ -11,7 +11,7 @@ public class SceneBootstrapper
     const string PreviousSceneKey = "PreviousScene";
     const string BootstrapButtonPressedKey = "BootstrapButtonPressed";
     const string BootstrapScenePath = "Assets/Scenes/Bootstrap.unity";
-    const string TestScenePath = "Assets/Scenes/HunterTestScene.unity";
+    const string TestScenePath = "Assets/Scenes/UnitSandboxScene.unity";
 
     static bool IsBootstrapButtonPressed
     {

@@ -1,5 +1,5 @@
 using System;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 
 namespace SlimeTD.Battle.Skills
 {
@@ -13,7 +13,7 @@ namespace SlimeTD.Battle.Skills
         {
         }
 
-        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, TowerRulesData rules, int ticks, int now, bool created)
+        internal override void Refresh(ActiveEffectState active, SkillEffectData effect, EnemyState enemy, UnitRulesData rules, int ticks, int now, bool created)
         {
             active.EndTick = now + ticks;
             active.Value = (int)Math.Round(effect.Value, MidpointRounding.AwayFromZero);

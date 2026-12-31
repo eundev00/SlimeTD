@@ -65,7 +65,6 @@ public static class PrefabKeys
     public const string GroundSnowLight = "GroundSnowLight";
     public const string GroundStoneDark = "GroundStoneDark";
     public const string GroundStoneLight = "GroundStoneLight";
-    public const string HunterGainFloats = "HunterGainFloats";
     public const string LavaSlime = "LavaSlime";
     public const string LavaSlimeProjectile = "LavaSlimeProjectile";
     public const string LeafPile01 = "LeafPile01";
@@ -131,13 +130,14 @@ public static class PrefabKeys
     public const string StoneWall01 = "StoneWall01";
     public const string StoneWall02 = "StoneWall02";
     public const string StoneWall03 = "StoneWall03";
-    public const string TowerAction = "TowerAction";
-    public const string TowerListItem = "TowerListItem";
-    public const string TowerListPopup = "TowerListPopup";
     public const string TreeGreen01 = "TreeGreen01";
     public const string TreeGreen02 = "TreeGreen02";
     public const string TreeOrange = "TreeOrange";
     public const string TreePine = "TreePine";
+    public const string UnitAction = "UnitAction";
+    public const string UnitGainFloats = "UnitGainFloats";
+    public const string UnitListItem = "UnitListItem";
+    public const string UnitListPopup = "UnitListPopup";
     public const string VfxEnemyDeath = "VfxEnemyDeath";
     public const string VfxFireTorchGreen = "VfxFireTorchGreen";
     public const string VfxFireTorchIntenseRed = "VfxFireTorchIntenseRed";
@@ -152,7 +152,7 @@ public static class PrefabKeys
     public const string VfxSlowPuddle = "VfxSlowPuddle";
     public const string VfxStarHit = "VfxStarHit";
     public const string VfxStun = "VfxStun";
-    public const string VfxTowerSpawn = "VfxTowerSpawn";
+    public const string VfxUnitSpawn = "VfxUnitSpawn";
     public const string WaterSlime = "WaterSlime";
     public const string WaterSlimeProjectile = "WaterSlimeProjectile";
     public const string WorldMapPopup = "WorldMapPopup";
@@ -227,7 +227,6 @@ public static class PrefabKeys
         { GroundSnowLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundSnowLight.prefab" },
         { GroundStoneDark, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneDark.prefab" },
         { GroundStoneLight, "Assets/Prefabs/Game/Ground/Ground_Old/GroundStoneLight.prefab" },
-        { HunterGainFloats, "Assets/Prefabs/Game/UI/Hud/HunterGainFloats.prefab" },
         { LavaSlime, "Assets/Prefabs/Game/Slime/LavaSlime/LavaSlime.prefab" },
         { LavaSlimeProjectile, "Assets/Prefabs/Game/Slime/LavaSlime/LavaSlimeProjectile.prefab" },
         { LeafPile01, "Assets/Prefabs/Game/Env/LeafPile01.prefab" },
@@ -293,13 +292,14 @@ public static class PrefabKeys
         { StoneWall01, "Assets/Prefabs/Game/Env/StoneWall01.prefab" },
         { StoneWall02, "Assets/Prefabs/Game/Env/StoneWall02.prefab" },
         { StoneWall03, "Assets/Prefabs/Game/Env/StoneWall03.prefab" },
-        { TowerAction, "Assets/Prefabs/Game/UI/Hud/TowerAction.prefab" },
-        { TowerListItem, "Assets/Prefabs/Lobby/TowerList/TowerListItem.prefab" },
-        { TowerListPopup, "Assets/Prefabs/Lobby/TowerList/TowerListPopup.prefab" },
         { TreeGreen01, "Assets/Prefabs/Game/Env/TreeGreen01.prefab" },
         { TreeGreen02, "Assets/Prefabs/Game/Env/TreeGreen02.prefab" },
         { TreeOrange, "Assets/Prefabs/Game/Env/TreeOrange.prefab" },
         { TreePine, "Assets/Prefabs/Game/Env/TreePine.prefab" },
+        { UnitAction, "Assets/Prefabs/Game/UI/Hud/UnitAction.prefab" },
+        { UnitGainFloats, "Assets/Prefabs/Game/UI/Hud/UnitGainFloats.prefab" },
+        { UnitListItem, "Assets/Prefabs/Lobby/UnitList/UnitListItem.prefab" },
+        { UnitListPopup, "Assets/Prefabs/Lobby/UnitList/UnitListPopup.prefab" },
         { VfxEnemyDeath, "Assets/Prefabs/Game/Vfx/VfxEnemyDeath.prefab" },
         { VfxFireTorchGreen, "Assets/Prefabs/Game/Vfx/VfxFireTorchGreen.prefab" },
         { VfxFireTorchIntenseRed, "Assets/Prefabs/Game/Vfx/VfxFireTorchIntenseRed.prefab" },
@@ -314,7 +314,7 @@ public static class PrefabKeys
         { VfxSlowPuddle, "Assets/Prefabs/Game/Vfx/VfxSlowPuddle.prefab" },
         { VfxStarHit, "Assets/Prefabs/Game/Vfx/Hit/VfxStarHit.prefab" },
         { VfxStun, "Assets/Prefabs/Game/Vfx/VfxStun.prefab" },
-        { VfxTowerSpawn, "Assets/Prefabs/Game/Vfx/VfxTowerSpawn.prefab" },
+        { VfxUnitSpawn, "Assets/Prefabs/Game/Vfx/VfxUnitSpawn.prefab" },
         { WaterSlime, "Assets/Prefabs/Game/Slime/WaterSlime/WaterSlime.prefab" },
         { WaterSlimeProjectile, "Assets/Prefabs/Game/Slime/WaterSlime/WaterSlimeProjectile.prefab" },
         { WorldMapPopup, "Assets/Prefabs/Lobby/WorldMap/WorldMapPopup.prefab" },

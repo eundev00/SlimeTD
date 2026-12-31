@@ -11,7 +11,7 @@ public class CheatView : MonoBehaviour
     [NotNull][SerializeField] private Button _closeButton;
     [NotNull][SerializeField] private Button _prevButton;
     [NotNull][SerializeField] private Button _nextButton;
-    [NotNull][SerializeField] private TMP_Text _towerLabel;
+    [NotNull][SerializeField] private TMP_Text _unitLabel;
     [NotNull][SerializeField] private TMP_Text _hintLabel;
 
     public event Action PrevClicked;
@@ -29,7 +29,7 @@ public class CheatView : MonoBehaviour
 
     private void Start()
     {
-        if (_openButton == null || _panel == null || _closeButton == null || _prevButton == null || _nextButton == null || _towerLabel == null || _hintLabel == null)
+        if (_openButton == null || _panel == null || _closeButton == null || _prevButton == null || _nextButton == null || _unitLabel == null || _hintLabel == null)
         {
             Debug.Log("[CheatView] 연결되지 않은 참조가 있습니다.", this);
             return;
@@ -53,10 +53,10 @@ public class CheatView : MonoBehaviour
             _nextButton.onClick.RemoveListener(OnNextClicked);
     }
 
-    public void SetTowerLabel(string text)
+    public void SetUnitLabel(string text)
     {
-        if (_towerLabel != null)
-            _towerLabel.text = text;
+        if (_unitLabel != null)
+            _unitLabel.text = text;
     }
 
     public void SetHint(string text)

@@ -6,8 +6,8 @@ using UnityEngine.UI;
 public class BattleView : MonoBehaviour
 {
     private const string ShopLabel = "상점";
-    private const string HunterLabel = "헌터";
-    private const string HunterCardGachaLabel = "카드팩";
+    private const string UnitLabel = "헌터";
+    private const string UnitGachaLabel = "카드팩";
     private const string CoopLabel = "협동";
     private const string WorldLabel = "월드";
 
@@ -24,17 +24,17 @@ public class BattleView : MonoBehaviour
     [Header("하단 버튼")]
     [NotNull][SerializeField] private Button _shopButton;
     [NotNull][SerializeField] private TMP_Text _shopLabel;
-    [NotNull][SerializeField] private Button _hunterButton;
-    [NotNull][SerializeField] private TMP_Text _hunterLabel;
-    [NotNull][SerializeField] private Button _hunterCardGachaButton;
-    [NotNull][SerializeField] private TMP_Text _hunterCardGachaLabel;
+    [NotNull][SerializeField] private Button _unitButton;
+    [NotNull][SerializeField] private TMP_Text _unitLabel;
+    [NotNull][SerializeField] private Button _unitGachaButton;
+    [NotNull][SerializeField] private TMP_Text _unitGachaLabel;
 
     public event Action StartClicked;
     public event Action CoopClicked;
     public event Action WorldClicked;
     public event Action ShopClicked;
-    public event Action HunterClicked;
-    public event Action HunterCardGachaClicked;
+    public event Action UnitClicked;
+    public event Action UnitGachaClicked;
 
     public void SetEnergyCost(int cost)
     {
@@ -65,8 +65,8 @@ public class BattleView : MonoBehaviour
 
         _startButton.onClick.AddListener(OnStartButtonClicked);
         BindButton(_shopButton, _shopLabel, ShopLabel, OnShopButtonClicked);
-        BindButton(_hunterButton, _hunterLabel, HunterLabel, OnHunterButtonClicked);
-        BindButton(_hunterCardGachaButton, _hunterCardGachaLabel, HunterCardGachaLabel, OnHunterCardGachaButtonClicked);
+        BindButton(_unitButton, _unitLabel, UnitLabel, OnUnitButtonClicked);
+        BindButton(_unitGachaButton, _unitGachaLabel, UnitGachaLabel, OnUnitGachaButtonClicked);
         BindButton(_coopButton, _coopLabel, CoopLabel, OnCoopButtonClicked);
         BindButton(_worldButton, _worldLabel, WorldLabel, OnWorldButtonClicked);
     }
@@ -81,10 +81,10 @@ public class BattleView : MonoBehaviour
             _worldButton.onClick.RemoveListener(OnWorldButtonClicked);
         if (_shopButton != null)
             _shopButton.onClick.RemoveListener(OnShopButtonClicked);
-        if (_hunterButton != null)
-            _hunterButton.onClick.RemoveListener(OnHunterButtonClicked);
-        if (_hunterCardGachaButton != null)
-            _hunterCardGachaButton.onClick.RemoveListener(OnHunterCardGachaButtonClicked);
+        if (_unitButton != null)
+            _unitButton.onClick.RemoveListener(OnUnitButtonClicked);
+        if (_unitGachaButton != null)
+            _unitGachaButton.onClick.RemoveListener(OnUnitGachaButtonClicked);
     }
 
     private void BindButton(Button button, TMP_Text label, string text, UnityEngine.Events.UnityAction onClick)
@@ -105,14 +105,14 @@ public class BattleView : MonoBehaviour
         ShopClicked?.Invoke();
     }
 
-    private void OnHunterButtonClicked()
+    private void OnUnitButtonClicked()
     {
-        HunterClicked?.Invoke();
+        UnitClicked?.Invoke();
     }
 
-    private void OnHunterCardGachaButtonClicked()
+    private void OnUnitGachaButtonClicked()
     {
-        HunterCardGachaClicked?.Invoke();
+        UnitGachaClicked?.Invoke();
     }
 
     private void OnStartButtonClicked()

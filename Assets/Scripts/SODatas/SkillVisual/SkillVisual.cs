@@ -26,6 +26,6 @@ public class SkillVisual : ScriptableObject
     // 범위 공격에서 맞은 적마다 띄울지, 노린 적에만 한 번 띄울지
     public HitVfxTarget HitVfxTarget => _hitVfxTarget;
 
-    // 비우면 타워 프리팹의 기본 투사체를 쓴다
+    // 비우면 유닛 프리팹의 기본 투사체를 쓴다
     public GameObject Projectile => _projectile;
 }

@@ -10,12 +10,12 @@ $sheets = Join-Path $DataRoot 'Sheets'
 $OutDir = [IO.Path]::GetFullPath($OutDir)
 
 # Common.json에 들어가는 테이블 (순서대로). 스테이지·웨이브는 파일이 따로다
-$commonTables = 'Towers', 'Grades', 'LevelUpCosts', 'TowerProjectiles', 'Skills', 'SkillEffects', 'Enemies', 'StageRewards',
-    'Items', 'NewAccount', 'TowerOrbGachas', 'TowerOrbGachaSettings', 'GameConstants'
+$commonTables = 'Units', 'Grades', 'LevelUpCosts', 'UnitProjectiles', 'Skills', 'SkillEffects', 'Enemies', 'StageRewards',
+    'Items', 'NewAccount', 'UnitGachas', 'UnitGachaSettings', 'GameConstants'
 
 # 0/1을 true/false로 쓰는 열
 $boolColumns = @{
-    'Towers'       = 'enabled', 'startUnlocked', 'inGacha'
+    'Units'        = 'enabled', 'startUnlocked', 'inGacha'
     'Enemies'      = 'instantGameOver'
     'SingleStages' = 'enabled'
     'CoopStages'   = 'enabled'
@@ -25,7 +25,7 @@ $boolColumns = @{
 $textColumns = @{
     'SkillEffects'            = 'value'
     'GameConstants'           = 'value'
-    'TowerOrbGachaSettings'  = 'value'
+    'UnitGachaSettings'      = 'value'
 }
 
 $invariant = [Globalization.CultureInfo]::InvariantCulture

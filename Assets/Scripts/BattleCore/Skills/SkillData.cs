@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using SlimeTD.Battle.Skills;
 
-// 스킬 시트 정의. 클라이언트가 쓰는 공개 이름이라 네임스페이스는 Towers 그대로 둔다 (파일만 옮겼다)
-namespace SlimeTD.Battle.Towers
+// 스킬 시트 정의. 클라이언트가 쓰는 공개 이름이라 네임스페이스는 Units 그대로 둔다 (파일만 옮겼다)
+namespace SlimeTD.Battle.Units
 {
     /// <summary>
     /// Skills.csv trigger. 값은 클라이언트 SkillTrigger와 같다. 구현된 시점만 둔다: 늘릴 때는 SkillTriggerRules의 표에 한 줄을 같이 추가한다.
@@ -79,9 +79,9 @@ namespace SlimeTD.Battle.Towers
         private readonly List<SkillEffectData> _effects;
 
         /// <param name="effects">능력. 하나 이상, 같은 종류는 한 번만, Cross와 Splash는 같이 쓸 수 없다.</param>
-        /// <param name="attackHitDelay">이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 타워 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
-        /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 타워 값.</param>
-        public SkillData(int id, int towerId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
+        /// <param name="attackHitDelay">이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 유닛 값을 쓴다 (전용 모션 스킬만 넣는다).</param>
+        /// <param name="attackDuration">이 스킬이 발동한 공격의 모션 길이 초. 0이면 유닛 값.</param>
+        public SkillData(int id, int unitId, int unlockLevel, int upgradeOf, SkillTrigger trigger, double chance, double cooldown,
             IEnumerable<SkillEffectData> effects, double attackHitDelay = 0, double attackDuration = 0)
         {
             if (attackHitDelay < 0 || attackDuration < 0)
@@ -110,7 +110,7 @@ namespace SlimeTD.Battle.Towers
             AttackHitDelay = attackHitDelay;
             AttackDuration = attackDuration;
             Id = id;
-            TowerId = towerId;
+            UnitId = unitId;
             UnlockLevel = unlockLevel;
             UpgradeOf = upgradeOf;
             Trigger = trigger;
@@ -119,7 +119,7 @@ namespace SlimeTD.Battle.Towers
         }
 
         public int Id { get; }
-        public int TowerId { get; }
+        public int UnitId { get; }
         public int UnlockLevel { get; }
 
         /// <summary>이 스킬이 대체하는 하위 스킬. 0이면 없다.</summary>
@@ -145,10 +145,10 @@ namespace SlimeTD.Battle.Towers
         /// <summary>상태 능력이 하나 이상 있다.</summary>
         public bool HasStatus { get; }
 
-        /// <summary>이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 타워 값을 쓴다.</summary>
+        /// <summary>이 스킬이 발동한 공격의 투사체 발사 시점 초. 0이면 유닛 값을 쓴다.</summary>
         public double AttackHitDelay { get; }
 
-        /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 타워 값.</summary>
+        /// <summary>이 스킬이 발동한 공격의 모션 길이 초 (연출용). 0이면 유닛 값.</summary>
         public double AttackDuration { get; }
     }
 }

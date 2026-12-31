@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.U2D;
 
-// 헌터 상세 팝업과 인게임 타워 정보가 같은 규칙으로 스킬 슬롯을 그리도록 표시 규칙을 여기에 모은다.
+// 유닛 상세 팝업과 인게임 유닛 정보가 같은 규칙으로 스킬 슬롯을 그리도록 표시 규칙을 여기에 모은다.
 public class SkillSlotGroup : MonoBehaviour
 {
     // 설명의 수치(숫자 + 붙은 단위)만 강조한다. 단위를 새로 쓰면 여기에 추가한다.
@@ -26,13 +26,13 @@ public class SkillSlotGroup : MonoBehaviour
         }
     }
 
-    // 레벨 0을 넘기면 모든 슬롯이 잠김으로 보인다 (보유하지 않은 헌터).
-    public void Show(ITableService tables, ISkillVisualService visuals, SpriteAtlas atlas, int towerId, int level)
+    // 레벨 0을 넘기면 모든 슬롯이 잠김으로 보인다 (보유하지 않은 유닛).
+    public void Show(ITableService tables, ISkillVisualService visuals, SpriteAtlas atlas, int unitId, int level)
     {
-        tables.GetSkillSlots(towerId, level, _buffer);
+        tables.GetSkillSlots(unitId, level, _buffer);
 
         if (_buffer.Count > _slots.Length)
-            Debug.Log($"[SkillSlotGroup] 스킬 계열이 {_buffer.Count}개인데 슬롯은 {_slots.Length}개입니다. 슬롯을 추가하세요. 타워 {towerId}", this);
+            Debug.Log($"[SkillSlotGroup] 스킬 계열이 {_buffer.Count}개인데 슬롯은 {_slots.Length}개입니다. 슬롯을 추가하세요. 유닛 {unitId}", this);
 
         SetAtlas(atlas);
 

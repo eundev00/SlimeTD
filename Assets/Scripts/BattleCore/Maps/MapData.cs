@@ -32,7 +32,7 @@ namespace SlimeTD.Battle.Maps
     }
 
     /// <summary>
-    /// 플레이어 한 명이 타워를 놓는 구역의 그리드. 클라이언트 GridMapData와 같은 규칙이다.
+    /// 플레이어 한 명이 유닛을 놓는 구역의 그리드. 클라이언트 GridMapData와 같은 규칙이다.
     /// 칸 크기 1, 원점 = 중심 - (가로/2, 0, 세로/2), 칸 (x, y)의 중심 = 원점 + (x + 0.5, 0, y + 0.5). y가 월드 z 방향이다.
     /// </summary>
     public sealed class ZoneData

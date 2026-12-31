@@ -5,24 +5,24 @@ using VContainer;
 
 public class Zone : MonoBehaviour
 {
-    [NotNull][SerializeField] private TowerInputHandler _towerInputHandler;
+    [NotNull][SerializeField] private UnitInputHandler _unitInputHandler;
     [NotNull][SerializeField] private Transform _spawnRoot;
 
     private IObjectResolver _resolver;
     private IGroundHeightSampler _groundHeightSampler;
     private ITableService _tableService;
     private IAccountService _accountService;
-    private ITowerPrefabProvider _prefabProvider;
+    private IUnitPrefabProvider _prefabProvider;
     private IGameToastService _toastService;
 
-    private TowerCells _towerCells;
-    private TowerPlacer _placer;
-    private TowerMergeFinder _mergeFinder;
+    private UnitCells _unitCells;
+    private UnitPlacer _placer;
+    private UnitMergeFinder _mergeFinder;
     private IBattleClock _clock;
     private IBattleInput _input;
     private Action<Vector2Int> _emptyCellOverride;
 
-    public TowerInputHandler InputHandler => _towerInputHandler;
+    public UnitInputHandler InputHandler => _unitInputHandler;
     public IBattleInput BattleInput => _input;
 
     [Inject]
@@ -31,7 +31,7 @@ public class Zone : MonoBehaviour
         IGroundHeightSampler groundHeightSampler,
         ITableService tableService,
         IAccountService accountService,
-        ITowerPrefabProvider prefabProvider,
+        IUnitPrefabProvider prefabProvider,
         IGameToastService toastService)
     {
         _toastService = toastService;
@@ -42,7 +42,7 @@ public class Zone : MonoBehaviour
         _accountService = accountService;
     }
 
-    // 소환·합성·판매는 input에 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceHunter, RemoveHunter)로 한다
+    // 소환·합성·판매는 input에 요청만 하고, 놓고 지우는 건 전투 이벤트(PlaceUnit, RemoveUnit)로 한다
     public void Initialize(MapZone mapZone, IBattleClock clock, IBattleInput input)
     {
         if (mapZone == null || mapZone.GridMapData == null)
@@ -53,41 +53,41 @@ public class Zone : MonoBehaviour
 
         _clock = clock;
         _input = input;
-        _towerCells = new TowerCells(mapZone.GridMapData);
-        _mergeFinder = new TowerMergeFinder(_towerCells, _tableService, data => _accountService == null || _accountService.IsAvailable(data.TowerId));
+        _unitCells = new UnitCells(mapZone.GridMapData);
+        _mergeFinder = new UnitMergeFinder(_unitCells, _tableService, data => _accountService == null || _accountService.IsAvailable(data.UnitId));
 
         _placer?.Dispose();
-        _placer = CreatePlacer(_towerCells);
+        _placer = CreatePlacer(_unitCells);
 
-        if (_towerInputHandler != null)
+        if (_unitInputHandler != null)
         {
-            _towerInputHandler.Initialize(_towerCells);
-            _towerInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
-            _towerInputHandler.EmptyCellTapped += OnEmptyCellTapped;
+            _unitInputHandler.Initialize(_unitCells);
+            _unitInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
+            _unitInputHandler.EmptyCellTapped += OnEmptyCellTapped;
         }
     }
 
     // 팀원 구역처럼 입력 없이 그리기만 하는 칸들. 부르는 쪽이 Dispose한다
-    public TowerPlacer CreateViewOnlyPlacer(MapZone mapZone)
+    public UnitPlacer CreateViewOnlyPlacer(MapZone mapZone)
     {
         if (mapZone == null || mapZone.GridMapData == null)
             return null;
 
-        return CreatePlacer(new TowerCells(mapZone.GridMapData));
+        return CreatePlacer(new UnitCells(mapZone.GridMapData));
     }
 
-    private TowerPlacer CreatePlacer(TowerCells cells)
+    private UnitPlacer CreatePlacer(UnitCells cells)
     {
-        return new TowerPlacer(_resolver, _groundHeightSampler, _prefabProvider, cells, _spawnRoot, _clock);
+        return new UnitPlacer(_resolver, _groundHeightSampler, _prefabProvider, cells, _spawnRoot, _clock);
     }
 
-    public bool PlaceHunter(TowerData towerData, Vector2Int cell, int level, out TowerUnit tower)
+    public bool PlaceUnit(UnitData unitData, Vector2Int cell, int level, out Unit unit)
     {
-        tower = null;
-        return _placer != null && _placer.TryPlace(towerData, cell, level, out tower);
+        unit = null;
+        return _placer != null && _placer.TryPlace(unitData, cell, level, out unit);
     }
 
-    public void RemoveHunter(Vector2Int cell)
+    public void RemoveUnit(Vector2Int cell)
     {
         _placer?.Remove(cell);
     }
@@ -98,8 +98,8 @@ public class Zone : MonoBehaviour
         _placer?.Dispose();
         _placer = null;
 
-        if (_towerInputHandler != null)
-            _towerInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
+        if (_unitInputHandler != null)
+            _unitInputHandler.EmptyCellTapped -= OnEmptyCellTapped;
     }
 
     // 치트 화면처럼 빈 칸 탭을 잠시 가로챌 때 쓴다. null이면 일반 소환
@@ -131,7 +131,7 @@ public class Zone : MonoBehaviour
     {
         cellCenter = worldPosition;
 
-        var gridMapData = _towerCells?.GridMapData;
+        var gridMapData = _unitCells?.GridMapData;
         if (gridMapData == null)
             return false;
 
@@ -147,7 +147,7 @@ public class Zone : MonoBehaviour
         return true;
     }
 
-    public bool CanMerge(ITowerInteractionHandler source)
+    public bool CanMerge(IUnitInteractionHandler source)
     {
         if (_mergeFinder == null)
             return false;
@@ -155,23 +155,23 @@ public class Zone : MonoBehaviour
         return _mergeFinder.TryFindMergePartner(source, out _, out _, out _);
     }
 
-    // 보상과 헌터 제거는 전투 이벤트로 받는다
-    public bool CanSell(ITowerInteractionHandler source)
+    // 보상과 유닛 제거는 전투 이벤트로 받는다
+    public bool CanSell(IUnitInteractionHandler source)
     {
-        return _input != null && _input.SellEnabled && source is TowerUnit tower && tower != null && tower.Data != null && _tableService.GetGrade(tower.Data.GradeId)?.SellItemId > 0;
+        return _input != null && _input.SellEnabled && source is Unit unit && unit != null && unit.Data != null && _tableService.GetGrade(unit.Data.GradeId)?.SellItemId > 0;
     }
 
-    public bool TrySell(ITowerInteractionHandler source)
+    public bool TrySell(IUnitInteractionHandler source)
     {
         if (!CanSell(source))
         {
-            Debug.Log("[Zone] 판매 불가: 판매할 수 없는 전투이거나 판매 보상이 없는 헌터입니다.");
+            Debug.Log("[Zone] 판매 불가: 판매할 수 없는 전투이거나 판매 보상이 없는 유닛입니다.");
             return false;
         }
 
-        if (!_towerCells.TryFindCell(source, out var cell))
+        if (!_unitCells.TryFindCell(source, out var cell))
         {
-            Debug.Log("[Zone] 판매 불가: 헌터가 있는 칸을 찾지 못했습니다.");
+            Debug.Log("[Zone] 판매 불가: 유닛이 있는 칸을 찾지 못했습니다.");
             return false;
         }
 
@@ -179,7 +179,7 @@ public class Zone : MonoBehaviour
         return true;
     }
 
-    public bool TryMerge(ITowerInteractionHandler source)
+    public bool TryMerge(IUnitInteractionHandler source)
     {
         if (_input == null || _mergeFinder == null)
             return false;

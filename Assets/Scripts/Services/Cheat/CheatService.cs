@@ -49,18 +49,18 @@ public class CheatService : ICheatService
         }
     }
 
-    public async UniTask<ResultCode> SummonHunterAsync(int towerId, int x, int y, int level)
+    public async UniTask<ResultCode> SummonUnitAsync(int unitId, int x, int y, int level)
     {
         if (!_accountService.IsInitialized)
             return ResultCode.NotLoggedIn;
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.CheatSummonTowerReq,
-                new CheatSummonTowerReq { TowerDataId = towerId, X = x, Y = y, Level = level },
-                MsgId.CheatSummonTowerRes, CheatSummonTowerRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.CheatSummonUnitReq,
+                new CheatSummonUnitReq { UnitDataId = unitId, X = x, Y = y, Level = level },
+                MsgId.CheatSummonUnitRes, CheatSummonUnitRes.Parser);
             if (res.Result != ResultCode.Ok)
-                Debug.Log($"[CheatService] 소환 치트 실패: {towerId} ({x}, {y}), {res.Result}");
+                Debug.Log($"[CheatService] 소환 치트 실패: {unitId} ({x}, {y}), {res.Result}");
 
             return res.Result;
         }

@@ -6,7 +6,7 @@ public class EnemyAnimation : MonoBehaviour, IPoolItem
     [NotNull][SerializeField] private Animator _animator;
     [NotNull][SerializeField] private Animator _faceAnimator;
 
-    private EnemyUnit _enemy;
+    private Enemy _enemy;
     private CompositeDisposable _disposables;
 
     private static readonly int IdleStateHash = Animator.StringToHash("Idle");
@@ -15,10 +15,10 @@ public class EnemyAnimation : MonoBehaviour, IPoolItem
 
     private void Awake()
     {
-        _enemy = GetComponent<EnemyUnit>();
+        _enemy = GetComponent<Enemy>();
         if (_enemy == null)
         {
-            Debug.Log("[EnemyAnimation] EnemyUnit 컴포넌트가 없습니다.", this);
+            Debug.Log("[EnemyAnimation] Enemy 컴포넌트가 없습니다.", this);
             return;
         }
 

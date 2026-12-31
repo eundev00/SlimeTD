@@ -5,9 +5,9 @@ public abstract class TableData
 {
 }
 
-public class TowerData : TableData
+public class UnitData : TableData
 {
-    public int TowerId { get; private set; }
+    public int UnitId { get; private set; }
     public string CodeName { get; private set; }
     public string Name { get; private set; }
     public int GradeId { get; private set; }
@@ -20,7 +20,7 @@ public class TowerData : TableData
     public int UnlockDiamondPrice { get; private set; }
     public bool InGacha { get; private set; } = true;
 
-    // 0이면 GameConstants tower.attackHitDelay / tower.attackDuration
+    // 0이면 GameConstants unit.attackHitDelay / unit.attackDuration
     public float AttackHitDelay { get; private set; }
     public float AttackDuration { get; private set; }
 
@@ -46,13 +46,13 @@ public class LevelUpCostData : TableData
 
     // 올리기 전 레벨 (1이면 1 -> 2)
     public int Level { get; private set; }
-    public int Orbs { get; private set; }
+    public int UnitExp { get; private set; }
     public int Coin { get; private set; }
 }
 
-public class TowerProjectileData : TableData
+public class UnitProjectileData : TableData
 {
-    public int TowerId { get; private set; }
+    public int UnitId { get; private set; }
     public float Speed { get; private set; }
     public float HitRadius { get; private set; }
     public float Lifetime { get; private set; }
@@ -62,14 +62,14 @@ public class SkillData : TableData
 {
     public int SkillId { get; private set; }
     public string Name { get; private set; }
-    public int TowerId { get; private set; }
+    public int UnitId { get; private set; }
     public int UnlockLevel { get; private set; } = 1;
     public int UpgradeOf { get; private set; }
     public SkillTrigger Trigger { get; private set; }
     public float Chance { get; private set; }
     public float Cooldown { get; private set; }
 
-    // 0이면 그 타워의 값
+    // 0이면 그 유닛의 값
     public float AttackHitDelay { get; private set; }
     public float AttackDuration { get; private set; }
 
@@ -191,10 +191,10 @@ public class NewAccountData : TableData
     public int Amount { get; private set; }
 }
 
-public class TowerOrbGachaData : TableData
+public class UnitGachaData : TableData
 {
     public int GachaId { get; private set; }
-    public int OrbCount { get; private set; }
+    public int DrawCount { get; private set; }
     public int Price { get; private set; }
 
     // 0이면 보장 없음
@@ -203,7 +203,7 @@ public class TowerOrbGachaData : TableData
     public bool HasGuarantee => GuaranteeGradeId > 0;
 }
 
-// GameConstants, TowerOrbGachaSettings
+// GameConstants, UnitGachaSettings
 public class KeyValueData : TableData
 {
     public string Key { get; private set; }

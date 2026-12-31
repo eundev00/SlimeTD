@@ -3,15 +3,16 @@ public static class NicknameRule
 {
     public const int MinLength = 2;
     public const int MaxLength = 10;
-    // 모든 새 계정의 기본 닉네임이라 바꿀 닉네임으로는 쓸 수 없다
-    public const string DefaultNickname = "익명의헌터";
+    // 모든 새 계정의 기본 닉네임이라 바꿀 닉네임으로는 쓸 수 없다. 붙여 쓴 것도 서버가 거절한다
+    public const string DefaultNickname = "익명의 슬라임";
+    private static readonly string DefaultNicknameJoined = DefaultNickname.Replace(" ", "");
 
     public static bool IsValid(string nickname)
     {
         if (string.IsNullOrEmpty(nickname) || nickname.Length < MinLength || nickname.Length > MaxLength)
             return false;
 
-        if (nickname == DefaultNickname)
+        if (nickname == DefaultNickname || nickname == DefaultNicknameJoined)
             return false;
 
         foreach (char c in nickname)

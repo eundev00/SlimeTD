@@ -1,6 +1,6 @@
 ---
 name: data-prefab-sync
-description: 기획 데이터(SlimeTD-Data 시트)가 이름으로 참조하는 프리팹을 추가, 이름 변경, 삭제, 수정할 때 사용. 스킬 연출(vfxKey), 타워·슬라임 프리팹(codeName) 등. 프리팹 수정 → 데이터 저장소 수정 → 클라 데이터 반영을 한 흐름으로 맞춘다. 단, 진행 전에 사용자에게 먼저 묻는다.
+description: 기획 데이터(SlimeTD-Data 시트)가 이름으로 참조하는 프리팹을 추가, 이름 변경, 삭제, 수정할 때 사용. 스킬 연출(vfxKey), 유닛·적 프리팹(codeName) 등. 프리팹 수정 → 데이터 저장소 수정 → 클라 데이터 반영을 한 흐름으로 맞춘다. 단, 진행 전에 사용자에게 먼저 묻는다.
 ---
 
 # 데이터가 참조하는 프리팹 추가/수정
@@ -23,7 +23,7 @@ description: 기획 데이터(SlimeTD-Data 시트)가 이름으로 참조하는 
 | 시트.열 | 프리팹 위치 | 클라 반영 대상 |
 |---|---|---|
 | Skills.vfxKey | `Assets/Prefabs/Game/Vfx/<키>.prefab` | `SkillCatalog.asset`의 `_vfxKey` |
-| Towers.codeName | `Assets/Prefabs/Game/Characters/<codeName>.prefab` (`TowerPrefabProvider`가 이름으로 로드) | `TowerData_<codeName>.asset`의 `_codeName`, 에셋 파일·폴더 이름 |
+| Units.codeName | `Assets/Prefabs/Game/Characters/<codeName>.prefab` (`UnitPrefabProvider`가 이름으로 로드) | `UnitData_<codeName>.asset`의 `_codeName`, 에셋 파일·폴더 이름 |
 | Slimes.codeName | `Assets/Prefabs/Game/Slime_Old/<codeName>.prefab` (`SlimePrefabProvider`가 이름으로 로드) | `SlimeData_<codeName>.asset`의 `_codeName`, 에셋 파일 이름 |
 | Stages.mapKey | `Assets/Prefabs/Game/Map/<mapKey>.prefab` (`GameInitiator`가 이름으로 로드) | `Stage_<codeName>.asset`의 `_mapKey` |
 

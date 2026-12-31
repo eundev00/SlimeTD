@@ -9,7 +9,7 @@ using UnityEngine;
 public class AccountService : IAccountService, IDisposable
 {
     private readonly ITableService _tableService;
-    private readonly ITowerLevelService _towerLevelService;
+    private readonly IUnitLevelService _unitLevelService;
     private readonly IGameServerConnection _connection;
 
     private readonly ReactiveProperty<int> _coin = new ReactiveProperty<int>();
@@ -21,8 +21,8 @@ public class AccountService : IAccountService, IDisposable
     private readonly ReactiveProperty<int> _bestWave = new ReactiveProperty<int>();
     private readonly ReactiveProperty<string> _nickname = new ReactiveProperty<string>(string.Empty);
     private readonly ReactiveProperty<long> _nicknameChangeCost = new ReactiveProperty<long>();
-    private readonly List<HunterState> _hunters = new List<HunterState>();
-    private readonly Dictionary<int, HunterState> _huntersById = new Dictionary<int, HunterState>();
+    private readonly List<OwnedUnit> _units = new List<OwnedUnit>();
+    private readonly Dictionary<int, OwnedUnit> _unitsById = new Dictionary<int, OwnedUnit>();
 
     private int _coinItemId;
     private int _diamondItemId;
@@ -40,15 +40,15 @@ public class AccountService : IAccountService, IDisposable
     public IReadOnlyReactiveProperty<int> BestWave => _bestWave;
     public IReadOnlyReactiveProperty<string> Nickname => _nickname;
     public IReadOnlyReactiveProperty<long> NicknameChangeCost => _nicknameChangeCost;
-    public IReadOnlyList<HunterState> Hunters => _hunters;
+    public IReadOnlyList<OwnedUnit> Units => _units;
 
     public AccountService(
         ITableService tableService,
-        ITowerLevelService towerLevelService,
+        IUnitLevelService unitLevelService,
         IGameServerConnection connection)
     {
         _tableService = tableService;
-        _towerLevelService = towerLevelService;
+        _unitLevelService = unitLevelService;
         _connection = connection;
     }
 
@@ -104,27 +104,27 @@ public class AccountService : IAccountService, IDisposable
 
     private void Apply(PlayerInfo player, int bestWaveStageId)
     {
-        ClearHunters();
+        ClearUnits();
 
-        var serverHunters = new Dictionary<int, Tower>();
-        foreach (var hunter in player.Towers)
-            serverHunters[hunter.TowerId] = hunter;
+        var serverUnits = new Dictionary<int, UnitInfo>();
+        foreach (var unit in player.Units)
+            serverUnits[unit.UnitId] = unit;
 
-        foreach (var tower in _tableService.Towers)
+        foreach (var data in _tableService.Units)
         {
-            if (_huntersById.ContainsKey(tower.TowerId))
+            if (_unitsById.ContainsKey(data.UnitId))
                 continue;
 
-            if (!serverHunters.TryGetValue(tower.TowerId, out var record))
+            if (!serverUnits.TryGetValue(data.UnitId, out var record))
             {
-                Debug.Log($"[AccountService] 서버 헌터 목록에 없는 타워입니다 (데이터 버전 차이): {tower.TowerId} {tower.CodeName}");
+                Debug.Log($"[AccountService] 서버 유닛 목록에 없는 유닛입니다 (데이터 버전 차이): {data.UnitId} {data.CodeName}");
                 continue;
             }
 
-            var state = new HunterState(tower, record.Level, record.Unlocked, record.Orbs);
-            _hunters.Add(state);
-            _huntersById.Add(tower.TowerId, state);
-            _towerLevelService.SetLevel(tower.TowerId, record.Level);
+            var state = new OwnedUnit(data, record.Level, record.Unlocked, record.UnitExp);
+            _units.Add(state);
+            _unitsById.Add(data.UnitId, state);
+            _unitLevelService.SetLevel(data.UnitId, record.Level);
         }
 
         ApplyItems(player.Items);
@@ -205,81 +205,81 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
-    public void ApplyHunters(IEnumerable<Tower> hunters)
+    public void ApplyUnits(IEnumerable<UnitInfo> units)
     {
-        foreach (var hunter in hunters)
-            ApplyHunter(hunter);
+        foreach (var unit in units)
+            ApplyUnit(unit);
     }
 
-    private void ApplyHunter(Tower record)
+    private void ApplyUnit(UnitInfo record)
     {
-        if (record == null || !_huntersById.TryGetValue(record.TowerId, out var hunter))
+        if (record == null || !_unitsById.TryGetValue(record.UnitId, out var unit))
             return;
 
-        hunter.Cards.Value = record.Orbs;
-        hunter.Unlocked.Value = record.Unlocked;
-        hunter.Level.Value = record.Level;
-        _towerLevelService.SetLevel(record.TowerId, record.Level);
+        unit.UnitExp.Value = record.UnitExp;
+        unit.Unlocked.Value = record.Unlocked;
+        unit.Level.Value = record.Level;
+        _unitLevelService.SetLevel(record.UnitId, record.Level);
     }
 
-    public bool TryGetHunter(int towerId, out HunterState hunter)
+    public bool TryGetUnit(int unitId, out OwnedUnit unit)
     {
-        return _huntersById.TryGetValue(towerId, out hunter);
+        return _unitsById.TryGetValue(unitId, out unit);
     }
 
-    public bool IsUnlocked(int towerId)
+    public bool IsUnlocked(int unitId)
     {
-        return _huntersById.TryGetValue(towerId, out var hunter) && hunter.Unlocked.Value;
+        return _unitsById.TryGetValue(unitId, out var unit) && unit.Unlocked.Value;
     }
 
     // 로비를 거치지 않고 게임 씬만 실행한 경우(에디터 테스트)에는 제한 없이 쓴다.
-    public bool IsAvailable(int towerId)
+    public bool IsAvailable(int unitId)
     {
-        return !IsInitialized || IsUnlocked(towerId);
+        return !IsInitialized || IsUnlocked(unitId);
     }
 
-    public async UniTask<ResultCode> PurchaseHunterAsync(int towerId)
+    public async UniTask<ResultCode> PurchaseUnitAsync(int unitId)
     {
         if (!IsInitialized)
             return ResultCode.NotLoggedIn;
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.TowerPurchaseReq, new TowerPurchaseReq { TowerId = towerId }, MsgId.TowerPurchaseRes, TowerPurchaseRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.UnitPurchaseReq, new UnitPurchaseReq { UnitId = unitId }, MsgId.UnitPurchaseRes, UnitPurchaseRes.Parser);
             if (res.Result == ResultCode.Ok)
             {
                 ApplyItems(res.Items);
-                ApplyHunter(res.Tower);
+                ApplyUnit(res.Unit);
             }
 
             return res.Result;
         }
         catch (Exception e)
         {
-            Debug.Log($"[AccountService] 헌터 구매 요청 실패: {e.Message}");
+            Debug.Log($"[AccountService] 유닛 구매 요청 실패: {e.Message}");
             return ResultCode.ServerError;
         }
     }
 
-    public async UniTask<ResultCode> LevelUpAsync(int towerId)
+    public async UniTask<ResultCode> LevelUpAsync(int unitId)
     {
         if (!IsInitialized)
             return ResultCode.NotLoggedIn;
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.TowerLevelUpReq, new TowerLevelUpReq { TowerId = towerId }, MsgId.TowerLevelUpRes, TowerLevelUpRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.UnitLevelUpReq, new UnitLevelUpReq { UnitId = unitId }, MsgId.UnitLevelUpRes, UnitLevelUpRes.Parser);
             if (res.Result == ResultCode.Ok)
             {
                 ApplyItems(res.Items);
-                ApplyHunter(res.Tower);
+                ApplyUnit(res.Unit);
             }
 
             return res.Result;
         }
         catch (Exception e)
         {
-            Debug.Log($"[AccountService] 헌터 레벨업 요청 실패: {e.Message}");
+            Debug.Log($"[AccountService] 유닛 레벨업 요청 실패: {e.Message}");
             return ResultCode.ServerError;
         }
     }
@@ -312,44 +312,44 @@ public class AccountService : IAccountService, IDisposable
         }
     }
 
-    public bool TryGetLevelUpCost(int towerId, out int cards, out int coin)
+    public bool TryGetLevelUpCost(int unitId, out int unitExp, out int coin)
     {
-        cards = 0;
+        unitExp = 0;
         coin = 0;
 
-        if (!_huntersById.TryGetValue(towerId, out var hunter))
+        if (!_unitsById.TryGetValue(unitId, out var unit))
             return false;
 
-        int level = hunter.Level.Value;
-        if (level >= TowerLevelService.MaxLevel)
+        int level = unit.Level.Value;
+        if (level >= UnitLevelService.MaxLevel)
             return false;
 
-        if (!_tableService.TryGetLevelUpCost(hunter.Data.GradeId, level, out var cost))
+        if (!_tableService.TryGetLevelUpCost(unit.Data.GradeId, level, out var cost))
             return false;
 
-        cards = cost.Orbs;
+        unitExp = cost.UnitExp;
         coin = cost.Coin;
         return true;
     }
 
     // 버튼 표시용이다. 최종 판단은 서버가 한다
-    public bool CanLevelUp(int towerId)
+    public bool CanLevelUp(int unitId)
     {
-        if (!TryGetLevelUpCost(towerId, out int cards, out int coin))
+        if (!TryGetLevelUpCost(unitId, out int unitExp, out int coin))
             return false;
 
-        var hunter = _huntersById[towerId];
-        return hunter.Unlocked.Value && hunter.Cards.Value >= cards && _coin.Value >= coin;
+        var unit = _unitsById[unitId];
+        return unit.Unlocked.Value && unit.UnitExp.Value >= unitExp && _coin.Value >= coin;
     }
 
     // TODO: 아래는 서버 기능이 아직 없어 이 화면에만 반영되고 저장되지 않는다
-    public void UnlockHunter(int towerId)
+    public void UnlockUnit(int unitId)
     {
-        if (!_huntersById.TryGetValue(towerId, out var hunter) || hunter.Unlocked.Value)
+        if (!_unitsById.TryGetValue(unitId, out var unit) || unit.Unlocked.Value)
             return;
 
-        WarnNotSaved(nameof(UnlockHunter));
-        hunter.Unlocked.Value = true;
+        WarnNotSaved(nameof(UnlockUnit));
+        unit.Unlocked.Value = true;
     }
 
     public void AddCoin(int amount)
@@ -370,13 +370,13 @@ public class AccountService : IAccountService, IDisposable
         _diamond.Value = Mathf.Max(0, _diamond.Value + amount);
     }
 
-    public void AddHunterCards(int towerId, int amount)
+    public void AddUnitExp(int unitId, int amount)
     {
-        if (amount == 0 || !_huntersById.TryGetValue(towerId, out var hunter))
+        if (amount == 0 || !_unitsById.TryGetValue(unitId, out var unit))
             return;
 
-        WarnNotSaved(nameof(AddHunterCards));
-        hunter.Cards.Value = Mathf.Max(0, hunter.Cards.Value + amount);
+        WarnNotSaved(nameof(AddUnitExp));
+        unit.UnitExp.Value = Mathf.Max(0, unit.UnitExp.Value + amount);
     }
 
     // 서버가 싱글 전투 결과를 확인하고 기록한 값을 받는다
@@ -385,34 +385,31 @@ public class AccountService : IAccountService, IDisposable
         _bestWave.Value = wave;
     }
 
-    // 확률은 서버가 굴린다. 카드 목록은 연출용이고, 계정 값은 응답의 아이템·헌터로 갱신한다
-    public async UniTask<(ResultCode Result, IReadOnlyList<HunterCardGachaCard> Cards)> DrawHunterCardGachaAsync(int packId)
+    // 확률은 서버가 굴린다. 뽑기 결과 목록은 연출용이고, 계정 값은 응답의 아이템·유닛 정보로 갱신한다
+    public async UniTask<(ResultCode Result, IReadOnlyList<UnitGachaDraw> Draws)> DrawUnitGachaAsync(int packId)
     {
         if (!IsInitialized)
             return (ResultCode.NotLoggedIn, null);
 
         try
         {
-            var res = await _connection.RequestAsync(MsgId.TowerOrbGachaDrawReq, new TowerOrbGachaDrawReq { GachaId = packId }, MsgId.TowerOrbGachaDrawRes, TowerOrbGachaDrawRes.Parser);
+            var res = await _connection.RequestAsync(MsgId.UnitGachaDrawReq, new UnitGachaDrawReq { GachaId = packId }, MsgId.UnitGachaDrawRes, UnitGachaDrawRes.Parser);
             if (res.Result != ResultCode.Ok)
                 return (res.Result, null);
 
             ApplyItems(res.Items);
-            foreach (var hunter in res.Towers)
-                ApplyHunter(hunter);
+            foreach (var unit in res.Units)
+                ApplyUnit(unit);
 
-            var cards = new List<HunterCardGachaCard>(res.Orbs.Count);
-            foreach (var card in res.Orbs)
-            {
-                var kind = card.Kind == GachaOrbKind.Refund ? HunterCardGachaCardKind.Refund : HunterCardGachaCardKind.Card;
-                cards.Add(new HunterCardGachaCard(card.TowerId, card.GradeId, kind, (int)card.RefundCoin));
-            }
+            var draws = new List<UnitGachaDraw>(res.Results.Count);
+            foreach (var result in res.Results)
+                draws.Add(new UnitGachaDraw(result.UnitId, result.GradeId, (int)result.RefundCoin));
 
-            return (ResultCode.Ok, cards);
+            return (ResultCode.Ok, draws);
         }
         catch (Exception e)
         {
-            Debug.Log($"[AccountService] 헌터 카드 뽑기 요청 실패: {e.Message}");
+            Debug.Log($"[AccountService] 유닛 뽑기 요청 실패: {e.Message}");
             return (ResultCode.ServerError, null);
         }
     }
@@ -422,18 +419,18 @@ public class AccountService : IAccountService, IDisposable
         Debug.LogWarning($"[AccountService] 서버 미반영: {action}은 서버 기능이 없어 저장되지 않습니다.");
     }
 
-    private void ClearHunters()
+    private void ClearUnits()
     {
-        foreach (var hunter in _hunters)
-            hunter.Dispose();
+        foreach (var unit in _units)
+            unit.Dispose();
 
-        _hunters.Clear();
-        _huntersById.Clear();
+        _units.Clear();
+        _unitsById.Clear();
     }
 
     public void Dispose()
     {
-        ClearHunters();
+        ClearUnits();
         _coin.Dispose();
         _diamond.Dispose();
         _packTicket.Dispose();

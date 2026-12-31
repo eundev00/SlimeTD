@@ -4,7 +4,7 @@ using System.Diagnostics;
 using Cysharp.Threading.Tasks;
 using Services.UpdateService;
 using SlimeTD.Battle;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 using SlimeTD.Battle.Maps;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
@@ -18,7 +18,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
     private readonly IBattleDataService _battleDataService;
     private readonly ISingleBattleService _singleBattleService;
     private readonly IAccountService _accountService;
-    private readonly ITowerLevelService _towerLevelService;
+    private readonly IUnitLevelService _unitLevelService;
     private readonly IUpdateSubscriptionService _updateService;
     private readonly IPopupService _popupService;
     private readonly ISceneLoader _sceneLoader;
@@ -34,13 +34,13 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
     public bool SellEnabled => true;
 
     public LocalBattleEventSource(IBattleDataService battleDataService, ISingleBattleService singleBattleService, IAccountService accountService,
-        ITowerLevelService towerLevelService, IUpdateSubscriptionService updateService, IPopupService popupService, ISceneLoader sceneLoader,
+        IUnitLevelService unitLevelService, IUpdateSubscriptionService updateService, IPopupService popupService, ISceneLoader sceneLoader,
         BattleScreenPresenter screen)
     {
         _battleDataService = battleDataService;
         _singleBattleService = singleBattleService;
         _accountService = accountService;
-        _towerLevelService = towerLevelService;
+        _unitLevelService = unitLevelService;
         _updateService = updateService;
         _popupService = popupService;
         _sceneLoader = sceneLoader;
@@ -50,11 +50,11 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
     public bool Begin(StageWaves waves, WaveSpawner spawner, Zone myZone, GameMap map)
     {
         var stage = waves.Stage;
-        TowerRulesData rules;
+        UnitRulesData rules;
         SlimeTD.Battle.StageData battleStage;
         try
         {
-            rules = _battleDataService.GetTowerRules();
+            rules = _battleDataService.GetUnitRules();
             battleStage = _battleDataService.BuildStage(waves);
         }
         catch (Exception e)
@@ -74,7 +74,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
 
         // 서버 전투가 아니면(에디터에서 게임 씬만 실행) 결과를 보내지 않으므로 아무 시드나 쓴다
         ulong seed = _singleBattleService.HasBattle ? _singleBattleService.Seed : unchecked((ulong)DateTime.UtcNow.Ticks);
-        _logic = new BattleLogic(battleStage, mapData, rules, HunterLevels(rules), seed);
+        _logic = new BattleLogic(battleStage, mapData, rules, UnitLevels(rules), seed);
 
         _clock.Reset();
         _screen.Begin(waves, spawner, myZone, map, _clock, MySlot, Array.Empty<int>());
@@ -86,16 +86,16 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         return true;
     }
 
-    // 서버도 전투를 시작할 때 계정에서 해금한 헌터의 레벨을 쓴다
-    private IReadOnlyDictionary<int, int> HunterLevels(TowerRulesData rules)
+    // 서버도 전투를 시작할 때 계정에서 해금한 유닛의 레벨을 쓴다
+    private IReadOnlyDictionary<int, int> UnitLevels(UnitRulesData rules)
     {
         var levels = new Dictionary<int, int>();
-        foreach (int towerId in rules.Towers.Keys)
+        foreach (int unitId in rules.Units.Keys)
         {
             if (!_accountService.IsInitialized)
-                levels[towerId] = _towerLevelService.GetLevel(towerId);
-            else if (_accountService.TryGetHunter(towerId, out var hunter) && hunter.Unlocked.Value)
-                levels[towerId] = hunter.Level.Value;
+                levels[unitId] = _unitLevelService.GetLevel(unitId);
+            else if (_accountService.TryGetUnit(unitId, out var unit) && unit.Unlocked.Value)
+                levels[unitId] = unit.Level.Value;
         }
         return levels;
     }
@@ -159,25 +159,25 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 _screen.EnemyArrived(e.EnemyId, e.Value);
                 break;
 
-            case BattleEventType.TowerRemoved:
-                _screen.RemoveHunter(e.TowerId);
+            case BattleEventType.UnitRemoved:
+                _screen.RemoveUnit(e.UnitId);
                 break;
 
-            case BattleEventType.TowerSummoned:
-            case BattleEventType.TowerMerged:
-                var hunter = FindHunter(e.TowerId);
-                if (hunter != null)
-                    _screen.PlaceHunter(hunter.Slot, hunter.Id, hunter.Data.Id, hunter.Level, new Vector2Int(hunter.X, hunter.Y), e.Type == BattleEventType.TowerSummoned);
+            case BattleEventType.UnitSummoned:
+            case BattleEventType.UnitMerged:
+                var unit = FindUnit(e.UnitId);
+                if (unit != null)
+                    _screen.PlaceUnit(unit.Slot, unit.Id, unit.Data.Id, unit.Level, new Vector2Int(unit.X, unit.Y), e.Type == BattleEventType.UnitSummoned);
                 break;
 
-            case BattleEventType.TowerAttackStarted:
-                _screen.HunterAttack(e.TowerId, e.EnemyId, e.Value, e.SkillId);
+            case BattleEventType.UnitAttackStarted:
+                _screen.UnitAttack(e.UnitId, e.EnemyId, e.Value, e.SkillId);
                 break;
 
             case BattleEventType.ProjectileFired:
                 var shot = FindProjectile(e.Value);
                 if (shot != null)
-                    _screen.FireProjectile(shot.Id, shot.TowerId, shot.EnemyId, (float)Fixed.ToWorld(shot.TargetX), (float)Fixed.ToWorld(shot.TargetZ),
+                    _screen.FireProjectile(shot.Id, shot.UnitId, shot.EnemyId, (float)Fixed.ToWorld(shot.TargetX), (float)Fixed.ToWorld(shot.TargetZ),
                         e.Tick, shot.ArriveTick, shot.PierceLeft > 0, shot.ShotIndex, shot.ShotCount, shot.SkillId);
                 break;
 
@@ -192,7 +192,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
                 break;
 
             case BattleEventType.EnemyDamaged:
-                _screen.DamageEnemy(e.EnemyId, e.TowerId, e.ProjectileId, e.SkillId, e.Value, e.Critical, e.Extra);
+                _screen.DamageEnemy(e.EnemyId, e.UnitId, e.ProjectileId, e.SkillId, e.Value, e.Critical, e.Extra);
                 break;
         }
     }
@@ -207,12 +207,12 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         return null;
     }
 
-    private SlimeTD.Battle.TowerState FindHunter(int hunterId)
+    private SlimeTD.Battle.UnitState FindUnit(int unitId)
     {
-        foreach (var hunter in _logic.Towers)
+        foreach (var unit in _logic.Units)
         {
-            if (hunter.Id == hunterId)
-                return hunter;
+            if (unit.Id == unitId)
+                return unit;
         }
         return null;
     }
@@ -267,7 +267,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         if (!_running)
             return UniTask.FromResult(ResultCode.NotFound);
 
-        if (_logic.Slots[MySlot].TowerAt(cell.x, cell.y) == null)
+        if (_logic.Slots[MySlot].UnitAt(cell.x, cell.y) == null)
             return UniTask.FromResult(ResultCode.InvalidRequest);
 
         var partner = _logic.FindMergePartner(cell.x, cell.y, MySlot);
@@ -285,12 +285,12 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
         return Enqueue(BattleInput.Sell(NextTick, cell.x, cell.y, MySlot));
     }
 
-    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int towerId, int level)
+    public UniTask<ResultCode> CheatSummonAsync(Vector2Int cell, int unitId, int level)
     {
         if (!_running)
             return UniTask.FromResult(ResultCode.NotFound);
 
-        return Enqueue(BattleInput.CheatSummon(NextTick, cell.x, cell.y, towerId, MySlot, level));
+        return Enqueue(BattleInput.CheatSummon(NextTick, cell.x, cell.y, unitId, MySlot, level));
     }
 
     private int NextTick => _logic.State.Tick + 1;
@@ -318,7 +318,7 @@ public class LocalBattleEventSource : IBattleInput, IUpdatable, IDisposable
             case InputRejectReason.WrongMergePartner:
                 return ResultCode.NoMergePartner;
             case InputRejectReason.BattleOver:
-            case InputRejectReason.UnknownTower:
+            case InputRejectReason.UnknownUnit:
                 return ResultCode.NotFound;
             default:
                 return ResultCode.InvalidRequest;

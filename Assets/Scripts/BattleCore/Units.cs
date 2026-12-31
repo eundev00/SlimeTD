@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SlimeTD.Battle.Towers;
+using SlimeTD.Battle.Units;
 using SlimeTD.Battle.Skills;
 
 namespace SlimeTD.Battle
@@ -94,10 +94,10 @@ namespace SlimeTD.Battle
         }
     }
 
-    /// <summary>칸에 놓인 타워 하나.</summary>
-    public sealed class TowerState
+    /// <summary>칸에 놓인 유닛 하나.</summary>
+    public sealed class UnitState
     {
-        internal TowerState(int id, int slot, TowerData data, int level, int x, int y, int spawnTick)
+        internal UnitState(int id, int slot, UnitData data, int level, int x, int y, int spawnTick)
         {
             Slot = slot;
             Id = id;
@@ -114,9 +114,9 @@ namespace SlimeTD.Battle
         /// <summary>주인 자리 (구역 번호). X, Y는 이 자리 구역의 칸이다.</summary>
         public int Slot { get; }
 
-        public TowerData Data { get; }
+        public UnitData Data { get; }
 
-        /// <summary>계정의 타워 레벨 (전투 시작 때 고정).</summary>
+        /// <summary>계정의 유닛 레벨 (전투 시작 때 고정).</summary>
         public int Level { get; }
 
         public int X { get; }
@@ -145,12 +145,12 @@ namespace SlimeTD.Battle
         public bool TargetsBossFirst { get; internal set; }
 
         /// <summary>
-        /// 이 타워가 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
+        /// 이 유닛이 쓰는 스킬과 진행 상태 (쿨타임). 발동 시점과 상관없이 이 목록 하나다: 공격 시작은 OnAttack을, 맞음은 OnHit을,
         /// 스킬이 발동하지 않은 공격은 상태 능력이 있는 Always(패시브)를 이 목록에서 순서대로 본다 (순서는 SkillState.ListFor).
         /// </summary>
         internal List<SkillState> Skills { get; } = new List<SkillState>();
 
-        /// <summary>상시 스킬이 바꾼 타워 수치 (공격력·공격속도·치명타·관통의 증가분).</summary>
+        /// <summary>상시 스킬이 바꾼 유닛 수치 (공격력·공격속도·치명타·관통의 증가분).</summary>
         internal AttributeSet Attributes { get; } = new AttributeSet();
 
         /// <summary>치명타 피해.</summary>
@@ -180,15 +180,15 @@ namespace SlimeTD.Battle
     {
         internal ProjectileState(int id, AttackState attack, int enemyId, int fireTick, int arriveTick, long targetX, long targetZ)
         {
-            TowerState tower = attack.Tower;
+            UnitState unit = attack.Unit;
             Attack = attack;
-            Tower = tower;
+            Unit = unit;
             SkillId = attack.SkillId;
-            PierceLeft = tower.PierceCount;
-            EndTick = fireTick + (tower.Data.Projectile.LifetimeTicks);
+            PierceLeft = unit.PierceCount;
+            EndTick = fireTick + (unit.Data.Projectile.LifetimeTicks);
             Id = id;
-            TowerId = tower.Id;
-            Slot = tower.Slot;
+            UnitId = unit.Id;
+            Slot = unit.Slot;
             EnemyId = enemyId;
             FireTick = fireTick;
             ArriveTick = arriveTick;
@@ -196,24 +196,24 @@ namespace SlimeTD.Battle
             TargetZ = targetZ;
             Damage = attack.Damage;
             Crit = attack.Crit;
-            StartX = tower.WorldX;
-            StartZ = tower.WorldZ;
+            StartX = unit.WorldX;
+            StartZ = unit.WorldZ;
         }
 
         /// <summary>전투 안에서 1부터 발사 순서대로 붙는 번호.</summary>
         public int Id { get; }
 
-        /// <summary>쏜 타워 (합성으로 없어져도 투사체는 날아간다).</summary>
-        public int TowerId { get; }
+        /// <summary>쏜 유닛 (합성으로 없어져도 투사체는 날아간다).</summary>
+        public int UnitId { get; }
 
-        /// <summary>쏜 타워의 주인 자리 (처치 골드를 받는다).</summary>
+        /// <summary>쏜 유닛의 주인 자리 (처치 골드를 받는다).</summary>
         public int Slot { get; }
 
         public int EnemyId { get; }
         public int FireTick { get; }
         public int ArriveTick { get; }
 
-        /// <summary>출발 위치 = 타워 칸 중앙 (고정 단위).</summary>
+        /// <summary>출발 위치 = 유닛 칸 중앙 (고정 단위).</summary>
         public long StartX { get; }
         public long StartZ { get; }
 
@@ -228,8 +228,8 @@ namespace SlimeTD.Battle
         public long EndX { get; internal set; }
         public long EndZ { get; internal set; }
 
-        /// <summary>쏜 타워 (감속·기절·광역 정보를 읽는다).</summary>
-        internal TowerState Tower { get; }
+        /// <summary>쏜 유닛 (감속·기절·광역 정보를 읽는다).</summary>
+        internal UnitState Unit { get; }
 
         /// <summary>이 투사체를 쏜 공격 1회 (쌍발이면 여러 투사체가 같이 쓴다). 도착할 때 이 공격의 스킬 능력이 들어간다.</summary>
         internal AttackState Attack { get; }

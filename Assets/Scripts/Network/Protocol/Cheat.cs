@@ -28,24 +28,24 @@ namespace SlimeTD.Protocol {
             "cHJvdG8iMgoPQ2hlYXRBZGRJdGVtUmVxEg8KB2l0ZW1faWQYASABKAUSDgoG",
             "YW1vdW50GAIgASgDInYKD0NoZWF0QWRkSXRlbVJlcxIjCgZyZXN1bHQYASAB",
             "KA4yEy5zbGltZXRkLlJlc3VsdENvZGUSIAoEaXRlbRgCIAEoCzISLnNsaW1l",
-            "dGQuSXRlbVN0YWNrEhwKFGVuZXJneV9yZWNvdmVyX2F0X21zGAMgASgDIjgK",
-            "FUNoZWF0U2V0VG93ZXJMZXZlbFJlcRIQCgh0b3dlcl9pZBgBIAEoBRINCgVs",
-            "ZXZlbBgCIAEoBSJcChVDaGVhdFNldFRvd2VyTGV2ZWxSZXMSIwoGcmVzdWx0",
-            "GAEgASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlEh4KBnRvd2VycxgCIAMoCzIO",
-            "LnNsaW1ldGQuVG93ZXIiUQoTQ2hlYXRTdW1tb25Ub3dlclJlcRIVCg10b3dl",
-            "cl9kYXRhX2lkGAEgASgFEgkKAXgYAiABKAUSCQoBeRgDIAEoBRINCgVsZXZl",
-            "bBgEIAEoBSI6ChNDaGVhdFN1bW1vblRvd2VyUmVzEiMKBnJlc3VsdBgBIAEo",
-            "DjITLnNsaW1ldGQuUmVzdWx0Q29kZUITqgIQU2xpbWVURC5Qcm90b2NvbGIG",
-            "cHJvdG8z"));
+            "dGQuSXRlbVN0YWNrEhwKFGVuZXJneV9yZWNvdmVyX2F0X21zGAMgASgDIjYK",
+            "FENoZWF0U2V0VW5pdExldmVsUmVxEg8KB3VuaXRfaWQYASABKAUSDQoFbGV2",
+            "ZWwYAiABKAUiXQoUQ2hlYXRTZXRVbml0TGV2ZWxSZXMSIwoGcmVzdWx0GAEg",
+            "ASgOMhMuc2xpbWV0ZC5SZXN1bHRDb2RlEiAKBXVuaXRzGAIgAygLMhEuc2xp",
+            "bWV0ZC5Vbml0SW5mbyJPChJDaGVhdFN1bW1vblVuaXRSZXESFAoMdW5pdF9k",
+            "YXRhX2lkGAEgASgFEgkKAXgYAiABKAUSCQoBeRgDIAEoBRINCgVsZXZlbBgE",
+            "IAEoBSI5ChJDaGVhdFN1bW1vblVuaXRSZXMSIwoGcmVzdWx0GAEgASgOMhMu",
+            "c2xpbWV0ZC5SZXN1bHRDb2RlQhOqAhBTbGltZVRELlByb3RvY29sYgZwcm90",
+            "bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatAddItemReq), global::SlimeTD.Protocol.CheatAddItemReq.Parser, new[]{ "ItemId", "Amount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatAddItemRes), global::SlimeTD.Protocol.CheatAddItemRes.Parser, new[]{ "Result", "Item", "EnergyRecoverAtMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetTowerLevelReq), global::SlimeTD.Protocol.CheatSetTowerLevelReq.Parser, new[]{ "TowerId", "Level" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetTowerLevelRes), global::SlimeTD.Protocol.CheatSetTowerLevelRes.Parser, new[]{ "Result", "Towers" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonTowerReq), global::SlimeTD.Protocol.CheatSummonTowerReq.Parser, new[]{ "TowerDataId", "X", "Y", "Level" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonTowerRes), global::SlimeTD.Protocol.CheatSummonTowerRes.Parser, new[]{ "Result" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetUnitLevelReq), global::SlimeTD.Protocol.CheatSetUnitLevelReq.Parser, new[]{ "UnitId", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSetUnitLevelRes), global::SlimeTD.Protocol.CheatSetUnitLevelRes.Parser, new[]{ "Result", "Units" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonUnitReq), global::SlimeTD.Protocol.CheatSummonUnitReq.Parser, new[]{ "UnitDataId", "X", "Y", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.CheatSummonUnitRes), global::SlimeTD.Protocol.CheatSummonUnitRes.Parser, new[]{ "Result" }, null, null, null, null)
           }));
     }
     #endregion
@@ -583,20 +583,20 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 타워 레벨을 level로 정한다 (tower_id가 0이면 해금한 타워 전부). 1~등급 최대 레벨로 자른다. 잠긴 타워는 바꾸지 않는다.
-  /// 실패: 없는 타워 RESULT_CODE_NOT_FOUND, 바꾼 타워가 없음(잠김) RESULT_CODE_TOWER_LOCKED
+  /// 유닛 레벨을 level로 정한다 (unit_id가 0이면 해금한 유닛 전부). 1~등급 최대 레벨로 자른다. 잠긴 유닛은 바꾸지 않는다.
+  /// 실패: 없는 유닛 RESULT_CODE_NOT_FOUND, 바꾼 유닛이 없음(잠김) RESULT_CODE_UNIT_LOCKED
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatSetTowerLevelReq : pb::IMessage<CheatSetTowerLevelReq>
+  public sealed partial class CheatSetUnitLevelReq : pb::IMessage<CheatSetUnitLevelReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatSetTowerLevelReq> _parser = new pb::MessageParser<CheatSetTowerLevelReq>(() => new CheatSetTowerLevelReq());
+    private static readonly pb::MessageParser<CheatSetUnitLevelReq> _parser = new pb::MessageParser<CheatSetUnitLevelReq>(() => new CheatSetUnitLevelReq());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatSetTowerLevelReq> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatSetUnitLevelReq> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -612,7 +612,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelReq() {
+    public CheatSetUnitLevelReq() {
       OnConstruction();
     }
 
@@ -620,30 +620,30 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelReq(CheatSetTowerLevelReq other) : this() {
-      towerId_ = other.towerId_;
+    public CheatSetUnitLevelReq(CheatSetUnitLevelReq other) : this() {
+      unitId_ = other.unitId_;
       level_ = other.level_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelReq Clone() {
-      return new CheatSetTowerLevelReq(this);
+    public CheatSetUnitLevelReq Clone() {
+      return new CheatSetUnitLevelReq(this);
     }
 
-    /// <summary>Field number for the "tower_id" field.</summary>
-    public const int TowerIdFieldNumber = 1;
-    private int towerId_;
+    /// <summary>Field number for the "unit_id" field.</summary>
+    public const int UnitIdFieldNumber = 1;
+    private int unitId_;
     /// <summary>
-    /// 0 = 해금한 타워 전부
+    /// 0 = 해금한 유닛 전부
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int TowerId {
-      get { return towerId_; }
+    public int UnitId {
+      get { return unitId_; }
       set {
-        towerId_ = value;
+        unitId_ = value;
       }
     }
 
@@ -662,19 +662,19 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatSetTowerLevelReq);
+      return Equals(other as CheatSetUnitLevelReq);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatSetTowerLevelReq other) {
+    public bool Equals(CheatSetUnitLevelReq other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (TowerId != other.TowerId) return false;
+      if (UnitId != other.UnitId) return false;
       if (Level != other.Level) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -683,7 +683,7 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (TowerId != 0) hash ^= TowerId.GetHashCode();
+      if (UnitId != 0) hash ^= UnitId.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -703,9 +703,9 @@ namespace SlimeTD.Protocol {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (TowerId != 0) {
+      if (UnitId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerId);
+        output.WriteInt32(UnitId);
       }
       if (Level != 0) {
         output.WriteRawTag(16);
@@ -721,9 +721,9 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TowerId != 0) {
+      if (UnitId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerId);
+        output.WriteInt32(UnitId);
       }
       if (Level != 0) {
         output.WriteRawTag(16);
@@ -739,8 +739,8 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (TowerId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerId);
+      if (UnitId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(UnitId);
       }
       if (Level != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
@@ -753,12 +753,12 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatSetTowerLevelReq other) {
+    public void MergeFrom(CheatSetUnitLevelReq other) {
       if (other == null) {
         return;
       }
-      if (other.TowerId != 0) {
-        TowerId = other.TowerId;
+      if (other.UnitId != 0) {
+        UnitId = other.UnitId;
       }
       if (other.Level != 0) {
         Level = other.Level;
@@ -783,7 +783,7 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            TowerId = input.ReadInt32();
+            UnitId = input.ReadInt32();
             break;
           }
           case 16: {
@@ -810,7 +810,7 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            TowerId = input.ReadInt32();
+            UnitId = input.ReadInt32();
             break;
           }
           case 16: {
@@ -825,16 +825,16 @@ namespace SlimeTD.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatSetTowerLevelRes : pb::IMessage<CheatSetTowerLevelRes>
+  public sealed partial class CheatSetUnitLevelRes : pb::IMessage<CheatSetUnitLevelRes>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatSetTowerLevelRes> _parser = new pb::MessageParser<CheatSetTowerLevelRes>(() => new CheatSetTowerLevelRes());
+    private static readonly pb::MessageParser<CheatSetUnitLevelRes> _parser = new pb::MessageParser<CheatSetUnitLevelRes>(() => new CheatSetUnitLevelRes());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatSetTowerLevelRes> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatSetUnitLevelRes> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -850,7 +850,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelRes() {
+    public CheatSetUnitLevelRes() {
       OnConstruction();
     }
 
@@ -858,16 +858,16 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelRes(CheatSetTowerLevelRes other) : this() {
+    public CheatSetUnitLevelRes(CheatSetUnitLevelRes other) : this() {
       result_ = other.result_;
-      towers_ = other.towers_.Clone();
+      units_ = other.units_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSetTowerLevelRes Clone() {
-      return new CheatSetTowerLevelRes(this);
+    public CheatSetUnitLevelRes Clone() {
+      return new CheatSetUnitLevelRes(this);
     }
 
     /// <summary>Field number for the "result" field.</summary>
@@ -882,29 +882,29 @@ namespace SlimeTD.Protocol {
       }
     }
 
-    /// <summary>Field number for the "towers" field.</summary>
-    public const int TowersFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.Tower> _repeated_towers_codec
-        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.Tower.Parser);
-    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.Tower> towers_ = new pbc::RepeatedField<global::SlimeTD.Protocol.Tower>();
+    /// <summary>Field number for the "units" field.</summary>
+    public const int UnitsFieldNumber = 2;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.UnitInfo> _repeated_units_codec
+        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.UnitInfo.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo> units_ = new pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo>();
     /// <summary>
-    /// 바뀐 타워
+    /// 바뀐 유닛
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::SlimeTD.Protocol.Tower> Towers {
-      get { return towers_; }
+    public pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo> Units {
+      get { return units_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatSetTowerLevelRes);
+      return Equals(other as CheatSetUnitLevelRes);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatSetTowerLevelRes other) {
+    public bool Equals(CheatSetUnitLevelRes other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -912,7 +912,7 @@ namespace SlimeTD.Protocol {
         return true;
       }
       if (Result != other.Result) return false;
-      if(!towers_.Equals(other.towers_)) return false;
+      if(!units_.Equals(other.units_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -921,7 +921,7 @@ namespace SlimeTD.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
-      hash ^= towers_.GetHashCode();
+      hash ^= units_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -944,7 +944,7 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      towers_.WriteTo(output, _repeated_towers_codec);
+      units_.WriteTo(output, _repeated_units_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -959,7 +959,7 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      towers_.WriteTo(ref output, _repeated_towers_codec);
+      units_.WriteTo(ref output, _repeated_units_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -973,7 +973,7 @@ namespace SlimeTD.Protocol {
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
       }
-      size += towers_.CalculateSize(_repeated_towers_codec);
+      size += units_.CalculateSize(_repeated_units_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -982,14 +982,14 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatSetTowerLevelRes other) {
+    public void MergeFrom(CheatSetUnitLevelRes other) {
       if (other == null) {
         return;
       }
       if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         Result = other.Result;
       }
-      towers_.Add(other.towers_);
+      units_.Add(other.units_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1014,7 +1014,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            towers_.AddEntriesFrom(input, _repeated_towers_codec);
+            units_.AddEntriesFrom(input, _repeated_units_codec);
             break;
           }
         }
@@ -1041,7 +1041,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            towers_.AddEntriesFrom(ref input, _repeated_towers_codec);
+            units_.AddEntriesFrom(ref input, _repeated_units_codec);
             break;
           }
         }
@@ -1052,23 +1052,23 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// [게임 서버로 보낸다] 협동 전투 중 tower_data_id 타워를 내 구역 (x, y)에 소환한다. 나머지 치트는 로비 서버로 보낸다. x가 0보다 작으면 서버가 첫 빈 칸(아래 줄 왼쪽부터)을 고른다.
-  /// 골드를 쓰지 않고 소환 횟수(다음 소환 비용)도 늘지 않는다. 등급·해금과 상관없이 켜진 타워면 된다.
-  /// 레벨은 level (1~등급 최대 레벨로 자른다). 0이면 내 계정 레벨, 해금 안 된 타워는 1.
-  /// 다음 틱에 처리하고 그 결과를 응답한다. 성공하면 일반 소환과 같은 TowerSummon 이벤트가 간다 (재화가 바뀌지 않아 GoldChange는 오지 않는다).
-  /// 실패: 없거나 꺼진 타워·전투 중이 아님 RESULT_CODE_NOT_FOUND, 빈 칸 없음·놓을 수 없는 칸 RESULT_CODE_CELL_NOT_AVAILABLE
+  /// [게임 서버로 보낸다] 협동 전투 중 unit_data_id 유닛을 내 구역 (x, y)에 소환한다. 나머지 치트는 로비 서버로 보낸다. x가 0보다 작으면 서버가 첫 빈 칸(아래 줄 왼쪽부터)을 고른다.
+  /// 골드를 쓰지 않고 소환 횟수(다음 소환 비용)도 늘지 않는다. 등급·해금과 상관없이 켜진 유닛이면 된다.
+  /// 레벨은 level (1~등급 최대 레벨로 자른다). 0이면 내 계정 레벨, 해금 안 된 유닛은 1.
+  /// 다음 틱에 처리하고 그 결과를 응답한다. 성공하면 일반 소환과 같은 UnitSummon 이벤트가 간다 (재화가 바뀌지 않아 GoldChange는 오지 않는다).
+  /// 실패: 없거나 꺼진 유닛·전투 중이 아님 RESULT_CODE_NOT_FOUND, 빈 칸 없음·놓을 수 없는 칸 RESULT_CODE_CELL_NOT_AVAILABLE
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatSummonTowerReq : pb::IMessage<CheatSummonTowerReq>
+  public sealed partial class CheatSummonUnitReq : pb::IMessage<CheatSummonUnitReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatSummonTowerReq> _parser = new pb::MessageParser<CheatSummonTowerReq>(() => new CheatSummonTowerReq());
+    private static readonly pb::MessageParser<CheatSummonUnitReq> _parser = new pb::MessageParser<CheatSummonUnitReq>(() => new CheatSummonUnitReq());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatSummonTowerReq> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatSummonUnitReq> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1084,7 +1084,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerReq() {
+    public CheatSummonUnitReq() {
       OnConstruction();
     }
 
@@ -1092,8 +1092,8 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerReq(CheatSummonTowerReq other) : this() {
-      towerDataId_ = other.towerDataId_;
+    public CheatSummonUnitReq(CheatSummonUnitReq other) : this() {
+      unitDataId_ = other.unitDataId_;
       x_ = other.x_;
       y_ = other.y_;
       level_ = other.level_;
@@ -1102,19 +1102,19 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerReq Clone() {
-      return new CheatSummonTowerReq(this);
+    public CheatSummonUnitReq Clone() {
+      return new CheatSummonUnitReq(this);
     }
 
-    /// <summary>Field number for the "tower_data_id" field.</summary>
-    public const int TowerDataIdFieldNumber = 1;
-    private int towerDataId_;
+    /// <summary>Field number for the "unit_data_id" field.</summary>
+    public const int UnitDataIdFieldNumber = 1;
+    private int unitDataId_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int TowerDataId {
-      get { return towerDataId_; }
+    public int UnitDataId {
+      get { return unitDataId_; }
       set {
-        towerDataId_ = value;
+        unitDataId_ = value;
       }
     }
 
@@ -1163,19 +1163,19 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatSummonTowerReq);
+      return Equals(other as CheatSummonUnitReq);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatSummonTowerReq other) {
+    public bool Equals(CheatSummonUnitReq other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (TowerDataId != other.TowerDataId) return false;
+      if (UnitDataId != other.UnitDataId) return false;
       if (X != other.X) return false;
       if (Y != other.Y) return false;
       if (Level != other.Level) return false;
@@ -1186,7 +1186,7 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (TowerDataId != 0) hash ^= TowerDataId.GetHashCode();
+      if (UnitDataId != 0) hash ^= UnitDataId.GetHashCode();
       if (X != 0) hash ^= X.GetHashCode();
       if (Y != 0) hash ^= Y.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
@@ -1208,9 +1208,9 @@ namespace SlimeTD.Protocol {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (TowerDataId != 0) {
+      if (UnitDataId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerDataId);
+        output.WriteInt32(UnitDataId);
       }
       if (X != 0) {
         output.WriteRawTag(16);
@@ -1234,9 +1234,9 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TowerDataId != 0) {
+      if (UnitDataId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerDataId);
+        output.WriteInt32(UnitDataId);
       }
       if (X != 0) {
         output.WriteRawTag(16);
@@ -1260,8 +1260,8 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (TowerDataId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerDataId);
+      if (UnitDataId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(UnitDataId);
       }
       if (X != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(X);
@@ -1280,12 +1280,12 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatSummonTowerReq other) {
+    public void MergeFrom(CheatSummonUnitReq other) {
       if (other == null) {
         return;
       }
-      if (other.TowerDataId != 0) {
-        TowerDataId = other.TowerDataId;
+      if (other.UnitDataId != 0) {
+        UnitDataId = other.UnitDataId;
       }
       if (other.X != 0) {
         X = other.X;
@@ -1316,7 +1316,7 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            TowerDataId = input.ReadInt32();
+            UnitDataId = input.ReadInt32();
             break;
           }
           case 16: {
@@ -1351,7 +1351,7 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            TowerDataId = input.ReadInt32();
+            UnitDataId = input.ReadInt32();
             break;
           }
           case 16: {
@@ -1374,16 +1374,16 @@ namespace SlimeTD.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CheatSummonTowerRes : pb::IMessage<CheatSummonTowerRes>
+  public sealed partial class CheatSummonUnitRes : pb::IMessage<CheatSummonUnitRes>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CheatSummonTowerRes> _parser = new pb::MessageParser<CheatSummonTowerRes>(() => new CheatSummonTowerRes());
+    private static readonly pb::MessageParser<CheatSummonUnitRes> _parser = new pb::MessageParser<CheatSummonUnitRes>(() => new CheatSummonUnitRes());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CheatSummonTowerRes> Parser { get { return _parser; } }
+    public static pb::MessageParser<CheatSummonUnitRes> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1399,7 +1399,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerRes() {
+    public CheatSummonUnitRes() {
       OnConstruction();
     }
 
@@ -1407,15 +1407,15 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerRes(CheatSummonTowerRes other) : this() {
+    public CheatSummonUnitRes(CheatSummonUnitRes other) : this() {
       result_ = other.result_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CheatSummonTowerRes Clone() {
-      return new CheatSummonTowerRes(this);
+    public CheatSummonUnitRes Clone() {
+      return new CheatSummonUnitRes(this);
     }
 
     /// <summary>Field number for the "result" field.</summary>
@@ -1433,12 +1433,12 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CheatSummonTowerRes);
+      return Equals(other as CheatSummonUnitRes);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CheatSummonTowerRes other) {
+    public bool Equals(CheatSummonUnitRes other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -1511,7 +1511,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CheatSummonTowerRes other) {
+    public void MergeFrom(CheatSummonUnitRes other) {
       if (other == null) {
         return;
       }

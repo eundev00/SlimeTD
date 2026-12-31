@@ -25,58 +25,40 @@ namespace SlimeTD.Protocol {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtnYWNoYS5wcm90bxIHc2xpbWV0ZBoMY29tbW9uLnByb3RvGgxwbGF5ZXIu",
-            "cHJvdG8idwoIR2FjaGFPcmISEAoIdG93ZXJfaWQYASABKAUSEAoIZ3JhZGVf",
-            "aWQYAiABKAUSIwoEa2luZBgDIAEoDjIVLnNsaW1ldGQuR2FjaGFPcmJLaW5k",
-            "EhMKC3JlZnVuZF9jb2luGAQgASgDSgQIBRAGUgdpc19waXR5IigKFFRvd2Vy",
-            "T3JiR2FjaGFEcmF3UmVxEhAKCGdhY2hhX2lkGAEgASgFIqsBChRUb3dlck9y",
-            "YkdhY2hhRHJhd1JlcxIjCgZyZXN1bHQYASABKA4yEy5zbGltZXRkLlJlc3Vs",
-            "dENvZGUSHwoEb3JicxgCIAMoCzIRLnNsaW1ldGQuR2FjaGFPcmISIQoFaXRl",
-            "bXMYAyADKAsyEi5zbGltZXRkLkl0ZW1TdGFjaxIeCgZ0b3dlcnMYBCADKAsy",
-            "Di5zbGltZXRkLlRvd2VySgQIBRAGUgRwaXR5KlwKDEdhY2hhT3JiS2luZBIW",
-            "ChJHQUNIQV9PUkJfS0lORF9PUkIQABIZChVHQUNIQV9PUkJfS0lORF9VTkxP",
-            "Q0sQARIZChVHQUNIQV9PUkJfS0lORF9SRUZVTkQQAkITqgIQU2xpbWVURC5Q",
-            "cm90b2NvbGIGcHJvdG8z"));
+            "cHJvdG8iYAoLR2FjaGFSZXN1bHQSDwoHdW5pdF9pZBgBIAEoBRIQCghncmFk",
+            "ZV9pZBgCIAEoBRITCgtyZWZ1bmRfY29pbhgEIAEoA0oECAMQBEoECAUQBlIE",
+            "a2luZFIHaXNfcGl0eSIkChBVbml0R2FjaGFEcmF3UmVxEhAKCGdhY2hhX2lk",
+            "GAEgASgFIq8BChBVbml0R2FjaGFEcmF3UmVzEiMKBnJlc3VsdBgBIAEoDjIT",
+            "LnNsaW1ldGQuUmVzdWx0Q29kZRIlCgdyZXN1bHRzGAIgAygLMhQuc2xpbWV0",
+            "ZC5HYWNoYVJlc3VsdBIhCgVpdGVtcxgDIAMoCzISLnNsaW1ldGQuSXRlbVN0",
+            "YWNrEiAKBXVuaXRzGAQgAygLMhEuc2xpbWV0ZC5Vbml0SW5mb0oECAUQBlIE",
+            "cGl0eUITqgIQU2xpbWVURC5Qcm90b2NvbGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::SlimeTD.Protocol.CommonReflection.Descriptor, global::SlimeTD.Protocol.PlayerReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::SlimeTD.Protocol.GachaOrbKind), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GachaOrb), global::SlimeTD.Protocol.GachaOrb.Parser, new[]{ "TowerId", "GradeId", "Kind", "RefundCoin" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.TowerOrbGachaDrawReq), global::SlimeTD.Protocol.TowerOrbGachaDrawReq.Parser, new[]{ "GachaId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.TowerOrbGachaDrawRes), global::SlimeTD.Protocol.TowerOrbGachaDrawRes.Parser, new[]{ "Result", "Orbs", "Items", "Towers" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.GachaResult), global::SlimeTD.Protocol.GachaResult.Parser, new[]{ "UnitId", "GradeId", "RefundCoin" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.UnitGachaDrawReq), global::SlimeTD.Protocol.UnitGachaDrawReq.Parser, new[]{ "GachaId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::SlimeTD.Protocol.UnitGachaDrawRes), global::SlimeTD.Protocol.UnitGachaDrawRes.Parser, new[]{ "Result", "Results", "Items", "Units" }, null, null, null, null)
           }));
     }
     #endregion
 
   }
-  #region Enums
-  public enum GachaOrbKind {
-    /// <summary>
-    /// 그 타워의 구슬 +1
-    /// </summary>
-    [pbr::OriginalName("GACHA_ORB_KIND_ORB")] Orb = 0,
-    /// <summary>
-    /// 더 이상 쓰지 않는다 (잠긴 구슬 규칙 삭제, 2026-11-24). 번호는 다시 쓰지 않는다
-    /// </summary>
-    [pbr::OriginalName("GACHA_ORB_KIND_UNLOCK")] Unlock = 1,
-    /// <summary>
-    /// 최대 레벨 타워라 구슬 대신 코인 (refund_coin)
-    /// </summary>
-    [pbr::OriginalName("GACHA_ORB_KIND_REFUND")] Refund = 2,
-  }
-
-  #endregion
-
   #region Messages
+  /// <summary>
+  /// 뽑기 결과 한 줄 = 뽑은 유닛 하나.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class GachaOrb : pb::IMessage<GachaOrb>
+  public sealed partial class GachaResult : pb::IMessage<GachaResult>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<GachaOrb> _parser = new pb::MessageParser<GachaOrb>(() => new GachaOrb());
+    private static readonly pb::MessageParser<GachaResult> _parser = new pb::MessageParser<GachaResult>(() => new GachaResult());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<GachaOrb> Parser { get { return _parser; } }
+    public static pb::MessageParser<GachaResult> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -92,7 +74,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public GachaOrb() {
+    public GachaResult() {
       OnConstruction();
     }
 
@@ -100,29 +82,28 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public GachaOrb(GachaOrb other) : this() {
-      towerId_ = other.towerId_;
+    public GachaResult(GachaResult other) : this() {
+      unitId_ = other.unitId_;
       gradeId_ = other.gradeId_;
-      kind_ = other.kind_;
       refundCoin_ = other.refundCoin_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public GachaOrb Clone() {
-      return new GachaOrb(this);
+    public GachaResult Clone() {
+      return new GachaResult(this);
     }
 
-    /// <summary>Field number for the "tower_id" field.</summary>
-    public const int TowerIdFieldNumber = 1;
-    private int towerId_;
+    /// <summary>Field number for the "unit_id" field.</summary>
+    public const int UnitIdFieldNumber = 1;
+    private int unitId_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int TowerId {
-      get { return towerId_; }
+    public int UnitId {
+      get { return unitId_; }
       set {
-        towerId_ = value;
+        unitId_ = value;
       }
     }
 
@@ -138,21 +119,12 @@ namespace SlimeTD.Protocol {
       }
     }
 
-    /// <summary>Field number for the "kind" field.</summary>
-    public const int KindFieldNumber = 3;
-    private global::SlimeTD.Protocol.GachaOrbKind kind_ = global::SlimeTD.Protocol.GachaOrbKind.Orb;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::SlimeTD.Protocol.GachaOrbKind Kind {
-      get { return kind_; }
-      set {
-        kind_ = value;
-      }
-    }
-
     /// <summary>Field number for the "refund_coin" field.</summary>
     public const int RefundCoinFieldNumber = 4;
     private long refundCoin_;
+    /// <summary>
+    /// 0이면 그 유닛의 경험치 +1. 0보다 크면 최대 레벨 유닛이라 경험치 대신 받은 코인
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long RefundCoin {
@@ -165,21 +137,20 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as GachaOrb);
+      return Equals(other as GachaResult);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(GachaOrb other) {
+    public bool Equals(GachaResult other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (TowerId != other.TowerId) return false;
+      if (UnitId != other.UnitId) return false;
       if (GradeId != other.GradeId) return false;
-      if (Kind != other.Kind) return false;
       if (RefundCoin != other.RefundCoin) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -188,9 +159,8 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (TowerId != 0) hash ^= TowerId.GetHashCode();
+      if (UnitId != 0) hash ^= UnitId.GetHashCode();
       if (GradeId != 0) hash ^= GradeId.GetHashCode();
-      if (Kind != global::SlimeTD.Protocol.GachaOrbKind.Orb) hash ^= Kind.GetHashCode();
       if (RefundCoin != 0L) hash ^= RefundCoin.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -210,17 +180,13 @@ namespace SlimeTD.Protocol {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (TowerId != 0) {
+      if (UnitId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerId);
+        output.WriteInt32(UnitId);
       }
       if (GradeId != 0) {
         output.WriteRawTag(16);
         output.WriteInt32(GradeId);
-      }
-      if (Kind != global::SlimeTD.Protocol.GachaOrbKind.Orb) {
-        output.WriteRawTag(24);
-        output.WriteEnum((int) Kind);
       }
       if (RefundCoin != 0L) {
         output.WriteRawTag(32);
@@ -236,17 +202,13 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TowerId != 0) {
+      if (UnitId != 0) {
         output.WriteRawTag(8);
-        output.WriteInt32(TowerId);
+        output.WriteInt32(UnitId);
       }
       if (GradeId != 0) {
         output.WriteRawTag(16);
         output.WriteInt32(GradeId);
-      }
-      if (Kind != global::SlimeTD.Protocol.GachaOrbKind.Orb) {
-        output.WriteRawTag(24);
-        output.WriteEnum((int) Kind);
       }
       if (RefundCoin != 0L) {
         output.WriteRawTag(32);
@@ -262,14 +224,11 @@ namespace SlimeTD.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (TowerId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TowerId);
+      if (UnitId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(UnitId);
       }
       if (GradeId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(GradeId);
-      }
-      if (Kind != global::SlimeTD.Protocol.GachaOrbKind.Orb) {
-        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Kind);
       }
       if (RefundCoin != 0L) {
         size += 1 + pb::CodedOutputStream.ComputeInt64Size(RefundCoin);
@@ -282,18 +241,15 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(GachaOrb other) {
+    public void MergeFrom(GachaResult other) {
       if (other == null) {
         return;
       }
-      if (other.TowerId != 0) {
-        TowerId = other.TowerId;
+      if (other.UnitId != 0) {
+        UnitId = other.UnitId;
       }
       if (other.GradeId != 0) {
         GradeId = other.GradeId;
-      }
-      if (other.Kind != global::SlimeTD.Protocol.GachaOrbKind.Orb) {
-        Kind = other.Kind;
       }
       if (other.RefundCoin != 0L) {
         RefundCoin = other.RefundCoin;
@@ -318,15 +274,11 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            TowerId = input.ReadInt32();
+            UnitId = input.ReadInt32();
             break;
           }
           case 16: {
             GradeId = input.ReadInt32();
-            break;
-          }
-          case 24: {
-            Kind = (global::SlimeTD.Protocol.GachaOrbKind) input.ReadEnum();
             break;
           }
           case 32: {
@@ -353,15 +305,11 @@ namespace SlimeTD.Protocol {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            TowerId = input.ReadInt32();
+            UnitId = input.ReadInt32();
             break;
           }
           case 16: {
             GradeId = input.ReadInt32();
-            break;
-          }
-          case 24: {
-            Kind = (global::SlimeTD.Protocol.GachaOrbKind) input.ReadEnum();
             break;
           }
           case 32: {
@@ -376,20 +324,20 @@ namespace SlimeTD.Protocol {
   }
 
   /// <summary>
-  /// 타워 구슬 뽑기를 뽑기 티켓으로 한다. 뽑기 정의는 TowerOrbGachas.csv (price = 뽑기 티켓), 등급 가중치는 Grades.csv gachaWeight.
-  /// 보유(해금)한 타워 구슬만 나온다. 천장과 잠긴 구슬 규칙은 없다. 최대 레벨 타워 구슬은 코인으로 환급한다 (TowerOrbGachaSettings.csv).
+  /// 유닛 뽑기를 뽑기 티켓으로 한다. 뽑기 정의는 UnitGachas.csv (price = 뽑기 티켓), 등급 가중치는 Grades.csv gachaWeight.
+  /// 보유(해금)한 유닛만 나온다. 천장은 없고 잠긴 유닛은 나오지 않는다. 최대 레벨 유닛은 경험치 대신 코인으로 환급한다 (UnitGachaSettings.csv).
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class TowerOrbGachaDrawReq : pb::IMessage<TowerOrbGachaDrawReq>
+  public sealed partial class UnitGachaDrawReq : pb::IMessage<UnitGachaDrawReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<TowerOrbGachaDrawReq> _parser = new pb::MessageParser<TowerOrbGachaDrawReq>(() => new TowerOrbGachaDrawReq());
+    private static readonly pb::MessageParser<UnitGachaDrawReq> _parser = new pb::MessageParser<UnitGachaDrawReq>(() => new UnitGachaDrawReq());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<TowerOrbGachaDrawReq> Parser { get { return _parser; } }
+    public static pb::MessageParser<UnitGachaDrawReq> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -405,7 +353,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawReq() {
+    public UnitGachaDrawReq() {
       OnConstruction();
     }
 
@@ -413,15 +361,15 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawReq(TowerOrbGachaDrawReq other) : this() {
+    public UnitGachaDrawReq(UnitGachaDrawReq other) : this() {
       gachaId_ = other.gachaId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawReq Clone() {
-      return new TowerOrbGachaDrawReq(this);
+    public UnitGachaDrawReq Clone() {
+      return new UnitGachaDrawReq(this);
     }
 
     /// <summary>Field number for the "gacha_id" field.</summary>
@@ -439,12 +387,12 @@ namespace SlimeTD.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as TowerOrbGachaDrawReq);
+      return Equals(other as UnitGachaDrawReq);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(TowerOrbGachaDrawReq other) {
+    public bool Equals(UnitGachaDrawReq other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -517,7 +465,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(TowerOrbGachaDrawReq other) {
+    public void MergeFrom(UnitGachaDrawReq other) {
       if (other == null) {
         return;
       }
@@ -578,16 +526,16 @@ namespace SlimeTD.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class TowerOrbGachaDrawRes : pb::IMessage<TowerOrbGachaDrawRes>
+  public sealed partial class UnitGachaDrawRes : pb::IMessage<UnitGachaDrawRes>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<TowerOrbGachaDrawRes> _parser = new pb::MessageParser<TowerOrbGachaDrawRes>(() => new TowerOrbGachaDrawRes());
+    private static readonly pb::MessageParser<UnitGachaDrawRes> _parser = new pb::MessageParser<UnitGachaDrawRes>(() => new UnitGachaDrawRes());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<TowerOrbGachaDrawRes> Parser { get { return _parser; } }
+    public static pb::MessageParser<UnitGachaDrawRes> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -603,7 +551,7 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawRes() {
+    public UnitGachaDrawRes() {
       OnConstruction();
     }
 
@@ -611,18 +559,18 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawRes(TowerOrbGachaDrawRes other) : this() {
+    public UnitGachaDrawRes(UnitGachaDrawRes other) : this() {
       result_ = other.result_;
-      orbs_ = other.orbs_.Clone();
+      results_ = other.results_.Clone();
       items_ = other.items_.Clone();
-      towers_ = other.towers_.Clone();
+      units_ = other.units_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TowerOrbGachaDrawRes Clone() {
-      return new TowerOrbGachaDrawRes(this);
+    public UnitGachaDrawRes Clone() {
+      return new UnitGachaDrawRes(this);
     }
 
     /// <summary>Field number for the "result" field.</summary>
@@ -637,18 +585,18 @@ namespace SlimeTD.Protocol {
       }
     }
 
-    /// <summary>Field number for the "orbs" field.</summary>
-    public const int OrbsFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.GachaOrb> _repeated_orbs_codec
-        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.GachaOrb.Parser);
-    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.GachaOrb> orbs_ = new pbc::RepeatedField<global::SlimeTD.Protocol.GachaOrb>();
+    /// <summary>Field number for the "results" field.</summary>
+    public const int ResultsFieldNumber = 2;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.GachaResult> _repeated_results_codec
+        = pb::FieldCodec.ForMessage(18, global::SlimeTD.Protocol.GachaResult.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.GachaResult> results_ = new pbc::RepeatedField<global::SlimeTD.Protocol.GachaResult>();
     /// <summary>
     /// 성공 시 뽑힌 순서대로
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::SlimeTD.Protocol.GachaOrb> Orbs {
-      get { return orbs_; }
+    public pbc::RepeatedField<global::SlimeTD.Protocol.GachaResult> Results {
+      get { return results_; }
     }
 
     /// <summary>Field number for the "items" field.</summary>
@@ -665,29 +613,29 @@ namespace SlimeTD.Protocol {
       get { return items_; }
     }
 
-    /// <summary>Field number for the "towers" field.</summary>
-    public const int TowersFieldNumber = 4;
-    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.Tower> _repeated_towers_codec
-        = pb::FieldCodec.ForMessage(34, global::SlimeTD.Protocol.Tower.Parser);
-    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.Tower> towers_ = new pbc::RepeatedField<global::SlimeTD.Protocol.Tower>();
+    /// <summary>Field number for the "units" field.</summary>
+    public const int UnitsFieldNumber = 4;
+    private static readonly pb::FieldCodec<global::SlimeTD.Protocol.UnitInfo> _repeated_units_codec
+        = pb::FieldCodec.ForMessage(34, global::SlimeTD.Protocol.UnitInfo.Parser);
+    private readonly pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo> units_ = new pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo>();
     /// <summary>
-    /// 성공 시 바뀐 타워들의 현재 상태
+    /// 성공 시 바뀐 유닛들의 현재 상태
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::SlimeTD.Protocol.Tower> Towers {
-      get { return towers_; }
+    public pbc::RepeatedField<global::SlimeTD.Protocol.UnitInfo> Units {
+      get { return units_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as TowerOrbGachaDrawRes);
+      return Equals(other as UnitGachaDrawRes);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(TowerOrbGachaDrawRes other) {
+    public bool Equals(UnitGachaDrawRes other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -695,9 +643,9 @@ namespace SlimeTD.Protocol {
         return true;
       }
       if (Result != other.Result) return false;
-      if(!orbs_.Equals(other.orbs_)) return false;
+      if(!results_.Equals(other.results_)) return false;
       if(!items_.Equals(other.items_)) return false;
-      if(!towers_.Equals(other.towers_)) return false;
+      if(!units_.Equals(other.units_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -706,9 +654,9 @@ namespace SlimeTD.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) hash ^= Result.GetHashCode();
-      hash ^= orbs_.GetHashCode();
+      hash ^= results_.GetHashCode();
       hash ^= items_.GetHashCode();
-      hash ^= towers_.GetHashCode();
+      hash ^= units_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -731,9 +679,9 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      orbs_.WriteTo(output, _repeated_orbs_codec);
+      results_.WriteTo(output, _repeated_results_codec);
       items_.WriteTo(output, _repeated_items_codec);
-      towers_.WriteTo(output, _repeated_towers_codec);
+      units_.WriteTo(output, _repeated_units_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -748,9 +696,9 @@ namespace SlimeTD.Protocol {
         output.WriteRawTag(8);
         output.WriteEnum((int) Result);
       }
-      orbs_.WriteTo(ref output, _repeated_orbs_codec);
+      results_.WriteTo(ref output, _repeated_results_codec);
       items_.WriteTo(ref output, _repeated_items_codec);
-      towers_.WriteTo(ref output, _repeated_towers_codec);
+      units_.WriteTo(ref output, _repeated_units_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -764,9 +712,9 @@ namespace SlimeTD.Protocol {
       if (Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Result);
       }
-      size += orbs_.CalculateSize(_repeated_orbs_codec);
+      size += results_.CalculateSize(_repeated_results_codec);
       size += items_.CalculateSize(_repeated_items_codec);
-      size += towers_.CalculateSize(_repeated_towers_codec);
+      size += units_.CalculateSize(_repeated_units_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -775,16 +723,16 @@ namespace SlimeTD.Protocol {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(TowerOrbGachaDrawRes other) {
+    public void MergeFrom(UnitGachaDrawRes other) {
       if (other == null) {
         return;
       }
       if (other.Result != global::SlimeTD.Protocol.ResultCode.Ok) {
         Result = other.Result;
       }
-      orbs_.Add(other.orbs_);
+      results_.Add(other.results_);
       items_.Add(other.items_);
-      towers_.Add(other.towers_);
+      units_.Add(other.units_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -809,7 +757,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            orbs_.AddEntriesFrom(input, _repeated_orbs_codec);
+            results_.AddEntriesFrom(input, _repeated_results_codec);
             break;
           }
           case 26: {
@@ -817,7 +765,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 34: {
-            towers_.AddEntriesFrom(input, _repeated_towers_codec);
+            units_.AddEntriesFrom(input, _repeated_units_codec);
             break;
           }
         }
@@ -844,7 +792,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 18: {
-            orbs_.AddEntriesFrom(ref input, _repeated_orbs_codec);
+            results_.AddEntriesFrom(ref input, _repeated_results_codec);
             break;
           }
           case 26: {
@@ -852,7 +800,7 @@ namespace SlimeTD.Protocol {
             break;
           }
           case 34: {
-            towers_.AddEntriesFrom(ref input, _repeated_towers_codec);
+            units_.AddEntriesFrom(ref input, _repeated_units_codec);
             break;
           }
         }
